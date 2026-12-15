@@ -88,7 +88,10 @@ public sealed class ContextMenuBuilder
         if (targets.Count == 1)
         {
             var meta = FileMetadata.Get(first.Path);
-            title = meta.Description.Length > 0 ? meta.Description
+            // Une description qui n'est que le nom du fichier (ex. « Notepad.exe ») n'apprend rien.
+            bool usefulDescription = meta.Description.Length > 0
+                && !meta.Description.EndsWith(".exe", StringComparison.OrdinalIgnoreCase);
+            title = usefulDescription ? meta.Description
                 : first.WindowTitle.Length > 0 ? first.WindowTitle : ProcessIdentity.NormalizeName(first.Name);
             sub = $"{first.Name}  ·  PID {first.Pid}";
             var icon = IconCache.Get(first.Path);

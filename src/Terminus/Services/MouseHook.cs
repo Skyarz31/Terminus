@@ -78,6 +78,10 @@ public sealed class MouseHook : IDisposable
             && (Down(VK_LWIN) || Down(VK_RWIN)) == want.HasFlag(ModifierKeys2.Win);
     }
 
+#if DEBUG
+    private static readonly bool AllowInjectedForTests = Environment.GetEnvironmentVariable("TERMINUS_TEST_INJECTED") == "1";
+#endif
+
     private static bool Down(int vk) => (NativeMethods.GetAsyncKeyState(vk) & 0x8000) != 0;
 
     private unsafe IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
@@ -89,6 +93,10 @@ public sealed class MouseHook : IDisposable
             {
                 var info = (NativeMethods.MSLLHOOKSTRUCT*)lParam;
                 bool injected = (info->flags & NativeMethods.LLMHF_INJECTED) != 0;
+#if DEBUG
+                // Test uniquement (build Debug) : permet de simuler le clic avec SendInput.
+                if (AllowInjectedForTests) injected = false;
+#endif
                 if (!injected && ModifiersMatch())
                 {
                     _swallowNextUp = true;

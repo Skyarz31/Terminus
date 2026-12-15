@@ -261,6 +261,13 @@ public partial class App : Application
         }
         if (targets.Count == 0) return;
 
+        // Précharge nom lisible et icône sur ce thread de travail (le menu les lit ensuite dans le cache).
+        var first = targets[0];
+        if (!string.IsNullOrEmpty(first.Path))
+        {
+            try { FileMetadata.GetNow(first.Path); IconCache.GetNow(first.Path); } catch { }
+        }
+
         Dispatcher.BeginInvoke(() =>
         {
             var menu = _s.Menus.Build(targets);

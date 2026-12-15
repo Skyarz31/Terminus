@@ -42,12 +42,30 @@ public static class TaskbarInspector
     {
         try
         {
-            var element = AutomationElement.FromPoint(new System.Windows.Point(x, y));
+            var point = new System.Windows.Point(x, y);
+            var start = AutomationElement.FromPoint(point);
             // On remonte jusqu'à un bouton nommé (le point peut tomber sur une icône enfant).
+            var element = start;
             for (int i = 0; i < 4 && element != null; i++)
             {
                 var info = element.Current;
                 if (info.ControlType == ControlType.Button && info.Name.Length > 0) return info.Name;
+                element = TreeWalker.ControlViewWalker.GetParent(element);
+            }
+
+            // Windows 11 : FromPoint renvoie souvent la barre entière (Shell_TrayWnd) et non le bouton.
+            // On cherche alors, dans la barre, le bouton dont le rectangle contient le point.
+            element = start;
+            for (int i = 0; i < 3 && element != null; i++)
+            {
+                if (element.Current.ClassName is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd")
+                {
+                    var buttons = element.FindAll(TreeScope.Descendants,
+                        new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button));
+                    foreach (AutomationElement b in buttons)
+                        if (b.Current.Name.Length > 0 && b.Current.BoundingRectangle.Contains(point)) return b.Current.Name;
+                    break;
+                }
                 element = TreeWalker.ControlViewWalker.GetParent(element);
             }
         }
