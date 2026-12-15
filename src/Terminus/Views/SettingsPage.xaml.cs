@@ -72,12 +72,30 @@ public partial class SettingsPage : UserControl
         HiddenToggle.IsChecked = _set.StartHidden;
         AlertsToggle.IsChecked = _set.AlertsEnabled;
         HistoryToggle.IsChecked = _set.HistoryEnabled;
+        ExpertToggle.IsChecked = _set.ExpertMode;
+        ShowExpertParts();
         RulesToggle.IsChecked = _set.RulesEnabled;
         LogPath.Text = ActionLog.FilePath;
         bool elevated = ElevationHelper.IsElevated;
         AdminText.Text = elevated ? Loc.T("set.admin.on") : Loc.T("set.admin.off");
         AdminButton.Visibility = elevated ? Visibility.Collapsed : Visibility.Visible;
         _loading = false;
+    }
+
+    private void ShowExpertParts()
+    {
+        var v = _set.ExpertMode ? Visibility.Visible : Visibility.Collapsed;
+        ExpertSections.Visibility = v;
+        AlertDetails.Visibility = v;
+    }
+
+    private void OnExpertChanged(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        _set.ExpertMode = ExpertToggle.IsChecked == true;
+        _set.Save();
+        ShowExpertParts();
+        _s.ExpertChanged();
     }
 
     private void Persist()

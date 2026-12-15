@@ -19,7 +19,7 @@
                         <TextBlock x:Name="SubText" Foreground="{DynamicResource TMutedBrush}" />
                     </StackPanel>
                 </StackPanel>
-                <Border x:Name="BadgeBox" Margin="0,16,0,0" Padding="12">
+                <Border x:Name="BadgeBox" Margin="0,16,0,0" Padding="12" CornerRadius="10">
                     <TextBlock x:Name="BadgeText" TextWrapping="Wrap" />
                 </Border>
                 <Grid x:Name="Rows" Margin="0,16,0,0">

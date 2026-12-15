@@ -25,6 +25,7 @@ public sealed class AppServices
     public Action ApplyTheme { get; set; } = () => { };
     public Action ApplyHotkey { get; set; } = () => { };
     public Action ApplyPower { get; set; } = () => { };
+    public Action ExpertChanged { get; set; } = () => { };
     public Action<string> ShowPage { get; set; } = _ => { };
     public Action Quit { get; set; } = () => { };
 }

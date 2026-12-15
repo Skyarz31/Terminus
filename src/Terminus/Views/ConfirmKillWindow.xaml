@@ -12,10 +12,10 @@
             <StackPanel x:Name="ItemsPanel" />
         </ScrollViewer>
         <Border x:Name="ExplorerBox" Visibility="Collapsed" Margin="0,12,0,0" Padding="12"
-                Background="#33F2A33A" BorderBrush="{DynamicResource TWarnBrush}" BorderThickness="3,0,0,0">
+                Background="{DynamicResource TWarnSoftBrush}" CornerRadius="10">
             <TextBlock x:Name="ExplorerText" TextWrapping="Wrap" />
         </Border>
-        <Border Margin="0,14,0,0" Padding="12,10" Background="#1FF0524F" BorderBrush="{DynamicResource TDangerBrush}" BorderThickness="3,0,0,0">
+        <Border Margin="0,14,0,0" Padding="12,10" Background="{DynamicResource TDangerSoftBrush}" CornerRadius="10">
             <TextBlock x:Name="Warning" TextWrapping="Wrap" />
         </Border>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">

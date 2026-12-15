@@ -43,13 +43,15 @@ public sealed class ContextMenuBuilder
 
         menu.Items.Add(Item(Loc.T("menu.close"), SymbolRegular.Dismiss24, () => _ = _actions.CloseAsync(targets), !allProtected));
         menu.Items.Add(Item(Loc.T("menu.force"), SymbolRegular.DismissCircle24, () => _ = _actions.ForceKillAsync(targets), !allProtected));
-        menu.Items.Add(Item(Loc.T("menu.tree"), SymbolRegular.TextBulletListTree24, () => _ = _actions.CloseTreeAsync(targets), !allProtected));
+        if (UiMode.Expert)
+            menu.Items.Add(Item(Loc.T("menu.tree"), SymbolRegular.TextBulletListTree24, () => _ = _actions.CloseTreeAsync(targets), !allProtected));
 
         menu.Items.Add(new Separator());
         menu.Items.Add(Item(Loc.T("menu.info"), SymbolRegular.Info24, () => _actions.ShowInfo(first), single));
         bool hasPath = single && first.Path.Length > 0;
         menu.Items.Add(Item(Loc.T("menu.location"), SymbolRegular.FolderOpen24, () => _actions.OpenLocation(first), hasPath));
-        menu.Items.Add(Item(Loc.T("menu.copypath"), SymbolRegular.Copy24, () => _actions.CopyPath(first), hasPath));
+        if (UiMode.Expert)
+            menu.Items.Add(Item(Loc.T("menu.copypath"), SymbolRegular.Copy24, () => _actions.CopyPath(first), hasPath));
 
         menu.Items.Add(new Separator());
         bool eco = single && ProcessActions.IsEfficiencyMode(first.Pid);
@@ -68,7 +70,7 @@ public sealed class ContextMenuBuilder
             mi.Click += (_, _) => _actions.SetPriority(targets, captured);
             prio.Items.Add(mi);
         }
-        menu.Items.Add(prio);
+        if (UiMode.Expert) menu.Items.Add(prio);
 
         // Processus d'une autre session élevée : proposer l'élévation (jamais automatique).
         if (anyDenied && !ElevationHelper.IsElevated)
@@ -93,7 +95,7 @@ public sealed class ContextMenuBuilder
                 && !meta.Description.EndsWith(".exe", StringComparison.OrdinalIgnoreCase);
             title = usefulDescription ? meta.Description
                 : first.WindowTitle.Length > 0 ? first.WindowTitle : ProcessIdentity.NormalizeName(first.Name);
-            sub = $"{first.Name}  ·  PID {first.Pid}";
+            sub = UiMode.Expert ? $"{first.Name}  ·  PID {first.Pid}" : first.Name;
             var icon = IconCache.Get(first.Path);
             if (icon != null) panel.Children.Add(new Image { Source = icon, Width = 24, Height = 24, Margin = new Thickness(0, 0, 10, 0) });
         }
@@ -104,7 +106,7 @@ public sealed class ContextMenuBuilder
         }
         var text = new StackPanel();
         text.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, MaxWidth = 280, TextTrimming = TextTrimming.CharacterEllipsis });
-        text.Children.Add(new TextBlock { Text = sub, Opacity = 0.7, FontSize = 11, MaxWidth = 280, TextTrimming = TextTrimming.CharacterEllipsis });
+        text.Children.Add(new TextBlock { Text = sub, Foreground = Skin.Muted, FontSize = 11.5, MaxWidth = 280, TextTrimming = TextTrimming.CharacterEllipsis });
         panel.Children.Add(text);
         // L'en-tête est informatif : ni cliquable ni focalisable.
         return new System.Windows.Controls.MenuItem { Header = panel, IsHitTestVisible = false, Focusable = false };

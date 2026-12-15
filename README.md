@@ -76,7 +76,9 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 
 ## Licences
 
-Look : « salle de contrôle » — graphite et accent turquoise en sombre, papier technique en clair (thème automatique selon Windows), angles droits, filets fins, police Bahnschrift. La barre de titre est dessinée par Terminus (pas de Mica ni d'arrondis Windows 11) ; toutes les couleurs sont dans `Views/Skin.cs` et `Resources/Skin.xaml`.
+Look : inspiré d'Apple — fonds doux (thème clair « Neige » ou sombre « Minuit », automatique selon Windows), cartes arrondies, un seul accent bleu, contrôles segmentés, police Segoe UI Variable. La barre de titre est dessinée par Terminus ; toutes les couleurs sont dans `Views/Skin.cs` et `Resources/Skin.xaml`.
+
+Mode expert : par défaut Terminus reste simple (applications, programmes en arrière-plan, bouton « Fermer », pas de PID ni de chemins). Les détails techniques — PID, disque et réseau, connexions, historique, services, priorités, règles — apparaissent en activant **Réglages → Mode expert**.
 
 Arrêt forcé : une confirmation est **toujours** demandée (menu, clic droit global, touche Suppr, escalade après la fermeture douce), sans option « ne plus demander ».
 

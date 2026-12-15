@@ -2,10 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Terminus.Services;
+using SymbolIcon = Wpf.Ui.Controls.SymbolIcon;
+using SymbolRegular = Wpf.Ui.Controls.SymbolRegular;
 
 namespace Terminus.Views;
 
@@ -16,39 +19,62 @@ public partial class MainWindow
     private readonly Dictionary<string, UIElement> _pages = new();
     private bool _building = true;
 
-    private static readonly (string Id, string Key)[] Entries =
+    // Les pages « grand public » d'abord ; les pages techniques ne s'affichent qu'en mode expert.
+    private static readonly (string Id, string Key, SymbolRegular Icon, bool Expert)[] Entries =
     {
-        ("processes", "nav.processes"),
-        ("connections", "nav.connections"),
-        ("locks", "nav.locks"),
-        ("history", "nav.history"),
-        ("services", "nav.services"),
-        ("startup", "nav.startup"),
-        ("settings", "nav.settings"),
+        ("processes", "nav.processes", SymbolRegular.AppsListDetail24, false),
+        ("locks", "nav.locks", SymbolRegular.LockClosed24, false),
+        ("startup", "nav.startup", SymbolRegular.Rocket24, false),
+        ("connections", "nav.connections", SymbolRegular.Globe24, true),
+        ("history", "nav.history", SymbolRegular.History24, true),
+        ("services", "nav.services", SymbolRegular.Settings24, true),
+        ("settings", "nav.settings", SymbolRegular.Options24, false),
     };
 
     public MainWindow(AppServices services)
     {
         InitializeComponent();
         _s = services;
-        int n = 1;
-        foreach (var (id, key) in Entries)
+        RailVersion.Text = "v" + (typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
+        BuildNav("processes");
+    }
+
+    /// <summary>(Re)construit le menu de gauche selon le mode expert, en gardant la page courante si possible.</summary>
+    private void BuildNav(string select)
+    {
+        _building = true;
+        Nav.Items.Clear();
+        foreach (var (id, key, icon, expert) in Entries)
         {
-            // « 01  PROCESSUS » : numéro discret + intitulé en capitales.
+            if (expert && !_s.Settings.ExpertMode) continue;
             var panel = new StackPanel { Orientation = Orientation.Horizontal };
-            panel.Children.Add(new TextBlock { Text = (n++).ToString("00"), Width = 30, FontSize = 11, Opacity = 0.55, VerticalAlignment = VerticalAlignment.Center });
-            panel.Children.Add(new TextBlock
-            {
-                Text = Loc.T(key).ToUpper(System.Globalization.CultureInfo.CurrentCulture),
-                FontSize = 12.5, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis,
-                MaxWidth = 140, VerticalAlignment = VerticalAlignment.Center,
-            });
+            panel.Children.Add(new SymbolIcon(icon) { FontSize = 18, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center });
+            panel.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 14, FontWeight = FontWeights.Medium,
+                TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 150, VerticalAlignment = VerticalAlignment.Center });
             Nav.Items.Add(new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) });
         }
-        RailMode.Text = ElevationHelper.IsElevated ? Loc.T("rail.admin") : Loc.T("rail.user");
-        RailVersion.Text = "v" + (typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
         _building = false;
-        Nav.SelectedIndex = 0;
+        // Pied du rail : seulement ce qui compte (administrateur, mode expert).
+        RailMode.Text = string.Join("  ·  ", new[]
+        {
+            ElevationHelper.IsElevated ? Loc.T("rail.admin") : "",
+            _s.Settings.ExpertMode ? Loc.T("set.expert") : "",
+        }.Where(t => t.Length > 0));
+        RailMode.Visibility = RailMode.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        int index = 0;
+        for (int i = 0; i < Nav.Items.Count; i++)
+            if (Nav.Items[i] is ListBoxItem { Tag: string t } && t == select) index = i;
+        Nav.SelectedIndex = -1;
+        Nav.SelectedIndex = index;
+    }
+
+    /// <summary>Le mode expert vient de changer.</summary>
+    public void ApplyExpert()
+    {
+        string current = Nav.SelectedItem is ListBoxItem { Tag: string id } ? id : "settings";
+        if (!_s.Settings.ExpertMode && Entries.Any(e => e.Id == current && e.Expert)) current = "processes";
+        BuildNav(current);
+        if (_pages.TryGetValue("processes", out var p)) ((ProcessesPage)p).ApplyColumns();
     }
 
     private void OnNavChanged(object sender, SelectionChangedEventArgs e)
@@ -60,8 +86,8 @@ public partial class MainWindow
     /// <summary>Affiche une page par son identifiant (utilisé aussi par l'icône de notification).</summary>
     public void ShowPage(string id)
     {
-        for (int i = 0; i < Entries.Length; i++)
-            if (Entries[i].Id == id) { Nav.SelectedIndex = i; break; }
+        for (int i = 0; i < Nav.Items.Count; i++)
+            if (Nav.Items[i] is ListBoxItem { Tag: string t } && t == id) { Nav.SelectedIndex = i; break; }
     }
 
     public UIElement GetPage(string id)

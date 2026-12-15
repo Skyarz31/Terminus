@@ -27,6 +27,8 @@
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.language}" Margin="0,0,0,4" /><ComboBox x:Name="LanguageCombo" Width="180" SelectionChanged="OnLanguageChanged" /></StackPanel>
             </WrapPanel>
             <TextBlock x:Name="LanguageHint" Style="{StaticResource Hint}" Visibility="Collapsed" Text="{t:Loc set.restartlang}" />
+            <ui:ToggleSwitch x:Name="ExpertToggle" Content="{t:Loc set.expert}" Click="OnExpertChanged" Margin="0,6,0,0" />
+            <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.expert.hint}" />
 
             <!-- Clic droit global -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.rightclick}" />
@@ -56,11 +58,12 @@
             <!-- Alertes -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.alerts}" />
             <ui:ToggleSwitch x:Name="AlertsToggle" Content="{t:Loc set.alerts.enable}" Click="OnAlertsChanged" />
-            <WrapPanel Margin="0,8,0,0">
+            <WrapPanel x:Name="AlertDetails" Margin="0,8,0,0">
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.alerts.cpu}" Margin="0,0,0,4" /><ComboBox x:Name="AlertCpuCombo" Width="140" SelectionChanged="OnAlertsChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.alerts.seconds}" Margin="0,0,0,4" /><ComboBox x:Name="AlertSecCombo" Width="140" SelectionChanged="OnAlertsChanged" /></StackPanel>
             </WrapPanel>
 
+            <StackPanel x:Name="ExpertSections">
             <!-- Historique -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.history}" />
             <ui:ToggleSwitch x:Name="HistoryToggle" Content="{t:Loc set.history.enable}" Click="OnHistoryChanged" />
@@ -94,6 +97,8 @@
             <StackPanel Orientation="Horizontal">
                 <ui:Button Content="{t:Loc set.log.open}" Icon="{ui:SymbolIcon Open24}" Click="OnLogOpen" />
                 <ui:Button Content="{t:Loc set.log.clear}" Icon="{ui:SymbolIcon Delete24}" Margin="8,0,0,0" Click="OnLogClear" />
+            </StackPanel>
+
             </StackPanel>
 
             <!-- Administrateur -->

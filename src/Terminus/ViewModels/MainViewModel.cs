@@ -186,7 +186,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var rows = new List<RowItem>(snap.Processes.Count + 8);
         var used = new HashSet<string>();
 
-        if (_settings.View == ViewMode.Tree && !_settings.SimpleMode)
+        if (_settings.View == ViewMode.Tree && !_settings.EffectiveSimple)
             BuildTree(snap, byPid, ctx, q, rows, used);
         else
             BuildSections(snap, byPid, ctx, q, rows, used);
@@ -235,7 +235,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         // 1. Regrouper selon la vue.
         var groups = new List<Group>();
-        if (_settings.View == ViewMode.Flat && !_settings.SimpleMode)
+        if (_settings.View == ViewMode.Flat && !_settings.EffectiveSimple)
             foreach (var p in snap.Processes) groups.Add(new Group { Root = p, Members = { p } });
         else
         {
@@ -251,23 +251,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
         foreach (var g in groups) g.Category = Classify(g);
 
         // 2. Sections.
-        var sections = _settings.SimpleMode
-            ? new[] { (Category.App, "app") }
+        // Mode normal : « Applications » puis « En arrière-plan » (les programmes système de Windows restent cachés).
+        var sections = _settings.EffectiveSimple
+            ? new[] { (Category.App, "app"), (Category.Background, "bg") }
             : new[] { (Category.App, "app"), (Category.Background, "bg"), (Category.Windows, "win") };
 
         foreach (var (cat, id) in sections)
         {
             var inSection = groups.Where(g => g.Category == cat && (q.Length == 0 || g.Members.Any(m => Matches(m, q)))).ToList();
-            if (inSection.Count == 0 && !_settings.SimpleMode) { if (q.Length > 0) continue; }
+            if (inSection.Count == 0 && q.Length > 0) continue;
 
             RowItem? sectionRow = null;
             bool collapsed = _settings.CollapsedSections.Contains(id);
-            if (!_settings.SimpleMode)
-            {
-                sectionRow = GetRow("sec:" + id, RowKind.Section, used);
-                FillSection(sectionRow, Loc.T("section." + id), inSection, ctx, collapsed);
-                rows.Add(sectionRow);
-            }
+            sectionRow = GetRow("sec:" + id, RowKind.Section, used);
+            FillSection(sectionRow, Loc.T("section." + id), inSection, ctx, collapsed);
+            rows.Add(sectionRow);
             if (collapsed) continue;
 
             var rowsOfGroups = new List<(RowItem Row, Group G)>();
@@ -283,7 +281,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             foreach (var (row, g) in rowsOfGroups)
             {
                 rows.Add(row);
-                if (_settings.SimpleMode) continue;
+                if (_settings.EffectiveSimple) { row.CanExpand = false; row.Chevron = ""; continue; }
                 bool searching = q.Length > 0;
                 var children = g.Members.Where(m => m.Pid != g.Root.Pid && (!searching || Matches(m, q))).ToList();
                 bool expanded = _expanded.Contains(row.Key) || (searching && children.Count > 0);

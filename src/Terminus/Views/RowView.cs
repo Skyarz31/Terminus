@@ -37,8 +37,8 @@ public sealed class RowView : Grid
 
     private static readonly Brush SuspectBar = Frozen(Color.FromRgb(0xB8, 0x5C, 0xE0));
     private static readonly Brush SuspectTint = Frozen(Color.FromArgb(40, 0xB8, 0x5C, 0xE0));
-    private static readonly Brush ProtectedBar = Frozen(Color.FromRgb(0x8F, 0xA3, 0xBF));      // acier : sobre, « on n'y touche pas »
-    private static readonly Brush ProtectedTint = Frozen(Color.FromArgb(30, 0x8F, 0xA3, 0xBF));
+    private static readonly Brush ProtectedBar = Frozen(Color.FromRgb(0x30, 0xB0, 0xC7));      // turquoise : « système, on n'y touche pas »
+    private static readonly Brush ProtectedTint = Frozen(Color.FromArgb(34, 0x30, 0xB0, 0xC7));
 
     private static Brush Frozen(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
     private readonly List<(Border Cell, TextBlock Text, ColumnDef Def)> _cells = new();
@@ -90,7 +90,7 @@ public sealed class RowView : Grid
         };
         _warn = new Border
         {
-            Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(8, 1, 8, 2), CornerRadius = new CornerRadius(2),
+            Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(8, 1, 8, 2), CornerRadius = new CornerRadius(8),
             Background = SuspectBar, VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed,
             Child = new TextBlock { Text = "⚠ " + Loc.T("sus.label"), FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
         };
@@ -115,7 +115,7 @@ public sealed class RowView : Grid
             Border cell;
             if (def.Id == "badge")
             {
-                _badge = new Border { CornerRadius = new CornerRadius(2), Padding = new Thickness(8, 1, 8, 2),
+                _badge = new Border { CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 1, 8, 2),
                     HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
                 _badge.SetBinding(Border.BackgroundProperty, new Binding(nameof(RowItem.BadgeBackground)));
                 text.Margin = new Thickness(0); text.FontSize = 11;
@@ -146,8 +146,8 @@ public sealed class RowView : Grid
             Children.Add(_closeButton);
         }
 
-        _bar = new Border { Width = 3, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2),
-            Margin = new Thickness(0, 3, 0, 3), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+        _bar = new Border { Width = 4, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2),
+            Margin = new Thickness(0, 4, 0, 4), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         SetColumn(_bar, 0);
         SetColumnSpan(_bar, 99);
         Children.Add(_bar);
@@ -201,15 +201,17 @@ public sealed class RowView : Grid
         ToolTip = service ? r.Secondary : section ? null : r.Tooltip;
 
         // Violet = à vérifier, bleu = indispensable à Windows. La couleur de charge reste dans les cellules.
-        _bar.Visibility = suspect || essential ? Visibility.Visible : Visibility.Collapsed;
-        _bar.Background = suspect ? SuspectBar : ProtectedBar;
+        _bar.Visibility = suspect || essential || section ? Visibility.Visible : Visibility.Collapsed;
+        _bar.Background = section ? Skin.Accent : suspect ? SuspectBar : ProtectedBar;
         Background = section ? Skin.SectionTint : suspect ? SuspectTint : essential ? ProtectedTint : Brushes.Transparent;
-        // Sections : titre en couleur d'accent ; autres lignes : couleur de texte héritée du thème.
+        // Sections (« Applications », « Processus en arrière-plan »…) : grand titre en gras, couleur d'accent, bandeau teinté.
         if (section) _name.Foreground = Skin.Accent; else _name.ClearValue(TextBlock.ForegroundProperty);
+        _name.FontSize = section ? 15 : 13.5;
+        if (section) _name.FontWeight = FontWeights.Bold;
         if (_badge != null) _badge.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
         foreach (var (cell, text, def) in _cells)
-            text.FontWeight = section ? FontWeights.SemiBold : FontWeights.Normal;
+            { text.FontWeight = section ? FontWeights.SemiBold : FontWeights.Normal; }
         if (_closeButton != null) _closeButton.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
-        MinHeight = section ? 34 : 30;
+        MinHeight = section ? 46 : 34;
     }
 }

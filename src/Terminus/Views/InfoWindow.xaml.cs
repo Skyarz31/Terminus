@@ -25,7 +25,7 @@ public partial class InfoWindow
         var meta = FileMetadata.GetNow(p.Path);
         string friendly = meta.Description.Length > 0 ? meta.Description : IdentityName(p.Name);
         NameText.Text = friendly;
-        SubText.Text = $"{p.Name}  ·  PID {p.Pid}";
+        SubText.Text = UiMode.Expert ? $"{p.Name}  ·  PID {p.Pid}" : p.Name;
         IconImage.Source = IconCache.GetNow(p.Path);
 
         var (level, key) = ProcessAdvice.Evaluate(p.Name, p.Pid, p.IsCritical, p.HasWindow, p.InWindowsFolder, p.Path);
@@ -45,12 +45,13 @@ public partial class InfoWindow
         });
         AddRow(Loc.T("info.ram"), $"{Format.Bytes(p.WorkingSet)}  ({Loc.T("info.private")} {Format.Bytes(p.PrivateBytes)})");
         AddRow(Loc.T("info.cpu"), Format.Percent(p.Cpu));
-        AddRow(Loc.T("info.handles"), $"{p.Handles}  ·  {p.Threads} {Loc.T("info.threads")}");
         AddRow(Loc.T("info.started"), p.StartTimeUtc == default ? "—" : p.StartTimeUtc.ToLocalTime().ToString("g"));
-        AddRow(Loc.T("info.priority"), PriorityText(ProcessActions.GetPriority(p.Pid)));
         if (p.AccessDenied) AddRow(Loc.T("info.access"), Loc.T("info.accessdenied"));
 
-        // Détails lents (jeton, ligne de commande) lus en arrière-plan.
+        // Détails techniques : réservés au mode expert (jeton, ligne de commande lus en arrière-plan).
+        if (!UiMode.Expert) return;
+        AddRow(Loc.T("info.handles"), $"{p.Handles}  ·  {p.Threads} {Loc.T("info.threads")}");
+        AddRow(Loc.T("info.priority"), PriorityText(ProcessActions.GetPriority(p.Pid)));
         var userBlock = AddRow(Loc.T("info.user"), "…");
         var integrityBlock = AddRow(Loc.T("info.integrity"), "…");
         var cmdBlock = AddRow(Loc.T("info.cmdline"), "…");
@@ -78,7 +79,7 @@ public partial class InfoWindow
     private TextBlock AddRow(string label, string value)
     {
         Rows.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        var l = new TextBlock { Text = label, Opacity = 0.7, Margin = new Thickness(0, 0, 8, 8), VerticalAlignment = VerticalAlignment.Top };
+        var l = new TextBlock { Text = label, Foreground = Skin.Muted, Margin = new Thickness(0, 0, 8, 8), VerticalAlignment = VerticalAlignment.Top };
         var v = new TextBlock { Text = value, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
         Grid.SetRow(l, _row); Grid.SetColumn(l, 0);
         Grid.SetRow(v, _row); Grid.SetColumn(v, 1);

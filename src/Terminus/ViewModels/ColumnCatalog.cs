@@ -27,7 +27,7 @@ public static class ColumnCatalog
     /// <summary>Colonnes affichées : en mode Simple seulement CPU et RAM (+ bouton Fermer ajouté par la vue).</summary>
     public static List<ColumnDef> Active(AppSettings settings)
     {
-        if (settings.SimpleMode) return All.Where(c => c.Id is "cpu" or "ram").ToList();
+        if (settings.EffectiveSimple) return All.Where(c => c.Id is "cpu" or "ram").ToList();
         return All.Where(c => settings.Columns.Contains(c.Id)).ToList();
     }
 }

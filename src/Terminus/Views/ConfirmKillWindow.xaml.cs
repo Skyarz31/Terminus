@@ -32,15 +32,17 @@ public partial class ConfirmKillWindow
             var info = FileMetadata.GetNow(p.Path);
             string publisher = info.Publisher.Length > 0 ? info.Publisher : info.Company;
             var panel = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
-            panel.Children.Add(new TextBlock { Text = $"{p.Name}  ·  PID {p.Pid}", FontWeight = FontWeights.SemiBold });
-            if (p.Path.Length > 0)
-                panel.Children.Add(new TextBlock { Text = p.Path, Opacity = 0.7, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = p.Path });
+            string friendly = info.Description.Length > 0 && !info.Description.EndsWith(".exe", System.StringComparison.OrdinalIgnoreCase)
+                ? info.Description : p.Name;
+            panel.Children.Add(new TextBlock { Text = UiMode.Expert ? $"{p.Name}  ·  PID {p.Pid}" : friendly, FontWeight = FontWeights.SemiBold });
+            if (UiMode.Expert && p.Path.Length > 0)
+                panel.Children.Add(new TextBlock { Text = p.Path, Foreground = Skin.Muted, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = p.Path });
             if (publisher.Length > 0)
-                panel.Children.Add(new TextBlock { Text = publisher, Opacity = 0.7 });
+                panel.Children.Add(new TextBlock { Text = publisher, Foreground = Skin.Muted });
             ItemsPanel.Children.Add(panel);
         }
         if (items.Count > MaxListed)
-            ItemsPanel.Children.Add(new TextBlock { Text = Loc.T("confirm.more", items.Count - MaxListed), Opacity = 0.7 });
+            ItemsPanel.Children.Add(new TextBlock { Text = Loc.T("confirm.more", items.Count - MaxListed), Foreground = Skin.Muted });
 
         if (containsExplorer)
         {

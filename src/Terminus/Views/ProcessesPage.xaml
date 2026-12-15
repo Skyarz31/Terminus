@@ -11,65 +11,72 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Tuiles de totaux : lecture instantanée de la machine -->
-        <Grid Grid.Row="0" Margin="0,0,0,14">
+        <!-- Tuiles de totaux : l'état de la machine d'un coup d'œil -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="ColDisk" Width="*" />
+                <ColumnDefinition x:Name="ColNet" Width="*" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Style="{StaticResource Tile}" Margin="0,0,8,0">
+            <Border Grid.Column="0" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.cpu}" />
-                    <TextBlock x:Name="TotalCpu" Style="{StaticResource TileValue}" Margin="0,4,0,8" />
+                    <TextBlock x:Name="TotalCpu" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
                     <ProgressBar x:Name="CpuBar" Style="{StaticResource Gauge}" />
                 </StackPanel>
             </Border>
-            <Border Grid.Column="1" Style="{StaticResource Tile}" Margin="0,0,8,0">
+            <Border Grid.Column="1" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.ram}" />
-                    <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                    <StackPanel Orientation="Horizontal" Margin="0,3,0,9">
                         <TextBlock x:Name="TotalRam" Style="{StaticResource TileValue}" />
-                        <TextBlock x:Name="TotalRamDetail" Foreground="{DynamicResource TMutedBrush}" FontSize="12" Margin="8,0,0,3" VerticalAlignment="Bottom" />
+                        <TextBlock x:Name="TotalRamDetail" Foreground="{DynamicResource TMutedBrush}" FontSize="12" Margin="8,0,0,4" VerticalAlignment="Bottom" />
                     </StackPanel>
                     <ProgressBar x:Name="RamBar" Style="{StaticResource Gauge}" />
                 </StackPanel>
             </Border>
-            <Border Grid.Column="2" Style="{StaticResource Tile}" Margin="0,0,8,0">
+            <Border Grid.Column="2" x:Name="TileDisk" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.disk}" />
-                    <TextBlock x:Name="TotalDisk" Style="{StaticResource TileValue}" Margin="0,4,0,8" />
-                    <Border Height="3" Background="{DynamicResource TLineBrush}" />
+                    <TextBlock x:Name="TotalDisk" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
+                    <Border Height="5" CornerRadius="3" Background="{DynamicResource THoverBrush}" />
                 </StackPanel>
             </Border>
-            <Border Grid.Column="3" Style="{StaticResource Tile}" Margin="0,0,8,0">
+            <Border Grid.Column="3" x:Name="TileNet" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.net}" />
-                    <TextBlock x:Name="TotalNet" Style="{StaticResource TileValue}" Margin="0,4,0,8" />
-                    <Border Height="3" Background="{DynamicResource TLineBrush}" />
+                    <TextBlock x:Name="TotalNet" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
+                    <Border Height="5" CornerRadius="3" Background="{DynamicResource THoverBrush}" />
                 </StackPanel>
             </Border>
-            <Border Grid.Column="4" Style="{StaticResource Tile}">
+            <Border Grid.Column="4" Style="{StaticResource TileShadow}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.processes}" />
-                    <TextBlock x:Name="TotalCount" Style="{StaticResource TileValue}" Margin="0,4,0,8" />
-                    <Border Height="3" Background="{DynamicResource TLineBrush}" />
+                    <TextBlock x:Name="TotalCount" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
+                    <Border Height="5" CornerRadius="3" Background="{DynamicResource THoverBrush}" />
                 </StackPanel>
             </Border>
         </Grid>
 
         <!-- Barre d'outils -->
-        <WrapPanel Grid.Row="1" Margin="0,0,0,12">
-            <ui:TextBox x:Name="SearchBox" Width="250" Margin="0,0,14,6" PlaceholderText="{t:Loc toolbar.search}"
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,14,6" PlaceholderText="{t:Loc toolbar.search}"
                         ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
-            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
-                <ToggleButton x:Name="ViewByApp" Style="{StaticResource Segment}" Content="{t:Loc view.byapp}" Click="OnViewClick" Tag="ByApp" />
-                <ToggleButton x:Name="ViewTree" Style="{StaticResource Segment}" Content="{t:Loc view.tree}" Click="OnViewClick" Tag="Tree" Margin="-1,0,0,0" />
-                <ToggleButton x:Name="ViewFlat" Style="{StaticResource Segment}" Content="{t:Loc view.flat}" Click="OnViewClick" Tag="Flat" Margin="-1,0,0,0" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
-                <ToggleButton x:Name="ModeSimple" Style="{StaticResource Segment}" Content="{t:Loc mode.simple}" Click="OnModeClick" Tag="simple" />
-                <ToggleButton x:Name="ModeDetail" Style="{StaticResource Segment}" Content="{t:Loc mode.detailed}" Click="OnModeClick" Tag="detailed" Margin="-1,0,0,0" />
-            </StackPanel>
+            <Border x:Name="ViewGroup" Style="{StaticResource SegTrack}">
+                <StackPanel Orientation="Horizontal">
+                    <ToggleButton x:Name="ViewByApp" Style="{StaticResource Segment}" Content="{t:Loc view.byapp}" Click="OnViewClick" Tag="ByApp" />
+                    <ToggleButton x:Name="ViewTree" Style="{StaticResource Segment}" Content="{t:Loc view.tree}" Click="OnViewClick" Tag="Tree" />
+                    <ToggleButton x:Name="ViewFlat" Style="{StaticResource Segment}" Content="{t:Loc view.flat}" Click="OnViewClick" Tag="Flat" />
+                </StackPanel>
+            </Border>
+            <Border x:Name="ModeGroup" Style="{StaticResource SegTrack}">
+                <StackPanel Orientation="Horizontal">
+                    <ToggleButton x:Name="ModeSimple" Style="{StaticResource Segment}" Content="{t:Loc mode.simple}" Click="OnModeClick" Tag="simple" />
+                    <ToggleButton x:Name="ModeDetail" Style="{StaticResource Segment}" Content="{t:Loc mode.detailed}" Click="OnModeClick" Tag="detailed" />
+                </StackPanel>
+            </Border>
             <ComboBox x:Name="RefreshCombo" Width="110" Margin="0,0,6,6" SelectionChanged="OnRefreshChanged" />
             <ui:Button x:Name="RefreshButton" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,14,6" Click="OnRefreshClick"
                        ToolTip="{t:Loc toolbar.refresh}" />
@@ -78,40 +85,45 @@
             <ui:Button x:Name="CollapseButton" Icon="{ui:SymbolIcon ArrowMinimize24}" Margin="0,0,6,6" Click="OnCollapseAll" ToolTip="{t:Loc toolbar.collapse}" />
         </WrapPanel>
 
-        <!-- Liste (avec son en-tête de colonnes) + panneau de détails -->
+        <!-- Liste (carte arrondie, avec son en-tête de colonnes) + panneau de détails -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" Grid.Column="0" x:Name="HeaderHost" Padding="0,8,0,8" Background="{DynamicResource TPanelBrush}"
-                    BorderThickness="0,1,0,1" BorderBrush="{DynamicResource TLineStrongBrush}" />
+            <Border Grid.Column="0" Style="{StaticResource Card}" ClipToBounds="True">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-            <Grid Grid.Row="1" Grid.Column="0">
-                <ListBox x:Name="RowList" SelectionMode="Extended" BorderThickness="0" Background="Transparent"
-                         ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
-                         HorizontalContentAlignment="Stretch"
-                         ItemContainerStyle="{StaticResource ProcRow}"
-                         SelectionChanged="OnSelectionChanged" PreviewMouseRightButtonDown="OnRightDown"
-                         MouseRightButtonUp="OnRightUp" PreviewKeyDown="OnListKeyDown" MouseDoubleClick="OnListDoubleClick">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <v:RowView />
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-                <!-- En-tête de section collé en haut pendant le défilement -->
-                <Border x:Name="StickyHost" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="True"
-                        Background="{DynamicResource TBgBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,0,1" />
-            </Grid>
+                    <Border Grid.Row="0" x:Name="HeaderHost" Padding="0,9,0,9" Background="{DynamicResource TPanelBrush}"
+                            CornerRadius="13,13,0,0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource TLineBrush}" />
 
-            <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" x:Name="DetailPanel" Width="340" Margin="14,0,0,0" Style="{StaticResource Tile}" Padding="18,16">
+                    <Grid Grid.Row="1">
+                        <ListBox x:Name="RowList" SelectionMode="Extended" BorderThickness="0" Background="Transparent"
+                                 ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                                 HorizontalContentAlignment="Stretch"
+                                 ItemContainerStyle="{StaticResource ProcRow}"
+                                 SelectionChanged="OnSelectionChanged" PreviewMouseRightButtonDown="OnRightDown"
+                                 MouseRightButtonUp="OnRightUp" PreviewKeyDown="OnListKeyDown" MouseDoubleClick="OnListDoubleClick">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <v:RowView />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <!-- En-tête de section collé en haut pendant le défilement -->
+                        <Border x:Name="StickyHost" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="True"
+                                Background="{DynamicResource TRaisedBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,0,1" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" x:Name="DetailPanel" Width="340" Margin="14,0,0,0" Style="{StaticResource Tile}" Padding="18,16">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <TextBlock x:Name="DetailEmpty" Text="{t:Loc detail.empty}" Foreground="{DynamicResource TMutedBrush}" TextWrapping="Wrap" />
@@ -123,7 +135,7 @@
                                     <TextBlock x:Name="DetSub" Foreground="{DynamicResource TMutedBrush}" />
                                 </StackPanel>
                             </StackPanel>
-                            <Border x:Name="DetBadgeBox" Margin="0,14,0,0" Padding="10">
+                            <Border x:Name="DetBadgeBox" Margin="0,14,0,0" Padding="10" CornerRadius="10">
                                 <TextBlock x:Name="DetBadgeText" TextWrapping="Wrap" />
                             </Border>
                             <TextBlock Style="{StaticResource Caption}" Text="{t:Loc detail.cpu}" Margin="0,16,0,5" />

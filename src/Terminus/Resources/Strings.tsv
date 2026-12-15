@@ -24,14 +24,14 @@ refresh.half	0,5 s	0.5 s
 refresh.1s	1 s	1 s
 refresh.2s	2 s	2 s
 refresh.pause	Pause	Paused
-total.cpu	CPU	CPU
-total.ram	RAM	RAM
+total.cpu	Processeur	Processor
+total.ram	Mémoire	Memory
 total.disk	Disque	Disk
 total.net	Réseau	Network
 status.processes	{0}	{0}
 col.name	Nom	Name
 col.status	Statut	Status
-col.cpu	CPU	CPU
+col.cpu	Processeur	Processor
 col.ram	Mémoire	Memory
 col.disk	Disque	Disk
 col.net	Réseau	Network
@@ -42,8 +42,8 @@ col.started	Démarré à	Started
 col.path	Chemin	Path
 net.count	{0} conn.	{0} conn.
 section.app	Applications	Apps
-section.bg	Processus en arrière-plan	Background processes
-section.win	Processus Windows	Windows processes
+section.bg	Programmes en arrière-plan	Background apps
+section.win	Windows	Windows
 badge.critical	Système critique	System critical
 badge.caution	Prudence	Caution
 badge.safe	Sûr à fermer	Safe to close
@@ -306,6 +306,8 @@ sus.anomaly	Comportement inhabituel : le nombre de handles ou de processus enfan
 sus.footer	Ce n'est pas une preuve de malveillance : vérifiez avant de fermer. Terminus ne ferme jamais rien automatiquement.	This is not proof of malice: check before closing. Terminus never closes anything automatically.
 row.protected	Indispensable à Windows : Terminus refuse de le fermer.	Essential to Windows: Terminus refuses to close it.
 rail.title	NAVIGATION	NAVIGATION
-rail.user	MODE UTILISATEUR	USER MODE
-rail.admin	MODE ADMINISTRATEUR	ADMINISTRATOR MODE
+rail.user	Mode utilisateur	User mode
+rail.admin	Administrateur	Administrator
 total.processes	Processus	Processes
+set.expert	Mode expert	Expert mode
+set.expert.hint	Affiche les détails techniques : identifiants de processus (PID), connexions réseau, historique, services, priorités… À laisser désactivé si vous n'êtes pas sûr.	Shows technical details: process IDs (PID), network connections, history, services, priorities… Leave off if unsure.

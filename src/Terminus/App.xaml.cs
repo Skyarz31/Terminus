@@ -34,8 +34,15 @@ public partial class App : Application
         bool background = e.Args.Contains("--background");
 
         // ----- Une seule instance à la fois -----
-        _mutex = new Mutex(true, @"Local\Terminus.SingleInstance", out bool created);
-        _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Terminus.ShowWindow");
+        string suffix = "";
+#if DEBUG
+        // Tests uniquement (build Debug) : instance parallèle avec ses propres réglages, sans toucher à l'instance de l'utilisateur.
+        suffix = Environment.GetEnvironmentVariable("TERMINUS_TEST_SUFFIX") ?? "";
+        if (suffix.Length > 0)
+            AppSettings.DataFolder = System.IO.Path.Combine(AppSettings.DataFolder, "test-" + suffix);
+#endif
+        _mutex = new Mutex(true, @"Local\Terminus.SingleInstance" + suffix, out bool created);
+        _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Terminus.ShowWindow" + suffix);
         if (!created)
         {
             if (elevatedRelaunch)
@@ -72,10 +79,11 @@ public partial class App : Application
         _s = new AppServices
         {
             Settings = settings, Procs = procs, Actions = actions, Menus = menus, Vm = vm, Alerts = alerts, Hook = hook, Hotkey = hotkey,
-            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ShowPage = p => ShowMain(p), Quit = Quit,
+            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), Quit = Quit,
         };
         try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
+        UiMode.Expert = settings.ExpertMode;
         ApplyTheme();
         // Thème « automatique » : suivre Windows quand l'utilisateur change de mode clair/sombre.
         SystemEvents.UserPreferenceChanged += (_, ev) =>
@@ -85,7 +93,7 @@ public partial class App : Application
         };
         _main = new MainWindow(_s);
         _main.IsVisibleChanged += (_, _) => { _windowVisible = _main.IsVisible; };
-        if (ElevationHelper.IsElevated) _main.Title = ("Terminus — " + Loc.T("admin.title")).ToUpperInvariant();
+        if (ElevationHelper.IsElevated) _main.Title = "Terminus — " + Loc.T("admin.title");
 
         _tray = new TrayService();
         _tray.OpenRequested += () => Dispatcher.Invoke(() => ShowMain());
@@ -141,6 +149,13 @@ public partial class App : Application
             return key?.GetValue("AppsUseLightTheme") is int v && v == 0;
         }
         catch { return true; }
+    }
+
+    /// <summary>Mode expert activé ou désactivé : menus, navigation et liste suivent immédiatement.</summary>
+    private void ApplyExpert()
+    {
+        UiMode.Expert = _s.Settings.ExpertMode;
+        _main?.ApplyExpert();
     }
 
     private void ApplyTheme()

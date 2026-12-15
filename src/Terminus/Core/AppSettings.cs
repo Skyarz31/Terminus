@@ -28,6 +28,10 @@ public sealed class AppSettings
     public string Language { get; set; } = "fr";     // fr | en
     public ViewMode View { get; set; } = ViewMode.ByApp;
     public bool SimpleMode { get; set; } = false;
+    /// <summary>Affiche les détails techniques (PID, connexions, historique, services…). Désactivé par défaut.</summary>
+    public bool ExpertMode { get; set; } = false;
+    /// <summary>Sans mode expert, l'affichage est toujours le mode « Simple » (liste claire, bouton Fermer).</summary>
+    [JsonIgnore] public bool EffectiveSimple => SimpleMode || !ExpertMode;
     public int RefreshMs { get; set; } = 1000;       // 0 = pause
     public List<string> Columns { get; set; } = new() { "cpu", "ram", "disk", "net", "pid", "publisher" };
     public List<string> CollapsedSections { get; set; } = new();

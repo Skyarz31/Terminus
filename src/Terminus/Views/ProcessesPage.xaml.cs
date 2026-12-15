@@ -59,8 +59,9 @@ public partial class ProcessesPage : UserControl
     public void ApplyColumns()
     {
         RowView.Columns = ColumnCatalog.Active(_settings);
-        RowView.SimpleMode = _settings.SimpleMode;
-        DetailPanel.Visibility = _settings.SimpleMode ? Visibility.Collapsed : Visibility.Visible;
+        RowView.SimpleMode = _settings.EffectiveSimple;
+        DetailPanel.Visibility = _settings.EffectiveSimple ? Visibility.Collapsed : Visibility.Visible;
+        ApplyModeButtons();
         BuildHeader();
         // Réassigner la source recrée les lignes avec les nouvelles colonnes.
         RowList.ItemsSource = null;
@@ -83,7 +84,7 @@ public partial class ProcessesPage : UserControl
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(c.Width) });
             grid.Children.Add(HeaderCell(c.Id, Loc.T(c.HeaderKey), c.RightAlign, i++, new Thickness(8, 0, 8, 0)));
         }
-        if (_settings.SimpleMode) grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(RowView.ActionColumnWidth) });
+        if (_settings.EffectiveSimple) grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(RowView.ActionColumnWidth) });
         HeaderHost.Child = grid;
     }
 
@@ -93,7 +94,7 @@ public partial class ProcessesPage : UserControl
         string arrow = sorted ? (_vm.SortDescending ? " ▼" : " ▲") : "";
         var tb = new TextBlock
         {
-            Text = title.ToUpper(System.Globalization.CultureInfo.CurrentCulture) + arrow, FontWeight = FontWeights.SemiBold, FontSize = 10.5,
+            Text = title + arrow, FontWeight = FontWeights.SemiBold, FontSize = 12,
             Foreground = sorted ? Skin.Accent : Skin.Muted,
             Margin = margin, Cursor = Cursors.Hand, TextAlignment = right ? TextAlignment.Right : TextAlignment.Left,
             Background = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center,
@@ -110,11 +111,18 @@ public partial class ProcessesPage : UserControl
         ViewByApp.IsChecked = _settings.View == ViewMode.ByApp;
         ViewTree.IsChecked = _settings.View == ViewMode.Tree;
         ViewFlat.IsChecked = _settings.View == ViewMode.Flat;
-        ModeSimple.IsChecked = _settings.SimpleMode;
-        ModeDetail.IsChecked = !_settings.SimpleMode;
-        bool detailed = !_settings.SimpleMode;
-        foreach (UIElement e in new UIElement[] { ViewByApp, ViewTree, ViewFlat, ColumnsButton, ExpandButton, CollapseButton })
-            e.Visibility = detailed ? Visibility.Visible : Visibility.Collapsed;
+        ModeSimple.IsChecked = _settings.EffectiveSimple;
+        ModeDetail.IsChecked = !_settings.EffectiveSimple;
+        // Sans mode expert : seulement la recherche, la liste par application et « tout développer / réduire ».
+        bool expert = _settings.ExpertMode;
+        bool detailed = expert && !_settings.SimpleMode;
+        ViewGroup.Visibility = detailed ? Visibility.Visible : Visibility.Collapsed;
+        ModeGroup.Visibility = expert ? Visibility.Visible : Visibility.Collapsed;
+        RefreshCombo.Visibility = expert ? Visibility.Visible : Visibility.Collapsed;
+        ColumnsButton.Visibility = detailed ? Visibility.Visible : Visibility.Collapsed;
+        ColDisk.Width = expert ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        ColNet.Width = expert ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        TileDisk.Visibility = TileNet.Visibility = expert ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnViewClick(object sender, RoutedEventArgs e)
@@ -249,7 +257,7 @@ public partial class ProcessesPage : UserControl
 
     private void UpdateSticky()
     {
-        if (_scroll == null || _vm.Rows.Count == 0 || _settings.SimpleMode || _settings.View == ViewMode.Tree)
+        if (_scroll == null || _vm.Rows.Count == 0 || _settings.View == ViewMode.Tree)
         {
             StickyHost.Visibility = Visibility.Collapsed;
             return;
@@ -313,7 +321,7 @@ public partial class ProcessesPage : UserControl
 
     private void UpdateDetails(bool selectionChanged)
     {
-        if (_settings.SimpleMode) return;
+        if (_settings.EffectiveSimple) return;
         var row = SingleSelected();
         if (row?.Sample == null)
         {

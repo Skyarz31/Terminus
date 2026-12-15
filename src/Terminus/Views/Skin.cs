@@ -1,10 +1,7 @@
 using System;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Documents;
-using System.Windows.Interop;
 using System.Windows.Media;
-using Terminus.Native;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
@@ -14,32 +11,37 @@ namespace Terminus.Views;
 public sealed record Palette(
     string Name, bool Dark,
     Color Bg, Color Panel, Color Raised, Color Hover, Color Line, Color LineStrong,
-    Color Text, Color Muted, Color Faint, Color Accent, Color OnAccent, Color Danger, Color Warn, Color Ok);
+    Color Text, Color Muted, Color Faint, Color Accent, Color OnAccent,
+    Color Danger, Color Warn, Color Ok, Color Thumb);
 
 /// <summary>
-/// Identité visuelle de Terminus : « salle de contrôle ». Graphite très sombre (ou papier technique en clair),
-/// un seul accent, angles droits, filets fins, police DIN industrielle (Bahnschrift).
+/// Identité visuelle de Terminus : épurée et feutrée. Fonds doux, cartes blanches (ou graphite) aux grands arrondis,
+/// un seul accent bleu, contrôles segmentés, filets très discrets, police système « Segoe UI Variable ».
 /// Les couleurs de WPF-UI sont surchargées une par une : tous ses contrôles suivent cette palette.
 /// </summary>
 public static class Skin
 {
-    public static readonly FontFamily Font = new("Bahnschrift, Segoe UI");
+    public static readonly FontFamily Font = new("Segoe UI Variable Text, Segoe UI");
 
-    public static readonly Palette Graphite = new("graphite", true,
-        Bg: C("0C0E11"), Panel: C("12151A"), Raised: C("1A1E25"), Hover: C("222831"),
-        Line: C("262B33"), LineStrong: C("3A424E"),
-        Text: C("E8ECF1"), Muted: C("8F99A7"), Faint: C("5C6673"),
-        Accent: C("27D3C9"), OnAccent: C("04120F"),
-        Danger: C("F0524F"), Warn: C("F2A33A"), Ok: C("3FC57C"));
+    /// <summary>Clair : « Neige ».</summary>
+    public static readonly Palette Snow = new("snow", false,
+        Bg: C("F6F6F9"), Panel: C("ECECF1"), Raised: C("FFFFFF"), Hover: C("E5E5EB"),
+        Line: C("E0E0E7"), LineStrong: C("C6C6CE"),
+        Text: C("1D1D1F"), Muted: C("6C6C72"), Faint: C("9B9BA3"),
+        Accent: C("0071E3"), OnAccent: C("FFFFFF"),
+        Danger: C("E5372E"), Warn: C("B38600"), Ok: C("248A3D"),
+        Thumb: C("FFFFFF"));
 
-    public static readonly Palette Paper = new("paper", false,
-        Bg: C("ECE9E1"), Panel: C("F6F4EE"), Raised: C("FCFBF8"), Hover: C("E1DDD1"),
-        Line: C("D3CEC1"), LineStrong: C("B3AC9A"),
-        Text: C("15181D"), Muted: C("5C6470"), Faint: C("8E94A0"),
-        Accent: C("007C86"), OnAccent: C("FFFFFF"),
-        Danger: C("C9302C"), Warn: C("B7791F"), Ok: C("1E8E50"));
+    /// <summary>Sombre : « Minuit ».</summary>
+    public static readonly Palette Midnight = new("midnight", true,
+        Bg: C("1C1C1E"), Panel: C("252527"), Raised: C("2C2C2E"), Hover: C("3A3A3C"),
+        Line: C("38383B"), LineStrong: C("545458"),
+        Text: C("F5F5F7"), Muted: C("9A9AA1"), Faint: C("68686E"),
+        Accent: C("0A84FF"), OnAccent: C("FFFFFF"),
+        Danger: C("FF453A"), Warn: C("FFD60A"), Ok: C("30D158"),
+        Thumb: C("636366"));
 
-    public static Palette Current { get; private set; } = Graphite;
+    public static Palette Current { get; private set; } = Midnight;
 
     // Pinceaux utilisés directement par le code (lignes de la liste, bandeaux…). Mis à jour par Apply.
     public static Brush Accent { get; private set; } = Brushes.Transparent;
@@ -62,7 +64,7 @@ public static class Skin
     /// <summary>Applique l'ambiance à toute l'application (peut être rappelée à chaud pour changer de thème).</summary>
     public static void Apply(bool dark)
     {
-        var p = dark ? Graphite : Paper;
+        var p = dark ? Midnight : Snow;
         Current = p;
         var theme = dark ? ApplicationTheme.Dark : ApplicationTheme.Light;
 
@@ -83,8 +85,12 @@ public static class Skin
         Set("TText", p.Text); Set("TMuted", p.Muted); Set("TFaint", p.Faint);
         Set("TAccent", p.Accent); Set("TOnAccent", p.OnAccent);
         Set("TDanger", p.Danger); Set("TWarn", p.Warn); Set("TOk", p.Ok);
-        Set("TSelect", A(p.Accent, dark ? (byte)38 : (byte)34));
-        Set("TOverlay", A(p.Text, 16));   // survol : un voile de la couleur du texte
+        Set("TThumb", p.Thumb);
+        Set("TSelect", A(p.Accent, dark ? (byte)46 : (byte)26));
+        Set("TSection", A(p.Accent, dark ? (byte)26 : (byte)16));
+        Set("TOverlay", A(p.Text, dark ? (byte)14 : (byte)9));   // survol : un voile de la couleur du texte
+        Set("TWarnSoft", A(p.Warn, 46));
+        Set("TDangerSoft", A(p.Danger, 34));
 
         // --- Fonds ---
         foreach (var k in new[] { "ApplicationBackground", "SolidBackgroundFillColorBase", "SolidBackgroundFillColorBaseAlt" }) Set(k, p.Bg);
@@ -93,17 +99,19 @@ public static class Skin
                      "SolidBackgroundFillColorSecondary", "SolidBackgroundFillColorTertiary", "SolidBackgroundFillColorQuarternary",
                      "LayerFillColorDefault", "LayerFillColorAlt", "LayerOnAcrylicFillColorDefault",
                      "LayerOnMicaBaseAltFillColorDefault", "LayerOnMicaBaseAltFillColorSecondary", "LayerOnMicaBaseAltFillColorTertiary",
-                     "CardBackgroundFillColorDefault", "CardBackgroundFillColorSecondary", "ControlAltFillColorSecondary",
-                     "ControlFillColorDisabled",
+                     "ControlAltFillColorSecondary", "ControlFillColorDisabled",
                  }) Set(k, p.Panel);
-        foreach (var k in new[] { "ControlFillColorDefault", "ControlSolidFillColorDefault", "ControlAltFillColorTertiary", "SubtleFillColorTertiary" }) Set(k, p.Raised);
+        foreach (var k in new[]
+                 {
+                     "CardBackgroundFillColorDefault", "CardBackgroundFillColorSecondary", "ControlFillColorDefault",
+                     "ControlSolidFillColorDefault", "ControlAltFillColorTertiary", "SubtleFillColorTertiary", "ControlFillColorInputActive",
+                 }) Set(k, p.Raised);
         foreach (var k in new[] { "ControlFillColorSecondary", "SubtleFillColorSecondary", "ControlFillColorTertiary", "ControlAltFillColorQuarternary" }) Set(k, p.Hover);
-        Set("ControlFillColorInputActive", p.Bg);
         foreach (var k in new[] { "ControlFillColorTransparent", "SubtleFillColorTransparent", "SubtleFillColorDisabled", "ControlAltFillColorTransparent" })
             Set(k, Colors.Transparent);
-        Set("SmokeFillColorDefault", A(Colors.Black, 150));
+        Set("SmokeFillColorDefault", A(Colors.Black, dark ? (byte)160 : (byte)90));
 
-        // --- Filets (unis : fini les dégradés « relief » de Windows 11) ---
+        // --- Filets : fins et discrets ---
         foreach (var k in new[]
                  {
                      "ControlStrokeColorDefault", "ControlStrokeColorSecondary", "ControlStrokeColorTertiary", "CardStrokeColorDefault",
@@ -143,39 +151,25 @@ public static class Skin
         Set("SystemFillColorAttention", p.Accent);
         Set("SystemFillColorNeutral", p.Muted);
 
-        // --- Formes : angles (presque) droits partout ---
-        res["ControlCornerRadius"] = new CornerRadius(2);
-        res["OverlayCornerRadius"] = new CornerRadius(2);
-        res["PopupCornerRadius"] = new CornerRadius(2);
-        res["DialogOverlayCornerRadius"] = new CornerRadius(2);
-        res["DialogFooterCornerRadius"] = new CornerRadius(0);
+        // --- Formes : grands arrondis doux ---
+        res["ControlCornerRadius"] = new CornerRadius(8);
+        res["OverlayCornerRadius"] = new CornerRadius(12);
+        res["PopupCornerRadius"] = new CornerRadius(12);
+        res["DialogOverlayCornerRadius"] = new CornerRadius(14);
+        res["DialogFooterCornerRadius"] = new CornerRadius(0, 0, 14, 14);
 
         Accent = Freeze(p.Accent);
         Muted = Freeze(p.Muted);
         Text = Freeze(p.Text);
         Line = Freeze(p.Line);
-        SectionTint = Freeze(A(p.Raised, 255));
-        SelectedTint = Freeze(A(p.Accent, dark ? (byte)38 : (byte)34));
+        SectionTint = Freeze(A(p.Accent, dark ? (byte)26 : (byte)16));
+        SelectedTint = Freeze(A(p.Accent, dark ? (byte)46 : (byte)26));
     }
 
-    /// <summary>Angles de fenêtre droits (Windows 11 arrondit toutes les fenêtres par défaut).</summary>
-    public static void SquareCorners(Window window)
-    {
-        try
-        {
-            IntPtr hwnd = new WindowInteropHelper(window).Handle;
-            if (hwnd == IntPtr.Zero) return;
-            int doNotRound = 1; // DWMWCP_DONOTROUND
-            NativeMethods.DwmSetWindowAttribute(hwnd, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */, ref doNotRound, sizeof(int));
-        }
-        catch { /* Windows 10 : rien à faire */ }
-    }
-
-    /// <summary>Police unique et angles droits pour toute fenêtre créée ensuite (menus, dialogues…).</summary>
+    /// <summary>Police unique pour les textes et éléments qui vivent hors d'une fenêtre (menus, info-bulles).</summary>
     public static void Install()
     {
-        // Les fenêtres Terminus fixent la police par leur style ; ici : textes et éléments qui vivent hors d'une fenêtre
-        // (menus contextuels, info-bulles). Chaque type n'accepte qu'une surcharge : on ignore celles déjà prises.
+        // Chaque type n'accepte qu'une surcharge : on ignore celles déjà prises.
         foreach (var type in new[]
                  {
                      typeof(TextElement), typeof(System.Windows.Controls.TextBlock), typeof(System.Windows.Controls.ContextMenu),
@@ -185,7 +179,5 @@ public static class Skin
             try { TextElement.FontFamilyProperty.OverrideMetadata(type, new FrameworkPropertyMetadata(Font)); }
             catch (ArgumentException) { }
         }
-        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
-            new RoutedEventHandler((s, _) => { if (s is Window w) SquareCorners(w); }));
     }
 }
