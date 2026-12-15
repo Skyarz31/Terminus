@@ -55,7 +55,10 @@ public static class ProcessActions
     private static bool IsProtectedLive(ProcessIdentity id, IntPtr handle)
     {
         NativeMethods.IsProcessCritical(handle, out bool critical);
-        return ProtectedProcesses.IsProtected(id.Name, id.Pid, critical);
+        var sb = new StringBuilder(1024);
+        uint size = (uint)sb.Capacity;
+        string path = NativeMethods.QueryFullProcessImageName(handle, 0, sb, ref size) ? sb.ToString() : "";
+        return ProtectedProcesses.IsProtected(id.Name, id.Pid, critical, path: path);
     }
 
     private static ActionOutcome Log(string action, ActionOutcome o)

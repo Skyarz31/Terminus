@@ -39,6 +39,9 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 - Sections Applications / Processus en arrière-plan / Processus Windows, totaux CPU / RAM, carte de chaleur
 - Détail : éditeur, signature, chemin, ligne de commande, utilisateur, niveau d'intégrité, mini-graphiques
 - Badges « Système critique », « Prudence », « Sûr à fermer » avec explication
+- Couleur de charge : les cellules CPU / mémoire / disque / réseau passent du jaune à l'orange puis au rouge quand un processus consomme beaucoup (un cœur saturé est déjà orange)
+- Processus indispensables à Windows : cadenas, barre et fond bleus (Terminus refuse de les fermer)
+- Processus « À vérifier » : bandeau violet et infobulle qui explique pourquoi (faux nom de processus Windows, signature invalide, programme non signé lancé depuis Temp ou Téléchargements, faux document `.pdf.exe`, comportement inhabituel…)
 - Qui utilise ce fichier ? (glisser-déposer, Restart Manager)
 - Connexions TCP/UDP par processus, recherche par port exact, fermeture d'une connexion
 - Historique local (SQLite, 7 jours par défaut), règles par programme, détection d'anomalies
@@ -59,6 +62,8 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 - **svchost** : tous protégés ; utilisez la page Services pour agir service par service.
 - **Barre des tâches Windows 11** : le clic droit y est identifié via UI Automation, en « meilleur effort ». Si Windows ne fournit pas l'information, Terminus le dit et ne simule rien ; utilisez le raccourci directement sur la fenêtre.
 - **Réseau par processus** : seul le nombre de connexions est affiché (le débit par processus exige ETW, donc l'administrateur). **GPU par processus** : non disponible.
+- **« À vérifier » n'est pas un antivirus** : ce sont des indices simples, jamais une preuve. Il peut y avoir de faux positifs (un programme non signé légitime lancé depuis Téléchargements) et de faux négatifs. Terminus ne ferme jamais rien automatiquement.
+- **Faux processus Windows** : la protection par nom (svchost, lsass…) ne s'applique plus à un fichier dont le chemin est connu et situé hors du dossier Windows ; il peut être fermé après confirmation. Si le chemin est inconnu, Terminus protège par prudence.
 - **Fermer avec les sous-processus** : l'arrêt est forcé, avec confirmation.
 - **Mises à jour** : aucune vérification n'est implémentée.
 - **Non inclus** : pilote noyau, capteurs noyau, serveur MCP, SMART des disques.

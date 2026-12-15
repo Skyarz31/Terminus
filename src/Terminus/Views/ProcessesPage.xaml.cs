@@ -328,7 +328,7 @@ public partial class ProcessesPage : UserControl
         DetIcon.Source = row.Icon;
         DetBadgeBox.Background = row.BadgeBackground;
         DetBadgeText.Foreground = row.BadgeForeground;
-        var (_, key) = ProcessAdvice.Evaluate(p.Name, p.Pid, p.IsCritical, p.HasWindow, p.InWindowsFolder);
+        var (_, key) = ProcessAdvice.Evaluate(p.Name, p.Pid, p.IsCritical, p.HasWindow, p.InWindowsFolder, p.Path);
         DetBadgeText.Text = row.BadgeText + " — " + Loc.T(key);
 
         var series = _vm.GetSeries(p);

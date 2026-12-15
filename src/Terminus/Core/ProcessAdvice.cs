@@ -54,9 +54,9 @@ public static class ProcessAdvice
     };
 
     /// <summary>Évalue un processus. Retourne le niveau et la clé du texte explicatif.</summary>
-    public static (Safety Level, string Key) Evaluate(string name, int pid, bool isCriticalFlag, bool hasWindow, bool inWindowsFolder)
+    public static (Safety Level, string Key) Evaluate(string name, int pid, bool isCriticalFlag, bool hasWindow, bool inWindowsFolder, string? path = null)
     {
-        if (ProtectedProcesses.IsProtected(name, pid, isCriticalFlag))
+        if (ProtectedProcesses.IsProtected(name, pid, isCriticalFlag, path: path))
             return (Safety.Critical, Known.TryGetValue(ProcessIdentity.NormalizeName(name), out var k) ? k.Key : "adv.critical");
 
         if (Known.TryGetValue(ProcessIdentity.NormalizeName(name), out var known)) return known;

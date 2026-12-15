@@ -141,7 +141,6 @@ public partial class App : Application
         var s = _s.Settings;
         bool dark = s.Theme == "dark" || (s.Theme == "auto" && SystemIsDark());
         ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light, WindowBackdropType.Mica, true);
-        HeatBrushes.SetAccent(ApplicationAccentColorManager.SystemAccent);
         try
         {
             if (_main != null)

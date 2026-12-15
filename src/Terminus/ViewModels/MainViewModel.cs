@@ -219,7 +219,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         if (g.Members.Any(m => m.HasWindow)) return Category.App;
         var r = g.Root;
-        if (r.InWindowsFolder || r.IsCritical || ProtectedProcesses.IsProtected(r.Name, r.Pid, r.IsCritical)) return Category.Windows;
+        if (r.InWindowsFolder || r.IsCritical || ProtectedProcesses.IsProtected(r.Name, r.Pid, r.IsCritical, path: r.Path)) return Category.Windows;
         return Category.Background;
     }
 
@@ -444,7 +444,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.RamText = Format.Bytes(row.Ram);
         row.DiskText = row.DiskBps >= 1024 ? Format.Rate(row.DiskBps) : "0";
         row.NetText = row.NetConnections > 0 ? Loc.T("net.count", row.NetConnections) : "";
-        row.CpuHeat = HeatBrushes.For(row.Cpu / 60.0);
+        row.CpuHeat = HeatBrushes.For(row.Cpu / CpuHot);
         row.RamHeat = HeatBrushes.For(ctx.Snap.RamTotal > 0 ? row.Ram / (ctx.Snap.RamTotal * 0.25) : 0);
         row.DiskHeat = HeatBrushes.For(row.DiskBps / (40 * 1024 * 1024.0));
         row.NetHeat = HeatBrushes.For(row.NetConnections / 40.0);
@@ -461,13 +461,68 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.StartedText = rep.StartTimeUtc == default ? "" : rep.StartTimeUtc.ToLocalTime().ToString("g");
         row.PathText = rep.Path;
 
-        var (level, key) = ProcessAdvice.Evaluate(rep.Name, rep.Pid, rep.IsCritical, rep.HasWindow, rep.InWindowsFolder);
+        var (level, key) = ProcessAdvice.Evaluate(rep.Name, rep.Pid, rep.IsCritical, rep.HasWindow, rep.InWindowsFolder, rep.Path);
         row.Level = level;
         row.BadgeText = Badges.Label(level);
         row.BadgeBackground = Badges.Background(level);
         row.BadgeForeground = Badges.Foreground(level);
         row.IsAnomalous = members.Any(m => ctx.Anomalous.Contains(m.Pid));
-        row.Tooltip = Loc.T(key) + (rep.Path.Length > 0 ? "\n" + rep.Path : "");
+
+        // Indispensable à Windows (cadenas) et « chelou » (bandeau « À vérifier »).
+        row.IsProtected = ProtectedProcesses.IsProtected(rep.Name, rep.Pid, rep.IsCritical, path: rep.Path);
+        var suspicion = Judge(members, ctx);
+        row.IsSuspect = suspicion.IsSuspect;
+
+        string tip = Loc.T(key) + (rep.Path.Length > 0 ? "\n" + rep.Path : "");
+        if (row.IsProtected) tip += "\n\n🔒 " + Loc.T("row.protected");
+        if (suspicion.IsSuspect) tip += "\n\n" + Describe(suspicion);
+        row.Tooltip = tip;
+    }
+
+    /// <summary>
+    /// % de CPU (de la machine entière) qui colore une ligne en rouge franc : l'équivalent de deux cœurs saturés.
+    /// Un processus qui sature un seul cœur est donc déjà orange, quel que soit le nombre de cœurs du PC.
+    /// </summary>
+    private static readonly double CpuHot = 200.0 / Math.Max(1, Environment.ProcessorCount);
+
+    private static readonly string WindowsDir =Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+
+    private static Trust ToTrust(SignatureState s) => s switch
+    {
+        SignatureState.Valid => Trust.Valid,
+        SignatureState.Invalid => Trust.Invalid,
+        SignatureState.Unsigned => Trust.Unsigned,
+        _ => Trust.Unknown,
+    };
+
+    /// <summary>Le membre le plus louche du groupe décide (un enfant suspect dans un groupe replié doit se voir).</summary>
+    private static Suspicion Judge(List<ProcessSample> members, Ctx ctx)
+    {
+        Suspicion worst = Suspicion.None;
+        foreach (var m in members)
+        {
+            var input = new SuspicionInput(m.Name, m.Path, ToTrust(FileMetadata.Get(m.Path).Signature),
+                m.HasWindow, m.NetConnections, ctx.Anomalous.Contains(m.Pid));
+            var s = SuspicionDetector.Evaluate(input, WindowsDir);
+            if (s.Score > worst.Score) worst = s;
+        }
+        return worst;
+    }
+
+    private static string Describe(Suspicion s)
+    {
+        var lines = s.Findings.Select(f => "• " + f.Reason switch
+        {
+            SuspicionReason.Impersonates => Loc.T("sus.impersonate", f.Detail ?? ""),
+            SuspicionReason.Lookalike => Loc.T("sus.lookalike", f.Detail ?? ""),
+            SuspicionReason.BadSignature => Loc.T("sus.badsig"),
+            SuspicionReason.UnsignedTemp => Loc.T("sus.unsignedtemp"),
+            SuspicionReason.UnsignedDownloads => Loc.T("sus.unsigneddl"),
+            SuspicionReason.HiddenNetwork => Loc.T("sus.hiddennet"),
+            SuspicionReason.DoubleExtension => Loc.T("sus.doubleext"),
+            _ => Loc.T("sus.anomaly"),
+        });
+        return "⚠ " + Loc.T("sus.title") + "\n" + string.Join("\n", lines) + "\n" + Loc.T("sus.footer");
     }
 
     // ---------------- Tri et synchronisation ----------------

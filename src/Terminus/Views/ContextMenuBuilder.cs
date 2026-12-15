@@ -35,7 +35,7 @@ public sealed class ContextMenuBuilder
 
         bool single = targets.Count == 1;
         var first = targets[0];
-        bool allProtected = targets.All(t => ProtectedProcesses.IsProtected(t.Name, t.Pid, t.IsCritical));
+        bool allProtected = targets.All(t => ProtectedProcesses.IsProtected(t.Name, t.Pid, t.IsCritical, path: t.Path));
         bool anyDenied = targets.Any(t => t.AccessDenied);
 
         menu.Items.Add(BuildHeader(targets));

@@ -60,7 +60,7 @@ public sealed class AlertService
             _tracker.ThresholdPercent = _settings.AlertCpuPercent;
             _tracker.Seconds = _settings.AlertSeconds;
             // Le système et Terminus lui-même ne déclenchent pas d'alerte.
-            if (ProtectedProcesses.IsProtected(p.Name, p.Pid, p.IsCritical)) continue;
+            if (ProtectedProcesses.IsProtected(p.Name, p.Pid, p.IsCritical, path: p.Path)) continue;
             if (_tracker.Update(key, p.Cpu, snap.Time)) Raise(p);
         }
         _tracker.Forget(alive);

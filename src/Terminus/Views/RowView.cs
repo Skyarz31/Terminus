@@ -31,7 +31,17 @@ public sealed class RowView : Grid
     private readonly Image _icon;
     private readonly TextBlock _name;
     private readonly TextBlock _secondary;
-    private readonly TextBlock _warn;
+    private readonly Border _warn;       // bandeau « À vérifier » (processus suspect)
+    private readonly TextBlock _lock;    // cadenas (processus indispensable à Windows)
+    private readonly Border _bar;        // fine barre colorée à gauche de la ligne
+
+    private static readonly Brush SuspectBar = Frozen(Color.FromRgb(0xB8, 0x5C, 0xE0));
+    private static readonly Brush SuspectTint = Frozen(Color.FromArgb(40, 0xB8, 0x5C, 0xE0));
+    private static readonly Brush ProtectedBar = Frozen(Color.FromRgb(0x4C, 0x9B, 0xE8));
+    private static readonly Brush ProtectedTint = Frozen(Color.FromArgb(26, 0x4C, 0x9B, 0xE8));
+    private static readonly Brush SectionTint = Frozen(Color.FromArgb(22, 128, 128, 128));
+
+    private static Brush Frozen(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
     private readonly List<(Border Cell, TextBlock Text, ColumnDef Def)> _cells = new();
     private readonly Border? _badge;
     private readonly Button? _closeButton;
@@ -73,9 +83,18 @@ public sealed class RowView : Grid
             VerticalAlignment = VerticalAlignment.Center, MaxWidth = 340,
         };
         _secondary.SetBinding(TextBlock.TextProperty, new Binding(nameof(RowItem.Secondary)));
-        _warn = new TextBlock { Text = "⚠", Margin = new Thickness(8, 0, 0, 0), Foreground = Badges.CautionFg, Visibility = Visibility.Collapsed,
-            ToolTip = Loc.T("anomaly.tooltip"), VerticalAlignment = VerticalAlignment.Center };
-        textPanel.Children.Add(_name); textPanel.Children.Add(_secondary); textPanel.Children.Add(_warn);
+        _lock = new TextBlock
+        {
+            Text = "", FontFamily = IconFont, FontSize = 12, Margin = new Thickness(8, 0, 0, 0), Foreground = ProtectedBar,
+            VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed, ToolTip = Loc.T("row.protected"),
+        };
+        _warn = new Border
+        {
+            Margin = new Thickness(10, 0, 0, 0), Padding = new Thickness(8, 1, 8, 2), CornerRadius = new CornerRadius(10),
+            Background = SuspectBar, VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed,
+            Child = new TextBlock { Text = "⚠ " + Loc.T("sus.label"), FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+        };
+        textPanel.Children.Add(_name); textPanel.Children.Add(_lock); textPanel.Children.Add(_warn); textPanel.Children.Add(_secondary);
         SetCol(textPanel, 3); nameGrid.Children.Add(textPanel);
 
         SetColumn(nameGrid, 0);
@@ -127,6 +146,12 @@ public sealed class RowView : Grid
             Children.Add(_closeButton);
         }
 
+        _bar = new Border { Width = 3, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2),
+            Margin = new Thickness(0, 3, 0, 3), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+        SetColumn(_bar, 0);
+        SetColumnSpan(_bar, 99);
+        Children.Add(_bar);
+
         DataContextChanged += OnDataContextChanged;
         MouseLeftButtonDown += OnMouseDown;
     }
@@ -142,7 +167,8 @@ public sealed class RowView : Grid
 
     private void OnRowChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(RowItem.Depth) or nameof(RowItem.IsAnomalous) or nameof(RowItem.Secondary)) Apply();
+        if (e.PropertyName is nameof(RowItem.Depth) or nameof(RowItem.IsAnomalous) or nameof(RowItem.Secondary)
+            or nameof(RowItem.IsProtected) or nameof(RowItem.IsSuspect)) Apply();
     }
 
     private void OnMouseDown(object sender, MouseButtonEventArgs e)
@@ -167,10 +193,17 @@ public sealed class RowView : Grid
         _name.FontWeight = section || r.IsGroup ? FontWeights.SemiBold : FontWeights.Normal;
         _name.Opacity = service ? 0.8 : 1;
         _secondary.Visibility = string.IsNullOrEmpty(r.Secondary) ? Visibility.Collapsed : Visibility.Visible;
-        _warn.Visibility = r.IsAnomalous ? Visibility.Visible : Visibility.Collapsed;
+        bool process = !section && !service;
+        bool suspect = process && r.IsSuspect;
+        bool essential = process && r.IsProtected && !suspect;   // le suspect prime visuellement
+        _warn.Visibility = suspect ? Visibility.Visible : Visibility.Collapsed;
+        _lock.Visibility = process && r.IsProtected ? Visibility.Visible : Visibility.Collapsed;
         ToolTip = service ? r.Secondary : section ? null : r.Tooltip;
 
-        Background = section ? new SolidColorBrush(Color.FromArgb(22, 128, 128, 128)) : Brushes.Transparent;
+        // Violet = à vérifier, bleu = indispensable à Windows. La couleur de charge reste dans les cellules.
+        _bar.Visibility = suspect || essential ? Visibility.Visible : Visibility.Collapsed;
+        _bar.Background = suspect ? SuspectBar : ProtectedBar;
+        Background = section ? SectionTint : suspect ? SuspectTint : essential ? ProtectedTint : Brushes.Transparent;
         if (_badge != null) _badge.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
         foreach (var (cell, text, def) in _cells)
             text.FontWeight = section ? FontWeights.SemiBold : FontWeights.Normal;

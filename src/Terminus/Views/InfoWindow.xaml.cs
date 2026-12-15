@@ -28,7 +28,7 @@ public partial class InfoWindow
         SubText.Text = $"{p.Name}  ·  PID {p.Pid}";
         IconImage.Source = IconCache.GetNow(p.Path);
 
-        var (level, key) = ProcessAdvice.Evaluate(p.Name, p.Pid, p.IsCritical, p.HasWindow, p.InWindowsFolder);
+        var (level, key) = ProcessAdvice.Evaluate(p.Name, p.Pid, p.IsCritical, p.HasWindow, p.InWindowsFolder, p.Path);
         BadgeBox.Background = Badges.Background(level);
         BadgeText.Foreground = Badges.Foreground(level);
         BadgeText.Text = Badges.Label(level) + " — " + Loc.T(key);

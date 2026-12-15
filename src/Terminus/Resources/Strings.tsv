@@ -294,3 +294,15 @@ adv.teams	Microsoft Teams. Les données non envoyées peuvent être perdues.	Mic
 adv.userapp	Application ouverte par vous. Pensez à enregistrer votre travail avant.	App opened by you. Remember to save your work first.
 adv.windowsunknown	Composant de Windows. Prudence : vérifiez avant de fermer.	Windows component. Be careful: check before closing.
 adv.background	Programme en arrière-plan. Vérifiez ce qu'il fait avant de le fermer.	Background program. Check what it does before closing it.
+sus.label	À vérifier	Check this
+sus.title	Pourquoi ce processus est signalé :	Why this process is flagged:
+sus.impersonate	Porte le nom d'un processus Windows ({0}) mais ne se trouve pas dans le dossier Windows.	Has the name of a Windows process ({0}) but is not in the Windows folder.
+sus.lookalike	Son nom ressemble à celui d'un processus Windows ({0}) et il n'est pas signé.	Its name looks like a Windows process ({0}) and it is not signed.
+sus.badsig	Sa signature numérique est invalide : le fichier a peut-être été modifié.	Its digital signature is invalid: the file may have been tampered with.
+sus.unsignedtemp	Programme non signé lancé depuis un dossier temporaire ou public.	Unsigned program running from a temporary or public folder.
+sus.unsigneddl	Programme non signé lancé depuis le dossier Téléchargements.	Unsigned program running from the Downloads folder.
+sus.hiddennet	Aucune fenêtre, non signé, et des connexions réseau actives depuis un dossier utilisateur.	No window, unsigned, with active network connections, from a user folder.
+sus.doubleext	Faux nom de document : en réalité c'est un programme (.exe).	Fake document name: it is actually a program (.exe).
+sus.anomaly	Comportement inhabituel : le nombre de handles ou de processus enfants ne cesse d'augmenter.	Unusual behavior: the number of handles or child processes keeps growing.
+sus.footer	Ce n'est pas une preuve de malveillance : vérifiez avant de fermer. Terminus ne ferme jamais rien automatiquement.	This is not proof of malice: check before closing. Terminus never closes anything automatically.
+row.protected	Indispensable à Windows : Terminus refuse de le fermer.	Essential to Windows: Terminus refuses to close it.

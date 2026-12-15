@@ -45,7 +45,7 @@ public sealed class RowItem : INotifyPropertyChanged
     private ImageSource? _icon;
     private Brush _cpuHeat = Brushes.Transparent, _ramHeat = Brushes.Transparent, _diskHeat = Brushes.Transparent, _netHeat = Brushes.Transparent;
     private Brush _badgeBg = Brushes.Transparent, _badgeFg = Brushes.Transparent;
-    private bool _anomalous;
+    private bool _anomalous, _protected, _suspect;
 
     public string Name { get => _name; set => Set(ref _name, value); }
     public string Secondary { get => _secondary; set => Set(ref _secondary, value); }
@@ -68,6 +68,10 @@ public sealed class RowItem : INotifyPropertyChanged
     public Brush BadgeBackground { get => _badgeBg; set => Set(ref _badgeBg, value); }
     public Brush BadgeForeground { get => _badgeFg; set => Set(ref _badgeFg, value); }
     public bool IsAnomalous { get => _anomalous; set => Set(ref _anomalous, value); }
+    /// <summary>Indispensable à Windows : Terminus refuse de le fermer (cadenas + fond bleu).</summary>
+    public bool IsProtected { get => _protected; set => Set(ref _protected, value); }
+    /// <summary>Processus « chelou » à vérifier (bandeau violet + raisons dans l'infobulle).</summary>
+    public bool IsSuspect { get => _suspect; set => Set(ref _suspect, value); }
     public string Tooltip { get; set; } = "";
 
     private void Set<T>(ref T field, T value, [CallerMemberName] string? prop = null)

@@ -51,7 +51,8 @@ public static class FileMetadata
         try
         {
             var vi = FileVersionInfo.GetVersionInfo(path);
-            description = vi.FileDescription ?? "";
+            // Certains éditeurs écrivent des entités HTML (&apos;) dans la description du fichier.
+            description = System.Net.WebUtility.HtmlDecode(vi.FileDescription ?? "");
             company = vi.CompanyName ?? "";
             product = vi.ProductName ?? "";
         }

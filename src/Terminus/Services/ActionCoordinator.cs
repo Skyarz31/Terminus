@@ -26,7 +26,7 @@ public sealed class ActionCoordinator
         _settings = settings;
     }
 
-    private static KillTarget ToTarget(ProcessSample s) => new(s.Identity, s.IsCritical);
+    private static KillTarget ToTarget(ProcessSample s) => new(s.Identity, s.IsCritical, s.Path);
 
     private HashSet<string> DontAsk => _settings.DontAskApps.Select(a => a.ToLowerInvariant()).ToHashSet();
 

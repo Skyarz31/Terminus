@@ -16,7 +16,7 @@ public enum KillVerdict
 }
 
 /// <summary>Un processus visé par une action d'arrêt.</summary>
-public sealed record KillTarget(ProcessIdentity Identity, bool IsCritical = false);
+public sealed record KillTarget(ProcessIdentity Identity, bool IsCritical = false, string Path = "");
 
 /// <summary>Décision de confirmation : logique pure, testable sans Windows.</summary>
 public static class KillPolicy
@@ -26,7 +26,7 @@ public static class KillPolicy
     public static KillVerdict Decide(KillTarget target, bool forced, bool dontAskForApp)
     {
         var id = target.Identity;
-        if (ProtectedProcesses.IsProtected(id.Name, id.Pid, target.IsCritical)) return KillVerdict.Denied;
+        if (ProtectedProcesses.IsProtected(id.Name, id.Pid, target.IsCritical, path: target.Path)) return KillVerdict.Denied;
 
         // explorer.exe : toujours confirmer, même en fermeture propre et même avec « ne plus demander ».
         if (ProtectedProcesses.IsExplorer(id.Name)) return KillVerdict.NeedsConfirmExplorer;
