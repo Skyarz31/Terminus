@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms> <!-- uniquement pour NotifyIcon (zone de notification) -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Terminus</RootNamespace>
+    <AssemblyName>Terminus</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\terminus.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>Terminus</Product>
+    <Description>Gestionnaire de processus moderne avec clic droit « Fermer le processus »</Description>
+    <SatelliteResourceLanguages>fr;en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CS1591;WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />                          <!-- MIT : style Windows 11 -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />          <!-- MIT : historique local -->
+    <PackageReference Include="System.Management" Version="8.0.0" />               <!-- MIT : ligne de commande d'un processus -->
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" /> <!-- MIT : toasts avec bouton -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\terminus.ico" />
+    <EmbeddedResource Include="Resources\Strings.tsv" LogicalName="Terminus.Strings.tsv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Terminus.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+## Visual Studio / dotnet
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+TestResults/
+publish/
+artifacts/
+
+## Divers
+.claude/
+*.swp
+Thumbs.db

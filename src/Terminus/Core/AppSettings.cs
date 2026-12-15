@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Terminus.Core;
+
+[Flags]
+public enum ModifierKeys2 { None = 0, Alt = 1, Ctrl = 2, Shift = 4, Win = 8 }
+
+public enum ViewMode { ByApp, Tree, Flat }
+
+/// <summary>Réglages de l'utilisateur, stockés en JSON dans %LocalAppData%\Terminus\settings.json.</summary>
+public sealed class AppSettings
+{
+    // ---- Clic droit global ----
+    public bool GlobalRightClickEnabled { get; set; } = true;
+    public ModifierKeys2 RightClickModifiers { get; set; } = ModifierKeys2.Ctrl | ModifierKeys2.Shift;
+
+    // ---- Raccourci global afficher/masquer ----
+    public ModifierKeys2 HotkeyModifiers { get; set; } = ModifierKeys2.Ctrl | ModifierKeys2.Alt;
+    /// <summary>Code de touche virtuelle Windows (27 = Échap).</summary>
+    public int HotkeyVirtualKey { get; set; } = 0x1B;
+
+    // ---- Affichage ----
+    public string Theme { get; set; } = "auto";      // auto | light | dark
+    public string Language { get; set; } = "fr";     // fr | en
+    public ViewMode View { get; set; } = ViewMode.ByApp;
+    public bool SimpleMode { get; set; } = false;
+    public int RefreshMs { get; set; } = 1000;       // 0 = pause
+    public List<string> Columns { get; set; } = new() { "cpu", "ram", "disk", "net", "pid", "publisher" };
+    public List<string> CollapsedSections { get; set; } = new();
+
+    // ---- Comportement ----
+    public bool LaunchAtStartup { get; set; } = false;
+    public bool CheckForUpdates { get; set; } = false; // aucune vérification n'est implémentée : réglage réservé
+    public bool FirstRunDone { get; set; } = false;
+    public bool StartHidden { get; set; } = false;
+    public List<string> DontAskApps { get; set; } = new();
+
+    // ---- Historique ----
+    public bool HistoryEnabled { get; set; } = true;
+    public int HistoryRetentionDays { get; set; } = 7;
+    public int HistoryMaxMegabytes { get; set; } = 200;
+
+    // ---- Alertes ----
+    public bool AlertsEnabled { get; set; } = true;
+    public double AlertCpuPercent { get; set; } = 90;
+    public int AlertSeconds { get; set; } = 30;
+
+    // ---- Règles par programme ----
+    public bool RulesEnabled { get; set; } = true;
+    public List<ProgramRule> Rules { get; set; } = new();
+
+    // ------------------------------------------------------------------
+
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        WriteIndented = true,
+        Converters = { new JsonStringEnumConverter() },
+    };
+
+    public static string DataFolder { get; set; } =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Terminus");
+
+    public static string FilePath => Path.Combine(DataFolder, "settings.json");
+
+    public static AppSettings Load()
+    {
+        try
+        {
+            if (File.Exists(FilePath))
+                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Json) ?? new AppSettings();
+        }
+        catch { /* fichier corrompu : on repart des valeurs par défaut */ }
+        return new AppSettings();
+    }
+
+    /// <summary>Écriture atomique : fichier temporaire puis remplacement, pour survivre à un plantage.</summary>
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(DataFolder);
+            string tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Json));
+            if (File.Exists(FilePath)) File.Replace(tmp, FilePath, null);
+            else File.Move(tmp, FilePath);
+        }
+        catch { /* réglages non critiques */ }
+    }
+}
