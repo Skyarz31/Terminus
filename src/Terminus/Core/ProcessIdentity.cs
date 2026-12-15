@@ -16,7 +16,8 @@ public readonly record struct ProcessIdentity(int Pid, string Name, DateTime Sta
     /// </summary>
     public bool Matches(string currentName, DateTime currentStartUtc) =>
         string.Equals(NormalizeName(Name), NormalizeName(currentName), StringComparison.OrdinalIgnoreCase)
-        && Math.Abs((StartTimeUtc - currentStartUtc).TotalSeconds) <= StartToleranceSeconds;
+        && (StartTimeUtc == default // heure inconnue (processus qu'on ne pouvait pas lire) : seul le nom compte
+            || Math.Abs((StartTimeUtc - currentStartUtc).TotalSeconds) <= StartToleranceSeconds);
 
     /// <summary>"Chrome.EXE" et "chrome" désignent le même programme.</summary>
     public static string NormalizeName(string name)
