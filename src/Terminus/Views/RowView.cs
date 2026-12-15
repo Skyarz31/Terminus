@@ -1,0 +1,180 @@
+using System;
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using Terminus.Services;
+using Terminus.ViewModels;
+
+namespace Terminus.Views;
+
+/// <summary>
+/// Une ligne de la liste (section, processus ou service). Construite en code pour que les colonnes
+/// choisies par l'utilisateur soient exactement celles de l'en-tête.
+/// </summary>
+public sealed class RowView : Grid
+{
+    /// <summary>Colonnes de données affichées (réglées par la page avant de créer les lignes).</summary>
+    public static List<ColumnDef> Columns { get; set; } = new();
+    public static bool SimpleMode { get; set; }
+    public const double ActionColumnWidth = 92;
+
+    public static event Action<RowItem>? ToggleRequested;
+    public static event Action<RowItem>? CloseRequested;
+
+    private static readonly FontFamily IconFont = new("Segoe Fluent Icons, Segoe MDL2 Assets");
+
+    private readonly Border _indent = new();
+    private readonly TextBlock _chevron;
+    private readonly Image _icon;
+    private readonly TextBlock _name;
+    private readonly TextBlock _secondary;
+    private readonly TextBlock _warn;
+    private readonly List<(Border Cell, TextBlock Text, ColumnDef Def)> _cells = new();
+    private readonly Border? _badge;
+    private readonly Button? _closeButton;
+
+    public RowView()
+    {
+        MinHeight = 34;
+        ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 240 });
+
+        // ----- Colonne du nom : retrait, chevron, icône, nom, texte secondaire -----
+        var nameGrid = new Grid { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 6, 0) };
+        nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(20) });
+        nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });
+        nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        SetCol(_indent, 0); nameGrid.Children.Add(_indent);
+
+        _chevron = new TextBlock
+        {
+            FontFamily = IconFont, FontSize = 11, VerticalAlignment = VerticalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Center, Cursor = Cursors.Hand, Opacity = 0.8,
+        };
+        _chevron.SetBinding(TextBlock.TextProperty, new Binding(nameof(RowItem.Chevron)));
+        _chevron.MouseLeftButtonUp += (_, e) => { if (DataContext is RowItem r) { ToggleRequested?.Invoke(r); e.Handled = true; } };
+        SetCol(_chevron, 1); nameGrid.Children.Add(_chevron);
+
+        _icon = new Image { Width = 18, Height = 18, HorizontalAlignment = HorizontalAlignment.Left };
+        RenderOptions.SetBitmapScalingMode(_icon, BitmapScalingMode.HighQuality);
+        _icon.SetBinding(Image.SourceProperty, new Binding(nameof(RowItem.Icon)));
+        SetCol(_icon, 2); nameGrid.Children.Add(_icon);
+
+        var textPanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        _name = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+        _name.SetBinding(TextBlock.TextProperty, new Binding(nameof(RowItem.Name)));
+        _secondary = new TextBlock
+        {
+            Opacity = 0.55, Margin = new Thickness(10, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis,
+            VerticalAlignment = VerticalAlignment.Center, MaxWidth = 340,
+        };
+        _secondary.SetBinding(TextBlock.TextProperty, new Binding(nameof(RowItem.Secondary)));
+        _warn = new TextBlock { Text = "⚠", Margin = new Thickness(8, 0, 0, 0), Foreground = Badges.CautionFg, Visibility = Visibility.Collapsed,
+            ToolTip = Loc.T("anomaly.tooltip"), VerticalAlignment = VerticalAlignment.Center };
+        textPanel.Children.Add(_name); textPanel.Children.Add(_secondary); textPanel.Children.Add(_warn);
+        SetCol(textPanel, 3); nameGrid.Children.Add(textPanel);
+
+        SetColumn(nameGrid, 0);
+        Children.Add(nameGrid);
+
+        // ----- Colonnes de données -----
+        int col = 1;
+        foreach (var def in Columns)
+        {
+            ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(def.Width) });
+            var text = new TextBlock
+            {
+                VerticalAlignment = VerticalAlignment.Center,
+                TextAlignment = def.RightAlign ? TextAlignment.Right : TextAlignment.Left,
+                TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(8, 0, 8, 0),
+            };
+
+            Border cell;
+            if (def.Id == "badge")
+            {
+                _badge = new Border { CornerRadius = new CornerRadius(10), Padding = new Thickness(8, 1, 8, 2),
+                    HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
+                _badge.SetBinding(Border.BackgroundProperty, new Binding(nameof(RowItem.BadgeBackground)));
+                text.Margin = new Thickness(0); text.FontSize = 11;
+                text.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(RowItem.BadgeForeground)));
+                text.SetBinding(TextBlock.TextProperty, new Binding(def.TextPath));
+                _badge.Child = text;
+                cell = new Border { Child = _badge };
+            }
+            else
+            {
+                text.SetBinding(TextBlock.TextProperty, new Binding(def.TextPath));
+                cell = new Border { Child = text, Margin = new Thickness(0, 1, 0, 1) };
+                if (def.HeatPath != null) cell.SetBinding(Border.BackgroundProperty, new Binding(def.HeatPath));
+            }
+            SetColumn(cell, col++);
+            Children.Add(cell);
+            _cells.Add((cell, text, def));
+        }
+
+        // ----- Bouton Fermer (mode Simple) -----
+        if (SimpleMode)
+        {
+            ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ActionColumnWidth) });
+            _closeButton = new Button { Content = Loc.T("simple.close"), Padding = new Thickness(12, 3, 12, 3), Margin = new Thickness(6, 0, 6, 0),
+                VerticalAlignment = VerticalAlignment.Center };
+            _closeButton.Click += (_, _) => { if (DataContext is RowItem r) CloseRequested?.Invoke(r); };
+            SetColumn(_closeButton, col);
+            Children.Add(_closeButton);
+        }
+
+        DataContextChanged += OnDataContextChanged;
+        MouseLeftButtonDown += OnMouseDown;
+    }
+
+    private static void SetCol(UIElement e, int c) => SetColumn(e, c);
+
+    private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.OldValue is RowItem old) old.PropertyChanged -= OnRowChanged;
+        if (e.NewValue is RowItem now) now.PropertyChanged += OnRowChanged;
+        Apply();
+    }
+
+    private void OnRowChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(RowItem.Depth) or nameof(RowItem.IsAnomalous) or nameof(RowItem.Secondary)) Apply();
+    }
+
+    private void OnMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        // Double-clic : déplie/replie les sections et groupes (le cas des processus simples est géré par la page).
+        if (e.ClickCount == 2 && DataContext is RowItem r && (r.Kind == RowKind.Section || r.CanExpand))
+        {
+            ToggleRequested?.Invoke(r);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>Adapte l'apparence au type de ligne et à son niveau de retrait.</summary>
+    private void Apply()
+    {
+        if (DataContext is not RowItem r) return;
+        _indent.Width = r.Depth * 22;
+        bool section = r.Kind == RowKind.Section;
+        bool service = r.Kind == RowKind.Service;
+
+        _icon.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
+        _name.FontWeight = section || r.IsGroup ? FontWeights.SemiBold : FontWeights.Normal;
+        _name.Opacity = service ? 0.8 : 1;
+        _secondary.Visibility = string.IsNullOrEmpty(r.Secondary) ? Visibility.Collapsed : Visibility.Visible;
+        _warn.Visibility = r.IsAnomalous ? Visibility.Visible : Visibility.Collapsed;
+        ToolTip = service ? r.Secondary : section ? null : r.Tooltip;
+
+        Background = section ? new SolidColorBrush(Color.FromArgb(22, 128, 128, 128)) : Brushes.Transparent;
+        if (_badge != null) _badge.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
+        foreach (var (cell, text, def) in _cells)
+            text.FontWeight = section ? FontWeights.SemiBold : FontWeights.Normal;
+        if (_closeButton != null) _closeButton.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
+        MinHeight = section ? 38 : 34;
+    }
+}

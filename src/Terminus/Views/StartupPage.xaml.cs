@@ -1,0 +1,48 @@
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using Terminus.Services;
+
+namespace Terminus.Views;
+
+/// <summary>Applications au démarrage (mêmes emplacements que le Gestionnaire des tâches de Windows).</summary>
+public partial class StartupPage : UserControl
+{
+    private readonly AppServices _s;
+
+    public StartupPage(AppServices services) { InitializeComponent(); _s = services; }
+
+    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) { if (IsVisible) Load(); }
+    private void OnRefresh(object sender, RoutedEventArgs e) => Load();
+
+    private void Load()
+    {
+        Grid.ItemsSource = StartupManager.GetAll()
+            .Select(a => new StartupRow(a, a.Enabled ? Loc.T("startup.enabled") : Loc.T("startup.disabled")))
+            .OrderBy(r => r.App.Name).ToList();
+    }
+
+    private void OnEnable(object sender, RoutedEventArgs e) => Set(true);
+    private void OnDisable(object sender, RoutedEventArgs e) => Set(false);
+
+    private void Set(bool enabled)
+    {
+        if (Grid.SelectedItem is not StartupRow row) return;
+        string? error = StartupManager.SetEnabled(row.App, enabled);
+        ActionLog.Write(enabled ? "Démarrage activé" : "Démarrage désactivé", row.App.Name, 0, error ?? "OK");
+        if (error == "ACCESS_DENIED")
+        {
+            if (!ElevationHelper.IsElevated && MessageWindow.Show(Loc.T("app.name"), Loc.T("access.heading"), Loc.T("startup.needadmin"), Loc.T("access.relaunch")))
+                _s.Actions.RelaunchAsAdmin();
+        }
+        else if (error != null) MessageWindow.Show(Loc.T("app.name"), Loc.T("failed.heading"), error);
+        Load();
+    }
+}
+
+public sealed record StartupRow(StartupApp App, string StatusText)
+{
+    public string Name => App.Name;
+    public string Location => App.Location;
+    public string Command => App.Command;
+}

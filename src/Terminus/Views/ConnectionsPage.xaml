@@ -1,0 +1,34 @@
+<UserControl x:Class="Terminus.Views.ConnectionsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:t="clr-namespace:Terminus"
+             IsVisibleChanged="OnVisibleChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{t:Loc nav.connections}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <ui:TextBox x:Name="SearchBox" Width="300" Margin="0,0,10,6" PlaceholderText="{t:Loc conn.search}" ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
+            <CheckBox x:Name="ListenOnly" Content="{t:Loc conn.listenonly}" Margin="0,0,16,6" Click="OnFilterChanged" />
+            <ui:Button Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,10,6" Click="OnRefresh" />
+            <ui:Button x:Name="CloseButton" Content="{t:Loc conn.close}" Icon="{ui:SymbolIcon PlugDisconnected24}" Appearance="Danger" Margin="0,0,10,6" Click="OnCloseConnection" />
+            <TextBlock x:Name="CountText" VerticalAlignment="Center" Opacity="0.65" />
+        </WrapPanel>
+        <DataGrid x:Name="Grid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False"
+                  EnableRowVirtualization="True" Background="Transparent">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{t:Loc conn.proto}" Binding="{Binding Protocol}" Width="80" />
+                <DataGridTextColumn Header="{t:Loc conn.process}" Binding="{Binding ProcessName}" Width="200" />
+                <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="70" />
+                <DataGridTextColumn Header="{t:Loc conn.local}" Binding="{Binding Local}" Width="*" />
+                <DataGridTextColumn Header="{t:Loc conn.remote}" Binding="{Binding Remote}" Width="*" />
+                <DataGridTextColumn Header="{t:Loc conn.state}" Binding="{Binding State}" Width="160" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

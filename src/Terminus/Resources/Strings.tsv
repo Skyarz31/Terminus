@@ -1,1 +1,296 @@
 key	fr	en
+app.name	Terminus	Terminus
+common.ok	OK	OK
+common.cancel	Annuler	Cancel
+common.close	Fermer	Close
+nav.processes	Processus	Processes
+nav.connections	Connexions et ports	Connections & ports
+nav.locks	Qui utilise ce fichier ?	Who is using this file?
+nav.history	Historique	History
+nav.services	Services	Services
+nav.startup	Démarrage	Startup
+nav.settings	Réglages	Settings
+toolbar.search	Rechercher (Ctrl+F)	Search (Ctrl+F)
+toolbar.refresh	Actualiser (F5)	Refresh (F5)
+toolbar.columns	Colonnes	Columns
+toolbar.expand	Tout développer	Expand all
+toolbar.collapse	Tout réduire	Collapse all
+view.byapp	Par application	By application
+view.tree	Arborescence	Tree
+view.flat	Liste	List
+mode.simple	Simple	Simple
+mode.detailed	Détaillé	Detailed
+refresh.half	0,5 s	0.5 s
+refresh.1s	1 s	1 s
+refresh.2s	2 s	2 s
+refresh.pause	Pause	Paused
+total.cpu	CPU	CPU
+total.ram	RAM	RAM
+total.disk	Disque	Disk
+total.net	Réseau	Network
+status.processes	{0} processus	{0} processes
+col.name	Nom	Name
+col.status	Statut	Status
+col.cpu	CPU	CPU
+col.ram	Mémoire	Memory
+col.disk	Disque	Disk
+col.net	Réseau	Network
+col.pid	PID	PID
+col.publisher	Éditeur	Publisher
+col.signature	Signature	Signature
+col.started	Démarré à	Started
+col.path	Chemin	Path
+net.count	{0} conn.	{0} conn.
+section.app	Applications	Apps
+section.bg	Processus en arrière-plan	Background processes
+section.win	Processus Windows	Windows processes
+badge.critical	Système critique	System critical
+badge.caution	Prudence	Caution
+badge.safe	Sûr à fermer	Safe to close
+sig.valid	Valide	Valid
+sig.invalid	Invalide	Invalid
+sig.unsigned	Non signé	Unsigned
+simple.close	Fermer	Close
+anomaly.tooltip	Comportement inhabituel : le nombre de handles ou de processus enfants ne cesse d'augmenter. Terminus ne ferme jamais rien automatiquement.	Unusual behavior: the number of handles or child processes keeps growing. Terminus never closes anything automatically.
+svchost.name	Service Host : {0}	Service Host: {0}
+detail.empty	Sélectionnez un processus pour voir ses détails.	Select a process to see its details.
+detail.cpu	CPU (5 dernières minutes)	CPU (last 5 minutes)
+detail.ram	Mémoire (5 dernières minutes)	Memory (last 5 minutes)
+detail.path	Chemin	Path
+detail.publisher	Éditeur	Publisher
+detail.signature	Signature	Signature
+detail.started	Démarré à	Started
+detail.user	Utilisateur	User
+detail.integrity	Intégrité	Integrity
+detail.handles	Handles	Handles
+detail.cmdline	Ligne de commande	Command line
+menu.close	Fermer le processus	Close process
+menu.force	Forcer l'arrêt immédiat	Force stop now
+menu.tree	Fermer le processus et ses sous-processus	Close process and its children
+menu.info	Infos du processus	Process info
+menu.location	Ouvrir l'emplacement du fichier	Open file location
+menu.copypath	Copier le chemin	Copy path
+menu.efficiency	Mode efficacité	Efficiency mode
+menu.priority	Priorité	Priority
+menu.nprocesses	{0} processus	{0} processes
+menu.relaunchadmin	Relancer Terminus en administrateur	Relaunch Terminus as administrator
+prio.high	Élevée	High
+prio.above	Supérieure à la normale	Above normal
+prio.normal	Normale	Normal
+prio.below	Inférieure à la normale	Below normal
+prio.idle	Basse	Low
+confirm.title	Confirmer l'arrêt	Confirm stop
+confirm.heading1	Arrêter {0} ?	Stop {0}?
+confirm.headingN	Arrêter {0} processus ?	Stop {0} processes?
+confirm.more	… et {0} autre(s)	… and {0} more
+confirm.warning	Les données non enregistrées seront perdues.	Unsaved data will be lost.
+confirm.explorer	Attention : explorer.exe gère la barre des tâches, le menu Démarrer et le bureau. S'il s'arrête, ils disparaissent jusqu'à son redémarrage (Ctrl+Maj+Échap, puis « Exécuter une nouvelle tâche », puis explorer.exe).	Warning: explorer.exe runs the taskbar, Start menu and desktop. If it stops they disappear until it restarts (Ctrl+Shift+Esc, then "Run new task", then explorer.exe).
+confirm.dontask	Ne plus demander pour cette appli	Don't ask again for this app
+confirm.ok	Arrêter	Stop
+denied.heading	Processus protégé	Protected process
+denied.body	Terminus refuse de fermer : {0}. Ces processus sont indispensables à Windows (ou à Terminus lui-même).	Terminus refuses to close: {0}. These processes are essential to Windows (or to Terminus itself).
+access.heading	Accès refusé	Access denied
+access.body	Windows refuse l'accès à : {0}. Ce programme tourne sans doute en administrateur. Vous pouvez relancer Terminus en administrateur (Windows vous demandera votre accord).	Windows denies access to: {0}. This program is probably running as administrator. You can relaunch Terminus as administrator (Windows will ask for your approval).
+access.stillDenied	Même en administrateur, Windows protège : {0}.	Even as administrator, Windows protects: {0}.
+access.relaunch	Relancer en administrateur	Relaunch as administrator
+changed.heading	Action annulée par sécurité	Action cancelled for safety
+changed.body	Le processus « {0} » n'est plus le même programme (son PID a été réutilisé). Rien n'a été fermé.	The process "{0}" is no longer the same program (its PID was reused). Nothing was closed.
+failed.heading	Échec de l'action	Action failed
+failed.body	Impossible de terminer l'action sur « {0} » ({1}).	Could not complete the action on "{0}" ({1}).
+info.title	Infos du processus	Process info
+info.path	Chemin	Path
+info.publisher	Éditeur	Publisher
+info.signature	Signature	Signature
+info.ram	Mémoire	Memory
+info.private	privée	private
+info.cpu	CPU	CPU
+info.handles	Handles	Handles
+info.threads	threads	threads
+info.started	Démarré à	Started
+info.priority	Priorité	Priority
+info.access	Accès	Access
+info.accessdenied	Refusé par Windows (processus protégé ou lancé en administrateur)	Denied by Windows (protected or running as administrator)
+info.user	Utilisateur	User
+info.integrity	Niveau d'intégrité	Integrity level
+info.cmdline	Ligne de commande	Command line
+info.elevated	élevé (administrateur)	elevated (administrator)
+info.unavailable	Indisponible	Unavailable
+info.searchonline	Rechercher en ligne	Search online
+integrity.untrusted	Non approuvé	Untrusted
+integrity.low	Faible	Low
+integrity.medium	Moyen	Medium
+integrity.high	Élevé	High
+integrity.system	Système	System
+conn.search	Rechercher : port exact, processus, adresse…	Search: exact port, process, address…
+conn.listenonly	Écoute et UDP seulement	Listening and UDP only
+conn.close	Fermer la connexion	Close connection
+conn.proto	Proto.	Proto.
+conn.process	Processus	Process
+conn.local	Adresse locale	Local address
+conn.remote	Adresse distante	Remote address
+conn.state	État	State
+conn.count	{0} connexions	{0} connections
+conn.needadmin	Windows exige les droits administrateur pour fermer une connexion. Relancer Terminus en administrateur ?	Windows requires administrator rights to close a connection. Relaunch Terminus as administrator?
+conn.listening	Écoute	Listening
+net.cannotclose	Seules les connexions TCP IPv4 peuvent être fermées.	Only IPv4 TCP connections can be closed.
+net.closefailed	Windows a refusé de fermer la connexion (code {0}).	Windows refused to close the connection (code {0}).
+locks.drop	Glissez ici un fichier ou un dossier (ou n'importe où dans la fenêtre) pour voir quelles applis l'utilisent.	Drop a file or folder here (or anywhere in the window) to see which apps are using it.
+locks.browsefile	Choisir un fichier…	Choose a file…
+locks.browsefolder	Choisir un dossier…	Choose a folder…
+locks.hint	Aucun fichier analysé pour l'instant.	No file analyzed yet.
+locks.searching	Analyse de « {0} »…	Analyzing "{0}"…
+locks.none	Aucune application n'utilise « {0} ».	No application is using "{0}".
+locks.found	{0} application(s) utilisent « {1} ».	{0} application(s) are using "{1}".
+locks.app	Application	Application
+locks.service	Service	Service
+locks.closeapp	Fermer l'application sélectionnée	Close selected application
+locks.gone	Cette application n'est plus en cours d'exécution.	This application is no longer running.
+history.processfilter	Programme (ex. chrome) puis Entrée	Program (e.g. chrome) then Enter
+history.clear	Effacer l'historique	Clear history
+history.nodata	Pas encore de données pour cette période.	No data yet for this period.
+history.size	Taille : {0}	Size: {0}
+history.clickhint	Cliquez sur la courbe pour voir les processus les plus actifs à cet instant.	Click the chart to see the most active processes at that moment.
+history.topat	Processus les plus actifs à {0}	Most active processes at {0}
+range.1h	1 heure	1 hour
+range.6h	6 heures	6 hours
+range.24h	24 heures	24 hours
+range.7d	7 jours	7 days
+svc.start	Démarrer	Start
+svc.stop	Arrêter	Stop
+svc.restart	Redémarrer	Restart
+svc.applytype	Appliquer	Apply
+svc.display	Nom affiché	Display name
+svc.name	Nom du service	Service name
+svc.status	État	Status
+svc.starttype	Démarrage	Start type
+svc.description	Description	Description
+svc.running	En cours	Running
+svc.stopped	Arrêté	Stopped
+svc.starting	Démarrage…	Starting…
+svc.stopping	Arrêt…	Stopping…
+svc.auto	Automatique	Automatic
+svc.autodelayed	Automatique (différé)	Automatic (delayed)
+svc.manual	Manuel	Manual
+svc.disabled	Désactivé	Disabled
+svc.needadmin	Windows exige les droits administrateur pour modifier un service. Relancer Terminus en administrateur ?	Windows requires administrator rights to change a service. Relaunch Terminus as administrator?
+svc.protected	Windows protège ce service : même un administrateur ne peut pas le modifier.	Windows protects this service: even an administrator cannot change it.
+svc.openfailed	Impossible d'ouvrir le service.	Could not open the service.
+svc.changefailed	Impossible de modifier le service.	Could not change the service.
+startup.hint	Mêmes emplacements que le Gestionnaire des tâches de Windows : désactiver ici revient à désactiver là-bas.	Same locations as the Windows Task Manager: disabling here is the same as disabling there.
+startup.enable	Activer	Enable
+startup.disable	Désactiver	Disable
+startup.status	État	Status
+startup.location	Emplacement	Location
+startup.command	Commande	Command
+startup.enabled	Activé	Enabled
+startup.disabled	Désactivé	Disabled
+startup.needadmin	Cet élément est commun à tous les utilisateurs : il faut les droits administrateur. Relancer Terminus en administrateur ?	This item is shared by all users: administrator rights are required. Relaunch Terminus as administrator?
+welcome.1.title	Fermez n'importe quelle appli en un clic droit	Close any app with a right-click
+welcome.1.body	Faites {0} sur n'importe quelle fenêtre. Terminus affiche un menu : fermer proprement, forcer l'arrêt, fermer avec ses sous-processus, infos, priorité. Le clic droit normal n'est jamais modifié.	Do {0} on any window. Terminus shows a menu: close cleanly, force stop, close with children, info, priority. A normal right-click is never changed.
+welcome.rightclick	 + clic droit	 + right-click
+welcome.2.title	Trois vues, deux modes	Three views, two modes
+welcome.2.body	Par application (Chrome et Edge regroupés), arborescence ou liste. Le mode Simple n'affiche que vos applis ouvertes avec un bouton Fermer. F5 actualise, Ctrl+F cherche. Glissez un fichier dans la fenêtre pour savoir qui l'utilise.	By application (Chrome and Edge grouped), tree or list. Simple mode shows only your open apps with a Close button. F5 refreshes, Ctrl+F searches. Drop a file in the window to see who is using it.
+welcome.3.title	Toujours à portée de main	Always within reach
+welcome.3.body	Terminus reste dans la zone de notification, presque sans consommation. Appuyez sur {1} pour afficher ou masquer la fenêtre. Tout reste sur votre PC : aucune donnée n'est envoyée.	Terminus stays in the notification area with almost no resource use. Press {1} to show or hide the window. Everything stays on your PC: no data is sent.
+welcome.back	Précédent	Back
+welcome.next	Suivant	Next
+welcome.start	Commencer	Get started
+alert.title	{0} utilise beaucoup de CPU	{0} is using a lot of CPU
+alert.body	{0} depuis plus de {1} secondes.	{0} for more than {1} seconds.
+alert.close	Fermer	Close
+alert.ignore	Ignorer	Ignore
+taskbar.unknown	Terminus n'a pas pu identifier cette application dans la barre des tâches (Windows ne fournit pas toujours cette information). Utilisez le raccourci directement sur la fenêtre de l'application.	Terminus could not identify this application in the taskbar (Windows does not always provide this information). Use the shortcut directly on the application window.
+admin.title	administrateur	administrator
+tray.open	Ouvrir	Open
+tray.settings	Réglages	Settings
+tray.quit	Quitter	Quit
+key.shift	Maj	Shift
+key.escape	Échap	Esc
+theme.auto	Automatique (Windows)	Automatic (Windows)
+theme.light	Clair	Light
+theme.dark	Sombre	Dark
+set.appearance	Apparence	Appearance
+set.theme	Thème	Theme
+set.language	Langue	Language
+set.restartlang	Redémarrez Terminus pour appliquer la langue.	Restart Terminus to apply the language.
+set.rightclick	Clic droit global	Global right-click
+set.rightclick.enable	Activer le clic droit global	Enable global right-click
+set.rightclick.hint	Touches à maintenir en faisant le clic droit (le clic droit normal n'est jamais modifié) :	Keys to hold while right-clicking (a normal right-click is never changed):
+set.rightclick.uipi	Limite de Windows : une appli lancée en administrateur ne peut pas être atteinte par un programme non élevé (UIPI). Dans ce cas Terminus propose de se relancer en administrateur.	Windows limitation: an app running as administrator cannot be reached by a non-elevated program (UIPI). In that case Terminus offers to relaunch as administrator.
+set.hotkey	Raccourci global (afficher / masquer)	Global shortcut (show / hide)
+set.hotkey.reset	Rétablir	Reset
+set.hotkey.hint	Cliquez dans la zone puis appuyez sur la combinaison voulue (avec Ctrl, Alt, Maj ou Win).	Click the box then press the combination you want (with Ctrl, Alt, Shift or Win).
+set.hotkey.press	Appuyez sur la combinaison…	Press the combination…
+set.hotkey.needmod	Ajoutez au moins Ctrl, Alt, Maj ou Win.	Add at least Ctrl, Alt, Shift or Win.
+set.startup	Démarrage	Startup
+set.launch	Lancer Terminus au démarrage de Windows	Launch Terminus when Windows starts
+set.starthidden	Démarrer réduit dans la zone de notification	Start minimized to the notification area
+set.alerts	Alertes	Alerts
+set.alerts.enable	Prévenir quand une appli consomme trop de CPU	Warn when an app uses too much CPU
+set.alerts.cpu	Seuil CPU	CPU threshold
+set.alerts.seconds	Pendant au moins	For at least
+set.history	Historique	History
+set.history.enable	Enregistrer l'historique local	Record local history
+set.history.days	Conservation	Retention
+set.history.max	Taille maximale	Maximum size
+set.history.hint	Stocké uniquement sur ce PC (%LocalAppData%\Terminus). Rien n'est envoyé.	Stored only on this PC (%LocalAppData%\Terminus). Nothing is sent.
+set.days	{0} jour(s)	{0} day(s)
+set.rules	Règles par programme	Per-program rules
+set.rules.enable	Appliquer les règles automatiquement	Apply rules automatically
+set.rules.hint	Priorité et mode efficacité appliqués à chaque lancement du programme (ex. chrome.exe).	Priority and efficiency mode applied each time the program starts (e.g. chrome.exe).
+rule.enabled	Actif	Active
+rule.program	Programme	Program
+rule.priority	Priorité	Priority
+rule.efficiency	Mode efficacité	Efficiency mode
+rule.add	Ajouter une règle	Add a rule
+rule.remove	Supprimer	Remove
+set.log	Journal des actions	Action log
+set.log.open	Ouvrir	Open
+set.log.clear	Vider	Clear
+set.admin	Droits administrateur	Administrator rights
+set.admin.on	Terminus tourne en administrateur.	Terminus is running as administrator.
+set.admin.off	Terminus tourne en utilisateur normal (recommandé). L'administrateur n'est utile que pour les applis élevées, les services et la fermeture de connexions.	Terminus is running as a normal user (recommended). Administrator is only useful for elevated apps, services and closing connections.
+set.privacy	Confidentialité	Privacy
+set.privacy.text	Aucune télémétrie, aucun envoi de données, aucune vérification de mise à jour. Le navigateur ne s'ouvre que si vous cliquez sur « Rechercher en ligne ».	No telemetry, no data sent, no update check. The browser only opens if you click "Search online".
+set.about	À propos	About
+set.about.text	Terminus {0} — gratuit, local, sans publicité. Interface WPF-UI (licence MIT). Inspiré par l'ergonomie d'Argus, sans reprise de code.	Terminus {0} — free, local, ad-free. WPF-UI interface (MIT license). Inspired by the ergonomics of Argus, no code reused.
+adv.critical	Processus indispensable à Windows : Terminus refuse de le fermer.	Essential Windows process: Terminus refuses to close it.
+adv.system	Le noyau Windows. Indispensable.	The Windows kernel. Essential.
+adv.registry	Contient le registre Windows en mémoire. Indispensable.	Holds the Windows registry in memory. Essential.
+adv.smss	Gestionnaire de session Windows. Indispensable.	Windows session manager. Essential.
+adv.csrss	Sous-système d'exécution client/serveur. L'arrêter plante Windows.	Client/server runtime subsystem. Stopping it crashes Windows.
+adv.wininit	Initialise Windows au démarrage. Indispensable.	Initializes Windows at startup. Essential.
+adv.winlogon	Gère l'ouverture et la fermeture de session. Indispensable.	Handles sign-in and sign-out. Essential.
+adv.services	Gestionnaire des services Windows. Indispensable.	Windows service control manager. Essential.
+adv.lsass	Authentification et sécurité locale. L'arrêter déconnecte Windows.	Local security authority. Stopping it logs Windows out.
+adv.dwm	Gestionnaire de fenêtres du bureau (affichage). Indispensable.	Desktop Window Manager (display). Essential.
+adv.fontdrvhost	Pilote de polices utilisateur. Indispensable.	User-mode font driver. Essential.
+adv.svchost	Hôte de services Windows : plusieurs services y tournent. Utilisez la page Services pour les gérer un par un.	Windows service host: several services run inside. Use the Services page to manage them one by one.
+adv.terminus	Terminus lui-même. Utilisez « Quitter » dans la zone de notification.	Terminus itself. Use "Quit" in the notification area.
+adv.explorer	Explorateur Windows : barre des tâches, menu Démarrer, bureau. Le fermer fait disparaître la barre des tâches.	Windows Explorer: taskbar, Start menu, desktop. Closing it makes the taskbar disappear.
+adv.taskhostw	Hôte de tâches Windows. Fermer peut interrompre des tâches en cours.	Windows task host. Closing may interrupt running tasks.
+adv.sihost	Hôte d'infrastructure shell (menus, notifications). Mieux vaut éviter de le fermer.	Shell infrastructure host (menus, notifications). Better not to close it.
+adv.runtimebroker	Gère les autorisations des applis du Store. Se relance seul.	Manages Store app permissions. Restarts by itself.
+adv.searchhost	Recherche Windows (barre de recherche). Se relance seul.	Windows Search UI. Restarts by itself.
+adv.searchindexer	Indexation des fichiers pour la recherche. Peut être interrompue sans danger.	File indexing for search. Safe to interrupt.
+adv.startmenu	Menu Démarrer. Se relance seul.	Start menu. Restarts by itself.
+adv.shellexp	Éléments de l'interface Windows (calendrier, volume...). Se relance seul.	Windows UI elements (calendar, volume…). Restarts by itself.
+adv.textinput	Saisie de texte (clavier tactile, emojis). Se relance seul.	Text input (touch keyboard, emoji). Restarts by itself.
+adv.ctfmon	Méthodes de saisie et langues du clavier. Mieux vaut éviter de le fermer.	Input methods and keyboard languages. Better not to close it.
+adv.audiodg	Moteur audio de Windows : fermer coupe le son un instant.	Windows audio engine: closing cuts sound for a moment.
+adv.spoolsv	File d'attente d'impression. Fermer bloque les impressions.	Print spooler. Closing blocks printing.
+adv.wudfhost	Pilotes de périphériques en mode utilisateur. Fermer peut déconnecter un périphérique.	User-mode device drivers. Closing may disconnect a device.
+adv.dllhost	Hôte de composants COM. Fermer peut interrompre un programme qui l'utilise.	COM component host. Closing may interrupt a program using it.
+adv.conhost	Fenêtre de console d'un programme en ligne de commande.	Console window of a command-line program.
+adv.msmpeng	Antivirus Microsoft Defender. Le fermer vous laisse sans protection.	Microsoft Defender antivirus. Closing it leaves you unprotected.
+adv.securityhealth	Sécurité Windows. Le fermer désactive des alertes de protection.	Windows Security. Closing it disables protection alerts.
+adv.appframehost	Affiche les applis du Store dans leur fenêtre. Se relance seul.	Displays Store apps in their window. Restarts by itself.
+adv.backgroundtask	Tâches de fond des applis du Store. Sans danger.	Store apps background tasks. Safe.
+adv.widgets	Widgets Windows. Sans danger.	Windows widgets. Safe.
+adv.onedrive	Synchronisation OneDrive. Peut être fermé, la synchro s'arrête.	OneDrive sync. Can be closed; sync stops.
+adv.webview2	Composant web utilisé par des applis. Sans danger : l'appli parente le relance.	Web component used by apps. Safe: the parent app restarts it.
+adv.phone	Lien avec le téléphone. Sans danger.	Phone Link. Safe.
+adv.teams	Microsoft Teams. Les données non envoyées peuvent être perdues.	Microsoft Teams. Unsent data may be lost.
+adv.userapp	Application ouverte par vous. Pensez à enregistrer votre travail avant.	App opened by you. Remember to save your work first.
+adv.windowsunknown	Composant de Windows. Prudence : vérifiez avant de fermer.	Windows component. Be careful: check before closing.
+adv.background	Programme en arrière-plan. Vérifiez ce qu'il fait avant de le fermer.	Background program. Check what it does before closing it.

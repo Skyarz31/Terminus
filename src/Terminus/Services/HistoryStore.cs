@@ -32,7 +32,7 @@ public sealed class HistoryStore : IDisposable
     public HistoryStore(AppSettings settings, string? path = null)
     {
         _settings = settings;
-        _path = path ?? Path.Combine(AppSettings.DataFolder, "history.db");
+        _path = path ?? Path.Combine(AppSettings.DataFolder, "terminus-history.db");
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
         _db = new SqliteConnection($"Data Source={_path};Pooling=False");
         _db.Open();

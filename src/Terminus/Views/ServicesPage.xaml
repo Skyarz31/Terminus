@@ -1,0 +1,35 @@
+<UserControl x:Class="Terminus.Views.ServicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:t="clr-namespace:Terminus"
+             IsVisibleChanged="OnVisibleChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{t:Loc nav.services}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,10,6" PlaceholderText="{t:Loc toolbar.search}" ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
+            <ui:Button Content="{t:Loc svc.start}" Icon="{ui:SymbolIcon Play24}" Margin="0,0,6,6" Click="OnStart" />
+            <ui:Button Content="{t:Loc svc.stop}" Icon="{ui:SymbolIcon Stop24}" Margin="0,0,6,6" Click="OnStop" />
+            <ui:Button Content="{t:Loc svc.restart}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,16,6" Click="OnRestart" />
+            <ComboBox x:Name="StartTypeCombo" Width="150" Margin="0,0,6,6" />
+            <ui:Button Content="{t:Loc svc.applytype}" Margin="0,0,16,6" Click="OnApplyType" />
+            <ui:Button Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,6,6" Click="OnRefresh" />
+        </WrapPanel>
+        <DataGrid x:Name="Grid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False" Background="Transparent">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{t:Loc svc.display}" Binding="{Binding DisplayName}" Width="2*" />
+                <DataGridTextColumn Header="{t:Loc svc.name}" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="{t:Loc svc.status}" Binding="{Binding StatusText}" Width="110" />
+                <DataGridTextColumn Header="{t:Loc svc.starttype}" Binding="{Binding StartText}" Width="150" />
+                <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="70" />
+                <DataGridTextColumn Header="{t:Loc svc.description}" Binding="{Binding Description}" Width="3*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

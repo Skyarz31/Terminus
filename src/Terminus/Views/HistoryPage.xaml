@@ -1,0 +1,45 @@
+<UserControl x:Class="Terminus.Views.HistoryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:t="clr-namespace:Terminus"
+             xmlns:v="clr-namespace:Terminus.Views"
+             IsVisibleChanged="OnVisibleChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{t:Loc nav.history}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <ComboBox x:Name="RangeCombo" Width="130" Margin="0,0,10,6" SelectionChanged="OnChanged" />
+            <ComboBox x:Name="MetricCombo" Width="140" Margin="0,0,10,6" SelectionChanged="OnChanged" />
+            <ui:TextBox x:Name="ProcessBox" Width="230" Margin="0,0,10,6" PlaceholderText="{t:Loc history.processfilter}" ClearButtonEnabled="True" KeyDown="OnProcessKey" />
+            <ui:Button Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,10,6" Click="OnRefresh" />
+            <ui:Button Content="{t:Loc history.clear}" Icon="{ui:SymbolIcon Delete24}" Margin="0,0,10,6" Click="OnClear" />
+            <TextBlock x:Name="SizeText" VerticalAlignment="Center" Opacity="0.65" />
+        </WrapPanel>
+        <Border Grid.Row="2" Height="280" CornerRadius="8" Padding="6" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+            <v:HistoryChart x:Name="Chart" />
+        </Border>
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="TopTitle" FontWeight="SemiBold" Margin="2,0,0,6" />
+            <DataGrid x:Name="TopGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                      GridLinesVisibility="None" CanUserAddRows="False" Background="Transparent">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{t:Loc col.name}" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="80" />
+                    <DataGridTextColumn Header="{t:Loc col.cpu}" Binding="{Binding CpuText}" Width="100" />
+                    <DataGridTextColumn Header="{t:Loc col.ram}" Binding="{Binding RamText}" Width="110" />
+                    <DataGridTextColumn Header="{t:Loc col.disk}" Binding="{Binding DiskText}" Width="120" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>

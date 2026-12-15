@@ -1,0 +1,25 @@
+<ui:FluentWindow x:Class="Terminus.Views.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="Terminus" Width="1320" Height="800" MinWidth="940" MinHeight="540"
+                 WindowStartupLocation="CenterScreen" WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True" AllowDrop="True"
+                 Drop="OnDrop" Closing="OnClosing" IsVisibleChanged="OnVisibleChanged" PreviewKeyDown="OnPreviewKeyDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ui:TitleBar x:Name="Bar" Title="Terminus" />
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="196" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ListBox x:Name="Nav" Margin="10,6,6,10" BorderThickness="0" Background="Transparent"
+                     SelectionChanged="OnNavChanged" />
+            <ContentControl x:Name="PageHost" Grid.Column="1" Margin="6,6,18,14" IsTabStop="False" />
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

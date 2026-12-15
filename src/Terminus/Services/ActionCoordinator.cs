@@ -40,7 +40,9 @@ public sealed class ActionCoordinator
 
         if (plan.ContainsExplorer && !Confirm(Select(targets, plan), plan, forced: false)) return;
 
-        var outcomes = await Task.Run(() => plan.Allowed.Select(t => ProcessActions.CloseGracefully(t.Identity)).ToList());
+        // En parallèle : fermer un groupe (ex. 20 processus Chrome) attend 3 s au total, pas 3 s par processus.
+        var results = await Task.WhenAll(plan.Allowed.Select(t => Task.Run(() => ProcessActions.CloseGracefully(t.Identity))));
+        var outcomes = results.ToList();
 
         // Ceux qui ne se sont pas fermés : proposer l'arrêt forcé (une seule confirmation pour tous).
         var stuck = outcomes.Where(o => o.Result == ActionResult.StillRunning).Select(o => o.Target).ToHashSet();

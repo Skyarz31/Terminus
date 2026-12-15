@@ -1,7 +1,282 @@
+using System;
+using System.Linq;
+using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Win32;
+using Terminus.Core;
+using Terminus.Services;
+using Terminus.ViewModels;
+using Terminus.Views;
+using Wpf.Ui.Appearance;
+using Wpf.Ui.Controls;
 
 namespace Terminus;
 
+/// <summary>Démarrage de Terminus : instance unique, services, fenêtre, zone de notification, hook souris.</summary>
 public partial class App : Application
 {
+    private Mutex? _mutex;
+    private EventWaitHandle? _showEvent;
+    private AppServices _s = null!;
+    private MainWindow? _main;
+    private TrayService? _tray;
+    private RulesEngine _rules = null!;
+    private volatile bool _windowVisible;
+    private int _uiPending;
+    private DateTime _lastTray = DateTime.MinValue;
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        bool elevatedRelaunch = e.Args.Contains("--elevated");
+        bool background = e.Args.Contains("--background");
+
+        // ----- Une seule instance à la fois -----
+        _mutex = new Mutex(true, @"Local\Terminus.SingleInstance", out bool created);
+        _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Terminus.ShowWindow");
+        if (!created)
+        {
+            if (elevatedRelaunch)
+            {
+                // Relance en administrateur : on attend que l'ancienne instance se ferme.
+                try { created = _mutex.WaitOne(TimeSpan.FromSeconds(10)); } catch (AbandonedMutexException) { created = true; }
+            }
+            if (!created)
+            {
+                _showEvent.Set(); // réveille l'instance existante
+                Shutdown();
+                return;
+            }
+        }
+
+        DispatcherUnhandledException += (_, ex) =>
+        {
+            ActionLog.Write("Erreur interne", "Terminus", Environment.ProcessId, ex.Exception.Message);
+            ex.Handled = true; // une erreur d'affichage ne doit pas fermer l'appli
+        };
+
+        var settings = AppSettings.Load();
+        Loc.Load(settings.Language);
+
+        var procs = new ProcessService { IntervalMs = settings.RefreshMs };
+        var alerts = new AlertService(settings);
+        _rules = new RulesEngine(settings);
+        var actions = new ActionCoordinator(procs, settings);
+        var menus = new ContextMenuBuilder(actions);
+        var vm = new MainViewModel(settings, alerts);
+        var hook = new MouseHook { Modifiers = settings.RightClickModifiers, Enabled = settings.GlobalRightClickEnabled };
+        var hotkey = new GlobalHotkey();
+
+        _s = new AppServices
+        {
+            Settings = settings, Procs = procs, Actions = actions, Menus = menus, Vm = vm, Alerts = alerts, Hook = hook, Hotkey = hotkey,
+            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ShowPage = p => ShowMain(p), Quit = Quit,
+        };
+        try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
+
+        ApplyTheme();
+        _main = new MainWindow(_s);
+        _main.IsVisibleChanged += (_, _) => { _windowVisible = _main.IsVisible; };
+        if (ElevationHelper.IsElevated) _main.Title = "Terminus — " + Loc.T("admin.title");
+
+        _tray = new TrayService();
+        _tray.OpenRequested += () => Dispatcher.Invoke(() => ShowMain());
+        _tray.SettingsRequested += () => Dispatcher.Invoke(() => ShowMain("settings"));
+        _tray.QuitRequested += () => Dispatcher.Invoke(Quit);
+        alerts.FallbackNotice += (t, b) => Dispatcher.BeginInvoke(() => _tray?.Notify(t, b));
+        alerts.CloseRequested += OnToastClose;
+
+        hook.Triggered += OnHookTriggered;
+        if (!hook.Install())
+            ActionLog.Write("Hook souris", "Terminus", Environment.ProcessId, "Installation impossible");
+        hotkey.Pressed += () => Dispatcher.BeginInvoke(ToggleMain);
+        ApplyHotkey();
+
+        procs.SnapshotReady += OnSnapshot;
+        // Réveil par une seconde instance ou par le chargement tardif d'icônes / métadonnées.
+        var wait = new Thread(() =>
+        {
+            while (!_s.Exiting)
+            {
+                if (_showEvent.WaitOne(500)) Dispatcher.BeginInvoke(() => ShowMain());
+            }
+        }) { IsBackground = true, Name = "Terminus.ShowSignal" };
+        wait.Start();
+
+        var refreshTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(400) };
+        refreshTimer.Tick += (_, _) => { if (_pendingRefresh && _windowVisible) { _pendingRefresh = false; vm.RefreshLoaded(); } };
+        refreshTimer.Start();
+        IconCache.Loaded += _ => _pendingRefresh = true;
+        FileMetadata.Loaded += _ => _pendingRefresh = true;
+
+        procs.Start();
+        ApplyPower();
+
+        if (!background && !settings.StartHidden) ShowMain();
+        if (!settings.FirstRunDone)
+        {
+            settings.FirstRunDone = true;
+            settings.Save();
+            new WelcomeWindow(settings).Show();
+        }
+    }
+
+    private volatile bool _pendingRefresh;
+
+    // ===================== Réglages système =====================
+
+    private static bool SystemIsDark()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            return key?.GetValue("AppsUseLightTheme") is int v && v == 0;
+        }
+        catch { return true; }
+    }
+
+    private void ApplyTheme()
+    {
+        var s = _s.Settings;
+        bool dark = s.Theme == "dark" || (s.Theme == "auto" && SystemIsDark());
+        ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light, WindowBackdropType.Mica, true);
+        HeatBrushes.SetAccent(ApplicationAccentColorManager.SystemAccent);
+        try
+        {
+            if (_main != null)
+            {
+                if (s.Theme == "auto") SystemThemeWatcher.Watch(_main);
+                else SystemThemeWatcher.UnWatch(_main);
+            }
+        }
+        catch { }
+        _s.Vm?.Rebuild();
+    }
+
+    private void ApplyHotkey()
+    {
+        var s = _s.Settings;
+        if (!_s.Hotkey.Register(s.HotkeyModifiers, s.HotkeyVirtualKey))
+            ActionLog.Write("Raccourci global", "Terminus", Environment.ProcessId, "Déjà utilisé par une autre application");
+    }
+
+    /// <summary>
+    /// Consommation minimale quand la fenêtre est cachée : collecte lente (3 s) seulement si une fonction
+    /// de fond (historique, alertes, règles) en a besoin, sinon la collecte est en pause.
+    /// </summary>
+    private void ApplyPower()
+    {
+        var s = _s.Settings;
+        bool visible = _main?.IsVisible == true;
+        _windowVisible = visible;
+        bool needsBackground = s.HistoryEnabled || s.AlertsEnabled || (s.RulesEnabled && s.Rules.Count > 0);
+        int ms = s.RefreshMs;
+        if (!visible) ms = needsBackground ? Math.Max(ms == 0 ? 3000 : ms, 3000) : 0;
+        _s.Procs.IntervalMs = ms;
+        _s.Procs.Poke();
+    }
+
+    // ===================== Fenêtre =====================
+
+    private void ShowMain(string? page = null)
+    {
+        if (_main == null) return;
+        if (!_main.IsVisible) _main.Show();
+        if (_main.WindowState == WindowState.Minimized) _main.WindowState = WindowState.Normal;
+        _main.Activate();
+        _main.Topmost = true; _main.Topmost = false; // amène la fenêtre devant
+        if (page != null) _main.ShowPage(page);
+    }
+
+    private void ToggleMain()
+    {
+        if (_main == null) return;
+        if (_main.IsVisible && _main.IsActive) _main.Hide(); else ShowMain();
+    }
+
+    private void Quit()
+    {
+        if (_s.Exiting) return;
+        _s.Exiting = true;
+        try { _s.Hook.Dispose(); } catch { }
+        try { _s.Hotkey.Dispose(); } catch { }
+        try { _tray?.Dispose(); } catch { }
+        try { _s.Procs.Dispose(); } catch { }
+        try { _s.History?.Dispose(); } catch { }
+        try { _mutex?.ReleaseMutex(); } catch { }
+        Shutdown();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        base.OnExit(e);
+        Environment.Exit(0); // termine aussi les threads restants
+    }
+
+    // ===================== Données (thread de collecte) =====================
+
+    private void OnSnapshot(SystemSnapshot snap)
+    {
+        _rules.Process(snap);
+        _s.Alerts.Process(snap);
+        _s.History?.Offer(snap);
+
+        if ((DateTime.Now - _lastTray).TotalSeconds >= 1)
+        {
+            _lastTray = DateTime.Now;
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, () => _tray?.UpdateTooltip(snap));
+        }
+
+        // Fenêtre visible : on met à jour l'interface, sans empiler les mises à jour si elle est occupée.
+        if (_windowVisible && Interlocked.Exchange(ref _uiPending, 1) == 0)
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, () => { _uiPending = 0; _s.Vm.OnSnapshot(snap); });
+    }
+
+    // ===================== Clic droit global =====================
+
+    /// <summary>Appelé sur un thread de travail (jamais dans le callback du hook).</summary>
+    private void OnHookTriggered(int x, int y)
+    {
+        var hit = WindowService.HitTest(x, y);
+        System.Collections.Generic.List<ProcessSample> targets = new();
+
+        switch (hit.Kind)
+        {
+            case WindowService.HitKind.Application:
+                var sample = _s.Procs.Probe(hit.Pid);
+                if (sample != null) targets.Add(sample);
+                break;
+            case WindowService.HitKind.Taskbar:
+                var all = _s.Procs.Last?.Processes ?? new System.Collections.Generic.List<ProcessSample>();
+                targets = TaskbarInspector.Resolve(x, y, all);
+                if (targets.Count == 0)
+                {
+                    Dispatcher.BeginInvoke(() => _tray?.Notify(Loc.T("app.name"), Loc.T("taskbar.unknown")));
+                    return;
+                }
+                break;
+            default:
+                return; // bureau ou rien : on ne fait rien
+        }
+        if (targets.Count == 0) return;
+
+        Dispatcher.BeginInvoke(() =>
+        {
+            var menu = _s.Menus.Build(targets);
+            MenuHost.ShowAt(menu, x, y);
+        });
+    }
+
+    private void OnToastClose(int pid, string name, long startTicks)
+    {
+        Dispatcher.BeginInvoke(async () =>
+        {
+            var sample = _s.Procs.Probe(pid);
+            // On ne ferme que si c'est toujours le même processus (PID non réutilisé).
+            if (sample != null && sample.StartTimeUtc.Ticks == startTicks && sample.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                await _s.Actions.CloseAsync(new[] { sample });
+        });
+    }
 }
+
