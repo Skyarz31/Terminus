@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
+using System.Windows.Media;
+using Terminus.Core;
+using Terminus.Native;
+using Terminus.Services;
+using SymbolIcon = Wpf.Ui.Controls.SymbolIcon;
+using SymbolRegular = Wpf.Ui.Controls.SymbolRegular;
+
+namespace Terminus.Views;
+
+/// <summary>Construit le menu « Fermer le processus » : le même pour le clic droit global et pour la fenêtre principale.</summary>
+public sealed class ContextMenuBuilder
+{
+    private readonly ActionCoordinator _actions;
+
+    public ContextMenuBuilder(ActionCoordinator actions) { _actions = actions; }
+
+    private static System.Windows.Controls.MenuItem Item(string header, SymbolRegular symbol, Action onClick, bool enabled = true)
+    {
+        var mi = new System.Windows.Controls.MenuItem { Header = header, IsEnabled = enabled, Icon = new SymbolIcon(symbol) };
+        mi.Click += (_, _) => onClick();
+        return mi;
+    }
+
+    public ContextMenu Build(IReadOnlyList<ProcessSample> targets)
+    {
+        var menu = new ContextMenu();
+        if (targets.Count == 0) return menu;
+
+        bool single = targets.Count == 1;
+        var first = targets[0];
+        bool allProtected = targets.All(t => ProtectedProcesses.IsProtected(t.Name, t.Pid, t.IsCritical));
+        bool anyDenied = targets.Any(t => t.AccessDenied);
+
+        menu.Items.Add(BuildHeader(targets));
+        menu.Items.Add(new Separator());
+
+        menu.Items.Add(Item(Loc.T("menu.close"), SymbolRegular.Dismiss24, () => _ = _actions.CloseAsync(targets), !allProtected));
+        menu.Items.Add(Item(Loc.T("menu.force"), SymbolRegular.DismissCircle24, () => _ = _actions.ForceKillAsync(targets), !allProtected));
+        menu.Items.Add(Item(Loc.T("menu.tree"), SymbolRegular.TextBulletListTree24, () => _ = _actions.CloseTreeAsync(targets), !allProtected));
+
+        menu.Items.Add(new Separator());
+        menu.Items.Add(Item(Loc.T("menu.info"), SymbolRegular.Info24, () => _actions.ShowInfo(first), single));
+        bool hasPath = single && first.Path.Length > 0;
+        menu.Items.Add(Item(Loc.T("menu.location"), SymbolRegular.FolderOpen24, () => _actions.OpenLocation(first), hasPath));
+        menu.Items.Add(Item(Loc.T("menu.copypath"), SymbolRegular.Copy24, () => _actions.CopyPath(first), hasPath));
+
+        menu.Items.Add(new Separator());
+        bool eco = single && ProcessActions.IsEfficiencyMode(first.Pid);
+        var ecoItem = Item(Loc.T("menu.efficiency"), SymbolRegular.LeafOne24, () => _actions.SetEfficiency(targets, !eco), !allProtected);
+        ecoItem.IsCheckable = false;
+        if (eco) ecoItem.Header = Loc.T("menu.efficiency") + "  ✓";
+        menu.Items.Add(ecoItem);
+
+        var prio = new System.Windows.Controls.MenuItem { Header = Loc.T("menu.priority"), Icon = new SymbolIcon(SymbolRegular.Gauge24), IsEnabled = !allProtected };
+        var current = single ? ProcessActions.GetPriority(first.Pid) : PriorityLevel.Unchanged;
+        foreach (var level in new[] { PriorityLevel.High, PriorityLevel.AboveNormal, PriorityLevel.Normal, PriorityLevel.BelowNormal, PriorityLevel.Idle })
+        {
+            string text = InfoWindow.PriorityText(level) + (level == current ? "  ✓" : "");
+            var captured = level;
+            var mi = new System.Windows.Controls.MenuItem { Header = text };
+            mi.Click += (_, _) => _actions.SetPriority(targets, captured);
+            prio.Items.Add(mi);
+        }
+        menu.Items.Add(prio);
+
+        // Processus d'une autre session élevée : proposer l'élévation (jamais automatique).
+        if (anyDenied && !ElevationHelper.IsElevated)
+        {
+            menu.Items.Add(new Separator());
+            menu.Items.Add(Item(Loc.T("menu.relaunchadmin"), SymbolRegular.ShieldKeyhole24, () => _actions.RelaunchAsAdmin()));
+        }
+        return menu;
+    }
+
+    /// <summary>En-tête : icône + nom lisible + PID (ou « N processus » en sélection multiple).</summary>
+    private static System.Windows.Controls.MenuItem BuildHeader(IReadOnlyList<ProcessSample> targets)
+    {
+        var first = targets[0];
+        var panel = new StackPanel { Orientation = Orientation.Horizontal };
+        string title, sub;
+        if (targets.Count == 1)
+        {
+            var meta = FileMetadata.Get(first.Path);
+            title = meta.Description.Length > 0 ? meta.Description
+                : first.WindowTitle.Length > 0 ? first.WindowTitle : ProcessIdentity.NormalizeName(first.Name);
+            sub = $"{first.Name}  ·  PID {first.Pid}";
+            var icon = IconCache.Get(first.Path);
+            if (icon != null) panel.Children.Add(new Image { Source = icon, Width = 24, Height = 24, Margin = new Thickness(0, 0, 10, 0) });
+        }
+        else
+        {
+            title = Loc.T("menu.nprocesses", targets.Count);
+            sub = string.Join(", ", targets.Select(t => t.Name).Distinct().Take(3));
+        }
+        var text = new StackPanel();
+        text.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, MaxWidth = 280, TextTrimming = TextTrimming.CharacterEllipsis });
+        text.Children.Add(new TextBlock { Text = sub, Opacity = 0.7, FontSize = 11, MaxWidth = 280, TextTrimming = TextTrimming.CharacterEllipsis });
+        panel.Children.Add(text);
+        // L'en-tête est informatif : ni cliquable ni focalisable.
+        return new System.Windows.Controls.MenuItem { Header = panel, IsHitTestVisible = false, Focusable = false };
+    }
+}
+
+/// <summary>Affiche un menu contextuel à une position de l'écran, quelle que soit l'appli au premier plan.</summary>
+public static class MenuHost
+{
+    private const uint SWP_SHOWWINDOW = 0x0040;
+    private static readonly IntPtr HWND_TOPMOST = new(-1);
+
+    /// <summary>x, y en pixels physiques. À appeler sur le thread de l'interface.</summary>
+    public static void ShowAt(ContextMenu menu, int x, int y)
+    {
+        // Mini-fenêtre invisible posée sous le curseur : le menu s'y accroche et se ferme au clic ailleurs.
+        var host = new Window
+        {
+            Width = 1, Height = 1, WindowStyle = WindowStyle.None, AllowsTransparency = true,
+            Background = Brushes.Transparent, ShowInTaskbar = false, ResizeMode = ResizeMode.NoResize, Topmost = true,
+        };
+        host.Show();
+        IntPtr hwnd = new WindowInteropHelper(host).Handle;
+        NativeMethods.SetWindowPos(hwnd, HWND_TOPMOST, x, y, 1, 1, SWP_SHOWWINDOW);
+        BringToForeground(hwnd);
+
+        menu.PlacementTarget = host;
+        menu.Placement = PlacementMode.Relative;
+        menu.HorizontalOffset = 0;
+        menu.VerticalOffset = 0;
+        menu.Closed += (_, _) => host.Dispatcher.BeginInvoke(new Action(host.Close));
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Windows limite SetForegroundWindow : on se rattache brièvement au thread de la fenêtre active.</summary>
+    private static void BringToForeground(IntPtr hwnd)
+    {
+        IntPtr fg = NativeMethods.GetForegroundWindow();
+        uint fgThread = fg == IntPtr.Zero ? 0 : NativeMethods.GetWindowThreadProcessId(fg, out _);
+        uint me = NativeMethods.GetCurrentThreadId();
+        bool attached = fgThread != 0 && fgThread != me && NativeMethods.AttachThreadInput(me, fgThread, true);
+        NativeMethods.SetForegroundWindow(hwnd);
+        if (attached) NativeMethods.AttachThreadInput(me, fgThread, false);
+    }
+}

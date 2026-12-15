@@ -152,6 +152,22 @@ public static class ProcessActions
         finally { NativeMethods.CloseHandle(h); }
     }
 
+
+    /// <summary>Vrai si le mode efficacité (EcoQoS) est actif pour ce processus.</summary>
+    public static bool IsEfficiencyMode(int pid)
+    {
+        IntPtr h = NativeMethods.OpenProcess(NativeMethods.PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)pid);
+        if (h == IntPtr.Zero) return false;
+        try
+        {
+            var state = new NativeMethods.PROCESS_POWER_THROTTLING_STATE { Version = 1 };
+            return NativeMethods.GetProcessInformation(h, NativeMethods.ProcessPowerThrottling, ref state,
+                (uint)Marshal.SizeOf<NativeMethods.PROCESS_POWER_THROTTLING_STATE>())
+                && (state.ControlMask & 1) != 0 && (state.StateMask & 1) != 0;
+        }
+        finally { NativeMethods.CloseHandle(h); }
+    }
+
     public static ActionOutcome SetPriority(ProcessIdentity id, PriorityLevel level, bool log = true)
     {
         uint cls = ToWinPriority(level);

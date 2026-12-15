@@ -1,0 +1,52 @@
+using System;
+using System.Windows.Interop;
+using Terminus.Core;
+using Terminus.Native;
+
+namespace Terminus.Services;
+
+/// <summary>Raccourci clavier global (RegisterHotKey) sur une fenêtre invisible qui ne sert qu'à recevoir WM_HOTKEY.</summary>
+public sealed class GlobalHotkey : IDisposable
+{
+    private const int HotkeyId = 0x7E01;
+    private const uint MOD_NOREPEAT = 0x4000;
+    private HwndSource? _source;
+
+    public event Action? Pressed;
+
+    public GlobalHotkey()
+    {
+        // HWND_MESSAGE (-3) : fenêtre « message seulement », invisible, sans coût.
+        var p = new HwndSourceParameters("TerminusHotkeySink") { ParentWindow = new IntPtr(-3), Width = 0, Height = 0 };
+        _source = new HwndSource(p);
+        _source.AddHook(WndProc);
+    }
+
+    /// <summary>Enregistre le raccourci. Retourne faux si une autre appli l'utilise déjà.</summary>
+    public bool Register(ModifierKeys2 modifiers, int virtualKey)
+    {
+        if (_source == null) return false;
+        NativeMethods.UnregisterHotKey(_source.Handle, HotkeyId);
+        if (virtualKey == 0 || modifiers == ModifierKeys2.None) return false;
+        return NativeMethods.RegisterHotKey(_source.Handle, HotkeyId, (uint)modifiers | MOD_NOREPEAT, (uint)virtualKey);
+    }
+
+    private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == NativeMethods.WM_HOTKEY && wParam.ToInt32() == HotkeyId)
+        {
+            handled = true;
+            Pressed?.Invoke();
+        }
+        return IntPtr.Zero;
+    }
+
+    public void Dispose()
+    {
+        if (_source == null) return;
+        NativeMethods.UnregisterHotKey(_source.Handle, HotkeyId);
+        _source.RemoveHook(WndProc);
+        _source.Dispose();
+        _source = null;
+    }
+}
