@@ -28,7 +28,7 @@ total.cpu	CPU	CPU
 total.ram	RAM	RAM
 total.disk	Disque	Disk
 total.net	Réseau	Network
-status.processes	{0} processus	{0} processes
+status.processes	{0}	{0}
 col.name	Nom	Name
 col.status	Statut	Status
 col.cpu	CPU	CPU
@@ -85,7 +85,6 @@ confirm.headingN	Arrêter {0} processus ?	Stop {0} processes?
 confirm.more	… et {0} autre(s)	… and {0} more
 confirm.warning	Les données non enregistrées seront perdues.	Unsaved data will be lost.
 confirm.explorer	Attention : explorer.exe gère la barre des tâches, le menu Démarrer et le bureau. S'il s'arrête, ils disparaissent jusqu'à son redémarrage (Ctrl+Maj+Échap, puis « Exécuter une nouvelle tâche », puis explorer.exe).	Warning: explorer.exe runs the taskbar, Start menu and desktop. If it stops they disappear until it restarts (Ctrl+Shift+Esc, then "Run new task", then explorer.exe).
-confirm.dontask	Ne plus demander pour cette appli	Don't ask again for this app
 confirm.ok	Arrêter	Stop
 denied.heading	Processus protégé	Protected process
 denied.body	Terminus refuse de fermer : {0}. Ces processus sont indispensables à Windows (ou à Terminus lui-même).	Terminus refuses to close: {0}. These processes are essential to Windows (or to Terminus itself).
@@ -306,3 +305,7 @@ sus.doubleext	Faux nom de document : en réalité c'est un programme (.exe).	Fak
 sus.anomaly	Comportement inhabituel : le nombre de handles ou de processus enfants ne cesse d'augmenter.	Unusual behavior: the number of handles or child processes keeps growing.
 sus.footer	Ce n'est pas une preuve de malveillance : vérifiez avant de fermer. Terminus ne ferme jamais rien automatiquement.	This is not proof of malice: check before closing. Terminus never closes anything automatically.
 row.protected	Indispensable à Windows : Terminus refuse de le fermer.	Essential to Windows: Terminus refuses to close it.
+rail.title	NAVIGATION	NAVIGATION
+rail.user	MODE UTILISATEUR	USER MODE
+rail.admin	MODE ADMINISTRATEUR	ADMINISTRATOR MODE
+total.processes	Processus	Processes

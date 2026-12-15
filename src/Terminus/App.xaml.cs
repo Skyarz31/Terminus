@@ -29,6 +29,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        Skin.Install();
         bool elevatedRelaunch = e.Args.Contains("--elevated");
         bool background = e.Args.Contains("--background");
 
@@ -76,9 +77,15 @@ public partial class App : Application
         try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
         ApplyTheme();
+        // Thème « automatique » : suivre Windows quand l'utilisateur change de mode clair/sombre.
+        SystemEvents.UserPreferenceChanged += (_, ev) =>
+        {
+            if (ev.Category == UserPreferenceCategory.General && _s.Settings.Theme == "auto")
+                Dispatcher.BeginInvoke(ApplyTheme);
+        };
         _main = new MainWindow(_s);
         _main.IsVisibleChanged += (_, _) => { _windowVisible = _main.IsVisible; };
-        if (ElevationHelper.IsElevated) _main.Title = "Terminus — " + Loc.T("admin.title");
+        if (ElevationHelper.IsElevated) _main.Title = ("Terminus — " + Loc.T("admin.title")).ToUpperInvariant();
 
         _tray = new TrayService();
         _tray.OpenRequested += () => Dispatcher.Invoke(() => ShowMain());
@@ -140,17 +147,8 @@ public partial class App : Application
     {
         var s = _s.Settings;
         bool dark = s.Theme == "dark" || (s.Theme == "auto" && SystemIsDark());
-        ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light, WindowBackdropType.Mica, true);
-        try
-        {
-            if (_main != null)
-            {
-                if (s.Theme == "auto") SystemThemeWatcher.Watch(_main);
-                else SystemThemeWatcher.UnWatch(_main);
-            }
-        }
-        catch { }
-        _s.Vm?.Rebuild();
+        Skin.Apply(dark);
+        (_main?.GetPage("processes") as ProcessesPage)?.ApplyColumns();
     }
 
     private void ApplyHotkey()

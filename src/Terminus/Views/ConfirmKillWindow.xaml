@@ -1,31 +1,26 @@
-<ui:FluentWindow x:Class="Terminus.Views.ConfirmKillWindow"
-                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-                 Width="540" SizeToContent="Height" ResizeMode="NoResize"
-                 WindowStartupLocation="CenterScreen" WindowBackdropType="Mica"
-                 ExtendsContentIntoTitleBar="True" Topmost="True" ShowInTaskbar="False">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <ui:TitleBar x:Name="Bar" ShowMaximize="False" ShowMinimize="False" />
-        <StackPanel Grid.Row="1" Margin="24,8,24,20">
-            <TextBlock x:Name="Heading" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
-            <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
-                <StackPanel x:Name="ItemsPanel" />
-            </ScrollViewer>
-            <Border x:Name="ExplorerBox" Visibility="Collapsed" Margin="0,12,0,0" Padding="12" CornerRadius="6"
-                    Background="#33FF8C00">
-                <TextBlock x:Name="ExplorerText" TextWrapping="Wrap" />
-            </Border>
-            <TextBlock x:Name="Warning" Margin="0,12,0,0" TextWrapping="Wrap" Opacity="0.85" />
-            <CheckBox x:Name="DontAskBox" Margin="0,10,0,0" Visibility="Collapsed" />
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-                <ui:Button x:Name="CancelButton" Margin="0,0,8,0" MinWidth="90" IsCancel="True" Click="OnCancel" />
-                <ui:Button x:Name="OkButton" Appearance="Danger" MinWidth="110" Click="OnOk" />
-            </StackPanel>
+<Window x:Class="Terminus.Views.ConfirmKillWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Style="{StaticResource TerminusWindow}"
+        Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True">
+    <StackPanel Margin="26,22,26,22">
+        <TextBlock x:Name="Heading" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <Border Height="1" Background="{DynamicResource TLineBrush}" Margin="0,14,0,12" />
+        <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="ItemsPanel" />
+        </ScrollViewer>
+        <Border x:Name="ExplorerBox" Visibility="Collapsed" Margin="0,12,0,0" Padding="12"
+                Background="#33F2A33A" BorderBrush="{DynamicResource TWarnBrush}" BorderThickness="3,0,0,0">
+            <TextBlock x:Name="ExplorerText" TextWrapping="Wrap" />
+        </Border>
+        <Border Margin="0,14,0,0" Padding="12,10" Background="#1FF0524F" BorderBrush="{DynamicResource TDangerBrush}" BorderThickness="3,0,0,0">
+            <TextBlock x:Name="Warning" TextWrapping="Wrap" />
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <ui:Button x:Name="CancelButton" Margin="0,0,8,0" MinWidth="96" IsCancel="True" Click="OnCancel" />
+            <ui:Button x:Name="OkButton" Appearance="Danger" MinWidth="120" Click="OnOk" />
         </StackPanel>
-    </Grid>
-</ui:FluentWindow>
+    </StackPanel>
+</Window>

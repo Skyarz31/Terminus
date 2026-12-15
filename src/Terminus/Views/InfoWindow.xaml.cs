@@ -18,7 +18,7 @@ public partial class InfoWindow
     {
         InitializeComponent();
         _p = p;
-        Bar.Title = Loc.T("info.title");
+        Title = Loc.T("info.title");
         CloseButton.Content = Loc.T("common.close");
         SearchButton.Content = Loc.T("info.searchonline");
 

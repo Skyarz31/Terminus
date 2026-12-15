@@ -1,25 +1,37 @@
-<ui:FluentWindow x:Class="Terminus.Views.MainWindow"
-                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-                 Title="Terminus" Width="1320" Height="800" MinWidth="940" MinHeight="540"
-                 WindowStartupLocation="CenterScreen" WindowBackdropType="Mica"
-                 ExtendsContentIntoTitleBar="True" AllowDrop="True"
-                 Drop="OnDrop" Closing="OnClosing" IsVisibleChanged="OnVisibleChanged" PreviewKeyDown="OnPreviewKeyDown">
+<Window x:Class="Terminus.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="clr-namespace:Terminus"
+        Style="{StaticResource TerminusWindow}"
+        Title="TERMINUS" Width="1320" Height="800" MinWidth="940" MinHeight="540"
+        WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Drop="OnDrop" Closing="OnClosing" IsVisibleChanged="OnVisibleChanged" PreviewKeyDown="OnPreviewKeyDown">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <ui:TitleBar x:Name="Bar" Title="Terminus" />
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="196" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ListBox x:Name="Nav" Margin="10,6,6,10" BorderThickness="0" Background="Transparent"
-                     SelectionChanged="OnNavChanged" />
-            <ContentControl x:Name="PageHost" Grid.Column="1" Margin="6,6,18,14" IsTabStop="False" />
-        </Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="214" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Rail de navigation -->
+        <Border Background="{DynamicResource TPanelBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Caption}" Text="{t:Loc rail.title}" Margin="18,20,0,10" />
+                <ListBox x:Name="Nav" Grid.Row="1" BorderThickness="0" Background="Transparent"
+                         ItemContainerStyle="{StaticResource NavItem}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
+                <StackPanel Grid.Row="2" Margin="18,0,12,16">
+                    <Border Height="1" Background="{DynamicResource TLineBrush}" Margin="0,0,0,12" />
+                    <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" Foreground="{DynamicResource TAccentBrush}" />
+                    <TextBlock x:Name="RailVersion" FontSize="11" Foreground="{DynamicResource TFaintBrush}" Margin="0,3,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl x:Name="PageHost" Grid.Column="1" Margin="22,18,22,16" IsTabStop="False" />
     </Grid>
-</ui:FluentWindow>
+</Window>

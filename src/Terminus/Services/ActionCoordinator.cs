@@ -28,14 +28,12 @@ public sealed class ActionCoordinator
 
     private static KillTarget ToTarget(ProcessSample s) => new(s.Identity, s.IsCritical, s.Path);
 
-    private HashSet<string> DontAsk => _settings.DontAskApps.Select(a => a.ToLowerInvariant()).ToHashSet();
-
     // ===================== Fermeture propre, puis forcée =====================
 
     /// <summary>« Fermer le processus » : fermeture propre, attente 3 s, puis arrêt forcé avec confirmation.</summary>
     public async Task CloseAsync(IReadOnlyList<ProcessSample> targets)
     {
-        var plan = KillPlan.Build(targets.Select(ToTarget), forced: false, DontAsk);
+        var plan = KillPlan.Build(targets.Select(ToTarget), forced: false);
         if (!ReportDenied(plan)) return;
 
         if (plan.ContainsExplorer && !Confirm(Select(targets, plan), plan, forced: false)) return;
@@ -49,8 +47,8 @@ public sealed class ActionCoordinator
         if (stuck.Count > 0)
         {
             var stuckSamples = targets.Where(s => stuck.Contains(s.Identity)).ToList();
-            var forcePlan = KillPlan.Build(stuckSamples.Select(ToTarget), forced: true, DontAsk);
-            bool go = !forcePlan.NeedsConfirmation || Confirm(stuckSamples, forcePlan, forced: true, notResponding: true);
+            var forcePlan = KillPlan.Build(stuckSamples.Select(ToTarget), forced: true);
+            bool go = Confirm(stuckSamples, forcePlan, forced: true);
             if (go)
             {
                 var forced = await Task.Run(() => forcePlan.Allowed.Select(t => ProcessActions.Terminate(t.Identity)).ToList());
@@ -64,10 +62,10 @@ public sealed class ActionCoordinator
     /// <summary>« Forcer l'arrêt immédiat ».</summary>
     public async Task ForceKillAsync(IReadOnlyList<ProcessSample> targets)
     {
-        var plan = KillPlan.Build(targets.Select(ToTarget), forced: true, DontAsk);
+        var plan = KillPlan.Build(targets.Select(ToTarget), forced: true);
         if (!ReportDenied(plan)) return;
         var samples = Select(targets, plan);
-        if (plan.NeedsConfirmation && !Confirm(samples, plan, forced: true)) return;
+        if (!Confirm(samples, plan, forced: true)) return;
 
         var outcomes = await Task.Run(() => plan.Allowed.Select(t => ProcessActions.Terminate(t.Identity)).ToList());
         ReportFailures(outcomes);
@@ -85,11 +83,11 @@ public sealed class ActionCoordinator
         }
         tree = tree.GroupBy(s => s.Pid).Select(g => g.First()).ToList();
 
-        var plan = KillPlan.Build(tree.Select(ToTarget), forced: true, DontAsk);
+        var plan = KillPlan.Build(tree.Select(ToTarget), forced: true);
         if (plan.IsEmpty) { ReportDenied(plan); return; }
         var samples = Select(tree, plan);
         // Un arbre implique toujours une confirmation récapitulative (plusieurs processus à la fois).
-        if (!Confirm(samples, plan, forced: true, forceAsk: samples.Count > 1)) return;
+        if (!Confirm(samples, plan, forced: true)) return;
 
         var outcomes = await Task.Run(() => plan.Allowed.Select(t => ProcessActions.Terminate(t.Identity)).ToList());
         if (plan.Denied.Count > 0) ActionLog.Write("Arbre", roots[0].Name, roots[0].Pid, $"{plan.Denied.Count} processus protégé(s) ignoré(s)");
@@ -104,19 +102,13 @@ public sealed class ActionCoordinator
         return source.Where(s => allowed.Contains(s.Identity)).ToList();
     }
 
-    private bool Confirm(List<ProcessSample> items, KillPlan plan, bool forced, bool notResponding = false, bool forceAsk = false)
+    /// <summary>Affiche la confirmation si le plan l'exige. Un arrêt forcé l'exige toujours (voir KillPolicy).</summary>
+    private static bool Confirm(List<ProcessSample> items, KillPlan plan, bool forced)
     {
-        if (!plan.NeedsConfirmation && !forceAsk) return true;
-        bool single = items.Select(i => i.Name.ToLowerInvariant()).Distinct().Count() == 1;
-        var w = new ConfirmKillWindow(items, plan.ContainsExplorer, allowDontAsk: forced && single && !plan.ContainsExplorer);
+        if (!plan.NeedsConfirmation) return true;
+        var w = new ConfirmKillWindow(items, plan.ContainsExplorer);
         w.ShowDialog();
-        if (!w.Confirmed) return false;
-        if (w.DontAskAgain && single)
-        {
-            string key = ProcessIdentity.NormalizeName(items[0].Name).ToLowerInvariant();
-            if (!_settings.DontAskApps.Contains(key)) { _settings.DontAskApps.Add(key); _settings.Save(); }
-        }
-        return true;
+        return w.Confirmed;
     }
 
     /// <summary>Informe l'utilisateur des processus refusés. Retourne faux s'il n'y a plus rien à faire.</summary>

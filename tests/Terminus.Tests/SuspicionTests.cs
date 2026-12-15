@@ -134,13 +134,13 @@ public class ProtectionByPathTests
     public void Kill_policy_lets_a_fake_svchost_through_with_confirmation()
     {
         var fake = new KillTarget(new ProcessIdentity(900, "svchost.exe", default), false, @"C:\Users\bob\AppData\Roaming\svchost.exe");
-        Assert.AreEqual(KillVerdict.NeedsConfirm, KillPolicy.Decide(fake, forced: true, dontAskForApp: false));
+        Assert.AreEqual(KillVerdict.NeedsConfirm, KillPolicy.Decide(fake, forced: true));
     }
 
     [TestMethod]
     public void Kill_policy_still_denies_a_target_without_path()
     {
         var real = new KillTarget(new ProcessIdentity(900, "svchost.exe", default));
-        Assert.AreEqual(KillVerdict.Denied, KillPolicy.Decide(real, forced: true, dontAskForApp: false));
+        Assert.AreEqual(KillVerdict.Denied, KillPolicy.Decide(real, forced: true));
     }
 }

@@ -5,8 +5,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using SymbolIcon = Wpf.Ui.Controls.SymbolIcon;
-using SymbolRegular = Wpf.Ui.Controls.SymbolRegular;
+using Terminus.Services;
 
 namespace Terminus.Views;
 
@@ -17,28 +16,37 @@ public partial class MainWindow
     private readonly Dictionary<string, UIElement> _pages = new();
     private bool _building = true;
 
-    private static readonly (string Id, SymbolRegular Icon, string Key)[] Entries =
+    private static readonly (string Id, string Key)[] Entries =
     {
-        ("processes", SymbolRegular.AppsListDetail24, "nav.processes"),
-        ("connections", SymbolRegular.Globe24, "nav.connections"),
-        ("locks", SymbolRegular.LockClosed24, "nav.locks"),
-        ("history", SymbolRegular.History24, "nav.history"),
-        ("services", SymbolRegular.Settings24, "nav.services"),
-        ("startup", SymbolRegular.Rocket24, "nav.startup"),
-        ("settings", SymbolRegular.Options24, "nav.settings"),
+        ("processes", "nav.processes"),
+        ("connections", "nav.connections"),
+        ("locks", "nav.locks"),
+        ("history", "nav.history"),
+        ("services", "nav.services"),
+        ("startup", "nav.startup"),
+        ("settings", "nav.settings"),
     };
 
     public MainWindow(AppServices services)
     {
         InitializeComponent();
         _s = services;
-        foreach (var (id, icon, key) in Entries)
+        int n = 1;
+        foreach (var (id, key) in Entries)
         {
-            var panel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4, 6, 4, 6) };
-            panel.Children.Add(new SymbolIcon(icon) { Margin = new Thickness(0, 0, 12, 0), FontSize = 18 });
-            panel.Children.Add(new TextBlock { Text = Loc.T(key), VerticalAlignment = VerticalAlignment.Center });
-            Nav.Items.Add(new ListBoxItem { Content = panel, Tag = id });
+            // « 01  PROCESSUS » : numéro discret + intitulé en capitales.
+            var panel = new StackPanel { Orientation = Orientation.Horizontal };
+            panel.Children.Add(new TextBlock { Text = (n++).ToString("00"), Width = 30, FontSize = 11, Opacity = 0.55, VerticalAlignment = VerticalAlignment.Center });
+            panel.Children.Add(new TextBlock
+            {
+                Text = Loc.T(key).ToUpper(System.Globalization.CultureInfo.CurrentCulture),
+                FontSize = 12.5, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis,
+                MaxWidth = 140, VerticalAlignment = VerticalAlignment.Center,
+            });
+            Nav.Items.Add(new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) });
         }
+        RailMode.Text = ElevationHelper.IsElevated ? Loc.T("rail.admin") : Loc.T("rail.user");
+        RailVersion.Text = "v" + (typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
         _building = false;
         Nav.SelectedIndex = 0;
     }

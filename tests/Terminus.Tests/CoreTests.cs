@@ -106,34 +106,36 @@ public class KillPolicyTests
         new(new ProcessIdentity(pid, name, DateTime.UtcNow), critical);
 
     [TestMethod]
-    public void Protected_is_denied_even_if_dont_ask_is_set()
+    public void Protected_is_denied_even_when_forced()
     {
-        Assert.AreEqual(KillVerdict.Denied, KillPolicy.Decide(T("lsass.exe", 900), forced: true, dontAskForApp: true));
+        Assert.AreEqual(KillVerdict.Denied, KillPolicy.Decide(T("lsass.exe", 900), forced: true));
     }
 
     [TestMethod]
     public void Graceful_close_needs_no_confirmation()
     {
-        Assert.AreEqual(KillVerdict.AllowedNoConfirm, KillPolicy.Decide(T("notepad.exe"), forced: false, dontAskForApp: false));
+        Assert.AreEqual(KillVerdict.AllowedNoConfirm, KillPolicy.Decide(T("notepad.exe"), forced: false));
     }
 
     [TestMethod]
     public void Forced_kill_needs_confirmation()
     {
-        Assert.AreEqual(KillVerdict.NeedsConfirm, KillPolicy.Decide(T("notepad.exe"), forced: true, dontAskForApp: false));
+        Assert.AreEqual(KillVerdict.NeedsConfirm, KillPolicy.Decide(T("notepad.exe"), forced: true));
     }
 
     [TestMethod]
-    public void Forced_kill_with_dont_ask_is_allowed()
+    public void Forced_kill_always_needs_confirmation_for_every_ordinary_program()
     {
-        Assert.AreEqual(KillVerdict.AllowedNoConfirm, KillPolicy.Decide(T("notepad.exe"), forced: true, dontAskForApp: true));
+        foreach (var name in new[] { "notepad.exe", "chrome.exe", "weird.exe", "svchost.exe" })
+            Assert.AreEqual(KillVerdict.NeedsConfirm,
+                KillPolicy.Decide(new KillTarget(new ProcessIdentity(4242, name, DateTime.UtcNow), false, @"C:\Users\bob\x\" + name), forced: true), name);
     }
 
     [TestMethod]
     public void Explorer_always_needs_confirmation()
     {
-        Assert.AreEqual(KillVerdict.NeedsConfirmExplorer, KillPolicy.Decide(T("explorer.exe"), forced: false, dontAskForApp: true));
-        Assert.AreEqual(KillVerdict.NeedsConfirmExplorer, KillPolicy.Decide(T("explorer.exe"), forced: true, dontAskForApp: true));
+        Assert.AreEqual(KillVerdict.NeedsConfirmExplorer, KillPolicy.Decide(T("explorer.exe"), forced: false));
+        Assert.AreEqual(KillVerdict.NeedsConfirmExplorer, KillPolicy.Decide(T("explorer.exe"), forced: true));
     }
 
     [TestMethod]
@@ -147,10 +149,10 @@ public class KillPolicyTests
     }
 
     [TestMethod]
-    public void Plan_uses_dont_ask_list_case_insensitively()
+    public void Forced_plan_never_lets_a_process_through_without_confirmation()
     {
-        var plan = KillPlan.Build(new[] { T("Notepad.exe") }, forced: true, new HashSet<string> { "notepad" });
-        Assert.IsFalse(plan.NeedsConfirmation);
+        var plan = KillPlan.Build(new[] { T("Notepad.exe") }, forced: true);
+        Assert.IsTrue(plan.NeedsConfirmation);
         Assert.AreEqual(1, plan.Allowed.Count);
     }
 

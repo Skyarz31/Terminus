@@ -15,12 +15,13 @@ public partial class ConfirmKillWindow
     private const int MaxListed = 8;
 
     public bool Confirmed { get; private set; }
-    public bool DontAskAgain => DontAskBox.IsChecked == true;
 
-    public ConfirmKillWindow(IReadOnlyList<ProcessSample> items, bool containsExplorer, bool allowDontAsk)
+    public ConfirmKillWindow(IReadOnlyList<ProcessSample> items, bool containsExplorer)
     {
         InitializeComponent();
-        Bar.Title = Loc.T("confirm.title");
+        // Ouverte depuis le menu global, la fenêtre doit passer devant tout le reste.
+        Loaded += (_, _) => { Activate(); Focus(); };
+        Title = Loc.T("confirm.title");
         Heading.Text = items.Count == 1 ? Loc.T("confirm.heading1", items[0].Name) : Loc.T("confirm.headingN", items.Count);
         Warning.Text = Loc.T("confirm.warning");
         OkButton.Content = Loc.T("confirm.ok");
@@ -45,11 +46,6 @@ public partial class ConfirmKillWindow
         {
             ExplorerBox.Visibility = Visibility.Visible;
             ExplorerText.Text = Loc.T("confirm.explorer");
-        }
-        else if (allowDontAsk)
-        {
-            DontAskBox.Content = Loc.T("confirm.dontask");
-            DontAskBox.Visibility = Visibility.Visible;
         }
     }
 

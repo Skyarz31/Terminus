@@ -11,7 +11,7 @@ public partial class MessageWindow
     public MessageWindow(string title, string heading, string message, string? extraText = null)
     {
         InitializeComponent();
-        Bar.Title = title;
+        Title = title;
         Heading.Text = heading;
         Body.Text = message;
         OkButton.Content = Loc.T("common.ok");

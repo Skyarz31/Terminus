@@ -70,4 +70,8 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 
 ## Licences
 
+Look : « salle de contrôle » — graphite et accent turquoise en sombre, papier technique en clair (thème automatique selon Windows), angles droits, filets fins, police Bahnschrift. La barre de titre est dessinée par Terminus (pas de Mica ni d'arrondis Windows 11) ; toutes les couleurs sont dans `Views/Skin.cs` et `Resources/Skin.xaml`.
+
+Arrêt forcé : une confirmation est **toujours** demandée (menu, clic droit global, touche Suppr, escalade après la fermeture douce), sans option « ne plus demander ».
+
 Interface : [WPF-UI](https://github.com/lepoco/wpfui) (MIT). Terminus s'inspire de l'ergonomie d'Argus, sans reprise de code, de textes ni d'icônes.

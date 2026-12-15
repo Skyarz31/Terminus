@@ -7,7 +7,7 @@ public enum KillVerdict
 {
     /// <summary>Interdit : processus protégé.</summary>
     Denied,
-    /// <summary>On peut y aller sans demander (fermeture propre, ou « ne plus demander » activé).</summary>
+    /// <summary>On peut y aller sans demander (fermeture propre uniquement).</summary>
     AllowedNoConfirm,
     /// <summary>Confirmation obligatoire avant l'arrêt forcé.</summary>
     NeedsConfirm,
@@ -22,8 +22,8 @@ public sealed record KillTarget(ProcessIdentity Identity, bool IsCritical = fals
 public static class KillPolicy
 {
     /// <param name="forced">Arrêt forcé (TerminateProcess) ; faux = fermeture propre.</param>
-    /// <param name="dontAskForApp">L'utilisateur a coché « ne plus demander pour cette appli ».</param>
-    public static KillVerdict Decide(KillTarget target, bool forced, bool dontAskForApp)
+    /// <remarks>Un arrêt forcé demande TOUJOURS confirmation : aucune option ne permet de s'en passer.</remarks>
+    public static KillVerdict Decide(KillTarget target, bool forced)
     {
         var id = target.Identity;
         if (ProtectedProcesses.IsProtected(id.Name, id.Pid, target.IsCritical, path: target.Path)) return KillVerdict.Denied;
@@ -32,7 +32,7 @@ public static class KillPolicy
         if (ProtectedProcesses.IsExplorer(id.Name)) return KillVerdict.NeedsConfirmExplorer;
 
         if (!forced) return KillVerdict.AllowedNoConfirm;
-        return dontAskForApp ? KillVerdict.AllowedNoConfirm : KillVerdict.NeedsConfirm;
+        return KillVerdict.NeedsConfirm;
     }
 }
 
@@ -44,13 +44,12 @@ public sealed class KillPlan
     public bool NeedsConfirmation { get; private set; }
     public bool ContainsExplorer { get; private set; }
 
-    public static KillPlan Build(IEnumerable<KillTarget> targets, bool forced, ISet<string>? dontAskApps = null)
+    public static KillPlan Build(IEnumerable<KillTarget> targets, bool forced)
     {
         var plan = new KillPlan();
         foreach (var t in targets)
         {
-            bool dontAsk = dontAskApps?.Contains(ProcessIdentity.NormalizeName(t.Identity.Name).ToLowerInvariant()) == true;
-            switch (KillPolicy.Decide(t, forced, dontAsk))
+            switch (KillPolicy.Decide(t, forced))
             {
                 case KillVerdict.Denied: plan.Denied.Add(t); break;
                 case KillVerdict.AllowedNoConfirm: plan.Allowed.Add(t); break;

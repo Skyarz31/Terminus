@@ -73,7 +73,8 @@ public partial class ProcessesPage : UserControl
 
     private void BuildHeader()
     {
-        var grid = new Grid { Margin = new Thickness(0, 0, SystemParameters.VerticalScrollBarWidth, 0) };
+        // La barre de défilement fine du thème se superpose à la liste : aucune largeur à réserver.
+        var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 240 });
         grid.Children.Add(HeaderCell("name", Loc.T("col.name"), false, 0, new Thickness(32, 0, 0, 0)));
         int i = 1;
@@ -88,10 +89,12 @@ public partial class ProcessesPage : UserControl
 
     private UIElement HeaderCell(string id, string title, bool right, int column, Thickness margin)
     {
-        string arrow = _vm.SortColumn == id ? (_vm.SortDescending ? " ▼" : " ▲") : "";
+        bool sorted = _vm.SortColumn == id;
+        string arrow = sorted ? (_vm.SortDescending ? " ▼" : " ▲") : "";
         var tb = new TextBlock
         {
-            Text = title + arrow, FontWeight = FontWeights.SemiBold, Opacity = _vm.SortColumn == id ? 1 : 0.7,
+            Text = title.ToUpper(System.Globalization.CultureInfo.CurrentCulture) + arrow, FontWeight = FontWeights.SemiBold, FontSize = 10.5,
+            Foreground = sorted ? Skin.Accent : Skin.Muted,
             Margin = margin, Cursor = Cursors.Hand, TextAlignment = right ? TextAlignment.Right : TextAlignment.Left,
             Background = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center,
         };
@@ -275,7 +278,10 @@ public partial class ProcessesPage : UserControl
     private void UpdateTotals()
     {
         TotalCpu.Text = _vm.CpuTotalText;
+        CpuBar.Value = _vm.CpuPercent;
+        RamBar.Value = _vm.RamPercent;
         TotalRam.Text = _vm.RamTotalText;
+        TotalRamDetail.Text = _vm.RamDetailText;
         TotalDisk.Text = _vm.DiskTotalText;
         TotalNet.Text = _vm.NetTotalText;
         TotalCount.Text = _vm.CountText;
@@ -291,7 +297,7 @@ public partial class ProcessesPage : UserControl
         foreach (string key in FieldKeys)
         {
             DetFields.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            var label = new TextBlock { Text = Loc.T("detail." + key), Opacity = 0.65, Margin = new Thickness(0, 0, 8, 8), VerticalAlignment = VerticalAlignment.Top };
+            var label = new TextBlock { Text = Loc.T("detail." + key), Foreground = Skin.Muted, Margin = new Thickness(0, 0, 8, 8), VerticalAlignment = VerticalAlignment.Top };
             var value = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), IsHitTestVisible = true };
             Grid.SetRow(label, r); Grid.SetRow(value, r); Grid.SetColumn(value, 1);
             DetFields.Children.Add(label); DetFields.Children.Add(value);
@@ -332,7 +338,7 @@ public partial class ProcessesPage : UserControl
         DetBadgeText.Text = row.BadgeText + " — " + Loc.T(key);
 
         var series = _vm.GetSeries(p);
-        CpuSpark.Stroke = RamSpark.Stroke = (Brush)FindResource("SystemAccentColorSecondaryBrush");
+        CpuSpark.Stroke = RamSpark.Stroke = Skin.Accent;
         CpuSpark.SetValues(series?.Cpu ?? Array.Empty<double>());
         RamSpark.SetValues(series?.Ram.Select(v => v / (1024.0 * 1024)).ToArray() ?? Array.Empty<double>());
         DetCpuNow.Text = row.CpuText;

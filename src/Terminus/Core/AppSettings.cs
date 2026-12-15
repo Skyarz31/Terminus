@@ -37,7 +37,6 @@ public sealed class AppSettings
     public bool CheckForUpdates { get; set; } = false; // aucune vérification n'est implémentée : réglage réservé
     public bool FirstRunDone { get; set; } = false;
     public bool StartHidden { get; set; } = false;
-    public List<string> DontAskApps { get; set; } = new();
 
     // ---- Historique ----
     public bool HistoryEnabled { get; set; } = true;
