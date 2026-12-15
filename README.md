@@ -1,5 +1,11 @@
 # Terminus
 
+## Télécharger
+
+Va dans l'onglet **Releases** du dépôt, télécharge **Terminus.exe** et double-clique dessus : rien à installer (.NET est inclus dans le fichier).
+Comme le fichier n'est pas signé numériquement, Windows SmartScreen peut afficher « Windows a protégé votre PC » : clique sur **Informations complémentaires** puis **Exécuter quand même**.
+
+
 Gestionnaire de processus Windows **gratuit, léger et local**, avec un clic droit global :
 **Ctrl + Maj + clic droit** sur n'importe quelle application → menu « Fermer le processus ».
 

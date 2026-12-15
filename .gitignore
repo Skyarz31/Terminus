@@ -13,3 +13,5 @@ artifacts/
 .claude/
 *.swp
 Thumbs.db
+
+dist/
