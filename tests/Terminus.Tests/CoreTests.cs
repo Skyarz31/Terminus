@@ -63,6 +63,14 @@ public class ProcessIdentityTests
     private static readonly DateTime Start = new(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc);
 
     [TestMethod]
+    public void Unknown_start_time_compares_name_only()
+    {
+        var id = new ProcessIdentity(10, "chrome.exe", default);
+        Assert.IsTrue(id.Matches("chrome", Start));
+        Assert.IsFalse(id.Matches("firefox", Start));
+    }
+
+    [TestMethod]
     public void Same_name_and_start_time_matches()
     {
         var id = new ProcessIdentity(10, "chrome.exe", Start);

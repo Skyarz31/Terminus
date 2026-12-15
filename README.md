@@ -1,0 +1,68 @@
+# Terminus
+
+Gestionnaire de processus Windows **gratuit, léger et local**, avec un clic droit global :
+**Ctrl + Maj + clic droit** sur n'importe quelle application → menu « Fermer le processus ».
+
+Terminus utilise uniquement des API Windows (`TerminateProcess`, `WM_CLOSE`, Restart Manager, SCM…).
+Il n'appelle ni `taskmgr.exe`, ni `taskkill.exe`, ni l'option développeur « Terminer la tâche » de Windows 11.
+Aucune télémétrie, aucun accès réseau (le bouton « Rechercher en ligne » ouvre simplement votre navigateur, à la demande).
+
+## Prérequis
+
+- Windows 10 22H2 ou Windows 11, x64
+- [SDK .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0) pour compiler (le runtime .NET 8 Desktop suffit pour lancer)
+
+## Compiler et lancer
+
+```powershell
+dotnet build
+dotnet run --project src/Terminus
+dotnet test
+```
+
+L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.17763.0/Terminus.exe`.
+
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| Ctrl + Maj + clic droit | Menu de fermeture sur n'importe quelle appli (modifiable dans les réglages) |
+| Ctrl + Alt + Échap | Afficher / masquer Terminus (modifiable) |
+| Ctrl + F | Rechercher |
+| F5 | Actualiser |
+| Suppr / Maj + Suppr | Fermer / forcer l'arrêt de la sélection |
+| Entrée | Infos du processus |
+
+## Fonctions
+
+- Liste par application, en arborescence ou à plat ; mode Simple et mode Détaillé (colonnes au choix)
+- Sections Applications / Processus en arrière-plan / Processus Windows, totaux CPU / RAM, carte de chaleur
+- Détail : éditeur, signature, chemin, ligne de commande, utilisateur, niveau d'intégrité, mini-graphiques
+- Badges « Système critique », « Prudence », « Sûr à fermer » avec explication
+- Qui utilise ce fichier ? (glisser-déposer, Restart Manager)
+- Connexions TCP/UDP par processus, recherche par port exact, fermeture d'une connexion
+- Historique local (SQLite, 7 jours par défaut), règles par programme, détection d'anomalies
+- Services et applications au démarrage, zone de notification, alertes CPU
+
+## Sécurité
+
+- Jamais fermés : System, Registry, smss, csrss, wininit, winlogon, services, lsass, dwm, fontdrvhost, svchost, Terminus lui-même.
+- `explorer.exe` : avertissement spécial et confirmation obligatoire.
+- Confirmation avant tout arrêt forcé ; PID, nom et heure de démarrage revérifiés sur le même handle avant d'agir (pas de confusion si un PID est réutilisé).
+- Terminus tourne en utilisateur normal (`asInvoker`). Le mode administrateur est optionnel, via UAC, jamais silencieux. Aucun pilote noyau.
+- Journal local : `%LocalAppData%\Terminus\log.txt`.
+
+## Limites connues (honnêtement)
+
+- **Applications lancées en administrateur** : Windows (UIPI) empêche un programme non élevé de les intercepter ou de les fermer. Terminus propose alors « Relancer en administrateur ».
+- **Processus protégés** : Windows refuse l'accès à certains processus, même en administrateur.
+- **svchost** : tous protégés ; utilisez la page Services pour agir service par service.
+- **Barre des tâches Windows 11** : le clic droit y est identifié via UI Automation, en « meilleur effort ». Si Windows ne fournit pas l'information, Terminus le dit et ne simule rien ; utilisez le raccourci directement sur la fenêtre.
+- **Réseau par processus** : seul le nombre de connexions est affiché (le débit par processus exige ETW, donc l'administrateur). **GPU par processus** : non disponible.
+- **Fermer avec les sous-processus** : l'arrêt est forcé, avec confirmation.
+- **Mises à jour** : aucune vérification n'est implémentée.
+- **Non inclus** : pilote noyau, capteurs noyau, serveur MCP, SMART des disques.
+
+## Licences
+
+Interface : [WPF-UI](https://github.com/lepoco/wpfui) (MIT). Terminus s'inspire de l'ergonomie d'Argus, sans reprise de code, de textes ni d'icônes.
