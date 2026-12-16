@@ -1,0 +1,53 @@
+<UserControl x:Class="Terminus.Views.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:t="clr-namespace:Terminus">
+    <UserControl.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,26,0,8" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Opacity" Value="0.65" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,2,0,8" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border MaxWidth="860" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,16,24" Padding="26" CornerRadius="14"
+                Background="{DynamicResource TPanelBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="52" Height="52" CornerRadius="14" Background="{DynamicResource TAccentGradBrush}">
+                        <TextBlock Text="T" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource TOnAccentBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Terminus" FontSize="24" FontWeight="SemiBold" />
+                        <TextBlock x:Name="VersionText" Foreground="{DynamicResource TMutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock x:Name="AboutText" Style="{StaticResource Hint}" Margin="0,16,0,6" />
+                <TextBlock Margin="0,2,0,0" FontWeight="SemiBold">
+                    <Hyperlink NavigateUri="https://discord.gg/RuAPxrhytN" RequestNavigate="OnDiscordNavigate"
+                               Foreground="{DynamicResource TAccentBrush}"><Run Text="{t:Loc set.about.discord}" /></Hyperlink>
+                </TextBlock>
+
+                <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.privacy}" />
+                <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.privacy.text}" />
+
+                <TextBlock Style="{StaticResource Heading}" Text="{t:Loc diag.title}" />
+                <TextBlock Style="{StaticResource Hint}" Text="{t:Loc diag.hint}" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ui:Button Content="{t:Loc diag.export}" Icon="{ui:SymbolIcon DocumentArrowRight24}" Click="OnReportExport" />
+                    <ui:Button Content="{t:Loc diag.folder}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="8,0,0,0" Click="OnReportFolder" />
+                </StackPanel>
+                <TextBlock x:Name="ReportStatus" Style="{StaticResource Hint}" Visibility="Collapsed" />
+                <ui:ToggleSwitch x:Name="AutoReportErrorToggle" Content="{t:Loc diag.auto.error}" Click="OnAutoReport" Margin="0,0,0,6" />
+                <ui:ToggleSwitch x:Name="AutoReportDailyToggle" Content="{t:Loc diag.auto.daily}" Click="OnAutoReport" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

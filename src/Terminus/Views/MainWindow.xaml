@@ -34,8 +34,8 @@
                          ItemContainerStyle="{StaticResource NavItem}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
 
-                <StackPanel Grid.Row="2" Margin="0,0,0,20">
-                    <ToggleButton x:Name="ExpertBtn" Click="OnExpertClick" Cursor="Hand" Margin="10,0,10,12" Focusable="False">
+                <StackPanel Grid.Row="2" Margin="0,0,0,16">
+                    <ToggleButton x:Name="ExpertBtn" Click="OnExpertClick" Cursor="Hand" Margin="10,0,10,2" Focusable="False">
                         <ToggleButton.Template>
                             <ControlTemplate TargetType="ToggleButton">
                                 <Border x:Name="Bd" CornerRadius="10" Padding="12,10" Background="Transparent" BorderThickness="1" BorderBrush="Transparent">
@@ -74,8 +74,10 @@
                             </ControlTemplate>
                         </ToggleButton.Template>
                     </ToggleButton>
-                    <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" Margin="22,0,16,0" />
-                    <TextBlock x:Name="RailVersion" FontSize="11.5" Foreground="{DynamicResource TFaintBrush}" Margin="22,2,0,0" />
+                    <!-- « À propos » tout en bas à gauche, juste sous le mode expert -->
+                    <ListBox x:Name="NavFoot" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource NavItem}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
+                    <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" Margin="22,6,16,0" />
                 </StackPanel>
             </Grid>
         </Border>

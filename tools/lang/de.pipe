@@ -45,7 +45,6 @@ sig.valid|Gültig
 sig.invalid|Ungültig
 sig.unsigned|Nicht signiert
 simple.close|Schließen
-anomaly.tooltip|Ungewöhnliches Verhalten: Die Zahl der Handles oder untergeordneten Prozesse wächst ständig. Terminus schließt nie etwas automatisch.
 svchost.name|Service Host: {0}
 detail.empty|Wähle einen Prozess aus, um Details zu sehen.
 detail.cpu|CPU (letzte 5 Minuten)
@@ -130,13 +129,9 @@ net.closefailed|Windows hat das Schließen der Verbindung verweigert (Code {0}).
 locks.drop|Ziehe eine Datei oder einen Ordner hierher (oder an eine beliebige Stelle im Fenster), um zu sehen, welche Apps sie nutzen.
 locks.browsefile|Datei auswählen…
 locks.browsefolder|Ordner auswählen…
-locks.hint|Noch keine Datei analysiert.
 locks.searching|„{0}“ wird analysiert…
 locks.none|Keine Anwendung nutzt „{0}“.
 locks.found|{0} Anwendung(en) nutzen „{1}“.
-locks.app|Anwendung
-locks.service|Dienst
-locks.closeapp|Ausgewählte Anwendung schließen
 locks.gone|Diese Anwendung läuft nicht mehr.
 history.processfilter|Programm (z. B. chrome) und Eingabetaste
 history.clear|Verlauf löschen
@@ -174,7 +169,6 @@ startup.enable|Aktivieren
 startup.disable|Deaktivieren
 startup.status|Status
 startup.location|Speicherort
-startup.command|Befehl
 startup.enabled|Aktiviert
 startup.disabled|Deaktiviert
 startup.needadmin|Dieser Eintrag gilt für alle Benutzer: Administratorrechte sind erforderlich. Terminus als Administrator neu starten?
@@ -302,8 +296,6 @@ sus.doubleext|Falscher Dokumentname: In Wirklichkeit ist es ein Programm (.exe).
 sus.anomaly|Ungewöhnliches Verhalten: Die Zahl der Handles oder untergeordneten Prozesse wächst ständig.
 sus.footer|Das ist kein Beweis für Schadsoftware: Prüfe vor dem Schließen. Terminus schließt nie etwas automatisch.
 row.protected|Für Windows unverzichtbar: Terminus weigert sich, es zu schließen.
-rail.title|NAVIGATION
-rail.user|Benutzermodus
 rail.admin|Administrator
 set.expert|Expertenmodus
 set.expert.hint|Zeigt technische Details: Prozess-IDs (PID), Netzwerkverbindungen, Verlauf, Dienste, Prioritäten… Lass ihn aus, wenn du unsicher bist.
@@ -313,12 +305,10 @@ checks.heading.todo|{0} zu prüfen
 checks.sub|Nichts ändert sich, bis du eine Schaltfläche drückst.
 checks.recheck|Erneut prüfen
 checks.applyall|Alle anwenden ({0})
-checks.fix|Beheben
 checks.badge.ok|OK
 checks.badge.rec|Empfohlen
 checks.badge.bad|Zu beheben
 checks.applying|Wird angewendet…
-checks.admin.note|erfordert Administratorrechte
 chk.os.t|Windows-Version
 chk.os.ok|Windows {0}: unterstützt.
 chk.os.bad|Windows {0}: Terminus ist für Windows 10 22H2 oder Windows 11 gedacht.
@@ -348,8 +338,6 @@ set.tab.advanced|Erweitert
 set.tab.about|Info
 set.saved|Gespeichert
 set.resettab|Registerkarte zurücksetzen
-set.resetone|Standardwert wiederherstellen
-set.modified|Geändert
 net.state.1|Geschlossen
 net.state.2|Empfang
 net.state.3|SYN gesendet
@@ -367,7 +355,6 @@ startup.folder.all|Autostart-Ordner (alle)
 startup.action|Aktion
 startup.legend|Aktiviert: startet mit Windows. Deaktiviert: startet nicht.
 locks.drop.title|Datei hier ablegen
-locks.or|oder
 locks.again|Weitere Datei prüfen
 locks.release|Zum Prüfen loslassen
 nav.perf|Leistung

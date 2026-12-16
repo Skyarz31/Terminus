@@ -45,7 +45,6 @@ sig.valid|有效
 sig.invalid|无效
 sig.unsigned|未签名
 simple.close|关闭
-anomaly.tooltip|异常行为：句柄数或子进程数持续增长。Terminus 从不自动关闭任何内容。
 svchost.name|Service Host：{0}
 detail.empty|选择一个进程以查看详细信息。
 detail.cpu|CPU（最近 5 分钟）
@@ -130,13 +129,9 @@ net.closefailed|Windows 拒绝关闭该连接（代码 {0}）。
 locks.drop|将文件或文件夹拖到此处（或窗口的任意位置），查看哪些应用正在使用它。
 locks.browsefile|选择文件……
 locks.browsefolder|选择文件夹……
-locks.hint|尚未分析任何文件。
 locks.searching|正在分析“{0}”……
 locks.none|没有应用在使用“{0}”。
 locks.found|有 {0} 个应用正在使用“{1}”。
-locks.app|应用
-locks.service|服务
-locks.closeapp|关闭所选应用
 locks.gone|此应用已不再运行。
 history.processfilter|程序（例如 chrome），然后按 Enter
 history.clear|清除历史记录
@@ -174,7 +169,6 @@ startup.enable|启用
 startup.disable|禁用
 startup.status|状态
 startup.location|位置
-startup.command|命令
 startup.enabled|已启用
 startup.disabled|已禁用
 startup.needadmin|此项目对所有用户通用：需要管理员权限。是否以管理员身份重新启动 Terminus？
@@ -302,8 +296,6 @@ sus.doubleext|伪造的文档名称：实际上是程序（.exe）。
 sus.anomaly|异常行为：句柄数或子进程数持续增长。
 sus.footer|这并不能证明它有恶意：关闭前请先确认。Terminus 从不自动关闭任何内容。
 row.protected|Windows 不可或缺：Terminus 拒绝关闭它。
-rail.title|导航
-rail.user|用户模式
 rail.admin|管理员
 set.expert|专家模式
 set.expert.hint|显示技术细节：进程 ID（PID）、网络连接、历史记录、服务、优先级……如果不确定，请保持关闭。
@@ -313,12 +305,10 @@ checks.heading.todo|有 {0} 项待查看
 checks.sub|在你点击按钮之前，不会有任何改变。
 checks.recheck|重新检查
 checks.applyall|全部应用（{0}）
-checks.fix|修复
 checks.badge.ok|正常
 checks.badge.rec|建议
 checks.badge.bad|需修复
 checks.applying|正在应用……
-checks.admin.note|需要管理员权限
 chk.os.t|Windows 版本
 chk.os.ok|Windows {0}：受支持。
 chk.os.bad|Windows {0}：Terminus 面向 Windows 10 22H2 或 Windows 11。
@@ -348,8 +338,6 @@ set.tab.advanced|高级
 set.tab.about|关于
 set.saved|已保存
 set.resettab|重置此标签页
-set.resetone|恢复默认值
-set.modified|已更改
 net.state.1|已关闭
 net.state.2|监听
 net.state.3|已发送 SYN
@@ -367,7 +355,6 @@ startup.folder.all|启动文件夹（所有用户）
 startup.action|操作
 startup.legend|已启用：随 Windows 启动。已禁用：不启动。
 locks.drop.title|将文件拖到此处
-locks.or|或
 locks.again|分析其他文件
 locks.release|松开即可分析
 nav.perf|性能

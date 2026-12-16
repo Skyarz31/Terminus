@@ -46,7 +46,6 @@ sig.valid|Valide|Valid
 sig.invalid|Invalide|Invalid
 sig.unsigned|Non signé|Unsigned
 simple.close|Fermer|Close
-anomaly.tooltip|Comportement inhabituel : le nombre de handles ou de processus enfants ne cesse d'augmenter. Terminus ne ferme jamais rien automatiquement.|Unusual behavior: the number of handles or child processes keeps growing. Terminus never closes anything automatically.
 svchost.name|Service Host : {0}|Service Host: {0}
 detail.empty|Sélectionnez un processus pour voir ses détails.|Select a process to see its details.
 detail.cpu|CPU (5 dernières minutes)|CPU (last 5 minutes)
@@ -131,13 +130,9 @@ net.closefailed|Windows a refusé de fermer la connexion (code {0}).|Windows ref
 locks.drop|Glissez ici un fichier ou un dossier (ou n'importe où dans la fenêtre) pour voir quelles applis l'utilisent.|Drop a file or folder here (or anywhere in the window) to see which apps are using it.
 locks.browsefile|Choisir un fichier…|Choose a file…
 locks.browsefolder|Choisir un dossier…|Choose a folder…
-locks.hint|Aucun fichier analysé pour l'instant.|No file analyzed yet.
 locks.searching|Analyse de « {0} »…|Analyzing "{0}"…
 locks.none|Aucune application n'utilise « {0} ».|No application is using "{0}".
 locks.found|{0} application(s) utilisent « {1} ».|{0} application(s) are using "{1}".
-locks.app|Application|Application
-locks.service|Service|Service
-locks.closeapp|Fermer l'application sélectionnée|Close selected application
 locks.gone|Cette application n'est plus en cours d'exécution.|This application is no longer running.
 history.processfilter|Programme (ex. chrome) puis Entrée|Program (e.g. chrome) then Enter
 history.clear|Effacer l'historique|Clear history
@@ -175,7 +170,6 @@ startup.enable|Activer|Enable
 startup.disable|Désactiver|Disable
 startup.status|État|Status
 startup.location|Emplacement|Location
-startup.command|Commande|Command
 startup.enabled|Activé|Enabled
 startup.disabled|Désactivé|Disabled
 startup.needadmin|Cet élément est commun à tous les utilisateurs : il faut les droits administrateur. Relancer Terminus en administrateur ?|This item is shared by all users: administrator rights are required. Relaunch Terminus as administrator?
@@ -303,8 +297,6 @@ sus.doubleext|Faux nom de document : en réalité c'est un programme (.exe).|Fak
 sus.anomaly|Comportement inhabituel : le nombre de handles ou de processus enfants ne cesse d'augmenter.|Unusual behavior: the number of handles or child processes keeps growing.
 sus.footer|Ce n'est pas une preuve de malveillance : vérifiez avant de fermer. Terminus ne ferme jamais rien automatiquement.|This is not proof of malice: check before closing. Terminus never closes anything automatically.
 row.protected|Indispensable à Windows : Terminus refuse de le fermer.|Essential to Windows: Terminus refuses to close it.
-rail.title|NAVIGATION|NAVIGATION
-rail.user|Mode utilisateur|User mode
 rail.admin|Administrateur|Administrator
 set.expert|Mode expert|Expert mode
 set.expert.hint|Affiche les détails techniques : identifiants de processus (PID), connexions réseau, historique, services, priorités… À laisser désactivé si vous n'êtes pas sûr.|Shows technical details: process IDs (PID), network connections, history, services, priorities… Leave off if unsure.
@@ -314,12 +306,10 @@ checks.heading.todo|{0} à regarder|{0} to review
 checks.sub|Rien ne change tant que vous n'appuyez pas sur un bouton.|Nothing changes until you press a button.
 checks.recheck|Revérifier|Recheck
 checks.applyall|Tout appliquer ({0})|Apply all ({0})
-checks.fix|Corriger|Fix
 checks.badge.ok|OK|OK
 checks.badge.rec|Recommandé|Recommended
 checks.badge.bad|À corriger|To fix
 checks.applying|Application…|Applying…
-checks.admin.note|demande l'administrateur|asks for administrator
 chk.os.t|Version de Windows|Windows version
 chk.os.ok|Windows {0} : pris en charge.|Windows {0}: supported.
 chk.os.bad|Windows {0} : Terminus est prévu pour Windows 10 22H2 ou Windows 11.|Windows {0}: Terminus is designed for Windows 10 22H2 or Windows 11.
@@ -349,8 +339,6 @@ set.tab.advanced|Avancé|Advanced
 set.tab.about|À propos|About
 set.saved|Enregistré|Saved
 set.resettab|Réinitialiser l'onglet|Reset tab
-set.resetone|Rétablir la valeur par défaut|Restore default value
-set.modified|Modifié|Changed
 net.state.1|Fermée|Closed
 net.state.2|Écoute|Listen
 net.state.3|SYN envoyé|SYN sent
@@ -368,7 +356,6 @@ startup.folder.all|Dossier Démarrage (tous)|Startup folder (all users)
 startup.action|Action|Action
 startup.legend|Activé : se lance avec Windows. Désactivé : ne se lance pas.|On: starts with Windows. Off: does not start.
 locks.drop.title|Déposez un fichier ici|Drop a file here
-locks.or|ou|or
 locks.again|Analyser un autre fichier|Check another file
 locks.release|Relâchez pour analyser|Release to check
 nav.perf|Performances|Performance

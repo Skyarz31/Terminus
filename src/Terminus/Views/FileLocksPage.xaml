@@ -12,29 +12,24 @@
         <TextBlock Text="{t:Loc nav.locks}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
 
         <Grid Grid.Row="1">
-            <!-- 1. Dépôt : une seule grande carte au milieu -->
-            <Grid x:Name="IdlePanel" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
-                <Grid.RenderTransform><ScaleTransform x:Name="IdleScale" /></Grid.RenderTransform>
-                <Border x:Name="DropCard" Width="520" CornerRadius="24" Background="{DynamicResource TPanelBrush}" Padding="40,44,40,40"
-                        BorderThickness="1.5" BorderBrush="{DynamicResource TLineStrongBrush}">
-                    <StackPanel HorizontalAlignment="Center">
-                        <Border Width="84" Height="84" CornerRadius="42" Background="{DynamicResource TAccentGradBrush}" HorizontalAlignment="Center">
-                            <ui:SymbolIcon Symbol="ArrowUpload24" FontSize="38" Foreground="{DynamicResource TOnAccentBrush}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <TextBlock x:Name="DropTitle" Text="{t:Loc locks.drop.title}" FontSize="24" FontWeight="SemiBold" Margin="0,26,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
-                        <TextBlock Text="{t:Loc locks.or}" Foreground="{DynamicResource TFaintBrush}" Margin="0,10,0,12" HorizontalAlignment="Center" />
-                        <ui:Button Content="{t:Loc locks.browsefile}" Appearance="Primary" Icon="{ui:SymbolIcon Document24}" Click="OnBrowseFile"
-                                   HorizontalAlignment="Center" MinWidth="220" Padding="22,10" FontSize="15" />
-                        <TextBlock HorizontalAlignment="Center" Margin="0,16,0,0" FontSize="13">
-                            <Hyperlink Click="OnBrowseFolder" Foreground="{DynamicResource TMutedBrush}"><Run Text="{t:Loc locks.browsefolder}" /></Hyperlink>
-                        </TextBlock>
+            <!-- 1. Dépôt : une zone sobre en pointillés -->
+            <Grid x:Name="IdlePanel" Width="560" Height="300" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border x:Name="DropZone" CornerRadius="16" Background="{DynamicResource TPanelBrush}" />
+                <Rectangle x:Name="DropDash" RadiusX="16" RadiusY="16" Margin="1" StrokeThickness="1.5" StrokeDashArray="5 4"
+                           Stroke="{DynamicResource TLineStrongBrush}" />
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ui:SymbolIcon Symbol="ArrowUpload24" FontSize="34" Foreground="{DynamicResource TMutedBrush}" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="DropTitle" Text="{t:Loc locks.drop.title}" FontSize="17" FontWeight="SemiBold" Margin="0,14,0,18"
+                               HorizontalAlignment="Center" TextAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ui:Button Content="{t:Loc locks.browsefile}" Appearance="Primary" Click="OnBrowseFile" />
+                        <ui:Button Content="{t:Loc locks.browsefolder}" Click="OnBrowseFolder" Margin="8,0,0,0" />
                     </StackPanel>
-                </Border>
+                </StackPanel>
             </Grid>
 
             <!-- 2. Chargement -->
-            <Border x:Name="LoadPanel" Visibility="Collapsed" Width="520" CornerRadius="24" Background="{DynamicResource TPanelBrush}" Padding="40,44,40,40"
+            <Border x:Name="LoadPanel" Visibility="Collapsed" Width="480" CornerRadius="16" Background="{DynamicResource TPanelBrush}" Padding="32"
                     BorderThickness="1" BorderBrush="{DynamicResource TLineBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource TSelectBrush}" HorizontalAlignment="Center">

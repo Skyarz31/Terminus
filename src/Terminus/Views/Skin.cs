@@ -193,8 +193,8 @@ public static class Skin
     }
 
     /// <summary>
-    /// Petite animation douce quand la fenêtre passe en plein écran ou revient à sa taille : le contenu se pose en 220 ms
-    /// (léger zoom de 97,5 % à 100 % avec un fondu), sans jamais bloquer l'interface.
+    /// Animation douce quand la fenêtre passe en plein écran, revient à sa taille ou sort de la barre des tâches : le contenu se pose
+    /// (zoom léger avec un fondu, 280 à 300 ms), sans jamais bloquer l'interface.
     /// </summary>
     public static void AnimateStateChanges(Window window)
     {
@@ -202,24 +202,70 @@ public static class Skin
         window.StateChanged += (_, _) =>
         {
             var now = window.WindowState;
-            bool toggled = (previous == WindowState.Maximized) != (now == WindowState.Maximized);
+            bool resized = (previous == WindowState.Maximized) != (now == WindowState.Maximized) && now != WindowState.Minimized
+                           && previous != WindowState.Minimized;
+            bool restored = previous == WindowState.Minimized && now != WindowState.Minimized;
             previous = now;
-            if (!toggled || now == WindowState.Minimized || window.Content is not UIElement root) return;
-
-            var scale = root.RenderTransform as System.Windows.Media.ScaleTransform;
-            if (scale == null || root.RenderTransform.IsFrozen)
-            {
-                scale = new System.Windows.Media.ScaleTransform(1, 1);
-                root.RenderTransform = scale;
-                root.RenderTransformOrigin = new Point(0.5, 0.5);
-            }
-            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
-            var time = TimeSpan.FromMilliseconds(220);
-            var zoom = new System.Windows.Media.Animation.DoubleAnimation(0.975, 1, time) { EasingFunction = ease };
-            scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, zoom);
-            scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, zoom);
-            root.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0.4, 1, time) { EasingFunction = ease });
+            if (window.Content is not UIElement root) return;
+            if (now == WindowState.Minimized) { ResetVisual(root); return; }
+            if (resized) Play(root, 0.94, 280);
+            else if (restored) Play(root, 0.90, 300);
         };
+    }
+
+    /// <summary>
+    /// Réduction en barre des tâches : le contenu rapetisse et s'efface en 160 ms, puis la fenêtre est réduite.
+    /// (Une fenêtre à bordure personnalisée n'a pas l'animation de Windows : on la recrée.)
+    /// </summary>
+    public static void MinimizeAnimated(Window window)
+    {
+        if (window.Content is not UIElement root || window.WindowState == WindowState.Minimized) { SystemCommands.MinimizeWindow(window); return; }
+        var scale = EnsureScale(root);
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn };
+        var time = TimeSpan.FromMilliseconds(160);
+        var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, time) { EasingFunction = ease };
+        fade.Completed += (_, _) =>
+        {
+            SystemCommands.MinimizeWindow(window);
+            ResetVisual(root);
+        };
+        var zoom = new System.Windows.Media.Animation.DoubleAnimation(1, 0.9, time) { EasingFunction = ease };
+        scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, zoom);
+        scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, zoom);
+        root.BeginAnimation(UIElement.OpacityProperty, fade);
+    }
+
+    private static System.Windows.Media.ScaleTransform EnsureScale(UIElement root)
+    {
+        if (root.RenderTransform is not System.Windows.Media.ScaleTransform { IsFrozen: false } scale)
+        {
+            scale = new System.Windows.Media.ScaleTransform(1, 1);
+            root.RenderTransform = scale;
+            root.RenderTransformOrigin = new Point(0.5, 0.5);
+        }
+        return scale;
+    }
+
+    private static void ResetVisual(UIElement root)
+    {
+        var scale = EnsureScale(root);
+        scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, null);
+        scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, null);
+        root.BeginAnimation(UIElement.OpacityProperty, null);
+        scale.ScaleX = scale.ScaleY = 1;
+        root.Opacity = 1;
+    }
+
+    /// <summary>Le contenu « se pose » : léger zoom depuis <paramref name="from"/> avec un fondu.</summary>
+    private static void Play(UIElement root, double from, int ms)
+    {
+        var scale = EnsureScale(root);
+        var ease = new System.Windows.Media.Animation.QuinticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+        var time = TimeSpan.FromMilliseconds(ms);
+        var zoom = new System.Windows.Media.Animation.DoubleAnimation(from, 1, time) { EasingFunction = ease };
+        scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, zoom);
+        scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, zoom);
+        root.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0.0, 1, time) { EasingFunction = ease });
     }
 
     /// <summary>Police unique pour les textes et éléments qui vivent hors d'une fenêtre (menus, info-bulles).</summary>
@@ -231,7 +277,7 @@ public static class Skin
             => CommandManager.RegisterClassCommandBinding(typeof(Window), new CommandBinding(cmd,
                 (sender, e) => { if (sender is Window w) run(w); },
                 (sender, e) => { e.CanExecute = sender is Window w && (can?.Invoke(w) ?? true); e.Handled = true; }));
-        Bind(SystemCommands.MinimizeWindowCommand, SystemCommands.MinimizeWindow);
+        Bind(SystemCommands.MinimizeWindowCommand, MinimizeAnimated);
         Bind(SystemCommands.MaximizeWindowCommand, SystemCommands.MaximizeWindow, w => w.ResizeMode == ResizeMode.CanResize || w.ResizeMode == ResizeMode.CanResizeWithGrip);
         Bind(SystemCommands.RestoreWindowCommand, SystemCommands.RestoreWindow);
         Bind(SystemCommands.CloseWindowCommand, SystemCommands.CloseWindow);

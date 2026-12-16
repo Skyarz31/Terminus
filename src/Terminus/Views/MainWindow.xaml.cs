@@ -41,7 +41,6 @@ public partial class MainWindow
         ExpertBtn.Content = Loc.T("set.expert");
         ExpertBtn.ToolTip = Loc.T("set.expert.hint");
         ExpertBtn.IsChecked = _s.Settings.ExpertMode;
-        RailVersion.Text = "v" + (typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
         BuildNav("processes");
     }
 
@@ -50,15 +49,13 @@ public partial class MainWindow
     {
         _building = true;
         Nav.Items.Clear();
+        NavFoot.Items.Clear();
         foreach (var (id, key, icon, expert) in Entries)
         {
             if (expert && !_s.Settings.ExpertMode) continue;
-            var panel = new StackPanel { Orientation = Orientation.Horizontal };
-            panel.Children.Add(new SymbolIcon(icon) { FontSize = 18, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center });
-            panel.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 14, FontWeight = FontWeights.Medium,
-                TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 150, VerticalAlignment = VerticalAlignment.Center });
-            Nav.Items.Add(new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) });
+            Nav.Items.Add(MakeNavItem(id, key, icon));
         }
+        NavFoot.Items.Add(MakeNavItem("about", "set.tab.about", SymbolRegular.Info24));
         _building = false;
         // Pied du rail : seulement ce qui compte (administrateur, mode expert).
         RailMode.Text = string.Join("  ·  ", new[]
@@ -66,14 +63,27 @@ public partial class MainWindow
             ElevationHelper.IsElevated ? Loc.T("rail.admin") : "",
         }.Where(t => t.Length > 0));
         RailMode.Visibility = RailMode.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        Nav.SelectedIndex = -1;
+        NavFoot.SelectedIndex = -1;
+        if (select == "about") { NavFoot.SelectedIndex = 0; return; }
         int index = 0;
         for (int i = 0; i < Nav.Items.Count; i++)
             if (Nav.Items[i] is ListBoxItem { Tag: string t } && t == select) index = i;
-        Nav.SelectedIndex = -1;
         Nav.SelectedIndex = index;
     }
 
-    public string CurrentPageId => Nav.SelectedItem is ListBoxItem { Tag: string id } ? id : "processes";
+    private static ListBoxItem MakeNavItem(string id, string key, SymbolRegular icon)
+    {
+        var panel = new StackPanel { Orientation = Orientation.Horizontal };
+        panel.Children.Add(new SymbolIcon(icon) { FontSize = 18, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center });
+        panel.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 14, FontWeight = FontWeights.Medium,
+            TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 150, VerticalAlignment = VerticalAlignment.Center });
+        return new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) };
+    }
+
+    public string CurrentPageId =>
+        Nav.SelectedItem is ListBoxItem { Tag: string id } ? id
+        : NavFoot.SelectedItem is ListBoxItem { Tag: string foot } ? foot : "processes";
 
     /// <summary>Clic sur le bouton « Mode expert » du rail.</summary>
     private void OnExpertClick(object sender, RoutedEventArgs e)
@@ -86,7 +96,7 @@ public partial class MainWindow
     /// <summary>Le mode expert vient de changer.</summary>
     public void ApplyExpert()
     {
-        string current = Nav.SelectedItem is ListBoxItem { Tag: string id } ? id : "settings";
+        string current = CurrentPageId;
         if (!_s.Settings.ExpertMode && Entries.Any(e => e.Id == current && e.Expert)) current = "processes";
         ExpertBtn.IsChecked = _s.Settings.ExpertMode;
         BuildNav(current);
@@ -97,13 +107,18 @@ public partial class MainWindow
 
     private void OnNavChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_building || Nav.SelectedItem is not ListBoxItem { Tag: string id }) return;
+        if (_building || sender is not ListBox { SelectedItem: ListBoxItem { Tag: string id } } list) return;
+        // Un seul élément est sélectionné dans tout le rail, en haut comme en bas.
+        _building = true;
+        (list == Nav ? NavFoot : Nav).SelectedIndex = -1;
+        _building = false;
         PageHost.Content = GetPage(id);
     }
 
     /// <summary>Affiche une page par son identifiant (utilisé aussi par l'icône de notification).</summary>
     public void ShowPage(string id)
     {
+        if (id == "about") { NavFoot.SelectedIndex = -1; NavFoot.SelectedIndex = 0; return; }
         for (int i = 0; i < Nav.Items.Count; i++)
             if (Nav.Items[i] is ListBoxItem { Tag: string t } && t == id) { Nav.SelectedIndex = i; break; }
     }
@@ -122,6 +137,7 @@ public partial class MainWindow
             "startup" => new StartupPage(_s),
             "checks" => new ChecksPage(_s),
             "settings" => new SettingsPage(_s),
+            "about" => new AboutPage(_s),
             _ => new TextBlock(),
         };
         _pages[id] = page;

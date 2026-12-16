@@ -41,7 +41,6 @@ public partial class SettingsPage : UserControl
         Loaded += (_, _) => AppSettings.Saved += onSaved;
         Unloaded += (_, _) => AppSettings.Saved -= onSaved;
 
-        AboutText.Text = Loc.T("set.about.text", typeof(SettingsPage).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", "Skyarz");
         _loading = false;
         Load();
     }
@@ -78,8 +77,6 @@ public partial class SettingsPage : UserControl
         HiddenToggle.IsChecked = _set.StartHidden;
         AlertsToggle.IsChecked = _set.AlertsEnabled;
         HistoryToggle.IsChecked = _set.HistoryEnabled;
-        AutoReportErrorToggle.IsChecked = _set.AutoReportOnError;
-        AutoReportDailyToggle.IsChecked = _set.AutoReportDaily;
         ShowExpertParts();
         RulesToggle.IsChecked = _set.RulesEnabled;
         LogPath.Text = ActionLog.FilePath;
@@ -109,7 +106,7 @@ public partial class SettingsPage : UserControl
         _tab = tab;
         var panels = new (string Id, UIElement Panel)[]
         {
-            ("appearance", PanelAppearance), ("control", PanelControl), ("system", PanelSystem), ("advanced", PanelAdvanced), ("about", PanelAbout),
+            ("appearance", PanelAppearance), ("control", PanelControl), ("system", PanelSystem), ("advanced", PanelAdvanced),
         };
         foreach (var (id, panel) in panels)
         {
@@ -121,7 +118,6 @@ public partial class SettingsPage : UserControl
                 panel.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
             }
         }
-        ResetTabLink.Visibility = tab == "about" ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void FlashSaved()
@@ -196,12 +192,6 @@ public partial class SettingsPage : UserControl
         _set.Palette = Selected(PaletteCombo, "vice");
         _set.Save();
         _s.ApplyTheme();
-    }
-
-    private void OnDiscordNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
-    {
-        e.Handled = true;
-        try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); } catch { }
     }
 
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
@@ -340,36 +330,6 @@ public partial class SettingsPage : UserControl
         Dispatcher.BeginInvoke(new Action(Persist), System.Windows.Threading.DispatcherPriority.Background);
 
     // ----- Journal, admin -----
-    private void OnAutoReport(object sender, RoutedEventArgs e)
-    {
-        if (_loading) return;
-        _set.AutoReportOnError = AutoReportErrorToggle.IsChecked == true;
-        _set.AutoReportDaily = AutoReportDailyToggle.IsChecked == true;
-        _set.Save();
-    }
-
-    private void OnReportFolder(object sender, RoutedEventArgs e) => DiagnosticsReport.OpenFolder();
-
-    private async void OnReportExport(object sender, RoutedEventArgs e)
-    {
-        var dlg = new Microsoft.Win32.SaveFileDialog
-        {
-            FileName = $"terminus-rapport-{DateTime.Now:yyyyMMdd-HHmm}.zip",
-            Filter = Loc.T("diag.filter") + " (*.zip)|*.zip",
-            DefaultExt = ".zip",
-            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-        };
-        if (dlg.ShowDialog() != true) return;
-        string target = dlg.FileName;
-        try
-        {
-            string path = await System.Threading.Tasks.Task.Run(() => DiagnosticsReport.Create(_s, "manuel", target));
-            ReportStatus.Text = Loc.T("diag.done", path);
-        }
-        catch (Exception ex) { ReportStatus.Text = Loc.T("diag.failed", ex.Message); }
-        ReportStatus.Visibility = Visibility.Visible;
-    }
-
     private void OnLogOpen(object sender, RoutedEventArgs e) => ActionLog.Open();
     private void OnLogClear(object sender, RoutedEventArgs e) => ActionLog.Clear();
     private void OnAdmin(object sender, RoutedEventArgs e) => _s.Actions.RelaunchAsAdmin();

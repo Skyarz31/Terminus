@@ -45,7 +45,6 @@ sig.valid|Valida
 sig.invalid|Non valida
 sig.unsigned|Non firmato
 simple.close|Chiudi
-anomaly.tooltip|Comportamento insolito: il numero di handle o di processi figlio continua ad aumentare. Terminus non chiude mai nulla in automatico.
 svchost.name|Service Host: {0}
 detail.empty|Seleziona un processo per vederne i dettagli.
 detail.cpu|CPU (ultimi 5 minuti)
@@ -130,13 +129,9 @@ net.closefailed|Windows ha rifiutato di chiudere la connessione (codice {0}).
 locks.drop|Trascina qui un file o una cartella (o in qualsiasi punto della finestra) per vedere quali app li usano.
 locks.browsefile|Scegli un file…
 locks.browsefolder|Scegli una cartella…
-locks.hint|Nessun file analizzato finora.
 locks.searching|Analisi di «{0}»…
 locks.none|Nessuna applicazione usa «{0}».
 locks.found|{0} applicazione/i usano «{1}».
-locks.app|Applicazione
-locks.service|Servizio
-locks.closeapp|Chiudi l'applicazione selezionata
 locks.gone|Questa applicazione non è più in esecuzione.
 history.processfilter|Programma (es. chrome) e Invio
 history.clear|Cancella la cronologia
@@ -174,7 +169,6 @@ startup.enable|Attiva
 startup.disable|Disattiva
 startup.status|Stato
 startup.location|Posizione
-startup.command|Comando
 startup.enabled|Attivato
 startup.disabled|Disattivato
 startup.needadmin|Questa voce è comune a tutti gli utenti: servono i diritti di amministratore. Riavviare Terminus come amministratore?
@@ -302,8 +296,6 @@ sus.doubleext|Falso nome di documento: in realtà è un programma (.exe).
 sus.anomaly|Comportamento insolito: il numero di handle o di processi figlio continua ad aumentare.
 sus.footer|Questo non prova che sia dannoso: verifica prima di chiudere. Terminus non chiude mai nulla in automatico.
 row.protected|Indispensabile per Windows: Terminus rifiuta di chiuderlo.
-rail.title|NAVIGAZIONE
-rail.user|Modalità utente
 rail.admin|Amministratore
 set.expert|Modalità esperto
 set.expert.hint|Mostra i dettagli tecnici: identificatori di processo (PID), connessioni di rete, cronologia, servizi, priorità… Lasciala disattivata se non sei sicuro.
@@ -313,12 +305,10 @@ checks.heading.todo|{0} da controllare
 checks.sub|Non cambia nulla finché non premi un pulsante.
 checks.recheck|Ricontrolla
 checks.applyall|Applica tutto ({0})
-checks.fix|Correggi
 checks.badge.ok|OK
 checks.badge.rec|Consigliato
 checks.badge.bad|Da correggere
 checks.applying|Applicazione…
-checks.admin.note|richiede i diritti di amministratore
 chk.os.t|Versione di Windows
 chk.os.ok|Windows {0}: supportato.
 chk.os.bad|Windows {0}: Terminus è pensato per Windows 10 22H2 o Windows 11.
@@ -348,8 +338,6 @@ set.tab.advanced|Avanzate
 set.tab.about|Informazioni
 set.saved|Salvato
 set.resettab|Reimposta la scheda
-set.resetone|Ripristina il valore predefinito
-set.modified|Modificato
 net.state.1|Chiusa
 net.state.2|Ascolto
 net.state.3|SYN inviato
@@ -367,7 +355,6 @@ startup.folder.all|Cartella Esecuzione automatica (tutti)
 startup.action|Azione
 startup.legend|Attivato: si avvia con Windows. Disattivato: non si avvia.
 locks.drop.title|Rilascia un file qui
-locks.or|oppure
 locks.again|Analizza un altro file
 locks.release|Rilascia per analizzare
 nav.perf|Prestazioni

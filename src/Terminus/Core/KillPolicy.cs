@@ -62,5 +62,4 @@ public sealed class KillPlan
     }
 
     public bool IsEmpty => Allowed.Count == 0;
-    public IEnumerable<string> AllowedNames => Allowed.Select(t => t.Identity.Name).Distinct();
 }

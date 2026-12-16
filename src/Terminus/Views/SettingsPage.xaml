@@ -19,43 +19,22 @@
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Foreground" Value="{DynamicResource TMutedBrush}" />
             <Setter Property="FontSize" Value="14" />
-            <Setter Property="Margin" Value="0,0,26,0" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Margin" Value="0,0,2,0" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border Background="Transparent" Padding="0,8,0,0">
-                            <StackPanel>
-                                <ContentPresenter x:Name="Cp" TextElement.Foreground="{TemplateBinding Foreground}" TextElement.FontWeight="Medium" />
-                                <Border x:Name="Underline" Height="2" Margin="0,8,0,0" CornerRadius="1" Background="{DynamicResource TAccentBrush}"
-                                        Opacity="0" RenderTransformOrigin="0.5,0.5">
-                                    <Border.RenderTransform><ScaleTransform ScaleX="0.4" /></Border.RenderTransform>
-                                </Border>
-                            </StackPanel>
+                        <Border x:Name="Bd" CornerRadius="9" Padding="18,8" Background="Transparent">
+                            <ContentPresenter x:Name="Cp" HorizontalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" TextElement.FontWeight="SemiBold" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource THoverBrush}" />
                                 <Setter Property="Foreground" Value="{DynamicResource TTextBrush}" />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter Property="Foreground" Value="{DynamicResource TTextBrush}" />
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
-                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.22">
-                                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                                            </DoubleAnimation>
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
-                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.4" Duration="0:0:0.12" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TAccentBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TOnAccentBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -69,17 +48,9 @@
         <RowDefinition Height="*" />
     </Grid.RowDefinitions>
     <StackPanel Margin="0,0,16,0" HorizontalAlignment="Stretch">
-        <TextBlock Text="{t:Loc nav.settings}" FontSize="24" FontWeight="SemiBold" />
-        <Grid Margin="0,6,0,0">
-            <Border BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,0,1" VerticalAlignment="Bottom" />
-            <StackPanel Orientation="Horizontal">
-                <RadioButton x:Name="TabAppearance" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.appearance}" GroupName="SettingsTabs" IsChecked="True" Checked="OnTabChecked" Tag="appearance" />
-                <RadioButton x:Name="TabControl" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.control}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="control" />
-                <RadioButton x:Name="TabSystem" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.system}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="system" />
-                <RadioButton x:Name="TabAdvanced" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.advanced}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="advanced" />
-                <RadioButton x:Name="TabAbout" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.about}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="about" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,4,0,0">
+        <Grid>
+            <TextBlock Text="{t:Loc nav.settings}" FontSize="24" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <StackPanel x:Name="SavedBadge" Orientation="Horizontal" Opacity="0" Margin="0,0,16,0" VerticalAlignment="Center">
                     <Ellipse Width="7" Height="7" Fill="{DynamicResource TOkBrush}" Margin="0,1,6,0" VerticalAlignment="Center" />
                     <TextBlock Text="{t:Loc set.saved}" Foreground="{DynamicResource TMutedBrush}" FontSize="12" />
@@ -89,9 +60,21 @@
                 </TextBlock>
             </StackPanel>
         </Grid>
+        <!-- Onglets : un sélecteur bien visible, l'onglet actif est plein -->
+        <Border Margin="0,14,0,0" HorizontalAlignment="Left" Padding="4" CornerRadius="12"
+                Background="{DynamicResource TPanelBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="TabAppearance" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.appearance}" GroupName="SettingsTabs" IsChecked="True" Checked="OnTabChecked" Tag="appearance" />
+                <RadioButton x:Name="TabControl" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.control}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="control" />
+                <RadioButton x:Name="TabSystem" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.system}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="system" />
+                <RadioButton x:Name="TabAdvanced" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.advanced}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="advanced" Margin="0" />
+            </StackPanel>
+        </Border>
     </StackPanel>
-    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="820" HorizontalAlignment="Left" Margin="0,0,16,24">
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,14,0,0">
+        <Border MaxWidth="860" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,16,24" Padding="26,0,26,26" CornerRadius="14"
+                Background="{DynamicResource TPanelBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
+        <StackPanel>
             <StackPanel x:Name="PanelAppearance">
 
             <!-- Apparence -->
@@ -184,27 +167,8 @@
             </StackPanel>
 
             </StackPanel>
-            <StackPanel x:Name="PanelAbout" Visibility="Collapsed">
-            <!-- Vie privée / À propos -->
-            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.privacy}" />
-            <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.privacy.text}" />
-            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc diag.title}" />
-            <TextBlock Style="{StaticResource Hint}" Text="{t:Loc diag.hint}" />
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                <ui:Button Content="{t:Loc diag.export}" Icon="{ui:SymbolIcon DocumentArrowRight24}" Click="OnReportExport" />
-                <ui:Button Content="{t:Loc diag.folder}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="8,0,0,0" Click="OnReportFolder" />
-            </StackPanel>
-            <TextBlock x:Name="ReportStatus" Style="{StaticResource Hint}" Visibility="Collapsed" />
-            <ui:ToggleSwitch x:Name="AutoReportErrorToggle" Content="{t:Loc diag.auto.error}" Click="OnAutoReport" Margin="0,0,0,6" />
-            <ui:ToggleSwitch x:Name="AutoReportDailyToggle" Content="{t:Loc diag.auto.daily}" Click="OnAutoReport" />
-            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.about}" />
-            <TextBlock x:Name="AboutText" Style="{StaticResource Hint}" />
-            <TextBlock Margin="0,2,0,0" FontWeight="SemiBold">
-                <Hyperlink x:Name="DiscordLink" NavigateUri="https://discord.gg/RuAPxrhytN" RequestNavigate="OnDiscordNavigate"
-                           Foreground="{DynamicResource TAccentBrush}"><Run Text="{t:Loc set.about.discord}" /></Hyperlink>
-            </TextBlock>
-            </StackPanel>
         </StackPanel>
+        </Border>
     </ScrollViewer>
     </Grid>
 </UserControl>

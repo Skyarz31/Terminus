@@ -69,8 +69,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _alerts = alerts;
     }
 
-    public SystemSnapshot? Snapshot => _snap;
-
     private void Set<T>(ref T field, T value, [CallerMemberName] string? prop = null)
     {
         if (EqualityComparer<T>.Default.Equals(field, value)) return;

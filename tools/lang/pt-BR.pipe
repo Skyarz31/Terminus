@@ -45,7 +45,6 @@ sig.valid|Válida
 sig.invalid|Inválida
 sig.unsigned|Sem assinatura
 simple.close|Fechar
-anomaly.tooltip|Comportamento incomum: o número de identificadores ou de processos filhos não para de crescer. O Terminus nunca fecha nada automaticamente.
 svchost.name|Service Host: {0}
 detail.empty|Selecione um processo para ver os detalhes.
 detail.cpu|CPU (últimos 5 minutos)
@@ -130,13 +129,9 @@ net.closefailed|O Windows se recusou a fechar a conexão (código {0}).
 locks.drop|Arraste um arquivo ou uma pasta para cá (ou para qualquer lugar da janela) para ver quais aplicativos o usam.
 locks.browsefile|Escolher um arquivo…
 locks.browsefolder|Escolher uma pasta…
-locks.hint|Nenhum arquivo analisado até agora.
 locks.searching|Analisando «{0}»…
 locks.none|Nenhum aplicativo está usando «{0}».
 locks.found|{0} aplicativo(s) usam «{1}».
-locks.app|Aplicativo
-locks.service|Serviço
-locks.closeapp|Fechar o aplicativo selecionado
 locks.gone|Este aplicativo não está mais em execução.
 history.processfilter|Programa (ex.: chrome) e Enter
 history.clear|Limpar o histórico
@@ -174,7 +169,6 @@ startup.enable|Ativar
 startup.disable|Desativar
 startup.status|Estado
 startup.location|Local
-startup.command|Comando
 startup.enabled|Ativado
 startup.disabled|Desativado
 startup.needadmin|Este item é comum a todos os usuários: são necessários direitos de administrador. Reiniciar o Terminus como administrador?
@@ -302,8 +296,6 @@ sus.doubleext|Falso nome de documento: na verdade é um programa (.exe).
 sus.anomaly|Comportamento incomum: o número de identificadores ou de processos filhos não para de crescer.
 sus.footer|Isso não prova que seja malicioso: verifique antes de fechar. O Terminus nunca fecha nada automaticamente.
 row.protected|Indispensável ao Windows: o Terminus se recusa a fechá-lo.
-rail.title|NAVEGAÇÃO
-rail.user|Modo usuário
 rail.admin|Administrador
 set.expert|Modo especialista
 set.expert.hint|Mostra os detalhes técnicos: identificadores de processo (PID), conexões de rede, histórico, serviços, prioridades… Deixe desativado se não tiver certeza.
@@ -313,12 +305,10 @@ checks.heading.todo|{0} para revisar
 checks.sub|Nada muda até você pressionar um botão.
 checks.recheck|Verificar de novo
 checks.applyall|Aplicar tudo ({0})
-checks.fix|Corrigir
 checks.badge.ok|OK
 checks.badge.rec|Recomendado
 checks.badge.bad|A corrigir
 checks.applying|Aplicando…
-checks.admin.note|pede direitos de administrador
 chk.os.t|Versão do Windows
 chk.os.ok|Windows {0}: compatível.
 chk.os.bad|Windows {0}: o Terminus foi feito para o Windows 10 22H2 ou o Windows 11.
@@ -348,8 +338,6 @@ set.tab.advanced|Avançado
 set.tab.about|Sobre
 set.saved|Salvo
 set.resettab|Redefinir a aba
-set.resetone|Restaurar o valor padrão
-set.modified|Alterado
 net.state.1|Fechada
 net.state.2|Escuta
 net.state.3|SYN enviado
@@ -367,7 +355,6 @@ startup.folder.all|Pasta Inicializar (todos)
 startup.action|Ação
 startup.legend|Ativado: inicia com o Windows. Desativado: não inicia.
 locks.drop.title|Solte um arquivo aqui
-locks.or|ou
 locks.again|Analisar outro arquivo
 locks.release|Solte para analisar
 nav.perf|Desempenho

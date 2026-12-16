@@ -7,11 +7,14 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <TextBlock Grid.Row="0" Text="{t:Loc nav.processes}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,12" />
+
         <!-- Barre d'outils -->
-        <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
             <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,14,6" PlaceholderText="{t:Loc toolbar.search}"
                         ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
             <Border x:Name="ViewGroup" Style="{StaticResource SegTrack}">
@@ -36,7 +39,7 @@
         </WrapPanel>
 
         <!-- Liste (carte arrondie, avec son en-tête de colonnes) + panneau de détails -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />

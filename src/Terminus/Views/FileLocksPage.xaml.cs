@@ -38,9 +38,8 @@ public partial class FileLocksPage : UserControl
         e.Handled = true;
         if (!ok) return;
         DropTitle.Text = Loc.T("locks.release");
-        DropCard.BorderBrush = (Brush)FindResource("TAccentBrush");
-        DropCard.Background = (Brush)FindResource("TSelectBrush");
-        Animate(IdleScale, 1.03);
+        DropDash.Stroke = (Brush)FindResource("TAccentBrush");
+        DropZone.Background = (Brush)FindResource("TSelectBrush");
     }
 
     private void OnDragLeave(object sender, DragEventArgs e) => ResetDropVisual();
@@ -48,16 +47,8 @@ public partial class FileLocksPage : UserControl
     private void ResetDropVisual()
     {
         DropTitle.Text = Loc.T("locks.drop.title");
-        DropCard.BorderBrush = (Brush)FindResource("TLineStrongBrush");
-        DropCard.Background = (Brush)FindResource("TPanelBrush");
-        Animate(IdleScale, 1.0);
-    }
-
-    private static void Animate(ScaleTransform st, double to)
-    {
-        var a = new DoubleAnimation(to, TimeSpan.FromMilliseconds(160)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
-        st.BeginAnimation(ScaleTransform.ScaleXProperty, a);
-        st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
+        DropDash.Stroke = (Brush)FindResource("TLineStrongBrush");
+        DropZone.Background = (Brush)FindResource("TPanelBrush");
     }
 
     private void OnDropHere(object sender, DragEventArgs e)

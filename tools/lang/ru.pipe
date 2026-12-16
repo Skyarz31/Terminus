@@ -45,7 +45,6 @@ sig.valid|Действительна
 sig.invalid|Недействительна
 sig.unsigned|Без подписи
 simple.close|Закрыть
-anomaly.tooltip|Необычное поведение: число дескрипторов или дочерних процессов постоянно растёт. Terminus никогда ничего не закрывает автоматически.
 svchost.name|Service Host: {0}
 detail.empty|Выберите процесс, чтобы увидеть сведения.
 detail.cpu|ЦП (последние 5 минут)
@@ -130,13 +129,9 @@ net.closefailed|Windows отказалась закрыть соединение
 locks.drop|Перетащите сюда файл или папку (или в любое место окна), чтобы увидеть, какие приложения их используют.
 locks.browsefile|Выбрать файл…
 locks.browsefolder|Выбрать папку…
-locks.hint|Файл пока не анализировался.
 locks.searching|Анализ «{0}»…
 locks.none|«{0}» не использует ни одно приложение.
 locks.found|Приложений, использующих «{1}»: {0}.
-locks.app|Приложение
-locks.service|Служба
-locks.closeapp|Закрыть выбранное приложение
 locks.gone|Это приложение больше не запущено.
 history.processfilter|Программа (напр. chrome) и Enter
 history.clear|Очистить историю
@@ -174,7 +169,6 @@ startup.enable|Включить
 startup.disable|Отключить
 startup.status|Состояние
 startup.location|Расположение
-startup.command|Команда
 startup.enabled|Включено
 startup.disabled|Отключено
 startup.needadmin|Этот элемент общий для всех пользователей: нужны права администратора. Перезапустить Terminus от имени администратора?
@@ -302,8 +296,6 @@ sus.doubleext|Ложное имя документа: на самом деле �
 sus.anomaly|Необычное поведение: число дескрипторов или дочерних процессов постоянно растёт.
 sus.footer|Это не доказывает вредоносность: проверьте, прежде чем закрывать. Terminus никогда ничего не закрывает автоматически.
 row.protected|Необходим Windows: Terminus отказывается его закрывать.
-rail.title|НАВИГАЦИЯ
-rail.user|Режим пользователя
 rail.admin|Администратор
 set.expert|Режим эксперта
 set.expert.hint|Показывает технические сведения: идентификаторы процессов (PID), сетевые соединения, историю, службы, приоритеты… Оставьте выключенным, если не уверены.
@@ -313,12 +305,10 @@ checks.heading.todo|Требуют внимания: {0}
 checks.sub|Ничего не изменится, пока вы не нажмёте кнопку.
 checks.recheck|Проверить снова
 checks.applyall|Применить всё ({0})
-checks.fix|Исправить
 checks.badge.ok|ОК
 checks.badge.rec|Рекомендуется
 checks.badge.bad|Нужно исправить
 checks.applying|Применение…
-checks.admin.note|требует прав администратора
 chk.os.t|Версия Windows
 chk.os.ok|Windows {0}: поддерживается.
 chk.os.bad|Windows {0}: Terminus рассчитан на Windows 10 22H2 или Windows 11.
@@ -348,8 +338,6 @@ set.tab.advanced|Дополнительно
 set.tab.about|О программе
 set.saved|Сохранено
 set.resettab|Сбросить вкладку
-set.resetone|Вернуть значение по умолчанию
-set.modified|Изменено
 net.state.1|Закрыто
 net.state.2|Прослушивание
 net.state.3|SYN отправлен
@@ -367,7 +355,6 @@ startup.folder.all|Папка автозагрузки (все)
 startup.action|Действие
 startup.legend|Включено: запускается вместе с Windows. Отключено: не запускается.
 locks.drop.title|Перетащите файл сюда
-locks.or|или
 locks.again|Проверить другой файл
 locks.release|Отпустите, чтобы проверить
 nav.perf|Производительность

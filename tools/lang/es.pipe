@@ -45,7 +45,6 @@ sig.valid|Válida
 sig.invalid|No válida
 sig.unsigned|Sin firmar
 simple.close|Cerrar
-anomaly.tooltip|Comportamiento inusual: el número de identificadores o de procesos secundarios no deja de crecer. Terminus nunca cierra nada automáticamente.
 svchost.name|Service Host: {0}
 detail.empty|Selecciona un proceso para ver sus detalles.
 detail.cpu|CPU (últimos 5 minutos)
@@ -130,13 +129,9 @@ net.closefailed|Windows se negó a cerrar la conexión (código {0}).
 locks.drop|Arrastra aquí un archivo o una carpeta (o a cualquier parte de la ventana) para ver qué aplicaciones lo usan.
 locks.browsefile|Elegir un archivo…
 locks.browsefolder|Elegir una carpeta…
-locks.hint|Todavía no se ha analizado ningún archivo.
 locks.searching|Analizando «{0}»…
 locks.none|Ninguna aplicación usa «{0}».
 locks.found|{0} aplicación(es) usan «{1}».
-locks.app|Aplicación
-locks.service|Servicio
-locks.closeapp|Cerrar la aplicación seleccionada
 locks.gone|Esta aplicación ya no se está ejecutando.
 history.processfilter|Programa (p. ej. chrome) y Intro
 history.clear|Borrar el historial
@@ -174,7 +169,6 @@ startup.enable|Activar
 startup.disable|Desactivar
 startup.status|Estado
 startup.location|Ubicación
-startup.command|Comando
 startup.enabled|Activado
 startup.disabled|Desactivado
 startup.needadmin|Este elemento es común a todos los usuarios: se necesitan permisos de administrador. ¿Reiniciar Terminus como administrador?
@@ -302,8 +296,6 @@ sus.doubleext|Falso nombre de documento: en realidad es un programa (.exe).
 sus.anomaly|Comportamiento inusual: el número de identificadores o de procesos secundarios no deja de crecer.
 sus.footer|Esto no prueba que sea malicioso: comprueba antes de cerrar. Terminus nunca cierra nada automáticamente.
 row.protected|Indispensable para Windows: Terminus se niega a cerrarlo.
-rail.title|NAVEGACIÓN
-rail.user|Modo usuario
 rail.admin|Administrador
 set.expert|Modo experto
 set.expert.hint|Muestra los detalles técnicos: identificadores de proceso (PID), conexiones de red, historial, servicios, prioridades… Déjalo desactivado si no estás seguro.
@@ -313,12 +305,10 @@ checks.heading.todo|{0} por revisar
 checks.sub|Nada cambia hasta que pulses un botón.
 checks.recheck|Volver a comprobar
 checks.applyall|Aplicar todo ({0})
-checks.fix|Corregir
 checks.badge.ok|OK
 checks.badge.rec|Recomendado
 checks.badge.bad|Por corregir
 checks.applying|Aplicando…
-checks.admin.note|pide permisos de administrador
 chk.os.t|Versión de Windows
 chk.os.ok|Windows {0}: compatible.
 chk.os.bad|Windows {0}: Terminus está pensado para Windows 10 22H2 o Windows 11.
@@ -348,8 +338,6 @@ set.tab.advanced|Avanzado
 set.tab.about|Acerca de
 set.saved|Guardado
 set.resettab|Restablecer la pestaña
-set.resetone|Restaurar el valor predeterminado
-set.modified|Modificado
 net.state.1|Cerrada
 net.state.2|Escucha
 net.state.3|SYN enviado
@@ -367,7 +355,6 @@ startup.folder.all|Carpeta Inicio (todos)
 startup.action|Acción
 startup.legend|Activado: se inicia con Windows. Desactivado: no se inicia.
 locks.drop.title|Suelta un archivo aquí
-locks.or|o
 locks.again|Analizar otro archivo
 locks.release|Suelta para analizar
 nav.perf|Rendimiento

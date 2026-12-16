@@ -191,6 +191,7 @@ public partial class App : Application
         Loc.Load(_s.Settings.Language);
         var old = _main;
         if (old == null) return;
+        ApplyTheme(); // le thème est réappliqué avant de créer la nouvelle fenêtre : elle ne doit jamais s'afficher avec un autre thème
         bool wasVisible = old.IsVisible;
         string page = old.CurrentPageId;
         var bounds = old.WindowState == WindowState.Normal ? new Rect(old.Left, old.Top, old.Width, old.Height) : old.RestoreBounds;

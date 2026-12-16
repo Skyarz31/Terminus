@@ -45,7 +45,6 @@ sig.valid|유효
 sig.invalid|유효하지 않음
 sig.unsigned|서명 없음
 simple.close|닫기
-anomaly.tooltip|비정상적인 동작: 핸들 또는 자식 프로세스 수가 계속 늘어납니다. Terminus는 아무것도 자동으로 닫지 않습니다.
 svchost.name|Service Host: {0}
 detail.empty|프로세스를 선택하면 자세한 정보가 표시됩니다.
 detail.cpu|CPU (최근 5분)
@@ -130,13 +129,9 @@ net.closefailed|Windows가 연결 닫기를 거부했습니다(코드 {0}).
 locks.drop|파일이나 폴더를 여기에 끌어다 놓으세요(창의 아무 곳이나 가능). 어떤 앱이 사용 중인지 보여 드립니다.
 locks.browsefile|파일 선택…
 locks.browsefolder|폴더 선택…
-locks.hint|아직 분석한 파일이 없습니다.
 locks.searching|«{0}» 분석 중…
 locks.none|«{0}»을(를) 사용하는 앱이 없습니다.
 locks.found|«{1}»을(를) 사용하는 앱 {0}개.
-locks.app|앱
-locks.service|서비스
-locks.closeapp|선택한 앱 닫기
 locks.gone|이 앱은 더 이상 실행 중이 아닙니다.
 history.processfilter|프로그램(예: chrome) 입력 후 Enter
 history.clear|기록 지우기
@@ -174,7 +169,6 @@ startup.enable|사용
 startup.disable|사용 안 함
 startup.status|상태
 startup.location|위치
-startup.command|명령
 startup.enabled|사용 중
 startup.disabled|사용 안 함
 startup.needadmin|이 항목은 모든 사용자에게 적용됩니다. 관리자 권한이 필요합니다. Terminus를 관리자 권한으로 다시 시작할까요?
@@ -302,8 +296,6 @@ sus.doubleext|가짜 문서 이름: 실제로는 프로그램(.exe)입니다.
 sus.anomaly|비정상적인 동작: 핸들 또는 자식 프로세스 수가 계속 늘어납니다.
 sus.footer|악성이라는 증거는 아닙니다. 닫기 전에 확인하세요. Terminus는 아무것도 자동으로 닫지 않습니다.
 row.protected|Windows에 꼭 필요합니다. Terminus는 닫기를 거부합니다.
-rail.title|탐색
-rail.user|사용자 모드
 rail.admin|관리자
 set.expert|전문가 모드
 set.expert.hint|기술 정보를 표시합니다: 프로세스 ID(PID), 네트워크 연결, 기록, 서비스, 우선순위… 잘 모르면 꺼 두세요.
@@ -313,12 +305,10 @@ checks.heading.todo|확인할 항목 {0}개
 checks.sub|버튼을 누르기 전에는 아무것도 바뀌지 않습니다.
 checks.recheck|다시 점검
 checks.applyall|모두 적용 ({0})
-checks.fix|해결
 checks.badge.ok|정상
 checks.badge.rec|권장
 checks.badge.bad|해결 필요
 checks.applying|적용 중…
-checks.admin.note|관리자 권한 필요
 chk.os.t|Windows 버전
 chk.os.ok|Windows {0}: 지원됩니다.
 chk.os.bad|Windows {0}: Terminus는 Windows 10 22H2 또는 Windows 11용으로 만들어졌습니다.
@@ -348,8 +338,6 @@ set.tab.advanced|고급
 set.tab.about|정보
 set.saved|저장됨
 set.resettab|탭 초기화
-set.resetone|기본값으로 복원
-set.modified|변경됨
 net.state.1|닫힘
 net.state.2|수신 대기
 net.state.3|SYN 전송됨
@@ -367,7 +355,6 @@ startup.folder.all|시작 폴더(모든 사용자)
 startup.action|작업
 startup.legend|사용 중: Windows와 함께 시작됩니다. 사용 안 함: 시작되지 않습니다.
 locks.drop.title|파일을 여기에 놓으세요
-locks.or|또는
 locks.again|다른 파일 분석
 locks.release|놓으면 분석합니다
 nav.perf|성능

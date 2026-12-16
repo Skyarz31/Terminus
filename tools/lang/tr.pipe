@@ -45,7 +45,6 @@ sig.valid|Geçerli
 sig.invalid|Geçersiz
 sig.unsigned|İmzasız
 simple.close|Kapat
-anomaly.tooltip|Olağandışı davranış: tutamaç veya alt işlem sayısı sürekli artıyor. Terminus hiçbir şeyi kendiliğinden kapatmaz.
 svchost.name|Service Host: {0}
 detail.empty|Ayrıntıları görmek için bir işlem seçin.
 detail.cpu|CPU (son 5 dakika)
@@ -130,13 +129,9 @@ net.closefailed|Windows bağlantıyı kapatmayı reddetti (kod {0}).
 locks.drop|Hangi uygulamaların kullandığını görmek için bir dosyayı veya klasörü buraya (ya da pencerenin herhangi bir yerine) sürükleyin.
 locks.browsefile|Dosya seç…
 locks.browsefolder|Klasör seç…
-locks.hint|Henüz hiçbir dosya çözümlenmedi.
 locks.searching|«{0}» çözümleniyor…
 locks.none|Hiçbir uygulama «{0}» öğesini kullanmıyor.
 locks.found|«{1}» öğesini kullanan {0} uygulama var.
-locks.app|Uygulama
-locks.service|Hizmet
-locks.closeapp|Seçili uygulamayı kapat
 locks.gone|Bu uygulama artık çalışmıyor.
 history.processfilter|Program (ör. chrome) ve Enter
 history.clear|Geçmişi temizle
@@ -174,7 +169,6 @@ startup.enable|Etkinleştir
 startup.disable|Devre dışı bırak
 startup.status|Durum
 startup.location|Konum
-startup.command|Komut
 startup.enabled|Etkin
 startup.disabled|Devre dışı
 startup.needadmin|Bu öğe tüm kullanıcılar için ortaktır: yönetici hakları gerekir. Terminus yönetici olarak yeniden başlatılsın mı?
@@ -302,8 +296,6 @@ sus.doubleext|Sahte belge adı: aslında bir program (.exe).
 sus.anomaly|Olağandışı davranış: tutamaç veya alt işlem sayısı sürekli artıyor.
 sus.footer|Bu, kötü amaçlı olduğunu kanıtlamaz: kapatmadan önce kontrol edin. Terminus hiçbir şeyi kendiliğinden kapatmaz.
 row.protected|Windows için vazgeçilmez: Terminus bunu kapatmayı reddediyor.
-rail.title|GEZİNME
-rail.user|Kullanıcı modu
 rail.admin|Yönetici
 set.expert|Uzman modu
 set.expert.hint|Teknik ayrıntıları gösterir: işlem kimlikleri (PID), ağ bağlantıları, geçmiş, hizmetler, öncelikler… Emin değilseniz kapalı bırakın.
@@ -313,12 +305,10 @@ checks.heading.todo|{0} öğe incelenmeli
 checks.sub|Bir düğmeye basmadığınız sürece hiçbir şey değişmez.
 checks.recheck|Yeniden denetle
 checks.applyall|Tümünü uygula ({0})
-checks.fix|Düzelt
 checks.badge.ok|Tamam
 checks.badge.rec|Önerilen
 checks.badge.bad|Düzeltilmeli
 checks.applying|Uygulanıyor…
-checks.admin.note|yönetici hakları ister
 chk.os.t|Windows sürümü
 chk.os.ok|Windows {0}: destekleniyor.
 chk.os.bad|Windows {0}: Terminus, Windows 10 22H2 veya Windows 11 için tasarlanmıştır.
@@ -348,8 +338,6 @@ set.tab.advanced|Gelişmiş
 set.tab.about|Hakkında
 set.saved|Kaydedildi
 set.resettab|Sekmeyi sıfırla
-set.resetone|Varsayılan değeri geri yükle
-set.modified|Değiştirildi
 net.state.1|Kapalı
 net.state.2|Dinleme
 net.state.3|SYN gönderildi
@@ -367,7 +355,6 @@ startup.folder.all|Başlangıç klasörü (tümü)
 startup.action|Eylem
 startup.legend|Etkin: Windows ile başlar. Devre dışı: başlamaz.
 locks.drop.title|Dosyayı buraya bırakın
-locks.or|veya
 locks.again|Başka bir dosyayı çözümle
 locks.release|Çözümlemek için bırakın
 nav.perf|Performans

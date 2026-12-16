@@ -164,14 +164,20 @@ public sealed class RowView : Grid
         if (SimpleMode)
         {
             ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ActionColumnWidth) });
-            _closeButton = new Button { Content = Loc.T("simple.close"), Padding = new Thickness(12, 3, 12, 3), Margin = new Thickness(6, 0, 6, 0),
-                VerticalAlignment = VerticalAlignment.Center };
+            // Discret : le bouton n'apparaît que lorsque la souris est sur la ligne (ou qu'il a le focus clavier).
+            _closeButton = new Button { Content = Loc.T("simple.close"), Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(6, 0, 6, 0),
+                VerticalAlignment = VerticalAlignment.Center, Opacity = 0, FontWeight = FontWeights.Medium };
+            _closeButton.SetResourceReference(StyleProperty, "QuietButton");
+            MouseEnter += (_, _) => _closeButton.Opacity = 1;
+            MouseLeave += (_, _) => { if (!_closeButton.IsKeyboardFocusWithin) _closeButton.Opacity = 0; };
+            _closeButton.GotKeyboardFocus += (_, _) => _closeButton.Opacity = 1;
+            _closeButton.LostKeyboardFocus += (_, _) => { if (!IsMouseOver) _closeButton.Opacity = 0; };
             _closeButton.Click += (_, _) => { if (DataContext is RowItem r) CloseRequested?.Invoke(r); };
             SetColumn(_closeButton, col);
             Children.Add(_closeButton);
         }
 
-        _bar = new Border { Width = 4, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2),
+        _bar = new Border { Width = 3, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new CornerRadius(2),
             Margin = new Thickness(0, 4, 0, 4), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         SetColumn(_bar, 0);
         SetColumnSpan(_bar, 99);
@@ -249,14 +255,12 @@ public sealed class RowView : Grid
         _bar.Visibility = suspect || essential || section ? Visibility.Visible : Visibility.Collapsed;
         _bar.Background = section ? Skin.Accent : suspect ? SuspectBar : ProtectedBar;
         Background = section ? Skin.SectionTint : suspect ? SuspectTint : essential ? ProtectedTint : Brushes.Transparent;
-        // Sections (« Applications », « Processus en arrière-plan »…) : grand titre en gras, couleur d'accent, bandeau teinté.
-        if (section) _name.Foreground = Skin.Accent; else _name.ClearValue(TextBlock.ForegroundProperty);
-        _name.FontSize = section ? 15 : 13.5;
-        if (section) _name.FontWeight = FontWeights.Bold;
+        // Sections (« Applications », « Processus en arrière-plan »…) : titre en gras sur un bandeau teinté, trait d'accent à gauche.
+        _name.FontSize = section ? 14.5 : 13.5;
         if (_badge != null) _badge.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
         foreach (var (cell, text, def) in _cells)
             { text.FontWeight = section ? FontWeights.SemiBold : FontWeights.Normal; }
         if (_closeButton != null) _closeButton.Visibility = section || service ? Visibility.Hidden : Visibility.Visible;
-        MinHeight = section ? 46 : 34;
+        MinHeight = section ? 42 : 36;
     }
 }

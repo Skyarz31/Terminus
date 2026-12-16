@@ -40,7 +40,6 @@ public sealed class AppSettings
 
     // ---- Comportement ----
     public bool LaunchAtStartup { get; set; } = false;
-    public bool CheckForUpdates { get; set; } = false; // aucune vérification n'est implémentée : réglage réservé
     public bool FirstRunDone { get; set; } = false;
     public bool StartHidden { get; set; } = false;
 

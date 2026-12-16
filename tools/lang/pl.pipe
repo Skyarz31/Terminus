@@ -45,7 +45,6 @@ sig.valid|Prawidłowy
 sig.invalid|Nieprawidłowy
 sig.unsigned|Niepodpisany
 simple.close|Zamknij
-anomaly.tooltip|Nietypowe zachowanie: liczba uchwytów lub procesów potomnych stale rośnie. Terminus nigdy niczego nie zamyka automatycznie.
 svchost.name|Service Host: {0}
 detail.empty|Wybierz proces, aby zobaczyć szczegóły.
 detail.cpu|CPU (ostatnie 5 minut)
@@ -130,13 +129,9 @@ net.closefailed|Windows odmówił zamknięcia połączenia (kod {0}).
 locks.drop|Przeciągnij tutaj plik lub folder (albo w dowolne miejsce okna), aby zobaczyć, które aplikacje go używają.
 locks.browsefile|Wybierz plik…
 locks.browsefolder|Wybierz folder…
-locks.hint|Nie przeanalizowano jeszcze żadnego pliku.
 locks.searching|Analizowanie „{0}”…
 locks.none|Żadna aplikacja nie używa „{0}”.
 locks.found|Aplikacje używające „{1}”: {0}.
-locks.app|Aplikacja
-locks.service|Usługa
-locks.closeapp|Zamknij wybraną aplikację
 locks.gone|Ta aplikacja już nie działa.
 history.processfilter|Program (np. chrome) i Enter
 history.clear|Wyczyść historię
@@ -174,7 +169,6 @@ startup.enable|Włącz
 startup.disable|Wyłącz
 startup.status|Stan
 startup.location|Lokalizacja
-startup.command|Polecenie
 startup.enabled|Włączony
 startup.disabled|Wyłączony
 startup.needadmin|Ten wpis dotyczy wszystkich użytkowników: wymagane są uprawnienia administratora. Uruchomić Terminus ponownie jako administrator?
@@ -302,8 +296,6 @@ sus.doubleext|Fałszywa nazwa dokumentu: w rzeczywistości to program (.exe).
 sus.anomaly|Nietypowe zachowanie: liczba uchwytów lub procesów potomnych stale rośnie.
 sus.footer|To nie dowodzi, że jest złośliwy: sprawdź przed zamknięciem. Terminus nigdy niczego nie zamyka automatycznie.
 row.protected|Niezbędny dla systemu Windows: Terminus odmawia jego zamknięcia.
-rail.title|NAWIGACJA
-rail.user|Tryb użytkownika
 rail.admin|Administrator
 set.expert|Tryb eksperta
 set.expert.hint|Pokazuje szczegóły techniczne: identyfikatory procesów (PID), połączenia sieciowe, historię, usługi, priorytety… Zostaw wyłączony, jeśli nie jesteś pewien.
@@ -313,12 +305,10 @@ checks.heading.todo|Do sprawdzenia: {0}
 checks.sub|Nic się nie zmieni, dopóki nie naciśniesz przycisku.
 checks.recheck|Sprawdź ponownie
 checks.applyall|Zastosuj wszystko ({0})
-checks.fix|Napraw
 checks.badge.ok|OK
 checks.badge.rec|Zalecane
 checks.badge.bad|Do naprawy
 checks.applying|Stosowanie…
-checks.admin.note|wymaga uprawnień administratora
 chk.os.t|Wersja systemu Windows
 chk.os.ok|Windows {0}: obsługiwany.
 chk.os.bad|Windows {0}: Terminus jest przeznaczony dla systemu Windows 10 22H2 lub Windows 11.
@@ -348,8 +338,6 @@ set.tab.advanced|Zaawansowane
 set.tab.about|Informacje
 set.saved|Zapisano
 set.resettab|Resetuj kartę
-set.resetone|Przywróć wartość domyślną
-set.modified|Zmieniono
 net.state.1|Zamknięte
 net.state.2|Nasłuchiwanie
 net.state.3|SYN wysłany
@@ -367,7 +355,6 @@ startup.folder.all|Folder Autostart (wszyscy)
 startup.action|Akcja
 startup.legend|Włączony: uruchamia się z systemem Windows. Wyłączony: nie uruchamia się.
 locks.drop.title|Upuść plik tutaj
-locks.or|lub
 locks.again|Sprawdź inny plik
 locks.release|Puść, aby sprawdzić
 nav.perf|Wydajność

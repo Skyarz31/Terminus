@@ -45,7 +45,6 @@ sig.valid|有效
 sig.invalid|無效
 sig.unsigned|未簽署
 simple.close|關閉
-anomaly.tooltip|異常行為：控制代碼數或子處理序數持續增加。Terminus 絕不會自動關閉任何項目。
 svchost.name|Service Host：{0}
 detail.empty|請選取一個處理序以檢視詳細資料。
 detail.cpu|CPU（最近 5 分鐘）
@@ -130,13 +129,9 @@ net.closefailed|Windows 拒絕關閉該連線（代碼 {0}）。
 locks.drop|將檔案或資料夾拖曳到這裡（或視窗的任何位置），即可查看哪些應用程式正在使用它。
 locks.browsefile|選擇檔案……
 locks.browsefolder|選擇資料夾……
-locks.hint|尚未分析任何檔案。
 locks.searching|正在分析「{0}」……
 locks.none|沒有應用程式正在使用「{0}」。
 locks.found|有 {0} 個應用程式正在使用「{1}」。
-locks.app|應用程式
-locks.service|服務
-locks.closeapp|關閉所選的應用程式
 locks.gone|此應用程式已不再執行。
 history.processfilter|程式（例如 chrome），然後按 Enter
 history.clear|清除歷程記錄
@@ -174,7 +169,6 @@ startup.enable|啟用
 startup.disable|停用
 startup.status|狀態
 startup.location|位置
-startup.command|命令
 startup.enabled|已啟用
 startup.disabled|已停用
 startup.needadmin|此項目適用於所有使用者：需要系統管理員權限。要以系統管理員身分重新啟動 Terminus 嗎？
@@ -302,8 +296,6 @@ sus.doubleext|偽造的文件名稱：實際上是程式（.exe）。
 sus.anomaly|異常行為：控制代碼數或子處理序數持續增加。
 sus.footer|這並不能證明它有惡意：關閉前請先確認。Terminus 絕不會自動關閉任何項目。
 row.protected|Windows 不可或缺：Terminus 拒絕關閉它。
-rail.title|導覽
-rail.user|使用者模式
 rail.admin|系統管理員
 set.expert|專家模式
 set.expert.hint|顯示技術細節：處理序 ID（PID）、網路連線、歷程記錄、服務、優先順序……如果不確定，請保持關閉。
@@ -313,12 +305,10 @@ checks.heading.todo|有 {0} 項待檢視
 checks.sub|在您按下按鈕之前，不會有任何變更。
 checks.recheck|重新檢查
 checks.applyall|全部套用（{0}）
-checks.fix|修正
 checks.badge.ok|正常
 checks.badge.rec|建議
 checks.badge.bad|需修正
 checks.applying|正在套用……
-checks.admin.note|需要系統管理員權限
 chk.os.t|Windows 版本
 chk.os.ok|Windows {0}：支援。
 chk.os.bad|Windows {0}：Terminus 適用於 Windows 10 22H2 或 Windows 11。
@@ -348,8 +338,6 @@ set.tab.advanced|進階
 set.tab.about|關於
 set.saved|已儲存
 set.resettab|重設此索引標籤
-set.resetone|還原預設值
-set.modified|已變更
 net.state.1|已關閉
 net.state.2|接聽
 net.state.3|已傳送 SYN
@@ -367,7 +355,6 @@ startup.folder.all|啟動資料夾（所有使用者）
 startup.action|動作
 startup.legend|已啟用：隨 Windows 啟動。已停用：不啟動。
 locks.drop.title|將檔案拖曳到此處
-locks.or|或
 locks.again|分析其他檔案
 locks.release|放開即可分析
 nav.perf|效能
