@@ -29,7 +29,9 @@ public sealed class RowView : Grid
     private readonly Border _indent = new();
     private readonly Border _chevron;
     private readonly RotateTransform _arrowAngle = new(0);
-    private long _lastToggle;
+    // Cadence des clics sur les flèches (partagée par toutes les lignes) : l'animation s'adapte à elle, jamais l'inverse.
+    private static long _lastToggleTick;
+    private static long _toggleGapMs = long.MaxValue;
     private double _animTo = double.NaN;
     private readonly System.Windows.Shapes.Path _arrow;
     private readonly Image _icon;
@@ -79,15 +81,15 @@ public sealed class RowView : Grid
         };
         _chevron.MouseEnter += (_, _) => { _chevron.SetResourceReference(Border.BackgroundProperty, "TSelectBrush"); _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TAccentBrush"); };
         _chevron.MouseLeave += (_, _) => { _chevron.Background = Brushes.Transparent; _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TMutedBrush"); };
-        // Réagit dès l'appui (la ligne peut être reconstruite avant le relâchement) et ignore les clics répétés
-        // en moins de 250 ms : un double-clic ou un clic nerveux ne replie pas aussitôt ce qui vient de s'ouvrir.
+        // Réagit dès l'appui (la ligne peut être reconstruite avant le relâchement). Aucun clic n'est jamais ignoré :
+        // chacun bascule l'état immédiatement, c'est l'animation qui s'adapte à la vitesse des clics.
         _chevron.MouseLeftButtonDown += (_, e) =>
         {
             e.Handled = true;
             if (DataContext is not RowItem r) return;
             long now = Environment.TickCount64;
-            if (now - _lastToggle < 250) return;
-            _lastToggle = now;
+            _toggleGapMs = now - _lastToggleTick;
+            _lastToggleTick = now;
             ToggleRequested?.Invoke(r);
         };
         _chevron.MouseLeftButtonUp += (_, e) => e.Handled = true;
@@ -212,6 +214,13 @@ public sealed class RowView : Grid
         }
     }
 
+    /// <summary>
+    /// Durée de la rotation selon la cadence des clics : 180 ms pour un clic isolé, de plus en plus courte quand on clique vite,
+    /// et aucune animation (la flèche suit instantanément) en dessous de 110 ms entre deux clics.
+    /// </summary>
+    private static int ArrowDurationMs() =>
+        _toggleGapMs < 110 ? 0 : (int)Math.Clamp(_toggleGapMs * 0.6, 60, 180);
+
     /// <summary>Adapte l'apparence au type de ligne et à son niveau de retrait.</summary>
     private void Apply(bool animate = false)
     {
@@ -219,11 +228,11 @@ public sealed class RowView : Grid
         bool section0 = r.Kind == RowKind.Section;
         _chevron.Visibility = section0 || r.CanExpand ? Visibility.Visible : Visibility.Hidden;
         double target = r.IsExpanded ? 90 : 0;
-        if (animate && Math.Abs(_arrowAngle.Angle - target) > 1)
+        if (animate && Math.Abs(_arrowAngle.Angle - target) > 1 && ArrowDurationMs() is var ms and > 0)
         {
             // L'animation part de l'angle actuel : un second clic en cours de route inverse le mouvement sans saut.
             _animTo = target;
-            var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
+            var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(ms))
                 { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } };
             anim.Completed += (_, _) => { if (_animTo == target) _animTo = double.NaN; };
             _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, anim);
