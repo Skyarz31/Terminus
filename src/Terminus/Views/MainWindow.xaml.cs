@@ -34,6 +34,7 @@ public partial class MainWindow
     public MainWindow(AppServices services)
     {
         InitializeComponent();
+        Skin.AnimateStateChanges(this);
         _s = services;
         RailVersion.Text = "v" + (typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
         BuildNav("processes");

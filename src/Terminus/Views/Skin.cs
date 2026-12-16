@@ -192,6 +192,36 @@ public static class Skin
         SelectedTint = Freeze(A(p.Accent, dark ? (byte)46 : (byte)26));
     }
 
+    /// <summary>
+    /// Petite animation douce quand la fenêtre passe en plein écran ou revient à sa taille : le contenu se pose en 220 ms
+    /// (léger zoom de 97,5 % à 100 % avec un fondu), sans jamais bloquer l'interface.
+    /// </summary>
+    public static void AnimateStateChanges(Window window)
+    {
+        WindowState previous = window.WindowState;
+        window.StateChanged += (_, _) =>
+        {
+            var now = window.WindowState;
+            bool toggled = (previous == WindowState.Maximized) != (now == WindowState.Maximized);
+            previous = now;
+            if (!toggled || now == WindowState.Minimized || window.Content is not UIElement root) return;
+
+            var scale = root.RenderTransform as System.Windows.Media.ScaleTransform;
+            if (scale == null || root.RenderTransform.IsFrozen)
+            {
+                scale = new System.Windows.Media.ScaleTransform(1, 1);
+                root.RenderTransform = scale;
+                root.RenderTransformOrigin = new Point(0.5, 0.5);
+            }
+            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+            var time = TimeSpan.FromMilliseconds(220);
+            var zoom = new System.Windows.Media.Animation.DoubleAnimation(0.975, 1, time) { EasingFunction = ease };
+            scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, zoom);
+            scale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, zoom);
+            root.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0.4, 1, time) { EasingFunction = ease });
+        };
+    }
+
     /// <summary>Police unique pour les textes et éléments qui vivent hors d'une fenêtre (menus, info-bulles).</summary>
     public static void Install()
     {
