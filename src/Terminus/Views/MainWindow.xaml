@@ -22,7 +22,7 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Orientation="Horizontal" Margin="22,26,0,22">
-                    <Border Width="30" Height="30" CornerRadius="8" Background="{DynamicResource TAccentBrush}">
+                    <Border Width="30" Height="30" CornerRadius="8" Background="{DynamicResource TAccentGradBrush}">
                         <TextBlock Text="T" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TOnAccentBrush}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>

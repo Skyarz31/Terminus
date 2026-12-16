@@ -24,7 +24,8 @@ public sealed class AppSettings
     public int HotkeyVirtualKey { get; set; } = 0x1B;
 
     // ---- Affichage ----
-    public string Theme { get; set; } = "auto";      // auto | light | dark
+    public string Theme { get; set; } = "auto";      // auto (système) | light | dark
+    public string Palette { get; set; } = "vice";    // vice (bleu et rose, défaut) | classic (bleu)
     public string Language { get; set; } = "fr";     // fr | en
     public ViewMode View { get; set; } = ViewMode.ByApp;
     public bool SimpleMode { get; set; } = false;

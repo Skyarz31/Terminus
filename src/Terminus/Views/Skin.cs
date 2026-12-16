@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Documents;
 using System.Windows.Media;
 using Wpf.Ui.Appearance;
@@ -12,7 +13,7 @@ public sealed record Palette(
     string Name, bool Dark,
     Color Bg, Color Panel, Color Raised, Color Hover, Color Line, Color LineStrong,
     Color Text, Color Muted, Color Faint, Color Accent, Color OnAccent,
-    Color Danger, Color Warn, Color Ok, Color Thumb);
+    Color Danger, Color Warn, Color Ok, Color Thumb, Color Accent2);
 
 /// <summary>
 /// Identité visuelle de Terminus : épurée et feutrée. Fonds doux, cartes blanches (ou graphite) aux grands arrondis,
@@ -30,7 +31,7 @@ public static class Skin
         Text: C("1D1D1F"), Muted: C("6C6C72"), Faint: C("9B9BA3"),
         Accent: C("0071E3"), OnAccent: C("FFFFFF"),
         Danger: C("E5372E"), Warn: C("B38600"), Ok: C("248A3D"),
-        Thumb: C("FFFFFF"));
+        Thumb: C("FFFFFF"), Accent2: C("0071E3"));
 
     /// <summary>Sombre : « Minuit ».</summary>
     public static readonly Palette Midnight = new("midnight", true,
@@ -39,7 +40,27 @@ public static class Skin
         Text: C("F5F5F7"), Muted: C("9A9AA1"), Faint: C("68686E"),
         Accent: C("0A84FF"), OnAccent: C("FFFFFF"),
         Danger: C("FF453A"), Warn: C("FFD60A"), Ok: C("30D158"),
-        Thumb: C("636366"));
+        Thumb: C("636366"), Accent2: C("0A84FF"));
+
+    // Palette « Vice » (par défaut) : le bleu #395FCE et le rose #FF8395 de GTA VI, sur des fonds bleu nuit (sombre) ou bleu glacé (clair).
+    // Clair : l'accent est le bleu (le rose clair serait illisible sur blanc) et le rose sert de second ton ; sombre : l'inverse.
+    /// <summary>Clair : « Vice jour ».</summary>
+    public static readonly Palette ViceDay = new("vice-day", false,
+        Bg: C("F6F8FF"), Panel: C("ECF0FC"), Raised: C("FFFFFF"), Hover: C("E3E9FA"),
+        Line: C("DDE3F5"), LineStrong: C("C3CCE8"),
+        Text: C("14193A"), Muted: C("566090"), Faint: C("8791BA"),
+        Accent: C("395FCE"), OnAccent: C("FFFFFF"),
+        Danger: C("D92D20"), Warn: C("A66F00"), Ok: C("1F8A4C"),
+        Thumb: C("FFFFFF"), Accent2: C("FF8395"));
+
+    /// <summary>Sombre : « Vice nuit ».</summary>
+    public static readonly Palette ViceNight = new("vice-night", true,
+        Bg: C("0D1128"), Panel: C("141A3D"), Raised: C("1B2350"), Hover: C("28336B"),
+        Line: C("2A3466"), LineStrong: C("44509A"),
+        Text: C("F6F7FF"), Muted: C("A9B2DC"), Faint: C("7882B5"),
+        Accent: C("FF8395"), OnAccent: C("2A0A14"),
+        Danger: C("FF5A4F"), Warn: C("FFD60A"), Ok: C("34D399"),
+        Thumb: C("5B67B0"), Accent2: C("5B84F0"));
 
     public static Palette Current { get; private set; } = Midnight;
 
@@ -62,9 +83,10 @@ public static class Skin
     }
 
     /// <summary>Applique l'ambiance à toute l'application (peut être rappelée à chaud pour changer de thème).</summary>
-    public static void Apply(bool dark)
+    public static void Apply(bool dark, string palette = "vice")
     {
-        var p = dark ? Midnight : Snow;
+        bool classic = palette == "classic";
+        var p = classic ? (dark ? Midnight : Snow) : (dark ? ViceNight : ViceDay);
         Current = p;
         var theme = dark ? ApplicationTheme.Dark : ApplicationTheme.Light;
 
@@ -86,6 +108,10 @@ public static class Skin
         Set("TAccent", p.Accent); Set("TOnAccent", p.OnAccent);
         Set("TDanger", p.Danger); Set("TWarn", p.Warn); Set("TOk", p.Ok);
         Set("TThumb", p.Thumb);
+        Set("TAccent2", p.Accent2);
+        var grad = new LinearGradientBrush(p.Accent, p.Accent2, 0);
+        grad.Freeze();
+        res["TAccentGradBrush"] = grad;
         Set("TSelect", A(p.Accent, dark ? (byte)46 : (byte)26));
         Set("TSection", A(p.Accent, dark ? (byte)26 : (byte)16));
         Set("TOverlay", A(p.Text, dark ? (byte)14 : (byte)9));   // survol : un voile de la couleur du texte
@@ -169,6 +195,17 @@ public static class Skin
     /// <summary>Police unique pour les textes et éléments qui vivent hors d'une fenêtre (menus, info-bulles).</summary>
     public static void Install()
     {
+        // Les boutons de la barre de titre (réduire, agrandir, restaurer, fermer) utilisent les commandes système :
+        // sans liaison sur la fenêtre ils restent désactivés et Windows prend toute la zone pour la barre de titre.
+        void Bind(RoutedCommand cmd, Action<Window> run, Func<Window, bool>? can = null)
+            => CommandManager.RegisterClassCommandBinding(typeof(Window), new CommandBinding(cmd,
+                (sender, e) => { if (sender is Window w) run(w); },
+                (sender, e) => { e.CanExecute = sender is Window w && (can?.Invoke(w) ?? true); e.Handled = true; }));
+        Bind(SystemCommands.MinimizeWindowCommand, SystemCommands.MinimizeWindow);
+        Bind(SystemCommands.MaximizeWindowCommand, SystemCommands.MaximizeWindow, w => w.ResizeMode == ResizeMode.CanResize || w.ResizeMode == ResizeMode.CanResizeWithGrip);
+        Bind(SystemCommands.RestoreWindowCommand, SystemCommands.RestoreWindow);
+        Bind(SystemCommands.CloseWindowCommand, SystemCommands.CloseWindow);
+
         // Chaque type n'accepte qu'une surcharge : on ignore celles déjà prises.
         foreach (var type in new[]
                  {

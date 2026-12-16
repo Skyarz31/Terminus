@@ -76,7 +76,7 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 
 ## Licences
 
-Look : inspiré d'Apple — fonds doux (thème clair « Neige » ou sombre « Minuit », automatique selon Windows), cartes arrondies, un seul accent bleu, contrôles segmentés, police Segoe UI Variable. La barre de titre est dessinée par Terminus ; toutes les couleurs sont dans `Views/Skin.cs` et `Resources/Skin.xaml`.
+Look : inspiré d'Apple, aux couleurs de GTA VI par défaut — le bleu `#395FCE` et le rose `#FF8395` (thème « Vice », clair ou sombre). Réglages → Thème : Système (suit Windows), Clair ou Sombre ; Réglages → Couleurs : « Vice » ou « Classique » (bleu seul). Cartes arrondies, contrôles segmentés, police Segoe UI Variable. La barre de titre est dessinée par Terminus ; toutes les couleurs sont dans `Views/Skin.cs`.
 
 Mode expert : par défaut Terminus reste simple (applications, programmes en arrière-plan, bouton « Fermer », pas de PID ni de chemins). Les détails techniques — PID, disque et réseau, connexions, historique, services, priorités, règles — apparaissent en activant **Réglages → Mode expert**.
 

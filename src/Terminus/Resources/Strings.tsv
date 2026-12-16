@@ -205,11 +205,14 @@ tray.settings	Réglages	Settings
 tray.quit	Quitter	Quit
 key.shift	Maj	Shift
 key.escape	Échap	Esc
-theme.auto	Automatique (Windows)	Automatic (Windows)
+theme.auto	Système (suit Windows)	System (follows Windows)
 theme.light	Clair	Light
 theme.dark	Sombre	Dark
 set.appearance	Apparence	Appearance
 set.theme	Thème	Theme
+set.palette	Couleurs	Colors
+palette.vice	Vice — bleu et rose	Vice — blue and pink
+palette.classic	Classique — bleu	Classic — blue
 set.language	Langue	Language
 set.restartlang	Redémarrez Terminus pour appliquer la langue.	Restart Terminus to apply the language.
 set.rightclick	Clic droit global	Global right-click

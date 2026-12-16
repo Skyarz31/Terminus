@@ -162,7 +162,7 @@ public partial class App : Application
     {
         var s = _s.Settings;
         bool dark = s.Theme == "dark" || (s.Theme == "auto" && SystemIsDark());
-        Skin.Apply(dark);
+        Skin.Apply(dark, s.Palette);
         (_main?.GetPage("processes") as ProcessesPage)?.ApplyColumns();
     }
 

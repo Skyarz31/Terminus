@@ -27,7 +27,9 @@ public sealed class RowView : Grid
     private static readonly FontFamily IconFont = new("Segoe Fluent Icons, Segoe MDL2 Assets");
 
     private readonly Border _indent = new();
-    private readonly TextBlock _chevron;
+    private readonly Border _chevron;
+    private readonly RotateTransform _arrowAngle = new(0);
+    private readonly System.Windows.Shapes.Path _arrow;
     private readonly Image _icon;
     private readonly TextBlock _name;
     private readonly TextBlock _secondary;
@@ -53,18 +55,28 @@ public sealed class RowView : Grid
         // ----- Colonne du nom : retrait, chevron, icône, nom, texte secondaire -----
         var nameGrid = new Grid { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 6, 0) };
         nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(20) });
+        nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
         nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });
         nameGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
         SetCol(_indent, 0); nameGrid.Children.Add(_indent);
 
-        _chevron = new TextBlock
+        // Flèche fine et arrondie (style Apple) : tourne d'un quart de tour quand le groupe s'ouvre.
+        _arrow = new System.Windows.Shapes.Path
         {
-            FontFamily = IconFont, FontSize = 11, VerticalAlignment = VerticalAlignment.Center,
-            HorizontalAlignment = HorizontalAlignment.Center, Cursor = Cursors.Hand, Opacity = 0.8,
+            Data = Geometry.Parse("M 0,0 L 5,5 L 0,10"), StrokeThickness = 1.9, Width = 7, Height = 11, Stretch = Stretch.Uniform,
+            StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = _arrowAngle, IsHitTestVisible = false,
         };
-        _chevron.SetBinding(TextBlock.TextProperty, new Binding(nameof(RowItem.Chevron)));
+        _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TMutedBrush");
+        _chevron = new Border
+        {
+            Width = 22, Height = 24, CornerRadius = new CornerRadius(7), Background = Brushes.Transparent,
+            Cursor = Cursors.Hand, Child = _arrow, VerticalAlignment = VerticalAlignment.Center,
+        };
+        _chevron.MouseEnter += (_, _) => { _chevron.SetResourceReference(Border.BackgroundProperty, "TSelectBrush"); _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TAccentBrush"); };
+        _chevron.MouseLeave += (_, _) => { _chevron.Background = Brushes.Transparent; _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TMutedBrush"); };
         _chevron.MouseLeftButtonUp += (_, e) => { if (DataContext is RowItem r) { ToggleRequested?.Invoke(r); e.Handled = true; } };
         SetCol(_chevron, 1); nameGrid.Children.Add(_chevron);
 
@@ -162,13 +174,13 @@ public sealed class RowView : Grid
     {
         if (e.OldValue is RowItem old) old.PropertyChanged -= OnRowChanged;
         if (e.NewValue is RowItem now) now.PropertyChanged += OnRowChanged;
-        Apply();
+        Apply(animate: false);
     }
 
     private void OnRowChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName is nameof(RowItem.Depth) or nameof(RowItem.IsAnomalous) or nameof(RowItem.Secondary)
-            or nameof(RowItem.IsProtected) or nameof(RowItem.IsSuspect)) Apply();
+            or nameof(RowItem.IsProtected) or nameof(RowItem.IsSuspect) or nameof(RowItem.Chevron)) Apply(animate: e.PropertyName == nameof(RowItem.Chevron));
     }
 
     private void OnMouseDown(object sender, MouseButtonEventArgs e)
@@ -182,9 +194,16 @@ public sealed class RowView : Grid
     }
 
     /// <summary>Adapte l'apparence au type de ligne et à son niveau de retrait.</summary>
-    private void Apply()
+    private void Apply(bool animate = false)
     {
         if (DataContext is not RowItem r) return;
+        bool section0 = r.Kind == RowKind.Section;
+        _chevron.Visibility = section0 || r.CanExpand ? Visibility.Visible : Visibility.Hidden;
+        double target = r.IsExpanded ? 90 : 0;
+        if (animate && Math.Abs(_arrowAngle.Angle - target) > 1)
+            _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
+                { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+        else { _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, null); _arrowAngle.Angle = target; }
         _indent.Width = r.Depth * 22;
         bool section = r.Kind == RowKind.Section;
         bool service = r.Kind == RowKind.Service;

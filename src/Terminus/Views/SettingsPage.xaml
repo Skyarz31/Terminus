@@ -24,6 +24,7 @@
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.appearance}" />
             <WrapPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.theme}" Margin="0,0,0,4" /><ComboBox x:Name="ThemeCombo" Width="180" SelectionChanged="OnThemeChanged" /></StackPanel>
+                <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.palette}" Margin="0,0,0,4" /><ComboBox x:Name="PaletteCombo" Width="220" SelectionChanged="OnPaletteChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.language}" Margin="0,0,0,4" /><ComboBox x:Name="LanguageCombo" Width="180" SelectionChanged="OnLanguageChanged" /></StackPanel>
             </WrapPanel>
             <TextBlock x:Name="LanguageHint" Style="{StaticResource Hint}" Visibility="Collapsed" Text="{t:Loc set.restartlang}" />

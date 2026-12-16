@@ -25,6 +25,7 @@ public partial class SettingsPage : UserControl
         _set = services.Settings;
 
         Fill(ThemeCombo, new[] { ("auto", Loc.T("theme.auto")), ("light", Loc.T("theme.light")), ("dark", Loc.T("theme.dark")) }, _set.Theme);
+        Fill(PaletteCombo, new[] { ("vice", Loc.T("palette.vice")), ("classic", Loc.T("palette.classic")) }, _set.Palette);
         Fill(LanguageCombo, new[] { ("fr", "Français"), ("en", "English") }, _set.Language);
         Fill(AlertCpuCombo, new[] { 50, 60, 70, 80, 90, 95 }.Select(v => ((object)(double)v, v + " %")), (double)_set.AlertCpuPercent);
         Fill(AlertSecCombo, new[] { 5, 10, 15, 30, 60, 120, 300 }.Select(v => ((object)v, v + " s")), _set.AlertSeconds);
@@ -109,6 +110,14 @@ public partial class SettingsPage : UserControl
     {
         if (_loading) return;
         _set.Theme = Selected(ThemeCombo, "auto");
+        _set.Save();
+        _s.ApplyTheme();
+    }
+
+    private void OnPaletteChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading) return;
+        _set.Palette = Selected(PaletteCombo, "vice");
         _set.Save();
         _s.ApplyTheme();
     }

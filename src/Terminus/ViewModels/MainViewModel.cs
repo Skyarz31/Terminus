@@ -281,7 +281,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
             foreach (var (row, g) in rowsOfGroups)
             {
                 rows.Add(row);
-                if (_settings.EffectiveSimple) { row.CanExpand = false; row.Chevron = ""; continue; }
                 bool searching = q.Length > 0;
                 var children = g.Members.Where(m => m.Pid != g.Root.Pid && (!searching || Matches(m, q))).ToList();
                 bool expanded = _expanded.Contains(row.Key) || (searching && children.Count > 0);
