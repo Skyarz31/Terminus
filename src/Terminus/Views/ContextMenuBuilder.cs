@@ -120,7 +120,7 @@ public static class MenuHost
     private static readonly IntPtr HWND_TOPMOST = new(-1);
 
     /// <summary>x, y en pixels physiques. À appeler sur le thread de l'interface.</summary>
-    public static void ShowAt(ContextMenu menu, int x, int y)
+    public static void ShowAt(ContextMenu menu, int x, int y, int attempt = 0)
     {
         // Mini-fenêtre invisible posée sous le curseur : le menu s'y accroche et se ferme au clic ailleurs.
         var host = new Window
@@ -137,7 +137,22 @@ public static class MenuHost
         menu.Placement = PlacementMode.Relative;
         menu.HorizontalOffset = 0;
         menu.VerticalOffset = 0;
-        menu.Closed += (_, _) => host.Dispatcher.BeginInvoke(new Action(host.Close));
+        long opened = Environment.TickCount64;
+        menu.Closed += OnClosed;
+        void OnClosed(object? s, RoutedEventArgs e)
+        {
+            menu.Closed -= OnClosed;
+            host.Dispatcher.BeginInvoke(new Action(host.Close));
+            // Refermé aussitôt sans que l'utilisateur ait rien fait : l'Explorateur a repris le focus (fréquent sur la barre des tâches).
+            // On le rouvre, deux fois au plus.
+            if (Environment.TickCount64 - opened < 400 && attempt < 2)
+            {
+                Terminus.Services.HookTrace.Write($"menu refermé après {Environment.TickCount64 - opened} ms : réouverture {attempt + 1}");
+                var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
+                t.Tick += (_, _) => { t.Stop(); ShowAt(menu, x, y, attempt + 1); };
+                t.Start();
+            }
+        }
         menu.IsOpen = true;
     }
 

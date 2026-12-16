@@ -41,6 +41,9 @@ internal static class NativeMethods
     public struct POINT { public int X, Y; }
 
     [StructLayout(LayoutKind.Sequential)]
+    public struct RECT { public int Left, Top, Right, Bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
     public struct MSLLHOOKSTRUCT
     {
         public POINT pt;
@@ -122,6 +125,9 @@ internal static class NativeMethods
     public static extern short GetAsyncKeyState(int vKey);
     [DllImport("user32.dll")]
     public static extern IntPtr WindowFromPoint(POINT pt);
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")]
     public static extern IntPtr GetAncestor(IntPtr hwnd, uint flags);
     [DllImport("user32.dll")]

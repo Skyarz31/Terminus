@@ -36,13 +36,13 @@ internal static class WindowService
         NativeMethods.DwmGetWindowAttribute(hwnd, NativeMethods.DWMWA_CLOAKED, out int cloaked, sizeof(int)) == 0 && cloaked != 0;
 
     /// <summary>Une vraie fenêtre d'application : visible, avec titre, non masquée, pas une fenêtre d'outil.</summary>
-    private static bool IsAppWindow(IntPtr hwnd)
+    private static bool IsAppWindow(IntPtr hwnd, bool allowCloaked = false)
     {
         if (!NativeMethods.IsWindowVisible(hwnd)) return false;
         if (NativeMethods.GetWindow(hwnd, NativeMethods.GW_OWNER) != IntPtr.Zero) return false;
         long ex = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE).ToInt64();
         if ((ex & NativeMethods.WS_EX_TOOLWINDOW) != 0 && (ex & NativeMethods.WS_EX_APPWINDOW) == 0) return false;
-        if (IsCloaked(hwnd)) return false;
+        if (!allowCloaked && IsCloaked(hwnd)) return false;
         if (NativeMethods.GetWindowTextLength(hwnd) <= 0) return false;
         string cls = GetClass(hwnd);
         return cls is not ("Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd");
@@ -85,12 +85,12 @@ internal static class WindowService
     }
 
     /// <summary>Fenêtres d'application visibles avec le PID de leur vrai processus et leur identifiant d'application (barre des tâches).</summary>
-    public static List<(IntPtr Hwnd, int Pid, string AppId)> GetAppWindowHandles()
+    public static List<(IntPtr Hwnd, int Pid, string AppId)> GetAppWindowHandles(bool allowCloaked = true)
     {
         var list = new List<(IntPtr, int, string)>();
         NativeMethods.EnumWindows((hwnd, _) =>
         {
-            if (!IsAppWindow(hwnd)) return true;
+            if (!IsAppWindow(hwnd, allowCloaked)) return true;
             int pid = GetPid(hwnd);
             if (GetClass(hwnd) == UwpFrameClass)
             {
@@ -119,6 +119,24 @@ internal static class WindowService
 
     public readonly record struct HitResult(HitKind Kind, int Pid, IntPtr Window, string Title);
 
+    /// <summary>La barre des tâches (principale ou d'un autre écran) qui contient ce point, ou 0.</summary>
+    private static IntPtr TaskbarAt(int x, int y)
+    {
+        IntPtr found = IntPtr.Zero;
+        NativeMethods.EnumWindows((hwnd, _) =>
+        {
+            if (GetClass(hwnd) is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd"
+                && NativeMethods.IsWindowVisible(hwnd) && NativeMethods.GetWindowRect(hwnd, out var r)
+                && x >= r.Left && x < r.Right && y >= r.Top && y < r.Bottom)
+            {
+                found = hwnd;
+                return false;
+            }
+            return true;
+        }, IntPtr.Zero);
+        return found;
+    }
+
     /// <summary>
     /// Ce qu'il y a sous le curseur (coordonnées écran en pixels physiques).
     /// Appelé depuis un thread de travail, jamais depuis le callback du hook.
@@ -126,9 +144,16 @@ internal static class WindowService
     public static HitResult HitTest(int x, int y)
     {
         IntPtr hwnd = NativeMethods.WindowFromPoint(new NativeMethods.POINT { X = x, Y = y });
-        if (hwnd == IntPtr.Zero) return new(HitKind.None, 0, IntPtr.Zero, "");
+        IntPtr bar = TaskbarAt(x, y);
+        if (hwnd == IntPtr.Zero)
+            return bar != IntPtr.Zero ? new(HitKind.Taskbar, GetPid(bar), bar, "") : new(HitKind.None, 0, IntPtr.Zero, "");
         IntPtr root = NativeMethods.GetAncestor(hwnd, NativeMethods.GA_ROOT);
         if (root == IntPtr.Zero) root = hwnd;
+
+        // Sur Windows 11 la barre n'est pas toujours ce que WindowFromPoint renvoie (zones transparentes, fenêtres de survol
+        // de l'Explorateur). Si le point est dans la barre et que la fenêtre trouvée appartient à l'Explorateur, c'est la barre.
+        // Une autre appli posée par-dessus (jeu plein écran…) reste, elle, traitée comme une application.
+        if (bar != IntPtr.Zero && GetPid(root) == GetPid(bar)) return new(HitKind.Taskbar, GetPid(bar), bar, "");
 
         string cls = GetClass(root);
         if (cls is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd") return new(HitKind.Taskbar, GetPid(root), root, "");

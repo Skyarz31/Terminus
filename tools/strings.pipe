@@ -421,3 +421,5 @@ gpu.eng.videoprocessing|Traitement vidéo|Video processing
 gpu.eng.compute|Calcul|Compute
 gpu.eng.other|Autre|Other
 gpu.tip.note|Chaque moteur de la carte a son propre 100 % : plusieurs lignes peuvent donc dépasser 100 % au total.|Each engine of the card has its own 100%, so several rows can add up to more than 100%.
+hook.nothing|Terminus n'a trouvé aucune application à fermer à cet endroit.|Terminus found no application to close at that spot.
+taskbar.notrunning|Cette application n'est pas ouverte : il n'y a rien à fermer.|This application is not open: there is nothing to close.

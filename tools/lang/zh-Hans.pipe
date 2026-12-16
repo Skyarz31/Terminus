@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|视频处理
 gpu.eng.compute|计算
 gpu.eng.other|其他
 gpu.tip.note|显卡的每个引擎都有各自的 100%，因此多行相加可能超过 100%。
+hook.nothing|Terminus 在此处没有找到可关闭的应用程序。
+taskbar.notrunning|此应用程序未打开，没有可关闭的内容。

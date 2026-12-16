@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|Video işleme
 gpu.eng.compute|Hesaplama
 gpu.eng.other|Diğer
 gpu.tip.note|Kartın her motorunun kendi %100'ü vardır; bu yüzden birkaç satırın toplamı %100'ü aşabilir.
+hook.nothing|Terminus burada kapatılacak bir uygulama bulamadı.
+taskbar.notrunning|Bu uygulama açık değil: kapatılacak bir şey yok.

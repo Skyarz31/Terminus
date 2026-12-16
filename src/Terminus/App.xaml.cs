@@ -320,41 +320,70 @@ public partial class App : Application
     /// <summary>Appelé sur un thread de travail (jamais dans le callback du hook).</summary>
     private void OnHookTriggered(int x, int y)
     {
-        var hit = WindowService.HitTest(x, y);
-        System.Collections.Generic.List<ProcessSample> targets = new();
-
-        switch (hit.Kind)
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        string outcome = "?";
+        string where = "";
+        try
         {
-            case WindowService.HitKind.Application:
-                var sample = _s.Procs.Probe(hit.Pid);
-                if (sample != null) targets.Add(sample);
-                break;
-            case WindowService.HitKind.Taskbar:
-                var all = _s.Procs.Last?.Processes ?? new System.Collections.Generic.List<ProcessSample>();
-                targets = TaskbarInspector.Resolve(x, y, all);
-                if (targets.Count == 0)
+            var hit = WindowService.HitTest(x, y);
+            where = $"{hit.Kind} pid {hit.Pid} {WindowService.GetClass(hit.Window)}";
+            System.Collections.Generic.List<ProcessSample> targets = new();
+
+            switch (hit.Kind)
+            {
+                case WindowService.HitKind.Application:
+                    var sample = _s.Procs.Probe(hit.Pid);
+                    if (sample != null) targets.Add(sample);
+                    break;
+                case WindowService.HitKind.Taskbar:
+                    var all = _s.Procs.Last?.Processes ?? new System.Collections.Generic.List<ProcessSample>();
+                    targets = TaskbarInspector.Resolve(x, y, all, pid => _s.Procs.Probe(pid));
+                    if (targets.Count == 0)
+                    {
+                        bool notRunning = TaskbarInspector.LastWasNotRunning;
+                        outcome = (notRunning ? "application non ouverte" : "bouton non identifié") + " (" + TaskbarInspector.LastDiagnosis + ")";
+                        Dispatcher.BeginInvoke(() => _tray?.Notify(Loc.T("app.name"), Loc.T(notRunning ? "taskbar.notrunning" : "taskbar.unknown")));
+                        return;
+                    }
+                    break;
+                default:
+                    outcome = "rien à cet endroit";
+                    return; // bureau ou rien : on ne fait rien
+            }
+            if (targets.Count == 0)
+            {
+                outcome = "processus introuvable";
+                Dispatcher.BeginInvoke(() => _tray?.Notify(Loc.T("app.name"), Loc.T("hook.nothing")));
+                return;
+            }
+
+            // Précharge nom lisible et icône sur ce thread de travail (le menu les lit ensuite dans le cache).
+            var first = targets[0];
+            if (!string.IsNullOrEmpty(first.Path))
+            {
+                try { FileMetadata.GetNow(first.Path); IconCache.GetNow(first.Path); } catch { }
+            }
+
+            outcome = "menu : " + string.Join(", ", targets.Select(t => t.Name + "#" + t.Pid).Take(4));
+            Dispatcher.BeginInvoke(() =>
+            {
+                try
                 {
-                    Dispatcher.BeginInvoke(() => _tray?.Notify(Loc.T("app.name"), Loc.T("taskbar.unknown")));
-                    return;
+                    var menu = _s.Menus.Build(targets);
+                    MenuHost.ShowAt(menu, x, y);
                 }
-                break;
-            default:
-                return; // bureau ou rien : on ne fait rien
+                catch (Exception ex) { HookTrace.Write("menu : " + ex.GetType().Name + " " + ex.Message); }
+            });
         }
-        if (targets.Count == 0) return;
-
-        // Précharge nom lisible et icône sur ce thread de travail (le menu les lit ensuite dans le cache).
-        var first = targets[0];
-        if (!string.IsNullOrEmpty(first.Path))
+        catch (Exception ex)
         {
-            try { FileMetadata.GetNow(first.Path); IconCache.GetNow(first.Path); } catch { }
+            outcome = "erreur " + ex.GetType().Name + " " + ex.Message;
+            Dispatcher.BeginInvoke(() => _tray?.Notify(Loc.T("app.name"), Loc.T("hook.nothing")));
         }
-
-        Dispatcher.BeginInvoke(() =>
+        finally
         {
-            var menu = _s.Menus.Build(targets);
-            MenuHost.ShowAt(menu, x, y);
-        });
+            HookTrace.Write($"clic ({x},{y}) | {where} | {outcome} | {clock.ElapsedMilliseconds} ms");
+        }
     }
 
     private void OnToastClose(int pid, string name, long startTicks)

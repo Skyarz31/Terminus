@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|視訊處理
 gpu.eng.compute|運算
 gpu.eng.other|其他
 gpu.tip.note|顯示卡的每個引擎都有各自的 100%，因此多列相加可能超過 100%。
+hook.nothing|Terminus 在此處找不到可關閉的應用程式。
+taskbar.notrunning|此應用程式未開啟，沒有可關閉的內容。

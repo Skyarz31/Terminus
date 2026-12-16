@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|Elaborazione video
 gpu.eng.compute|Calcolo
 gpu.eng.other|Altro
 gpu.tip.note|Ogni motore della scheda ha il suo 100%, quindi più righe possono superare il 100% in totale.
+hook.nothing|Terminus non ha trovato nessuna applicazione da chiudere in quel punto.
+taskbar.notrunning|Questa applicazione non è aperta: non c'è nulla da chiudere.

@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|Przetwarzanie wideo
 gpu.eng.compute|Obliczenia
 gpu.eng.other|Inne
 gpu.tip.note|Każdy silnik karty ma własne 100 %, więc kilka wierszy może razem przekraczać 100 %.
+hook.nothing|Terminus nie znalazł w tym miejscu żadnej aplikacji do zamknięcia.
+taskbar.notrunning|Ta aplikacja nie jest otwarta: nie ma czego zamykać.

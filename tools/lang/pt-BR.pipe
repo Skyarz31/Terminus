@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|Processamento de vídeo
 gpu.eng.compute|Computação
 gpu.eng.other|Outro
 gpu.tip.note|Cada mecanismo da placa tem seu próprio 100%, então várias linhas podem somar mais de 100%.
+hook.nothing|O Terminus não encontrou nenhum aplicativo para fechar nesse local.
+taskbar.notrunning|Este aplicativo não está aberto: não há nada para fechar.

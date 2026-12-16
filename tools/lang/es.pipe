@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|Procesamiento de vídeo
 gpu.eng.compute|Cálculo
 gpu.eng.other|Otro
 gpu.tip.note|Cada motor de la tarjeta tiene su propio 100 %, así que varias filas pueden sumar más de 100 %.
+hook.nothing|Terminus no encontró ninguna aplicación que cerrar en ese lugar.
+taskbar.notrunning|Esta aplicación no está abierta: no hay nada que cerrar.

@@ -420,3 +420,5 @@ gpu.eng.videoprocessing|Videoverarbeitung
 gpu.eng.compute|Berechnung
 gpu.eng.other|Sonstige
 gpu.tip.note|Jede Engine der Karte hat ihre eigenen 100 %, daher können mehrere Zeilen zusammen über 100 % liegen.
+hook.nothing|Terminus hat an dieser Stelle keine Anwendung zum Schließen gefunden.
+taskbar.notrunning|Diese Anwendung ist nicht geöffnet: Es gibt nichts zu schließen.
