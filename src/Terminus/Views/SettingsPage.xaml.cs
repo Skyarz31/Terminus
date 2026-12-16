@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -26,17 +27,21 @@ public partial class SettingsPage : UserControl
 
         Fill(ThemeCombo, new[] { ("auto", Loc.T("theme.auto")), ("light", Loc.T("theme.light")), ("dark", Loc.T("theme.dark")) }, _set.Theme);
         Fill(PaletteCombo, new[] { ("vice", Loc.T("palette.vice")), ("classic", Loc.T("palette.classic")) }, _set.Palette);
-        Fill(LanguageCombo, new[] { ("fr", "Français"), ("en", "English") }, _set.Language);
+        Fill(LanguageCombo, Loc.Languages.Select(l => (l.Code, l.Name)), _set.Language);
         Fill(AlertCpuCombo, new[] { 50, 60, 70, 80, 90, 95 }.Select(v => ((object)(double)v, v + " %")), (double)_set.AlertCpuPercent);
         Fill(AlertSecCombo, new[] { 5, 10, 15, 30, 60, 120, 300 }.Select(v => ((object)v, v + " s")), _set.AlertSeconds);
         Fill(RetentionCombo, new[] { 1, 3, 7, 14, 30 }.Select(v => ((object)v, Loc.T("set.days", v))), _set.HistoryRetentionDays);
-        Fill(MaxMbCombo, new[] { 50, 100, 200, 500, 1000 }.Select(v => ((object)v, v + " Mo")), _set.HistoryMaxMegabytes);
+        Fill(MaxMbCombo, new[] { 50, 100, 200, 500, 1000 }.Select(v => ((object)v, v + " MB")), _set.HistoryMaxMegabytes);
 
         PriorityColumn.ItemsSource = Enum.GetValues<PriorityLevel>();
         _rules = new ObservableCollection<ProgramRule>(_set.Rules);
         RulesGrid.ItemsSource = _rules;
 
-        AboutText.Text = Loc.T("set.about.text", typeof(SettingsPage).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
+        Action onSaved = () => Dispatcher.BeginInvoke(new Action(FlashSaved));
+        Loaded += (_, _) => AppSettings.Saved += onSaved;
+        Unloaded += (_, _) => AppSettings.Saved -= onSaved;
+
+        AboutText.Text = Loc.T("set.about.text", typeof(SettingsPage).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", "Skyarz");
         _loading = false;
         Load();
     }
@@ -88,6 +93,83 @@ public partial class SettingsPage : UserControl
         var v = _set.ExpertMode ? Visibility.Visible : Visibility.Collapsed;
         ExpertSections.Visibility = v;
         AlertDetails.Visibility = v;
+        TabAdvanced.Visibility = v;
+        if (!_set.ExpertMode && TabAdvanced.IsChecked == true) TabAppearance.IsChecked = true;
+    }
+
+    // ----- Onglets, indicateur « Enregistré », réinitialisation de l'onglet -----
+    private string _tab = "appearance";
+
+    private void OnTabChecked(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: string tab } || PanelAppearance == null) return;
+        _tab = tab;
+        var panels = new (string Id, UIElement Panel)[]
+        {
+            ("appearance", PanelAppearance), ("control", PanelControl), ("system", PanelSystem), ("advanced", PanelAdvanced), ("about", PanelAbout),
+        };
+        foreach (var (id, panel) in panels)
+        {
+            bool on = id == tab;
+            panel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            if (on)
+            {
+                panel.Opacity = 0;
+                panel.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
+            }
+        }
+        ResetTabLink.Visibility = tab == "about" ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void FlashSaved()
+    {
+        var anim = new System.Windows.Media.Animation.DoubleAnimationUsingKeyFrames();
+        anim.KeyFrames.Add(new System.Windows.Media.Animation.LinearDoubleKeyFrame(1, TimeSpan.FromMilliseconds(140)));
+        anim.KeyFrames.Add(new System.Windows.Media.Animation.LinearDoubleKeyFrame(1, TimeSpan.FromMilliseconds(1500)));
+        anim.KeyFrames.Add(new System.Windows.Media.Animation.LinearDoubleKeyFrame(0, TimeSpan.FromMilliseconds(1900)));
+        SavedBadge.BeginAnimation(OpacityProperty, anim);
+    }
+
+    private static void Pick<T>(ComboBox box, T value)
+    {
+        foreach (var o in box.Items)
+            if (o is ComboBoxItem { Tag: T v } item && Equals(v, value)) { box.SelectedItem = item; return; }
+    }
+
+    /// <summary>Remet les valeurs par défaut des réglages de l'onglet courant (la langue et le mode expert ne sont jamais touchés).</summary>
+    private void OnResetTab(object sender, RoutedEventArgs e)
+    {
+        var d = new AppSettings();
+        _loading = true;
+        switch (_tab)
+        {
+            case "appearance":
+                _set.Theme = d.Theme; _set.Palette = d.Palette;
+                Pick(ThemeCombo, d.Theme); Pick(PaletteCombo, d.Palette);
+                break;
+            case "control":
+                _set.GlobalRightClickEnabled = d.GlobalRightClickEnabled; _set.RightClickModifiers = d.RightClickModifiers;
+                _set.HotkeyModifiers = d.HotkeyModifiers; _set.HotkeyVirtualKey = d.HotkeyVirtualKey;
+                _s.Hook.Modifiers = d.RightClickModifiers; _s.Hook.Enabled = d.GlobalRightClickEnabled;
+                break;
+            case "system":
+                _set.LaunchAtStartup = d.LaunchAtStartup; _set.StartHidden = d.StartHidden;
+                StartupManager.SetLaunchAtLogin(d.LaunchAtStartup);
+                _set.AlertsEnabled = d.AlertsEnabled; _set.AlertCpuPercent = d.AlertCpuPercent; _set.AlertSeconds = d.AlertSeconds;
+                Pick(AlertCpuCombo, (object)(double)d.AlertCpuPercent); Pick(AlertSecCombo, (object)d.AlertSeconds);
+                break;
+            case "advanced":
+                _set.HistoryEnabled = d.HistoryEnabled; _set.HistoryRetentionDays = d.HistoryRetentionDays; _set.HistoryMaxMegabytes = d.HistoryMaxMegabytes;
+                _set.RulesEnabled = d.RulesEnabled;
+                Pick(RetentionCombo, (object)d.HistoryRetentionDays); Pick(MaxMbCombo, (object)d.HistoryMaxMegabytes);
+                break;
+        }
+        _loading = false;
+        _set.Save();
+        Load();
+        _s.ApplyTheme();
+        _s.ApplyHotkey();
+        _s.ApplyPower();
     }
 
     private void OnExpertChanged(object sender, RoutedEventArgs e)
@@ -122,12 +204,21 @@ public partial class SettingsPage : UserControl
         _s.ApplyTheme();
     }
 
+    private void OnDiscordNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+        e.Handled = true;
+        try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); } catch { }
+    }
+
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_loading) return;
-        _set.Language = Selected(LanguageCombo, "fr");
+        string lang = Selected(LanguageCombo, "fr");
+        if (lang == _set.Language) return;
+        _set.Language = lang;
         _set.Save();
-        LanguageHint.Visibility = Visibility.Visible;
+        // La page courante est détruite par le changement : on laisse d'abord finir ce gestionnaire.
+        Dispatcher.BeginInvoke(_s.ChangeLanguage);
     }
 
     // ----- Clic droit global -----
@@ -241,7 +332,7 @@ public partial class SettingsPage : UserControl
 
     private void OnRuleAdd(object sender, RoutedEventArgs e)
     {
-        _rules.Add(new ProgramRule { ProgramName = "programme.exe", Priority = PriorityLevel.BelowNormal });
+        _rules.Add(new ProgramRule { ProgramName = "program.exe", Priority = PriorityLevel.BelowNormal });
         Persist();
         _s.ApplyPower();
     }

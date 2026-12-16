@@ -32,6 +32,9 @@ public sealed class MouseHook : IDisposable
     /// <summary>Levé sur un thread de travail avec les coordonnées écran (pixels physiques).</summary>
     public event Action<int, int>? Triggered;
 
+    /// <summary>Vrai si Windows a accepté l'installation du crochet souris.</summary>
+    public bool Installed { get; private set; }
+
     public MouseHook() { _callback = HookCallback; }
 
     public bool Install()
@@ -65,6 +68,7 @@ public sealed class MouseHook : IDisposable
             }
         }) { IsBackground = true, Name = "Terminus.MouseWorker" };
         _workerThread.Start();
+        Installed = ok;
         return ok;
     }
 

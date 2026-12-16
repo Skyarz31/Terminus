@@ -1,0 +1,372 @@
+app.name|Terminus
+common.ok|確定
+common.cancel|取消
+common.close|關閉
+nav.processes|處理序
+nav.connections|連線與連接埠
+nav.locks|誰正在使用此檔案？
+nav.history|歷程記錄
+nav.services|服務
+nav.startup|啟動項目
+nav.settings|設定
+toolbar.search|搜尋 (Ctrl+F)
+toolbar.refresh|重新整理 (F5)
+toolbar.columns|欄位
+toolbar.expand|全部展開
+toolbar.collapse|全部摺疊
+view.byapp|依應用程式
+view.tree|樹狀
+view.flat|清單
+mode.simple|簡易
+mode.detailed|詳細
+refresh.half|0.5 秒
+refresh.1s|1 秒
+refresh.2s|2 秒
+refresh.pause|暫停
+total.cpu|處理器
+total.ram|記憶體
+total.disk|磁碟
+total.net|網路
+status.processes|{0}
+col.name|名稱
+col.status|狀態
+col.cpu|處理器
+col.ram|記憶體
+col.disk|磁碟
+col.net|網路
+col.pid|PID
+col.publisher|發行者
+col.signature|簽章
+col.started|啟動時間
+col.path|路徑
+net.count|{0} 個連線
+section.app|應用程式
+section.bg|背景程式
+section.win|Windows
+badge.critical|系統關鍵處理序
+badge.caution|請謹慎
+badge.safe|可以關閉
+sig.valid|有效
+sig.invalid|無效
+sig.unsigned|未簽署
+simple.close|關閉
+anomaly.tooltip|異常行為：控制代碼數或子處理序數持續增加。Terminus 絕不會自動關閉任何項目。
+svchost.name|Service Host：{0}
+detail.empty|請選取一個處理序以檢視詳細資料。
+detail.cpu|CPU（最近 5 分鐘）
+detail.ram|記憶體（最近 5 分鐘）
+detail.path|路徑
+detail.publisher|發行者
+detail.signature|簽章
+detail.started|啟動時間
+detail.user|使用者
+detail.integrity|完整性
+detail.handles|控制代碼
+detail.cmdline|命令列
+menu.close|關閉處理序
+menu.force|強制立即結束
+menu.tree|關閉處理序及其子處理序
+menu.info|處理序資訊
+menu.location|開啟檔案位置
+menu.copypath|複製路徑
+menu.efficiency|效率模式
+menu.priority|優先順序
+menu.nprocesses|{0} 個處理序
+menu.relaunchadmin|以系統管理員身分重新啟動 Terminus
+prio.high|高
+prio.above|高於標準
+prio.normal|標準
+prio.below|低於標準
+prio.idle|低
+confirm.title|確認結束
+confirm.heading1|要結束 {0} 嗎？
+confirm.headingN|要結束 {0} 個處理序嗎？
+confirm.more|……以及其他 {0} 個
+confirm.warning|未儲存的資料將會遺失。
+confirm.explorer|注意：explorer.exe 負責工作列、開始功能表與桌面。結束後它們會消失，直到重新啟動（Ctrl+Shift+Esc，然後選擇「執行新工作」並輸入 explorer.exe）。
+confirm.ok|結束
+denied.heading|受保護的處理序
+denied.body|Terminus 拒絕關閉：{0}。這些處理序對 Windows（或 Terminus 本身）不可或缺。
+access.heading|存取被拒
+access.body|Windows 拒絕存取：{0}。此程式很可能以系統管理員身分執行。您可以以系統管理員身分重新啟動 Terminus（Windows 會要求您的許可）。
+access.stillDenied|即使以系統管理員身分，Windows 仍會保護：{0}。
+access.relaunch|以系統管理員身分重新啟動
+changed.heading|基於安全考量，已取消動作
+changed.body|處理序「{0}」已不是同一個程式（其 PID 已被重新使用）。未關閉任何項目。
+failed.heading|動作失敗
+failed.body|無法完成對「{0}」的動作（{1}）。
+info.title|處理序資訊
+info.path|路徑
+info.publisher|發行者
+info.signature|簽章
+info.ram|記憶體
+info.private|私用
+info.cpu|CPU
+info.handles|控制代碼
+info.threads|執行緒
+info.started|啟動時間
+info.priority|優先順序
+info.access|存取
+info.accessdenied|遭 Windows 拒絕（受保護的處理序或以系統管理員身分執行）
+info.user|使用者
+info.integrity|完整性層級
+info.cmdline|命令列
+info.elevated|已提升（系統管理員）
+info.unavailable|無法使用
+info.searchonline|線上搜尋
+integrity.untrusted|不受信任
+integrity.low|低
+integrity.medium|中
+integrity.high|高
+integrity.system|系統
+conn.search|搜尋：確切連接埠、處理序、位址……
+conn.listenonly|僅接聽與 UDP
+conn.close|關閉連線
+conn.proto|通訊協定
+conn.process|處理序
+conn.local|本機位址
+conn.remote|遠端位址
+conn.state|狀態
+conn.count|{0} 個連線
+conn.needadmin|Windows 需要系統管理員權限才能關閉連線。要以系統管理員身分重新啟動 Terminus 嗎？
+conn.listening|接聽
+net.cannotclose|只能關閉 IPv4 TCP 連線。
+net.closefailed|Windows 拒絕關閉該連線（代碼 {0}）。
+locks.drop|將檔案或資料夾拖曳到這裡（或視窗的任何位置），即可查看哪些應用程式正在使用它。
+locks.browsefile|選擇檔案……
+locks.browsefolder|選擇資料夾……
+locks.hint|尚未分析任何檔案。
+locks.searching|正在分析「{0}」……
+locks.none|沒有應用程式正在使用「{0}」。
+locks.found|有 {0} 個應用程式正在使用「{1}」。
+locks.app|應用程式
+locks.service|服務
+locks.closeapp|關閉所選的應用程式
+locks.gone|此應用程式已不再執行。
+history.processfilter|程式（例如 chrome），然後按 Enter
+history.clear|清除歷程記錄
+history.nodata|此期間尚無資料。
+history.size|大小：{0}
+history.clickhint|按一下曲線即可查看當時最活躍的處理序。
+history.topat|{0} 最活躍的處理序
+range.1h|1 小時
+range.6h|6 小時
+range.24h|24 小時
+range.7d|7 天
+svc.start|啟動
+svc.stop|停止
+svc.restart|重新啟動
+svc.applytype|套用
+svc.display|顯示名稱
+svc.name|服務名稱
+svc.status|狀態
+svc.starttype|啟動類型
+svc.description|描述
+svc.running|執行中
+svc.stopped|已停止
+svc.starting|正在啟動……
+svc.stopping|正在停止……
+svc.auto|自動
+svc.autodelayed|自動（延遲啟動）
+svc.manual|手動
+svc.disabled|已停用
+svc.needadmin|Windows 需要系統管理員權限才能修改服務。要以系統管理員身分重新啟動 Terminus 嗎？
+svc.protected|Windows 保護此服務：即使是系統管理員也無法修改。
+svc.openfailed|無法開啟該服務。
+svc.changefailed|無法修改該服務。
+startup.hint|與 Windows 工作管理員位置相同：在此停用等同於在那裡停用。
+startup.enable|啟用
+startup.disable|停用
+startup.status|狀態
+startup.location|位置
+startup.command|命令
+startup.enabled|已啟用
+startup.disabled|已停用
+startup.needadmin|此項目適用於所有使用者：需要系統管理員權限。要以系統管理員身分重新啟動 Terminus 嗎？
+welcome.1.title|按一下右鍵，關閉任何應用程式
+welcome.1.body|在任何視窗上執行 {0}。Terminus 會顯示選單：正常關閉、強制結束、連同子處理序一併關閉、資訊、優先順序。一般的右鍵絕不會被改動。
+welcome.rightclick| + 右鍵
+welcome.2.title|三種檢視，兩種模式
+welcome.2.body|依應用程式（Chrome 與 Edge 會歸為一組）、樹狀或清單。簡易模式只顯示您開啟的應用程式，並附有「關閉」按鈕。F5 重新整理，Ctrl+F 搜尋。將檔案拖曳到視窗即可得知誰在使用它。
+welcome.3.title|隨時待命
+welcome.3.body|Terminus 常駐於通知區域，幾乎不佔用資源。按 {1} 即可顯示或隱藏視窗。一切都留在您的電腦上：不會傳送任何資料。
+welcome.back|上一步
+welcome.next|下一步
+welcome.start|開始使用
+alert.title|{0} 佔用大量 CPU
+alert.body|{0}，已超過 {1} 秒。
+alert.close|關閉
+alert.ignore|忽略
+taskbar.unknown|Terminus 無法辨識工作列中的這個應用程式（Windows 不一定會提供該資訊）。請直接在應用程式視窗中使用快速鍵。
+admin.title|系統管理員
+tray.open|開啟
+tray.settings|設定
+tray.quit|結束
+key.shift|Shift
+key.escape|Esc
+theme.auto|系統（跟隨 Windows）
+theme.light|淺色
+theme.dark|深色
+set.appearance|外觀
+set.theme|主題
+set.palette|色彩
+palette.vice|Vice：藍色與粉紅色
+palette.classic|經典：藍色
+set.language|語言
+set.rightclick|全域右鍵
+set.rightclick.enable|啟用全域右鍵
+set.rightclick.hint|按右鍵時需按住的按鍵（一般的右鍵絕不會被改動）：
+set.rightclick.uipi|Windows 限制：未提升權限的程式無法存取以系統管理員身分執行的應用程式（UIPI）。此時 Terminus 會建議以系統管理員身分重新啟動。
+set.hotkey|全域快速鍵（顯示 / 隱藏）
+set.hotkey.reset|重設
+set.hotkey.hint|按一下方塊並按下想要的組合鍵（須包含 Ctrl、Alt、Shift 或 Win）。
+set.hotkey.press|請按下組合鍵……
+set.hotkey.needmod|請至少加上 Ctrl、Alt、Shift 或 Win。
+set.startup|啟動
+set.launch|隨 Windows 啟動 Terminus
+set.starthidden|啟動時最小化到通知區域
+set.alerts|警示
+set.alerts.enable|應用程式佔用過多 CPU 時提醒
+set.alerts.cpu|CPU 門檻
+set.alerts.seconds|至少持續
+set.history|歷程記錄
+set.history.enable|記錄本機歷程
+set.history.days|保留時間
+set.history.max|大小上限
+set.history.hint|僅儲存在這台電腦（%LocalAppData%\Terminus）。不會傳送任何內容。
+set.days|{0} 天
+set.rules|依程式設定規則
+set.rules.enable|自動套用規則
+set.rules.hint|每次程式啟動時套用優先順序與效率模式（例如 chrome.exe）。
+rule.enabled|啟用
+rule.program|程式
+rule.priority|優先順序
+rule.efficiency|效率模式
+rule.add|新增規則
+rule.remove|移除
+set.log|動作記錄
+set.log.open|開啟
+set.log.clear|清空
+set.admin|系統管理員權限
+set.admin.on|Terminus 正以系統管理員身分執行。
+set.admin.off|Terminus 正以一般使用者身分執行（建議）。只有處理提升權限的應用程式、服務與關閉連線時才需要系統管理員權限。
+set.privacy|隱私權
+set.privacy.text|無遙測、不傳送資料、不檢查更新。只有按一下「線上搜尋」時才會開啟瀏覽器。
+set.about|關於
+set.about.text|Terminus {0}：免費、本機執行、無廣告。作者：{1}。WPF-UI 介面（MIT 授權）。
+set.about.discord|加入 Discord
+adv.critical|Windows 不可或缺的處理序：Terminus 拒絕關閉它。
+adv.system|Windows 核心。不可或缺。
+adv.registry|將 Windows 登錄保留在記憶體中。不可或缺。
+adv.smss|Windows 工作階段管理員。不可或缺。
+adv.csrss|用戶端/伺服器執行階段子系統。結束它會導致 Windows 當機。
+adv.wininit|在開機時初始化 Windows。不可或缺。
+adv.winlogon|管理登入與登出。不可或缺。
+adv.services|Windows 服務控制管理員。不可或缺。
+adv.lsass|本機安全性授權單位。結束它會使 Windows 登出。
+adv.dwm|桌面視窗管理員（顯示）。不可或缺。
+adv.fontdrvhost|使用者模式字型驅動程式。不可或缺。
+adv.svchost|Windows 服務主機：多個服務在其中執行。請在「服務」頁面逐一管理。
+adv.terminus|Terminus 本身。請使用通知區域中的「結束」。
+adv.explorer|Windows 檔案總管：工作列、開始功能表、桌面。關閉它會讓工作列消失。
+adv.taskhostw|Windows 工作主機。關閉可能中斷進行中的工作。
+adv.sihost|殼層基礎結構主機（選單、通知）。最好不要關閉。
+adv.runtimebroker|管理市集應用程式的權限。會自動重新啟動。
+adv.searchhost|Windows 搜尋（搜尋列）。會自動重新啟動。
+adv.searchindexer|為搜尋建立檔案索引。可以放心中斷。
+adv.startmenu|開始功能表。會自動重新啟動。
+adv.shellexp|Windows 介面元素（行事曆、音量……）。會自動重新啟動。
+adv.textinput|文字輸入（觸控鍵盤、表情符號）。會自動重新啟動。
+adv.ctfmon|輸入法與鍵盤語言。最好不要關閉。
+adv.audiodg|Windows 音訊引擎：關閉會讓聲音短暫中斷。
+adv.spoolsv|列印多工緩衝處理器。關閉會阻止列印。
+adv.wudfhost|使用者模式裝置驅動程式。關閉可能使裝置中斷連線。
+adv.dllhost|COM 元件主機。關閉可能中斷使用它的程式。
+adv.conhost|命令列程式的主控台視窗。
+adv.msmpeng|Microsoft Defender 防毒軟體。關閉後您將失去保護。
+adv.securityhealth|Windows 安全性。關閉會停用防護警示。
+adv.appframehost|在各自視窗中顯示市集應用程式。會自動重新啟動。
+adv.backgroundtask|市集應用程式的背景工作。沒有風險。
+adv.widgets|Windows 小工具。沒有風險。
+adv.onedrive|OneDrive 同步。可以關閉；同步將停止。
+adv.webview2|應用程式使用的網頁元件。沒有風險：父應用程式會重新啟動它。
+adv.phone|手機連結。沒有風險。
+adv.teams|Microsoft Teams。尚未傳送的資料可能會遺失。
+adv.userapp|您自己開啟的應用程式。請先儲存您的工作。
+adv.windowsunknown|Windows 元件。注意：關閉前請先確認。
+adv.background|背景程式。關閉前請先確認它在做什麼。
+sus.label|需檢查
+sus.title|此處理序被標記的原因：
+sus.impersonate|使用了 Windows 處理序名稱（{0}），但不在 Windows 資料夾中。
+sus.lookalike|名稱與 Windows 處理序（{0}）相似，且未簽署。
+sus.badsig|數位簽章無效：檔案可能已被修改。
+sus.unsignedtemp|從暫存或公用資料夾執行的未簽署程式。
+sus.unsigneddl|從「下載」資料夾執行的未簽署程式。
+sus.hiddennet|沒有視窗、未簽署，並且從使用者資料夾發起作用中的網路連線。
+sus.doubleext|偽造的文件名稱：實際上是程式（.exe）。
+sus.anomaly|異常行為：控制代碼數或子處理序數持續增加。
+sus.footer|這並不能證明它有惡意：關閉前請先確認。Terminus 絕不會自動關閉任何項目。
+row.protected|Windows 不可或缺：Terminus 拒絕關閉它。
+rail.title|導覽
+rail.user|使用者模式
+rail.admin|系統管理員
+total.processes|處理序
+set.expert|專家模式
+set.expert.hint|顯示技術細節：處理序 ID（PID）、網路連線、歷程記錄、服務、優先順序……如果不確定，請保持關閉。
+nav.checks|檢查
+checks.heading.ok|一切就緒
+checks.heading.todo|有 {0} 項待檢視
+checks.sub|在您按下按鈕之前，不會有任何變更。
+checks.recheck|重新檢查
+checks.applyall|全部套用（{0}）
+checks.fix|修正
+checks.badge.ok|正常
+checks.badge.rec|建議
+checks.badge.bad|需修正
+checks.applying|正在套用……
+checks.admin.note|需要系統管理員權限
+chk.os.t|Windows 版本
+chk.os.ok|Windows {0}：支援。
+chk.os.bad|Windows {0}：Terminus 適用於 Windows 10 22H2 或 Windows 11。
+chk.hook.t|全域右鍵
+chk.hook.ok|在視窗上按 {0} + 右鍵會開啟 Terminus 選單。
+chk.hook.off|全域右鍵已在設定中關閉。
+chk.hook.bad|Windows 不允許安裝滑鼠攔截。
+chk.hotkey.t|全域快速鍵
+chk.hotkey.ok|{0} 可顯示或隱藏視窗。
+chk.hotkey.bad|此快速鍵已被其他應用程式佔用：請在設定中選擇其他組合。
+chk.startup.t|隨 Windows 啟動
+chk.startup.on|Terminus 會在登入時啟動。
+chk.startup.off|為了讓右鍵隨時可用，請隨 Windows 啟動 Terminus。
+chk.admin.t|系統管理員權限
+chk.admin.on|Terminus 可以操作以系統管理員身分執行的應用程式。
+chk.admin.off|日常使用不需要。僅在處理以系統管理員身分執行的應用程式與服務時才需要。
+chk.data.t|本機資料
+chk.data.ok|設定與記錄儲存在 %LocalAppData%\Terminus。
+chk.data.bad|無法寫入 %LocalAppData%\Terminus：設定將不會被保留。
+chk.enable|啟用
+chk.retry|重試
+chk.openset|開啟設定
+set.tab.appearance|外觀
+set.tab.control|控制
+set.tab.system|系統
+set.tab.advanced|進階
+set.tab.about|關於
+set.saved|已儲存
+set.resettab|重設此索引標籤
+set.resetone|還原預設值
+set.modified|已變更
+net.state.1|已關閉
+net.state.2|接聽
+net.state.3|已傳送 SYN
+net.state.4|已收到 SYN
+net.state.5|已建立
+net.state.6|FIN 等待 1
+net.state.7|FIN 等待 2
+net.state.8|正在關閉
+net.state.9|等待關閉
+net.state.10|最後 ACK
+net.state.11|TIME_WAIT
+net.state.12|已刪除
+startup.folder|啟動資料夾
+startup.folder.all|啟動資料夾（所有使用者）

@@ -1,0 +1,372 @@
+app.name|Terminus
+common.ok|OK
+common.cancel|Abbrechen
+common.close|Schließen
+nav.processes|Prozesse
+nav.connections|Verbindungen und Ports
+nav.locks|Wer nutzt diese Datei?
+nav.history|Verlauf
+nav.services|Dienste
+nav.startup|Autostart
+nav.settings|Einstellungen
+toolbar.search|Suchen (Strg+F)
+toolbar.refresh|Aktualisieren (F5)
+toolbar.columns|Spalten
+toolbar.expand|Alle erweitern
+toolbar.collapse|Alle reduzieren
+view.byapp|Nach Anwendung
+view.tree|Baum
+view.flat|Liste
+mode.simple|Einfach
+mode.detailed|Detailliert
+refresh.half|0,5 s
+refresh.1s|1 s
+refresh.2s|2 s
+refresh.pause|Pause
+total.cpu|Prozessor
+total.ram|Arbeitsspeicher
+total.disk|Datenträger
+total.net|Netzwerk
+status.processes|{0}
+col.name|Name
+col.status|Status
+col.cpu|Prozessor
+col.ram|Arbeitsspeicher
+col.disk|Datenträger
+col.net|Netzwerk
+col.pid|PID
+col.publisher|Herausgeber
+col.signature|Signatur
+col.started|Gestartet
+col.path|Pfad
+net.count|{0} Verb.
+section.app|Anwendungen
+section.bg|Hintergrundprogramme
+section.win|Windows
+badge.critical|Systemkritisch
+badge.caution|Vorsicht
+badge.safe|Kann geschlossen werden
+sig.valid|Gültig
+sig.invalid|Ungültig
+sig.unsigned|Nicht signiert
+simple.close|Schließen
+anomaly.tooltip|Ungewöhnliches Verhalten: Die Zahl der Handles oder untergeordneten Prozesse wächst ständig. Terminus schließt nie etwas automatisch.
+svchost.name|Service Host: {0}
+detail.empty|Wähle einen Prozess aus, um Details zu sehen.
+detail.cpu|CPU (letzte 5 Minuten)
+detail.ram|Arbeitsspeicher (letzte 5 Minuten)
+detail.path|Pfad
+detail.publisher|Herausgeber
+detail.signature|Signatur
+detail.started|Gestartet
+detail.user|Benutzer
+detail.integrity|Integrität
+detail.handles|Handles
+detail.cmdline|Befehlszeile
+menu.close|Prozess schließen
+menu.force|Sofort beenden erzwingen
+menu.tree|Prozess und Unterprozesse schließen
+menu.info|Prozessinfo
+menu.location|Dateispeicherort öffnen
+menu.copypath|Pfad kopieren
+menu.efficiency|Effizienzmodus
+menu.priority|Priorität
+menu.nprocesses|{0} Prozesse
+menu.relaunchadmin|Terminus als Administrator neu starten
+prio.high|Hoch
+prio.above|Über normal
+prio.normal|Normal
+prio.below|Unter normal
+prio.idle|Niedrig
+confirm.title|Beenden bestätigen
+confirm.heading1|{0} beenden?
+confirm.headingN|{0} Prozesse beenden?
+confirm.more|… und {0} weitere
+confirm.warning|Nicht gespeicherte Daten gehen verloren.
+confirm.explorer|Achtung: explorer.exe steuert Taskleiste, Startmenü und Desktop. Wird er beendet, verschwinden sie, bis er neu startet (Strg+Umschalt+Esc, dann „Neuen Task ausführen“ und explorer.exe).
+confirm.ok|Beenden
+denied.heading|Geschützter Prozess
+denied.body|Terminus weigert sich zu schließen: {0}. Diese Prozesse sind für Windows (oder für Terminus selbst) unverzichtbar.
+access.heading|Zugriff verweigert
+access.body|Windows verweigert den Zugriff auf: {0}. Dieses Programm läuft wahrscheinlich als Administrator. Du kannst Terminus als Administrator neu starten (Windows fragt nach deiner Zustimmung).
+access.stillDenied|Selbst als Administrator schützt Windows: {0}.
+access.relaunch|Als Administrator neu starten
+changed.heading|Aktion aus Sicherheitsgründen abgebrochen
+changed.body|Der Prozess „{0}“ ist nicht mehr dasselbe Programm (seine PID wurde wiederverwendet). Es wurde nichts geschlossen.
+failed.heading|Aktion fehlgeschlagen
+failed.body|Die Aktion für „{0}“ konnte nicht abgeschlossen werden ({1}).
+info.title|Prozessinfo
+info.path|Pfad
+info.publisher|Herausgeber
+info.signature|Signatur
+info.ram|Arbeitsspeicher
+info.private|privat
+info.cpu|CPU
+info.handles|Handles
+info.threads|Threads
+info.started|Gestartet
+info.priority|Priorität
+info.access|Zugriff
+info.accessdenied|Von Windows verweigert (geschützter oder als Administrator gestarteter Prozess)
+info.user|Benutzer
+info.integrity|Integritätsstufe
+info.cmdline|Befehlszeile
+info.elevated|erhöht (Administrator)
+info.unavailable|Nicht verfügbar
+info.searchonline|Online suchen
+integrity.untrusted|Nicht vertrauenswürdig
+integrity.low|Niedrig
+integrity.medium|Mittel
+integrity.high|Hoch
+integrity.system|System
+conn.search|Suchen: genauer Port, Prozess, Adresse…
+conn.listenonly|Nur Empfang und UDP
+conn.close|Verbindung schließen
+conn.proto|Proto.
+conn.process|Prozess
+conn.local|Lokale Adresse
+conn.remote|Remoteadresse
+conn.state|Status
+conn.count|{0} Verbindungen
+conn.needadmin|Windows verlangt Administratorrechte, um eine Verbindung zu schließen. Terminus als Administrator neu starten?
+conn.listening|Empfang
+net.cannotclose|Nur IPv4-TCP-Verbindungen können geschlossen werden.
+net.closefailed|Windows hat das Schließen der Verbindung verweigert (Code {0}).
+locks.drop|Ziehe eine Datei oder einen Ordner hierher (oder an eine beliebige Stelle im Fenster), um zu sehen, welche Apps sie nutzen.
+locks.browsefile|Datei auswählen…
+locks.browsefolder|Ordner auswählen…
+locks.hint|Noch keine Datei analysiert.
+locks.searching|„{0}“ wird analysiert…
+locks.none|Keine Anwendung nutzt „{0}“.
+locks.found|{0} Anwendung(en) nutzen „{1}“.
+locks.app|Anwendung
+locks.service|Dienst
+locks.closeapp|Ausgewählte Anwendung schließen
+locks.gone|Diese Anwendung läuft nicht mehr.
+history.processfilter|Programm (z. B. chrome) und Eingabetaste
+history.clear|Verlauf löschen
+history.nodata|Für diesen Zeitraum liegen noch keine Daten vor.
+history.size|Größe: {0}
+history.clickhint|Klicke auf die Kurve, um die zu diesem Zeitpunkt aktivsten Prozesse zu sehen.
+history.topat|Aktivste Prozesse um {0}
+range.1h|1 Stunde
+range.6h|6 Stunden
+range.24h|24 Stunden
+range.7d|7 Tage
+svc.start|Starten
+svc.stop|Beenden
+svc.restart|Neu starten
+svc.applytype|Anwenden
+svc.display|Anzeigename
+svc.name|Dienstname
+svc.status|Status
+svc.starttype|Starttyp
+svc.description|Beschreibung
+svc.running|Wird ausgeführt
+svc.stopped|Beendet
+svc.starting|Wird gestartet…
+svc.stopping|Wird beendet…
+svc.auto|Automatisch
+svc.autodelayed|Automatisch (verzögert)
+svc.manual|Manuell
+svc.disabled|Deaktiviert
+svc.needadmin|Windows verlangt Administratorrechte, um einen Dienst zu ändern. Terminus als Administrator neu starten?
+svc.protected|Windows schützt diesen Dienst: Selbst ein Administrator kann ihn nicht ändern.
+svc.openfailed|Der Dienst konnte nicht geöffnet werden.
+svc.changefailed|Der Dienst konnte nicht geändert werden.
+startup.hint|Dieselben Speicherorte wie im Windows-Task-Manager: Hier zu deaktivieren entspricht dem Deaktivieren dort.
+startup.enable|Aktivieren
+startup.disable|Deaktivieren
+startup.status|Status
+startup.location|Speicherort
+startup.command|Befehl
+startup.enabled|Aktiviert
+startup.disabled|Deaktiviert
+startup.needadmin|Dieser Eintrag gilt für alle Benutzer: Administratorrechte sind erforderlich. Terminus als Administrator neu starten?
+welcome.1.title|Schließe jede App mit einem Rechtsklick
+welcome.1.body|Führe {0} auf einem beliebigen Fenster aus. Terminus zeigt ein Menü: sauber schließen, Beenden erzwingen, mit Unterprozessen schließen, Info, Priorität. Der normale Rechtsklick wird nie verändert.
+welcome.rightclick| + Rechtsklick
+welcome.2.title|Drei Ansichten, zwei Modi
+welcome.2.body|Nach Anwendung (Chrome und Edge gruppiert), als Baum oder als Liste. Der einfache Modus zeigt nur deine geöffneten Apps mit einer Schaltfläche „Schließen“. F5 aktualisiert, Strg+F sucht. Ziehe eine Datei ins Fenster, um zu sehen, wer sie nutzt.
+welcome.3.title|Immer griffbereit
+welcome.3.body|Terminus bleibt fast ohne Ressourcenverbrauch im Infobereich. Drücke {1}, um das Fenster ein- oder auszublenden. Alles bleibt auf deinem PC: Es werden keine Daten gesendet.
+welcome.back|Zurück
+welcome.next|Weiter
+welcome.start|Los geht's
+alert.title|{0} beansprucht viel CPU
+alert.body|{0} seit mehr als {1} Sekunden.
+alert.close|Schließen
+alert.ignore|Ignorieren
+taskbar.unknown|Terminus konnte diese Anwendung in der Taskleiste nicht erkennen (Windows liefert diese Information nicht immer). Verwende die Tastenkombination direkt im Anwendungsfenster.
+admin.title|Administrator
+tray.open|Öffnen
+tray.settings|Einstellungen
+tray.quit|Beenden
+key.shift|Umschalt
+key.escape|Esc
+theme.auto|System (folgt Windows)
+theme.light|Hell
+theme.dark|Dunkel
+set.appearance|Darstellung
+set.theme|Design
+set.palette|Farben
+palette.vice|Vice: Blau und Rosa
+palette.classic|Klassisch: Blau
+set.language|Sprache
+set.rightclick|Globaler Rechtsklick
+set.rightclick.enable|Globalen Rechtsklick aktivieren
+set.rightclick.hint|Tasten, die beim Rechtsklick gedrückt gehalten werden (der normale Rechtsklick wird nie verändert):
+set.rightclick.uipi|Windows-Einschränkung: Eine als Administrator gestartete App kann von einem nicht erhöhten Programm nicht erreicht werden (UIPI). In diesem Fall bietet Terminus an, als Administrator neu zu starten.
+set.hotkey|Globale Tastenkombination (ein-/ausblenden)
+set.hotkey.reset|Zurücksetzen
+set.hotkey.hint|Klicke in das Feld und drücke die gewünschte Kombination (mit Strg, Alt, Umschalt oder Win).
+set.hotkey.press|Kombination drücken…
+set.hotkey.needmod|Füge mindestens Strg, Alt, Umschalt oder Win hinzu.
+set.startup|Autostart
+set.launch|Terminus beim Start von Windows starten
+set.starthidden|Minimiert im Infobereich starten
+set.alerts|Warnungen
+set.alerts.enable|Warnen, wenn eine App zu viel CPU beansprucht
+set.alerts.cpu|CPU-Schwelle
+set.alerts.seconds|Mindestens für
+set.history|Verlauf
+set.history.enable|Lokalen Verlauf aufzeichnen
+set.history.days|Aufbewahrung
+set.history.max|Maximale Größe
+set.history.hint|Wird nur auf diesem PC gespeichert (%LocalAppData%\Terminus). Es wird nichts gesendet.
+set.days|{0} Tag(e)
+set.rules|Regeln pro Programm
+set.rules.enable|Regeln automatisch anwenden
+set.rules.hint|Priorität und Effizienzmodus werden bei jedem Start des Programms angewendet (z. B. chrome.exe).
+rule.enabled|Aktiv
+rule.program|Programm
+rule.priority|Priorität
+rule.efficiency|Effizienzmodus
+rule.add|Regel hinzufügen
+rule.remove|Entfernen
+set.log|Aktionsprotokoll
+set.log.open|Öffnen
+set.log.clear|Leeren
+set.admin|Administratorrechte
+set.admin.on|Terminus läuft als Administrator.
+set.admin.off|Terminus läuft als normaler Benutzer (empfohlen). Administratorrechte sind nur für erhöhte Apps, Dienste und das Schließen von Verbindungen nützlich.
+set.privacy|Datenschutz
+set.privacy.text|Keine Telemetrie, kein Datenversand, keine Update-Prüfung. Der Browser öffnet sich nur, wenn du auf „Online suchen“ klickst.
+set.about|Info
+set.about.text|Terminus {0}: kostenlos, lokal, werbefrei. Erstellt von {1}. WPF-UI-Oberfläche (MIT-Lizenz).
+set.about.discord|Dem Discord beitreten
+adv.critical|Für Windows unverzichtbarer Prozess: Terminus weigert sich, ihn zu schließen.
+adv.system|Der Windows-Kernel. Unverzichtbar.
+adv.registry|Hält die Windows-Registrierung im Speicher. Unverzichtbar.
+adv.smss|Windows-Sitzungs-Manager. Unverzichtbar.
+adv.csrss|Client/Server-Laufzeit-Subsystem. Beendet man es, stürzt Windows ab.
+adv.wininit|Initialisiert Windows beim Start. Unverzichtbar.
+adv.winlogon|Verwaltet An- und Abmeldung. Unverzichtbar.
+adv.services|Windows-Dienststeuerung. Unverzichtbar.
+adv.lsass|Lokale Sicherheitsautorität. Beendet man sie, wird Windows abgemeldet.
+adv.dwm|Desktopfenster-Manager (Anzeige). Unverzichtbar.
+adv.fontdrvhost|Schriftartentreiber im Benutzermodus. Unverzichtbar.
+adv.svchost|Windows-Diensthost: Mehrere Dienste laufen darin. Verwalte sie einzeln auf der Seite „Dienste“.
+adv.terminus|Terminus selbst. Verwende „Beenden“ im Infobereich.
+adv.explorer|Windows-Explorer: Taskleiste, Startmenü, Desktop. Wird er geschlossen, verschwindet die Taskleiste.
+adv.taskhostw|Windows-Taskhost. Schließen kann laufende Aufgaben unterbrechen.
+adv.sihost|Shell-Infrastrukturhost (Menüs, Benachrichtigungen). Besser nicht schließen.
+adv.runtimebroker|Verwaltet die Berechtigungen von Store-Apps. Startet von selbst neu.
+adv.searchhost|Windows-Suche (Suchleiste). Startet von selbst neu.
+adv.searchindexer|Dateiindizierung für die Suche. Kann gefahrlos unterbrochen werden.
+adv.startmenu|Startmenü. Startet von selbst neu.
+adv.shellexp|Elemente der Windows-Oberfläche (Kalender, Lautstärke…). Startet von selbst neu.
+adv.textinput|Texteingabe (Bildschirmtastatur, Emojis). Startet von selbst neu.
+adv.ctfmon|Eingabemethoden und Tastatursprachen. Besser nicht schließen.
+adv.audiodg|Windows-Audiomodul: Schließen unterbricht den Ton kurz.
+adv.spoolsv|Druckwarteschlange. Schließen blockiert das Drucken.
+adv.wudfhost|Gerätetreiber im Benutzermodus. Schließen kann ein Gerät trennen.
+adv.dllhost|Host für COM-Komponenten. Schließen kann ein Programm unterbrechen, das ihn nutzt.
+adv.conhost|Konsolenfenster eines Befehlszeilenprogramms.
+adv.msmpeng|Antivirenprogramm Microsoft Defender. Schließen lässt dich ungeschützt.
+adv.securityhealth|Windows-Sicherheit. Schließen deaktiviert Schutzwarnungen.
+adv.appframehost|Zeigt Store-Apps in ihrem Fenster an. Startet von selbst neu.
+adv.backgroundtask|Hintergrundaufgaben von Store-Apps. Ungefährlich.
+adv.widgets|Windows-Widgets. Ungefährlich.
+adv.onedrive|OneDrive-Synchronisierung. Kann geschlossen werden; die Synchronisierung stoppt.
+adv.webview2|Webkomponente, die von Apps genutzt wird. Ungefährlich: Die übergeordnete App startet sie neu.
+adv.phone|Verknüpfung mit dem Smartphone. Ungefährlich.
+adv.teams|Microsoft Teams. Nicht gesendete Daten können verloren gehen.
+adv.userapp|Von dir geöffnete App. Speichere vorher deine Arbeit.
+adv.windowsunknown|Windows-Komponente. Vorsicht: Prüfe vor dem Schließen.
+adv.background|Hintergrundprogramm. Prüfe, was es tut, bevor du es schließt.
+sus.label|Prüfen
+sus.title|Warum dieser Prozess markiert wird:
+sus.impersonate|Trägt den Namen eines Windows-Prozesses ({0}), liegt aber nicht im Windows-Ordner.
+sus.lookalike|Sein Name ähnelt dem eines Windows-Prozesses ({0}) und er ist nicht signiert.
+sus.badsig|Seine digitale Signatur ist ungültig: Die Datei wurde möglicherweise verändert.
+sus.unsignedtemp|Nicht signiertes Programm, das aus einem temporären oder öffentlichen Ordner gestartet wurde.
+sus.unsigneddl|Nicht signiertes Programm, das aus dem Ordner „Downloads“ gestartet wurde.
+sus.hiddennet|Kein Fenster, nicht signiert und aktive Netzwerkverbindungen aus einem Benutzerordner.
+sus.doubleext|Falscher Dokumentname: In Wirklichkeit ist es ein Programm (.exe).
+sus.anomaly|Ungewöhnliches Verhalten: Die Zahl der Handles oder untergeordneten Prozesse wächst ständig.
+sus.footer|Das ist kein Beweis für Schadsoftware: Prüfe vor dem Schließen. Terminus schließt nie etwas automatisch.
+row.protected|Für Windows unverzichtbar: Terminus weigert sich, es zu schließen.
+rail.title|NAVIGATION
+rail.user|Benutzermodus
+rail.admin|Administrator
+total.processes|Prozesse
+set.expert|Expertenmodus
+set.expert.hint|Zeigt technische Details: Prozess-IDs (PID), Netzwerkverbindungen, Verlauf, Dienste, Prioritäten… Lass ihn aus, wenn du unsicher bist.
+nav.checks|Prüfungen
+checks.heading.ok|Alles bereit
+checks.heading.todo|{0} zu prüfen
+checks.sub|Nichts ändert sich, bis du eine Schaltfläche drückst.
+checks.recheck|Erneut prüfen
+checks.applyall|Alle anwenden ({0})
+checks.fix|Beheben
+checks.badge.ok|OK
+checks.badge.rec|Empfohlen
+checks.badge.bad|Zu beheben
+checks.applying|Wird angewendet…
+checks.admin.note|erfordert Administratorrechte
+chk.os.t|Windows-Version
+chk.os.ok|Windows {0}: unterstützt.
+chk.os.bad|Windows {0}: Terminus ist für Windows 10 22H2 oder Windows 11 gedacht.
+chk.hook.t|Globaler Rechtsklick
+chk.hook.ok|{0} + Rechtsklick auf ein Fenster öffnet das Terminus-Menü.
+chk.hook.off|Der globale Rechtsklick ist in den Einstellungen deaktiviert.
+chk.hook.bad|Windows hat die Installation des Maus-Hooks nicht erlaubt.
+chk.hotkey.t|Globale Tastenkombination
+chk.hotkey.ok|{0} blendet das Fenster ein oder aus.
+chk.hotkey.bad|Diese Kombination wird bereits von einer anderen App verwendet: Wähle in den Einstellungen eine andere.
+chk.startup.t|Start mit Windows
+chk.startup.on|Terminus startet bei der Anmeldung.
+chk.startup.off|Damit der Rechtsklick immer bereit ist, starte Terminus mit Windows.
+chk.admin.t|Administratorrechte
+chk.admin.on|Terminus kann auf als Administrator gestartete Anwendungen zugreifen.
+chk.admin.off|Im Alltag nicht nötig. Nur für als Administrator gestartete Apps und für Dienste erforderlich.
+chk.data.t|Lokale Daten
+chk.data.ok|Einstellungen und Protokoll werden in %LocalAppData%\Terminus gespeichert.
+chk.data.bad|In %LocalAppData%\Terminus kann nicht geschrieben werden: Einstellungen werden nicht gespeichert.
+chk.enable|Aktivieren
+chk.retry|Erneut versuchen
+chk.openset|Einstellungen öffnen
+set.tab.appearance|Darstellung
+set.tab.control|Steuerung
+set.tab.system|System
+set.tab.advanced|Erweitert
+set.tab.about|Info
+set.saved|Gespeichert
+set.resettab|Registerkarte zurücksetzen
+set.resetone|Standardwert wiederherstellen
+set.modified|Geändert
+net.state.1|Geschlossen
+net.state.2|Empfang
+net.state.3|SYN gesendet
+net.state.4|SYN empfangen
+net.state.5|Hergestellt
+net.state.6|FIN Warten 1
+net.state.7|FIN Warten 2
+net.state.8|Wird geschlossen
+net.state.9|Warten auf Schließen
+net.state.10|Letztes ACK
+net.state.11|TIME_WAIT
+net.state.12|Gelöscht
+startup.folder|Autostart-Ordner
+startup.folder.all|Autostart-Ordner (alle)

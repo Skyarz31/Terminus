@@ -21,13 +21,21 @@ public sealed class TrayService : IDisposable
         var stream = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/Resources/terminus.ico"))!.Stream;
         _icon = new NotifyIcon { Icon = new Icon(stream), Visible = true, Text = "Terminus" };
 
+        Rebuild();
+        _icon.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) OpenRequested?.Invoke(); };
+    }
+
+    /// <summary>(Re)construit le menu avec la langue courante.</summary>
+    public void Rebuild()
+    {
         var menu = new ContextMenuStrip();
         menu.Items.Add(Loc.T("tray.open"), null, (_, _) => OpenRequested?.Invoke());
         menu.Items.Add(Loc.T("tray.settings"), null, (_, _) => SettingsRequested?.Invoke());
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(Loc.T("tray.quit"), null, (_, _) => QuitRequested?.Invoke());
+        var old = _icon.ContextMenuStrip;
         _icon.ContextMenuStrip = menu;
-        _icon.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) OpenRequested?.Invoke(); };
+        old?.Dispose();
     }
 
     /// <summary>Met à jour l'infobulle (au plus une fois par seconde pour rester léger).</summary>

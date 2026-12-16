@@ -60,8 +60,8 @@ public static class StartupManager
         ReadRun(list, Registry.CurrentUser, RunKey, ApprovedRun, "HKCU\\Run", hklm: false);
         ReadRun(list, Registry.LocalMachine, RunKey, ApprovedRun, "HKLM\\Run", hklm: true);
         ReadRun(list, Registry.LocalMachine, RunKey32, ApprovedRun32, "HKLM\\Run (32 bits)", hklm: true);
-        ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.Startup), "Dossier Démarrage", hklm: false);
-        ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), "Dossier Démarrage (tous)", hklm: true);
+        ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.Startup), Loc.T("startup.folder"), hklm: false);
+        ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), Loc.T("startup.folder.all"), hklm: true);
         return list;
     }
 

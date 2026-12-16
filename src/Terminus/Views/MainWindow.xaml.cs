@@ -25,6 +25,7 @@ public partial class MainWindow
         ("processes", "nav.processes", SymbolRegular.AppsListDetail24, false),
         ("locks", "nav.locks", SymbolRegular.LockClosed24, false),
         ("startup", "nav.startup", SymbolRegular.Rocket24, false),
+        ("checks", "nav.checks", SymbolRegular.ShieldCheckmark24, false),
         ("connections", "nav.connections", SymbolRegular.Globe24, true),
         ("history", "nav.history", SymbolRegular.History24, true),
         ("services", "nav.services", SymbolRegular.Settings24, true),
@@ -69,6 +70,8 @@ public partial class MainWindow
         Nav.SelectedIndex = index;
     }
 
+    public string CurrentPageId => Nav.SelectedItem is ListBoxItem { Tag: string id } ? id : "processes";
+
     /// <summary>Le mode expert vient de changer.</summary>
     public void ApplyExpert()
     {
@@ -102,6 +105,7 @@ public partial class MainWindow
             "history" => new HistoryPage(_s),
             "services" => new ServicesPage(_s),
             "startup" => new StartupPage(_s),
+            "checks" => new ChecksPage(_s),
             "settings" => new SettingsPage(_s),
             _ => new TextBlock(),
         };
@@ -138,7 +142,7 @@ public partial class MainWindow
     /// <summary>Fermer la fenêtre la cache seulement : Terminus reste dans la zone de notification.</summary>
     private void OnClosing(object? sender, CancelEventArgs e)
     {
-        if (_s.Exiting) return;
+        if (_s.Exiting || _s.Reloading) return;
         e.Cancel = true;
         Hide();
     }

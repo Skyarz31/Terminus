@@ -4,6 +4,22 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:t="clr-namespace:Terminus"
              IsVisibleChanged="OnVisibleChanged">
+    <UserControl.Resources>
+        <!-- Un seul bouton par ligne : « Activer » si c'est désactivé, « Désactiver » si c'est activé. -->
+        <Style x:Key="ShowWhenOff" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+            <Style.Triggers><DataTrigger Binding="{Binding Enabled}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers>
+        </Style>
+        <Style x:Key="ShowWhenOn" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers><DataTrigger Binding="{Binding Enabled}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+        </Style>
+        <Style x:Key="StatusDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="8" /><Setter Property="Height" Value="8" />
+            <Setter Property="Fill" Value="{DynamicResource TFaintBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers><DataTrigger Binding="{Binding Enabled}" Value="True"><Setter Property="Fill" Value="{DynamicResource TOkBrush}" /></DataTrigger></Style.Triggers>
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -12,20 +28,67 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBlock Text="{t:Loc nav.startup}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <TextBlock Grid.Row="1" Text="{t:Loc startup.hint}" Opacity="0.65" TextWrapping="Wrap" Margin="0,0,0,10" />
-        <WrapPanel Grid.Row="2" Margin="0,0,0,10">
-            <ui:Button Content="{t:Loc startup.enable}" Icon="{ui:SymbolIcon Checkmark24}" Margin="0,0,6,6" Click="OnEnable" />
-            <ui:Button Content="{t:Loc startup.disable}" Icon="{ui:SymbolIcon Dismiss24}" Margin="0,0,16,6" Click="OnDisable" />
-            <ui:Button Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,6,6" Click="OnRefresh" />
-        </WrapPanel>
-        <DataGrid x:Name="Grid" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
-                  HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False" Background="Transparent">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="{t:Loc col.name}" Binding="{Binding Name}" Width="*" />
-                <DataGridTextColumn Header="{t:Loc startup.status}" Binding="{Binding StatusText}" Width="110" />
-                <DataGridTextColumn Header="{t:Loc startup.location}" Binding="{Binding Location}" Width="200" />
-                <DataGridTextColumn Header="{t:Loc startup.command}" Binding="{Binding Command}" Width="3*" />
-            </DataGrid.Columns>
-        </DataGrid>
+        <TextBlock Grid.Row="1" Text="{t:Loc startup.hint}" Foreground="{DynamicResource TMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <ui:Button Grid.Row="2" Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,0,10" HorizontalAlignment="Left" Click="OnRefresh" />
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="List" Margin="0,0,0,8">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border x:Name="Row" MinHeight="58" Margin="0,0,0,2" CornerRadius="10" Background="Transparent">
+                            <Grid>
+                                <Border x:Name="Hover" CornerRadius="10" Background="{DynamicResource THoverBrush}" Opacity="0" IsHitTestVisible="False" />
+                                <Border x:Name="Bar" Width="3" CornerRadius="2" Margin="0,14" HorizontalAlignment="Left" IsHitTestVisible="False"
+                                        Background="{DynamicResource TAccentBrush}" RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform><ScaleTransform ScaleY="0" /></Border.RenderTransform>
+                                </Border>
+                                <Grid Margin="18,8,14,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="132" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Command}" FontSize="12" Foreground="{DynamicResource TMutedBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Location}" VerticalAlignment="Center" Foreground="{DynamicResource TMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Style="{StaticResource StatusDot}" Margin="0,0,8,0" />
+                                        <TextBlock Text="{Binding StatusText}" />
+                                    </StackPanel>
+                                    <Grid Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <ui:Button Style="{StaticResource ShowWhenOff}" Content="{t:Loc startup.enable}" Icon="{ui:SymbolIcon Checkmark24}" Appearance="Primary" Click="OnRowEnable" />
+                                        <ui:Button Style="{StaticResource ShowWhenOn}" Content="{t:Loc startup.disable}" Icon="{ui:SymbolIcon Dismiss24}" Click="OnRowDisable" />
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <DataTemplate.Triggers>
+                            <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16" />
+                                            <DoubleAnimation Storyboard.TargetName="Bar" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.22">
+                                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                                            <DoubleAnimation Storyboard.TargetName="Bar" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
 </UserControl>

@@ -1,0 +1,372 @@
+app.name|Terminus
+common.ok|确定
+common.cancel|取消
+common.close|关闭
+nav.processes|进程
+nav.connections|连接和端口
+nav.locks|谁在使用此文件？
+nav.history|历史记录
+nav.services|服务
+nav.startup|启动项
+nav.settings|设置
+toolbar.search|搜索 (Ctrl+F)
+toolbar.refresh|刷新 (F5)
+toolbar.columns|列
+toolbar.expand|全部展开
+toolbar.collapse|全部折叠
+view.byapp|按应用
+view.tree|树状
+view.flat|列表
+mode.simple|简单
+mode.detailed|详细
+refresh.half|0.5 秒
+refresh.1s|1 秒
+refresh.2s|2 秒
+refresh.pause|暂停
+total.cpu|处理器
+total.ram|内存
+total.disk|磁盘
+total.net|网络
+status.processes|{0}
+col.name|名称
+col.status|状态
+col.cpu|处理器
+col.ram|内存
+col.disk|磁盘
+col.net|网络
+col.pid|PID
+col.publisher|发布者
+col.signature|签名
+col.started|启动时间
+col.path|路径
+net.count|{0} 个连接
+section.app|应用
+section.bg|后台程序
+section.win|Windows
+badge.critical|系统关键进程
+badge.caution|谨慎
+badge.safe|可以关闭
+sig.valid|有效
+sig.invalid|无效
+sig.unsigned|未签名
+simple.close|关闭
+anomaly.tooltip|异常行为：句柄数或子进程数持续增长。Terminus 从不自动关闭任何内容。
+svchost.name|Service Host：{0}
+detail.empty|选择一个进程以查看详细信息。
+detail.cpu|CPU（最近 5 分钟）
+detail.ram|内存（最近 5 分钟）
+detail.path|路径
+detail.publisher|发布者
+detail.signature|签名
+detail.started|启动时间
+detail.user|用户
+detail.integrity|完整性
+detail.handles|句柄
+detail.cmdline|命令行
+menu.close|关闭进程
+menu.force|强制立即结束
+menu.tree|关闭进程及其子进程
+menu.info|进程信息
+menu.location|打开文件位置
+menu.copypath|复制路径
+menu.efficiency|效率模式
+menu.priority|优先级
+menu.nprocesses|{0} 个进程
+menu.relaunchadmin|以管理员身份重新启动 Terminus
+prio.high|高
+prio.above|高于正常
+prio.normal|正常
+prio.below|低于正常
+prio.idle|低
+confirm.title|确认结束
+confirm.heading1|结束 {0}？
+confirm.headingN|结束 {0} 个进程？
+confirm.more|……以及另外 {0} 个
+confirm.warning|未保存的数据将会丢失。
+confirm.explorer|注意：explorer.exe 负责任务栏、开始菜单和桌面。结束它们后会消失，直到它重新启动（Ctrl+Shift+Esc，然后选择“运行新任务”并输入 explorer.exe）。
+confirm.ok|结束
+denied.heading|受保护的进程
+denied.body|Terminus 拒绝关闭：{0}。这些进程对 Windows（或 Terminus 自身）不可或缺。
+access.heading|访问被拒绝
+access.body|Windows 拒绝访问：{0}。该程序很可能以管理员身份运行。你可以以管理员身份重新启动 Terminus（Windows 会请求你的许可）。
+access.stillDenied|即使以管理员身份，Windows 仍会保护：{0}。
+access.relaunch|以管理员身份重新启动
+changed.heading|出于安全考虑，操作已取消
+changed.body|进程“{0}”已不是同一个程序（其 PID 已被重新使用）。未关闭任何内容。
+failed.heading|操作失败
+failed.body|无法完成对“{0}”的操作（{1}）。
+info.title|进程信息
+info.path|路径
+info.publisher|发布者
+info.signature|签名
+info.ram|内存
+info.private|专用
+info.cpu|CPU
+info.handles|句柄
+info.threads|线程
+info.started|启动时间
+info.priority|优先级
+info.access|访问
+info.accessdenied|被 Windows 拒绝（受保护的进程或以管理员身份运行）
+info.user|用户
+info.integrity|完整性级别
+info.cmdline|命令行
+info.elevated|已提升（管理员）
+info.unavailable|不可用
+info.searchonline|在线搜索
+integrity.untrusted|不受信任
+integrity.low|低
+integrity.medium|中
+integrity.high|高
+integrity.system|系统
+conn.search|搜索：精确端口、进程、地址……
+conn.listenonly|仅监听和 UDP
+conn.close|关闭连接
+conn.proto|协议
+conn.process|进程
+conn.local|本地地址
+conn.remote|远程地址
+conn.state|状态
+conn.count|{0} 个连接
+conn.needadmin|Windows 要求管理员权限才能关闭连接。是否以管理员身份重新启动 Terminus？
+conn.listening|监听
+net.cannotclose|只能关闭 IPv4 TCP 连接。
+net.closefailed|Windows 拒绝关闭该连接（代码 {0}）。
+locks.drop|将文件或文件夹拖到此处（或窗口的任意位置），查看哪些应用正在使用它。
+locks.browsefile|选择文件……
+locks.browsefolder|选择文件夹……
+locks.hint|尚未分析任何文件。
+locks.searching|正在分析“{0}”……
+locks.none|没有应用在使用“{0}”。
+locks.found|有 {0} 个应用正在使用“{1}”。
+locks.app|应用
+locks.service|服务
+locks.closeapp|关闭所选应用
+locks.gone|此应用已不再运行。
+history.processfilter|程序（例如 chrome），然后按 Enter
+history.clear|清除历史记录
+history.nodata|此时间段暂无数据。
+history.size|大小：{0}
+history.clickhint|点击曲线可查看当时最活跃的进程。
+history.topat|{0} 最活跃的进程
+range.1h|1 小时
+range.6h|6 小时
+range.24h|24 小时
+range.7d|7 天
+svc.start|启动
+svc.stop|停止
+svc.restart|重新启动
+svc.applytype|应用
+svc.display|显示名称
+svc.name|服务名称
+svc.status|状态
+svc.starttype|启动类型
+svc.description|描述
+svc.running|正在运行
+svc.stopped|已停止
+svc.starting|正在启动……
+svc.stopping|正在停止……
+svc.auto|自动
+svc.autodelayed|自动（延迟启动）
+svc.manual|手动
+svc.disabled|已禁用
+svc.needadmin|Windows 要求管理员权限才能修改服务。是否以管理员身份重新启动 Terminus？
+svc.protected|Windows 保护此服务：即使是管理员也无法修改。
+svc.openfailed|无法打开该服务。
+svc.changefailed|无法修改该服务。
+startup.hint|与 Windows 任务管理器位置相同：在此禁用等同于在那里禁用。
+startup.enable|启用
+startup.disable|禁用
+startup.status|状态
+startup.location|位置
+startup.command|命令
+startup.enabled|已启用
+startup.disabled|已禁用
+startup.needadmin|此项目对所有用户通用：需要管理员权限。是否以管理员身份重新启动 Terminus？
+welcome.1.title|右键一点，关闭任何应用
+welcome.1.body|在任意窗口上执行 {0}。Terminus 会显示菜单：正常关闭、强制结束、连同子进程一起关闭、信息、优先级。普通右键永远不会被改动。
+welcome.rightclick| + 右键
+welcome.2.title|三种视图，两种模式
+welcome.2.body|按应用（Chrome 和 Edge 归为一组）、树状或列表。简单模式只显示你打开的应用，并带有“关闭”按钮。F5 刷新，Ctrl+F 搜索。把文件拖进窗口即可知道谁在使用它。
+welcome.3.title|随时待命
+welcome.3.body|Terminus 驻留在通知区域，几乎不占资源。按 {1} 显示或隐藏窗口。一切都留在你的电脑上：不会发送任何数据。
+welcome.back|上一步
+welcome.next|下一步
+welcome.start|开始使用
+alert.title|{0} 占用大量 CPU
+alert.body|{0}，已超过 {1} 秒。
+alert.close|关闭
+alert.ignore|忽略
+taskbar.unknown|Terminus 无法识别任务栏中的这个应用（Windows 并不总是提供该信息）。请直接在应用窗口中使用快捷键。
+admin.title|管理员
+tray.open|打开
+tray.settings|设置
+tray.quit|退出
+key.shift|Shift
+key.escape|Esc
+theme.auto|系统（跟随 Windows）
+theme.light|浅色
+theme.dark|深色
+set.appearance|外观
+set.theme|主题
+set.palette|颜色
+palette.vice|Vice：蓝色与粉色
+palette.classic|经典：蓝色
+set.language|语言
+set.rightclick|全局右键
+set.rightclick.enable|启用全局右键
+set.rightclick.hint|右键点击时需按住的按键（普通右键永远不会被改动）：
+set.rightclick.uipi|Windows 限制：未提升权限的程序无法访问以管理员身份运行的应用（UIPI）。此时 Terminus 会建议以管理员身份重新启动。
+set.hotkey|全局快捷键（显示 / 隐藏）
+set.hotkey.reset|重置
+set.hotkey.hint|点击输入框并按下所需组合键（需包含 Ctrl、Alt、Shift 或 Win）。
+set.hotkey.press|请按下组合键……
+set.hotkey.needmod|请至少加上 Ctrl、Alt、Shift 或 Win。
+set.startup|启动
+set.launch|随 Windows 启动 Terminus
+set.starthidden|启动时最小化到通知区域
+set.alerts|提醒
+set.alerts.enable|应用占用 CPU 过多时提醒
+set.alerts.cpu|CPU 阈值
+set.alerts.seconds|至少持续
+set.history|历史记录
+set.history.enable|记录本地历史
+set.history.days|保留时间
+set.history.max|最大大小
+set.history.hint|仅保存在此电脑（%LocalAppData%\Terminus）。不会发送任何内容。
+set.days|{0} 天
+set.rules|按程序设置规则
+set.rules.enable|自动应用规则
+set.rules.hint|每次程序启动时应用优先级和效率模式（例如 chrome.exe）。
+rule.enabled|启用
+rule.program|程序
+rule.priority|优先级
+rule.efficiency|效率模式
+rule.add|添加规则
+rule.remove|删除
+set.log|操作日志
+set.log.open|打开
+set.log.clear|清空
+set.admin|管理员权限
+set.admin.on|Terminus 正以管理员身份运行。
+set.admin.off|Terminus 正以普通用户身份运行（推荐）。只有处理提升权限的应用、服务和关闭连接时才需要管理员权限。
+set.privacy|隐私
+set.privacy.text|无遥测，不发送数据，不检查更新。只有点击“在线搜索”时才会打开浏览器。
+set.about|关于
+set.about.text|Terminus {0}：免费、本地运行、无广告。作者：{1}。WPF-UI 界面（MIT 许可证）。
+set.about.discord|加入 Discord
+adv.critical|Windows 不可或缺的进程：Terminus 拒绝关闭它。
+adv.system|Windows 内核。不可或缺。
+adv.registry|将 Windows 注册表保存在内存中。不可或缺。
+adv.smss|Windows 会话管理器。不可或缺。
+adv.csrss|客户端/服务器运行时子系统。结束它会导致 Windows 崩溃。
+adv.wininit|在启动时初始化 Windows。不可或缺。
+adv.winlogon|管理登录和注销。不可或缺。
+adv.services|Windows 服务控制管理器。不可或缺。
+adv.lsass|本地安全机构。结束它会使 Windows 注销。
+adv.dwm|桌面窗口管理器（显示）。不可或缺。
+adv.fontdrvhost|用户模式字体驱动程序。不可或缺。
+adv.svchost|Windows 服务主机：多个服务在其中运行。请在“服务”页面逐个管理。
+adv.terminus|Terminus 本身。请使用通知区域中的“退出”。
+adv.explorer|Windows 资源管理器：任务栏、开始菜单、桌面。关闭它会让任务栏消失。
+adv.taskhostw|Windows 任务主机。关闭可能中断正在运行的任务。
+adv.sihost|外壳基础结构主机（菜单、通知）。最好不要关闭。
+adv.runtimebroker|管理应用商店应用的权限。会自动重新启动。
+adv.searchhost|Windows 搜索（搜索栏）。会自动重新启动。
+adv.searchindexer|为搜索建立文件索引。可以放心中断。
+adv.startmenu|开始菜单。会自动重新启动。
+adv.shellexp|Windows 界面元素（日历、音量……）。会自动重新启动。
+adv.textinput|文本输入（触摸键盘、表情符号）。会自动重新启动。
+adv.ctfmon|输入法和键盘语言。最好不要关闭。
+adv.audiodg|Windows 音频引擎：关闭会让声音短暂中断。
+adv.spoolsv|打印后台处理程序。关闭会阻止打印。
+adv.wudfhost|用户模式设备驱动程序。关闭可能使设备断开。
+adv.dllhost|COM 组件主机。关闭可能中断使用它的程序。
+adv.conhost|命令行程序的控制台窗口。
+adv.msmpeng|Microsoft Defender 杀毒软件。关闭它会使你失去保护。
+adv.securityhealth|Windows 安全中心。关闭会停用保护警报。
+adv.appframehost|在各自窗口中显示应用商店应用。会自动重新启动。
+adv.backgroundtask|应用商店应用的后台任务。无风险。
+adv.widgets|Windows 小组件。无风险。
+adv.onedrive|OneDrive 同步。可以关闭；同步将停止。
+adv.webview2|应用使用的 Web 组件。无风险：父应用会重新启动它。
+adv.phone|手机连接。无风险。
+adv.teams|Microsoft Teams。未发送的数据可能会丢失。
+adv.userapp|你自己打开的应用。请先保存你的工作。
+adv.windowsunknown|Windows 组件。注意：关闭前请先确认。
+adv.background|后台程序。关闭前请先确认它在做什么。
+sus.label|需检查
+sus.title|此进程被标记的原因：
+sus.impersonate|使用了 Windows 进程名（{0}），但不在 Windows 文件夹中。
+sus.lookalike|名称与 Windows 进程（{0}）相似，且未签名。
+sus.badsig|数字签名无效：文件可能已被修改。
+sus.unsignedtemp|从临时或公共文件夹运行的未签名程序。
+sus.unsigneddl|从“下载”文件夹运行的未签名程序。
+sus.hiddennet|无窗口、未签名，并且从用户文件夹发起活动的网络连接。
+sus.doubleext|伪造的文档名称：实际上是程序（.exe）。
+sus.anomaly|异常行为：句柄数或子进程数持续增长。
+sus.footer|这并不能证明它有恶意：关闭前请先确认。Terminus 从不自动关闭任何内容。
+row.protected|Windows 不可或缺：Terminus 拒绝关闭它。
+rail.title|导航
+rail.user|用户模式
+rail.admin|管理员
+total.processes|进程
+set.expert|专家模式
+set.expert.hint|显示技术细节：进程 ID（PID）、网络连接、历史记录、服务、优先级……如果不确定，请保持关闭。
+nav.checks|检查
+checks.heading.ok|一切就绪
+checks.heading.todo|有 {0} 项待查看
+checks.sub|在你点击按钮之前，不会有任何改变。
+checks.recheck|重新检查
+checks.applyall|全部应用（{0}）
+checks.fix|修复
+checks.badge.ok|正常
+checks.badge.rec|建议
+checks.badge.bad|需修复
+checks.applying|正在应用……
+checks.admin.note|需要管理员权限
+chk.os.t|Windows 版本
+chk.os.ok|Windows {0}：受支持。
+chk.os.bad|Windows {0}：Terminus 面向 Windows 10 22H2 或 Windows 11。
+chk.hook.t|全局右键
+chk.hook.ok|在窗口上按 {0} + 右键将打开 Terminus 菜单。
+chk.hook.off|全局右键已在设置中关闭。
+chk.hook.bad|Windows 不允许安装鼠标钩子。
+chk.hotkey.t|全局快捷键
+chk.hotkey.ok|{0} 可显示或隐藏窗口。
+chk.hotkey.bad|此快捷键已被其他应用占用：请在设置中选择其他组合。
+chk.startup.t|随 Windows 启动
+chk.startup.on|Terminus 会在登录时启动。
+chk.startup.off|为了让右键始终可用，请随 Windows 启动 Terminus。
+chk.admin.t|管理员权限
+chk.admin.on|Terminus 可以操作以管理员身份运行的应用。
+chk.admin.off|日常使用不需要。仅在处理以管理员身份运行的应用和服务时才需要。
+chk.data.t|本地数据
+chk.data.ok|设置和日志保存在 %LocalAppData%\Terminus。
+chk.data.bad|无法写入 %LocalAppData%\Terminus：设置将不会被保留。
+chk.enable|启用
+chk.retry|重试
+chk.openset|打开设置
+set.tab.appearance|外观
+set.tab.control|控制
+set.tab.system|系统
+set.tab.advanced|高级
+set.tab.about|关于
+set.saved|已保存
+set.resettab|重置此标签页
+set.resetone|恢复默认值
+set.modified|已更改
+net.state.1|已关闭
+net.state.2|监听
+net.state.3|已发送 SYN
+net.state.4|已收到 SYN
+net.state.5|已建立
+net.state.6|FIN 等待 1
+net.state.7|FIN 等待 2
+net.state.8|正在关闭
+net.state.9|等待关闭
+net.state.10|最后 ACK
+net.state.11|TIME_WAIT
+net.state.12|已删除
+startup.folder|启动文件夹
+startup.folder.all|启动文件夹（所有用户）

@@ -15,22 +15,97 @@
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,2,0,8" />
         </Style>
+        <Style x:Key="TabItem" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource TMutedBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,26,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Background="Transparent" Padding="0,8,0,0">
+                            <StackPanel>
+                                <ContentPresenter x:Name="Cp" TextElement.Foreground="{TemplateBinding Foreground}" TextElement.FontWeight="Medium" />
+                                <Border x:Name="Underline" Height="2" Margin="0,8,0,0" CornerRadius="1" Background="{DynamicResource TAccentBrush}"
+                                        Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform><ScaleTransform ScaleX="0.4" /></Border.RenderTransform>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TTextBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TTextBrush}" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.22">
+                                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
+                                            <DoubleAnimation Storyboard.TargetName="Underline" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.4" Duration="0:0:0.12" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel Margin="0,0,16,0" HorizontalAlignment="Stretch">
+        <TextBlock Text="{t:Loc nav.settings}" FontSize="24" FontWeight="SemiBold" />
+        <Grid Margin="0,6,0,0">
+            <Border BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,0,1" VerticalAlignment="Bottom" />
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="TabAppearance" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.appearance}" GroupName="SettingsTabs" IsChecked="True" Checked="OnTabChecked" Tag="appearance" />
+                <RadioButton x:Name="TabControl" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.control}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="control" />
+                <RadioButton x:Name="TabSystem" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.system}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="system" />
+                <RadioButton x:Name="TabAdvanced" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.advanced}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="advanced" />
+                <RadioButton x:Name="TabAbout" Style="{StaticResource TabItem}" Content="{t:Loc set.tab.about}" GroupName="SettingsTabs" Checked="OnTabChecked" Tag="about" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,4,0,0">
+                <StackPanel x:Name="SavedBadge" Orientation="Horizontal" Opacity="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="{DynamicResource TOkBrush}" Margin="0,1,6,0" VerticalAlignment="Center" />
+                    <TextBlock Text="{t:Loc set.saved}" Foreground="{DynamicResource TMutedBrush}" FontSize="12" />
+                </StackPanel>
+                <TextBlock x:Name="ResetTabLink" VerticalAlignment="Center" FontSize="12">
+                    <Hyperlink Click="OnResetTab" Foreground="{DynamicResource TMutedBrush}"><Run Text="{t:Loc set.resettab}" /></Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" HorizontalAlignment="Left" Margin="0,0,16,24">
-            <TextBlock Text="{t:Loc nav.settings}" FontSize="24" FontWeight="SemiBold" />
+            <StackPanel x:Name="PanelAppearance">
 
             <!-- Apparence -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.appearance}" />
             <WrapPanel>
-                <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.theme}" Margin="0,0,0,4" /><ComboBox x:Name="ThemeCombo" Width="180" SelectionChanged="OnThemeChanged" /></StackPanel>
+                <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.theme}" Margin="0,0,0,4" /><ComboBox x:Name="ThemeCombo" Width="230" SelectionChanged="OnThemeChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.palette}" Margin="0,0,0,4" /><ComboBox x:Name="PaletteCombo" Width="220" SelectionChanged="OnPaletteChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.language}" Margin="0,0,0,4" /><ComboBox x:Name="LanguageCombo" Width="180" SelectionChanged="OnLanguageChanged" /></StackPanel>
             </WrapPanel>
-            <TextBlock x:Name="LanguageHint" Style="{StaticResource Hint}" Visibility="Collapsed" Text="{t:Loc set.restartlang}" />
             <ui:ToggleSwitch x:Name="ExpertToggle" Content="{t:Loc set.expert}" Click="OnExpertChanged" Margin="0,6,0,0" />
             <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.expert.hint}" />
 
+            </StackPanel>
+            <StackPanel x:Name="PanelControl" Visibility="Collapsed">
             <!-- Clic droit global -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.rightclick}" />
             <ui:ToggleSwitch x:Name="RightClickToggle" Content="{t:Loc set.rightclick.enable}" Click="OnRightClickChanged" />
@@ -51,6 +126,8 @@
             </StackPanel>
             <TextBlock x:Name="HotkeyHint" Style="{StaticResource Hint}" Text="{t:Loc set.hotkey.hint}" />
 
+            </StackPanel>
+            <StackPanel x:Name="PanelSystem" Visibility="Collapsed">
             <!-- Démarrage -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.startup}" />
             <ui:ToggleSwitch x:Name="LaunchToggle" Content="{t:Loc set.launch}" Click="OnStartupChanged" />
@@ -64,6 +141,12 @@
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.alerts.seconds}" Margin="0,0,0,4" /><ComboBox x:Name="AlertSecCombo" Width="140" SelectionChanged="OnAlertsChanged" /></StackPanel>
             </WrapPanel>
 
+            <!-- Administrateur -->
+            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.admin}" />
+            <TextBlock x:Name="AdminText" Style="{StaticResource Hint}" />
+            <ui:Button x:Name="AdminButton" Content="{t:Loc access.relaunch}" Icon="{ui:SymbolIcon ShieldKeyhole24}" Click="OnAdmin" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel x:Name="PanelAdvanced" Visibility="Collapsed">
             <StackPanel x:Name="ExpertSections">
             <!-- Historique -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.history}" />
@@ -102,16 +185,19 @@
 
             </StackPanel>
 
-            <!-- Administrateur -->
-            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.admin}" />
-            <TextBlock x:Name="AdminText" Style="{StaticResource Hint}" />
-            <ui:Button x:Name="AdminButton" Content="{t:Loc access.relaunch}" Icon="{ui:SymbolIcon ShieldKeyhole24}" Click="OnAdmin" HorizontalAlignment="Left" />
-
+            </StackPanel>
+            <StackPanel x:Name="PanelAbout" Visibility="Collapsed">
             <!-- Vie privée / À propos -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.privacy}" />
             <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.privacy.text}" />
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.about}" />
             <TextBlock x:Name="AboutText" Style="{StaticResource Hint}" />
+            <TextBlock Margin="0,2,0,0" FontWeight="SemiBold">
+                <Hyperlink x:Name="DiscordLink" NavigateUri="https://discord.gg/RuAPxrhytN" RequestNavigate="OnDiscordNavigate"
+                           Foreground="{DynamicResource TAccentBrush}"><Run Text="{t:Loc set.about.discord}" /></Hyperlink>
+            </TextBlock>
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
+    </Grid>
 </UserControl>

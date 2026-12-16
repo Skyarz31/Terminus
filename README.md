@@ -80,6 +80,10 @@ Look : inspiré d'Apple, aux couleurs de GTA VI par défaut — le bleu `#395FCE
 
 Mode expert : par défaut Terminus reste simple (applications, programmes en arrière-plan, bouton « Fermer », pas de PID ni de chemins). Les détails techniques — PID, disque et réseau, connexions, historique, services, priorités, règles — apparaissent en activant **Réglages → Mode expert**.
 
+Langues : 12 langues — Français, English, Español, Português (Brasil), Deutsch, Italiano, Русский, Polski, Türkçe, 한국어, 简体中文, 繁體中文. La langue de Windows est choisie au premier lancement ; **Réglages → Apparence → Langue** change tout l'interface immédiatement, sans redémarrer. Les textes sont dans `tools/strings.pipe` (français + anglais) et `tools/lang/<code>.pipe` (autres langues) ; `tools/make-strings.ps1` les assemble dans `Resources/Strings.tsv`, et un test vérifie que chaque langue est complète avec les mêmes `{0}`/`{1}`. Seul le journal d'actions (`log.txt`) reste en français.
+
+Page **Vérifications** : l'état de ce dont Terminus a besoin (version de Windows, clic droit global, raccourci, lancement avec Windows, droits administrateur, dossier de données) avec « Corriger », « Tout appliquer » et « Revérifier ». Rien ne change sans clic. Les Réglages sont rangés en onglets (Apparence, Contrôle, Système, Avancé en mode expert, À propos), avec un indicateur « Enregistré » et « Réinitialiser l'onglet ».
+
 Arrêt forcé : une confirmation est **toujours** demandée (menu, clic droit global, touche Suppr, escalade après la fermeture douce), sans option « ne plus demander ».
 
 Interface : [WPF-UI](https://github.com/lepoco/wpfui) (MIT). Terminus s'inspire de l'ergonomie d'Argus, sans reprise de code, de textes ni d'icônes.

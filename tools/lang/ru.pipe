@@ -1,0 +1,372 @@
+app.name|Terminus
+common.ok|ОК
+common.cancel|Отмена
+common.close|Закрыть
+nav.processes|Процессы
+nav.connections|Соединения и порты
+nav.locks|Кто использует этот файл?
+nav.history|История
+nav.services|Службы
+nav.startup|Автозапуск
+nav.settings|Настройки
+toolbar.search|Поиск (Ctrl+F)
+toolbar.refresh|Обновить (F5)
+toolbar.columns|Столбцы
+toolbar.expand|Развернуть все
+toolbar.collapse|Свернуть все
+view.byapp|По приложениям
+view.tree|Дерево
+view.flat|Список
+mode.simple|Простой
+mode.detailed|Подробный
+refresh.half|0,5 с
+refresh.1s|1 с
+refresh.2s|2 с
+refresh.pause|Пауза
+total.cpu|Процессор
+total.ram|Память
+total.disk|Диск
+total.net|Сеть
+status.processes|{0}
+col.name|Имя
+col.status|Состояние
+col.cpu|Процессор
+col.ram|Память
+col.disk|Диск
+col.net|Сеть
+col.pid|PID
+col.publisher|Издатель
+col.signature|Подпись
+col.started|Запущен
+col.path|Путь
+net.count|{0} согл.
+section.app|Приложения
+section.bg|Фоновые программы
+section.win|Windows
+badge.critical|Критичен для системы
+badge.caution|Осторожно
+badge.safe|Можно закрыть
+sig.valid|Действительна
+sig.invalid|Недействительна
+sig.unsigned|Без подписи
+simple.close|Закрыть
+anomaly.tooltip|Необычное поведение: число дескрипторов или дочерних процессов постоянно растёт. Terminus никогда ничего не закрывает автоматически.
+svchost.name|Service Host: {0}
+detail.empty|Выберите процесс, чтобы увидеть сведения.
+detail.cpu|ЦП (последние 5 минут)
+detail.ram|Память (последние 5 минут)
+detail.path|Путь
+detail.publisher|Издатель
+detail.signature|Подпись
+detail.started|Запущен
+detail.user|Пользователь
+detail.integrity|Целостность
+detail.handles|Дескрипторы
+detail.cmdline|Командная строка
+menu.close|Закрыть процесс
+menu.force|Принудительно завершить сразу
+menu.tree|Закрыть процесс и его подпроцессы
+menu.info|Сведения о процессе
+menu.location|Открыть расположение файла
+menu.copypath|Копировать путь
+menu.efficiency|Режим эффективности
+menu.priority|Приоритет
+menu.nprocesses|Процессов: {0}
+menu.relaunchadmin|Перезапустить Terminus от имени администратора
+prio.high|Высокий
+prio.above|Выше обычного
+prio.normal|Обычный
+prio.below|Ниже обычного
+prio.idle|Низкий
+confirm.title|Подтвердите завершение
+confirm.heading1|Завершить {0}?
+confirm.headingN|Завершить процессов: {0}?
+confirm.more|… и ещё {0}
+confirm.warning|Несохранённые данные будут потеряны.
+confirm.explorer|Внимание: explorer.exe управляет панелью задач, меню «Пуск» и рабочим столом. Если его завершить, они исчезнут до перезапуска (Ctrl+Shift+Esc, затем «Запустить новую задачу» и explorer.exe).
+confirm.ok|Завершить
+denied.heading|Защищённый процесс
+denied.body|Terminus отказывается закрывать: {0}. Эти процессы необходимы для Windows (или самого Terminus).
+access.heading|Доступ запрещён
+access.body|Windows запрещает доступ к: {0}. Вероятно, эта программа запущена от имени администратора. Вы можете перезапустить Terminus от имени администратора (Windows запросит ваше разрешение).
+access.stillDenied|Даже от имени администратора Windows защищает: {0}.
+access.relaunch|Перезапустить от имени администратора
+changed.heading|Действие отменено из соображений безопасности
+changed.body|Процесс «{0}» больше не та же программа (его PID был использован повторно). Ничего не закрыто.
+failed.heading|Не удалось выполнить действие
+failed.body|Не удалось завершить действие для «{0}» ({1}).
+info.title|Сведения о процессе
+info.path|Путь
+info.publisher|Издатель
+info.signature|Подпись
+info.ram|Память
+info.private|личная
+info.cpu|ЦП
+info.handles|Дескрипторы
+info.threads|потоков
+info.started|Запущен
+info.priority|Приоритет
+info.access|Доступ
+info.accessdenied|Отказано Windows (защищённый процесс или запущен от имени администратора)
+info.user|Пользователь
+info.integrity|Уровень целостности
+info.cmdline|Командная строка
+info.elevated|повышенные права (администратор)
+info.unavailable|Недоступно
+info.searchonline|Найти в интернете
+integrity.untrusted|Недоверенный
+integrity.low|Низкий
+integrity.medium|Средний
+integrity.high|Высокий
+integrity.system|Системный
+conn.search|Поиск: точный порт, процесс, адрес…
+conn.listenonly|Только прослушивание и UDP
+conn.close|Закрыть соединение
+conn.proto|Прот.
+conn.process|Процесс
+conn.local|Локальный адрес
+conn.remote|Удалённый адрес
+conn.state|Состояние
+conn.count|Соединений: {0}
+conn.needadmin|Для закрытия соединения Windows требует права администратора. Перезапустить Terminus от имени администратора?
+conn.listening|Прослушивание
+net.cannotclose|Можно закрывать только TCP-соединения IPv4.
+net.closefailed|Windows отказалась закрыть соединение (код {0}).
+locks.drop|Перетащите сюда файл или папку (или в любое место окна), чтобы увидеть, какие приложения их используют.
+locks.browsefile|Выбрать файл…
+locks.browsefolder|Выбрать папку…
+locks.hint|Файл пока не анализировался.
+locks.searching|Анализ «{0}»…
+locks.none|«{0}» не использует ни одно приложение.
+locks.found|Приложений, использующих «{1}»: {0}.
+locks.app|Приложение
+locks.service|Служба
+locks.closeapp|Закрыть выбранное приложение
+locks.gone|Это приложение больше не запущено.
+history.processfilter|Программа (напр. chrome) и Enter
+history.clear|Очистить историю
+history.nodata|За этот период пока нет данных.
+history.size|Размер: {0}
+history.clickhint|Щёлкните по кривой, чтобы увидеть самые активные процессы в этот момент.
+history.topat|Самые активные процессы в {0}
+range.1h|1 час
+range.6h|6 часов
+range.24h|24 часа
+range.7d|7 дней
+svc.start|Запустить
+svc.stop|Остановить
+svc.restart|Перезапустить
+svc.applytype|Применить
+svc.display|Отображаемое имя
+svc.name|Имя службы
+svc.status|Состояние
+svc.starttype|Тип запуска
+svc.description|Описание
+svc.running|Выполняется
+svc.stopped|Остановлена
+svc.starting|Запуск…
+svc.stopping|Остановка…
+svc.auto|Автоматически
+svc.autodelayed|Автоматически (отложенный запуск)
+svc.manual|Вручную
+svc.disabled|Отключена
+svc.needadmin|Для изменения службы Windows требует права администратора. Перезапустить Terminus от имени администратора?
+svc.protected|Windows защищает эту службу: даже администратор не может её изменить.
+svc.openfailed|Не удалось открыть службу.
+svc.changefailed|Не удалось изменить службу.
+startup.hint|Те же расположения, что в диспетчере задач Windows: отключение здесь равно отключению там.
+startup.enable|Включить
+startup.disable|Отключить
+startup.status|Состояние
+startup.location|Расположение
+startup.command|Команда
+startup.enabled|Включено
+startup.disabled|Отключено
+startup.needadmin|Этот элемент общий для всех пользователей: нужны права администратора. Перезапустить Terminus от имени администратора?
+welcome.1.title|Закрывайте любое приложение правым щелчком
+welcome.1.body|Выполните {0} на любом окне. Terminus покажет меню: спокойно закрыть, принудительно завершить, закрыть вместе с подпроцессами, сведения, приоритет. Обычный правый щелчок никогда не изменяется.
+welcome.rightclick| + правый щелчок
+welcome.2.title|Три вида, два режима
+welcome.2.body|По приложениям (Chrome и Edge сгруппированы), деревом или списком. Простой режим показывает только ваши открытые приложения с кнопкой «Закрыть». F5 обновляет, Ctrl+F ищет. Перетащите файл в окно, чтобы узнать, кто его использует.
+welcome.3.title|Всегда под рукой
+welcome.3.body|Terminus остаётся в области уведомлений и почти ничего не потребляет. Нажмите {1}, чтобы показать или скрыть окно. Всё остаётся на вашем ПК: никакие данные не отправляются.
+welcome.back|Назад
+welcome.next|Далее
+welcome.start|Начать
+alert.title|{0} сильно нагружает ЦП
+alert.body|{0} дольше {1} с.
+alert.close|Закрыть
+alert.ignore|Игнорировать
+taskbar.unknown|Terminus не удалось определить это приложение на панели задач (Windows не всегда предоставляет такую информацию). Используйте сочетание прямо в окне приложения.
+admin.title|администратор
+tray.open|Открыть
+tray.settings|Настройки
+tray.quit|Выход
+key.shift|Shift
+key.escape|Esc
+theme.auto|Системная (как в Windows)
+theme.light|Светлая
+theme.dark|Тёмная
+set.appearance|Оформление
+set.theme|Тема
+set.palette|Цвета
+palette.vice|Vice: синий и розовый
+palette.classic|Классика: синий
+set.language|Язык
+set.rightclick|Глобальный правый щелчок
+set.rightclick.enable|Включить глобальный правый щелчок
+set.rightclick.hint|Клавиши, удерживаемые при правом щелчке (обычный правый щелчок никогда не изменяется):
+set.rightclick.uipi|Ограничение Windows: приложение, запущенное от имени администратора, недоступно для программы без повышенных прав (UIPI). В этом случае Terminus предложит перезапуститься от имени администратора.
+set.hotkey|Глобальное сочетание (показать / скрыть)
+set.hotkey.reset|Сбросить
+set.hotkey.hint|Щёлкните в поле и нажмите нужное сочетание (с Ctrl, Alt, Shift или Win).
+set.hotkey.press|Нажмите сочетание…
+set.hotkey.needmod|Добавьте хотя бы Ctrl, Alt, Shift или Win.
+set.startup|Запуск
+set.launch|Запускать Terminus вместе с Windows
+set.starthidden|Запускать свёрнутым в область уведомлений
+set.alerts|Оповещения
+set.alerts.enable|Предупреждать, когда приложение слишком нагружает ЦП
+set.alerts.cpu|Порог ЦП
+set.alerts.seconds|Не менее
+set.history|История
+set.history.enable|Вести локальную историю
+set.history.days|Срок хранения
+set.history.max|Максимальный размер
+set.history.hint|Хранится только на этом ПК (%LocalAppData%\Terminus). Ничего не отправляется.
+set.days|{0} дн.
+set.rules|Правила для программ
+set.rules.enable|Применять правила автоматически
+set.rules.hint|Приоритет и режим эффективности применяются при каждом запуске программы (напр. chrome.exe).
+rule.enabled|Активно
+rule.program|Программа
+rule.priority|Приоритет
+rule.efficiency|Режим эффективности
+rule.add|Добавить правило
+rule.remove|Удалить
+set.log|Журнал действий
+set.log.open|Открыть
+set.log.clear|Очистить
+set.admin|Права администратора
+set.admin.on|Terminus запущен от имени администратора.
+set.admin.off|Terminus запущен от обычного пользователя (рекомендуется). Права администратора нужны только для приложений с повышенными правами, служб и закрытия соединений.
+set.privacy|Конфиденциальность
+set.privacy.text|Никакой телеметрии, никакой отправки данных, никакой проверки обновлений. Браузер открывается только при нажатии «Найти в интернете».
+set.about|О программе
+set.about.text|Terminus {0}: бесплатно, локально, без рекламы. Автор: {1}. Интерфейс WPF-UI (лицензия MIT).
+set.about.discord|Присоединиться к Discord
+adv.critical|Процесс, необходимый Windows: Terminus отказывается его закрывать.
+adv.system|Ядро Windows. Необходим.
+adv.registry|Хранит реестр Windows в памяти. Необходим.
+adv.smss|Диспетчер сеансов Windows. Необходим.
+adv.csrss|Подсистема выполнения клиент/сервер. Её завершение приводит к сбою Windows.
+adv.wininit|Инициализирует Windows при загрузке. Необходим.
+adv.winlogon|Управляет входом и выходом. Необходим.
+adv.services|Диспетчер управления службами Windows. Необходим.
+adv.lsass|Локальный центр безопасности. Его завершение приводит к выходу из Windows.
+adv.dwm|Диспетчер окон рабочего стола (изображение). Необходим.
+adv.fontdrvhost|Драйвер шрифтов в пользовательском режиме. Необходим.
+adv.svchost|Узел служб Windows: в нём работают несколько служб. Управляйте ими по одной на странице «Службы».
+adv.terminus|Сам Terminus. Используйте «Выход» в области уведомлений.
+adv.explorer|Проводник Windows: панель задач, меню «Пуск», рабочий стол. Если его закрыть, панель задач исчезнет.
+adv.taskhostw|Узел задач Windows. Закрытие может прервать выполняющиеся задачи.
+adv.sihost|Узел инфраструктуры оболочки (меню, уведомления). Лучше не закрывать.
+adv.runtimebroker|Управляет разрешениями приложений Store. Перезапускается сам.
+adv.searchhost|Поиск Windows (строка поиска). Перезапускается сам.
+adv.searchindexer|Индексирование файлов для поиска. Можно безопасно остановить.
+adv.startmenu|Меню «Пуск». Перезапускается само.
+adv.shellexp|Элементы интерфейса Windows (календарь, громкость…). Перезапускается сам.
+adv.textinput|Ввод текста (сенсорная клавиатура, эмодзи). Перезапускается сам.
+adv.ctfmon|Методы ввода и языки клавиатуры. Лучше не закрывать.
+adv.audiodg|Звуковой модуль Windows: при закрытии звук ненадолго пропадёт.
+adv.spoolsv|Диспетчер печати. При закрытии печать блокируется.
+adv.wudfhost|Драйверы устройств в пользовательском режиме. Закрытие может отключить устройство.
+adv.dllhost|Узел COM-компонентов. Закрытие может прервать использующую его программу.
+adv.conhost|Окно консоли программы командной строки.
+adv.msmpeng|Антивирус Microsoft Defender. Закрыв его, вы останетесь без защиты.
+adv.securityhealth|Безопасность Windows. Закрытие отключает предупреждения защиты.
+adv.appframehost|Отображает приложения Store в их окне. Перезапускается сам.
+adv.backgroundtask|Фоновые задачи приложений Store. Безопасно.
+adv.widgets|Виджеты Windows. Безопасно.
+adv.onedrive|Синхронизация OneDrive. Можно закрыть; синхронизация остановится.
+adv.webview2|Веб-компонент, используемый приложениями. Безопасно: родительское приложение перезапустит его.
+adv.phone|Связь с телефоном. Безопасно.
+adv.teams|Microsoft Teams. Неотправленные данные могут быть потеряны.
+adv.userapp|Приложение, открытое вами. Не забудьте сохранить работу.
+adv.windowsunknown|Компонент Windows. Осторожно: проверьте, прежде чем закрывать.
+adv.background|Фоновая программа. Узнайте, что она делает, прежде чем закрывать.
+sus.label|Проверить
+sus.title|Почему процесс помечен:
+sus.impersonate|Носит имя процесса Windows ({0}), но находится не в папке Windows.
+sus.lookalike|Его имя похоже на имя процесса Windows ({0}), и он не подписан.
+sus.badsig|Его цифровая подпись недействительна: файл мог быть изменён.
+sus.unsignedtemp|Неподписанная программа, запущенная из временной или общей папки.
+sus.unsigneddl|Неподписанная программа, запущенная из папки «Загрузки».
+sus.hiddennet|Без окна, без подписи и с активными сетевыми соединениями из пользовательской папки.
+sus.doubleext|Ложное имя документа: на самом деле это программа (.exe).
+sus.anomaly|Необычное поведение: число дескрипторов или дочерних процессов постоянно растёт.
+sus.footer|Это не доказывает вредоносность: проверьте, прежде чем закрывать. Terminus никогда ничего не закрывает автоматически.
+row.protected|Необходим Windows: Terminus отказывается его закрывать.
+rail.title|НАВИГАЦИЯ
+rail.user|Режим пользователя
+rail.admin|Администратор
+total.processes|Процессы
+set.expert|Режим эксперта
+set.expert.hint|Показывает технические сведения: идентификаторы процессов (PID), сетевые соединения, историю, службы, приоритеты… Оставьте выключенным, если не уверены.
+nav.checks|Проверки
+checks.heading.ok|Всё готово
+checks.heading.todo|Требуют внимания: {0}
+checks.sub|Ничего не изменится, пока вы не нажмёте кнопку.
+checks.recheck|Проверить снова
+checks.applyall|Применить всё ({0})
+checks.fix|Исправить
+checks.badge.ok|ОК
+checks.badge.rec|Рекомендуется
+checks.badge.bad|Нужно исправить
+checks.applying|Применение…
+checks.admin.note|требует прав администратора
+chk.os.t|Версия Windows
+chk.os.ok|Windows {0}: поддерживается.
+chk.os.bad|Windows {0}: Terminus рассчитан на Windows 10 22H2 или Windows 11.
+chk.hook.t|Глобальный правый щелчок
+chk.hook.ok|{0} + правый щелчок по окну открывает меню Terminus.
+chk.hook.off|Глобальный правый щелчок отключён в настройках.
+chk.hook.bad|Windows не позволила установить перехватчик мыши.
+chk.hotkey.t|Глобальное сочетание
+chk.hotkey.ok|{0} показывает или скрывает окно.
+chk.hotkey.bad|Это сочетание уже занято другим приложением: выберите другое в настройках.
+chk.startup.t|Запуск вместе с Windows
+chk.startup.on|Terminus запускается при входе в систему.
+chk.startup.off|Чтобы правый щелчок был всегда готов, запускайте Terminus вместе с Windows.
+chk.admin.t|Права администратора
+chk.admin.on|Terminus может действовать на приложения, запущенные от имени администратора.
+chk.admin.off|В повседневной работе не нужны. Требуются только для приложений, запущенных от имени администратора, и для служб.
+chk.data.t|Локальные данные
+chk.data.ok|Настройки и журнал хранятся в %LocalAppData%\Terminus.
+chk.data.bad|Не удаётся записать в %LocalAppData%\Terminus: настройки не сохранятся.
+chk.enable|Включить
+chk.retry|Повторить
+chk.openset|Открыть настройки
+set.tab.appearance|Оформление
+set.tab.control|Управление
+set.tab.system|Система
+set.tab.advanced|Дополнительно
+set.tab.about|О программе
+set.saved|Сохранено
+set.resettab|Сбросить вкладку
+set.resetone|Вернуть значение по умолчанию
+set.modified|Изменено
+net.state.1|Закрыто
+net.state.2|Прослушивание
+net.state.3|SYN отправлен
+net.state.4|SYN получен
+net.state.5|Установлено
+net.state.6|FIN ожидание 1
+net.state.7|FIN ожидание 2
+net.state.8|Закрывается
+net.state.9|Ожидание закрытия
+net.state.10|Последний ACK
+net.state.11|TIME_WAIT
+net.state.12|Удалено
+startup.folder|Папка автозагрузки
+startup.folder.all|Папка автозагрузки (все)

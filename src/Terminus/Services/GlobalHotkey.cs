@@ -12,6 +12,9 @@ public sealed class GlobalHotkey : IDisposable
     private const uint MOD_NOREPEAT = 0x4000;
     private HwndSource? _source;
 
+    /// <summary>Résultat du dernier enregistrement (faux si une autre application utilise déjà ce raccourci).</summary>
+    public bool Registered { get; private set; } = true;
+
     public event Action? Pressed;
 
     public GlobalHotkey()
@@ -25,10 +28,10 @@ public sealed class GlobalHotkey : IDisposable
     /// <summary>Enregistre le raccourci. Retourne faux si une autre appli l'utilise déjà.</summary>
     public bool Register(ModifierKeys2 modifiers, int virtualKey)
     {
-        if (_source == null) return false;
+        if (_source == null) return Registered = false;
         NativeMethods.UnregisterHotKey(_source.Handle, HotkeyId);
-        if (virtualKey == 0 || modifiers == ModifierKeys2.None) return false;
-        return NativeMethods.RegisterHotKey(_source.Handle, HotkeyId, (uint)modifiers | MOD_NOREPEAT, (uint)virtualKey);
+        if (virtualKey == 0 || modifiers == ModifierKeys2.None) return Registered = false;
+        return Registered = NativeMethods.RegisterHotKey(_source.Handle, HotkeyId, (uint)modifiers | MOD_NOREPEAT, (uint)virtualKey);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

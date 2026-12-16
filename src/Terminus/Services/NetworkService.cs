@@ -25,11 +25,6 @@ public static class NetworkService
     private const int TCP_TABLE_OWNER_PID_ALL = 5;
     private const int UDP_TABLE_OWNER_PID = 1;
 
-    private static readonly string[] TcpStates =
-    {
-        "", "Fermée", "Écoute", "SYN envoyé", "SYN reçu", "Établie", "FIN attente 1", "FIN attente 2",
-        "Fermeture en cours", "Attente fermeture", "Dernier ACK", "TIME_WAIT", "Supprimée",
-    };
 
     public static List<ConnectionInfo> GetConnections()
     {
@@ -122,7 +117,7 @@ public static class NetworkService
         return new IPAddress(bytes).ToString();
     }
 
-    private static string StateName(int s) => s >= 0 && s < TcpStates.Length ? TcpStates[s] : s.ToString();
+    private static string StateName(int s) => s >= 1 && s <= 12 ? Loc.T("net.state." + s) : s.ToString();
 
     /// <summary>Nombre de connexions par PID (colonne « Réseau » de la liste des processus).</summary>
     public static Dictionary<int, int> CountByPid(List<ConnectionInfo> connections) =>

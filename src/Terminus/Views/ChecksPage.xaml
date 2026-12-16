@@ -1,0 +1,35 @@
+<UserControl x:Class="Terminus.Views.ChecksPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:t="clr-namespace:Terminus"
+             IsVisibleChanged="OnVisibleChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{t:Loc nav.checks}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="SummaryDot" Width="10" Height="10" Margin="0,2,10,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="Summary" FontSize="17" FontWeight="SemiBold" />
+                </StackPanel>
+                <TextBlock Text="{t:Loc checks.sub}" Foreground="{DynamicResource TMutedBrush}" Margin="20,3,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button x:Name="RecheckBtn" Content="{t:Loc checks.recheck}" Icon="{ui:SymbolIcon ArrowClockwise24}" Click="OnRecheck" Margin="0,0,8,0" />
+                <ui:Button x:Name="ApplyAllBtn" Appearance="Primary" Click="OnApplyAll" />
+            </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Rows" HorizontalAlignment="Stretch" Margin="0,0,12,16" />
+        </ScrollViewer>
+    </Grid>
+</UserControl>

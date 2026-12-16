@@ -79,7 +79,7 @@ public partial class App : Application
         _s = new AppServices
         {
             Settings = settings, Procs = procs, Actions = actions, Menus = menus, Vm = vm, Alerts = alerts, Hook = hook, Hotkey = hotkey,
-            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), Quit = Quit,
+            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), ChangeLanguage = ChangeLanguage, Quit = Quit,
         };
         try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
@@ -91,9 +91,7 @@ public partial class App : Application
             if (ev.Category == UserPreferenceCategory.General && _s.Settings.Theme == "auto")
                 Dispatcher.BeginInvoke(ApplyTheme);
         };
-        _main = new MainWindow(_s);
-        _main.IsVisibleChanged += (_, _) => { _windowVisible = _main.IsVisible; };
-        if (ElevationHelper.IsElevated) _main.Title = "Terminus — " + Loc.T("admin.title");
+        _main = CreateMain();
 
         _tray = new TrayService();
         _tray.OpenRequested += () => Dispatcher.Invoke(() => ShowMain());
@@ -149,6 +147,42 @@ public partial class App : Application
             return key?.GetValue("AppsUseLightTheme") is int v && v == 0;
         }
         catch { return true; }
+    }
+
+    private MainWindow CreateMain()
+    {
+        var w = new MainWindow(_s);
+        w.IsVisibleChanged += (_, _) => { _windowVisible = w.IsVisible; };
+        if (ElevationHelper.IsElevated) w.Title = "Terminus — " + Loc.T("admin.title");
+        return w;
+    }
+
+    /// <summary>
+    /// Changement de langue sans redémarrage : les textes XAML sont lus à la création, donc on recrée la fenêtre
+    /// au même endroit, sur la même page, puis on reconstruit le menu de la zone de notification.
+    /// </summary>
+    private void ChangeLanguage()
+    {
+        Loc.Load(_s.Settings.Language);
+        var old = _main;
+        if (old == null) return;
+        bool wasVisible = old.IsVisible;
+        string page = old.CurrentPageId;
+        var bounds = old.WindowState == WindowState.Normal ? new Rect(old.Left, old.Top, old.Width, old.Height) : old.RestoreBounds;
+        var state = old.WindowState == WindowState.Maximized ? WindowState.Maximized : WindowState.Normal;
+
+        var fresh = CreateMain();
+        fresh.WindowStartupLocation = WindowStartupLocation.Manual;
+        if (!bounds.IsEmpty) { fresh.Left = bounds.Left; fresh.Top = bounds.Top; fresh.Width = bounds.Width; fresh.Height = bounds.Height; }
+        fresh.WindowState = state;
+        _main = fresh;
+        fresh.Show();
+        fresh.ShowPage(page);
+        _s.Reloading = true;
+        try { old.Close(); } finally { _s.Reloading = false; }
+        if (!wasVisible) fresh.Hide();
+        ApplyTheme();
+        _tray?.Rebuild();
     }
 
     /// <summary>Mode expert activé ou désactivé : menus, navigation et liste suivent immédiatement.</summary>

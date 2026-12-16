@@ -1,0 +1,372 @@
+app.name|Terminus
+common.ok|Tamam
+common.cancel|İptal
+common.close|Kapat
+nav.processes|İşlemler
+nav.connections|Bağlantılar ve bağlantı noktaları
+nav.locks|Bu dosyayı kim kullanıyor?
+nav.history|Geçmiş
+nav.services|Hizmetler
+nav.startup|Başlangıç
+nav.settings|Ayarlar
+toolbar.search|Ara (Ctrl+F)
+toolbar.refresh|Yenile (F5)
+toolbar.columns|Sütunlar
+toolbar.expand|Tümünü genişlet
+toolbar.collapse|Tümünü daralt
+view.byapp|Uygulamaya göre
+view.tree|Ağaç
+view.flat|Liste
+mode.simple|Basit
+mode.detailed|Ayrıntılı
+refresh.half|0,5 sn
+refresh.1s|1 sn
+refresh.2s|2 sn
+refresh.pause|Duraklat
+total.cpu|İşlemci
+total.ram|Bellek
+total.disk|Disk
+total.net|Ağ
+status.processes|{0}
+col.name|Ad
+col.status|Durum
+col.cpu|İşlemci
+col.ram|Bellek
+col.disk|Disk
+col.net|Ağ
+col.pid|PID
+col.publisher|Yayımcı
+col.signature|İmza
+col.started|Başlangıç
+col.path|Yol
+net.count|{0} bağ.
+section.app|Uygulamalar
+section.bg|Arka plan programları
+section.win|Windows
+badge.critical|Sistem için kritik
+badge.caution|Dikkat
+badge.safe|Kapatılabilir
+sig.valid|Geçerli
+sig.invalid|Geçersiz
+sig.unsigned|İmzasız
+simple.close|Kapat
+anomaly.tooltip|Olağandışı davranış: tutamaç veya alt işlem sayısı sürekli artıyor. Terminus hiçbir şeyi kendiliğinden kapatmaz.
+svchost.name|Service Host: {0}
+detail.empty|Ayrıntıları görmek için bir işlem seçin.
+detail.cpu|CPU (son 5 dakika)
+detail.ram|Bellek (son 5 dakika)
+detail.path|Yol
+detail.publisher|Yayımcı
+detail.signature|İmza
+detail.started|Başlangıç
+detail.user|Kullanıcı
+detail.integrity|Bütünlük
+detail.handles|Tutamaçlar
+detail.cmdline|Komut satırı
+menu.close|İşlemi kapat
+menu.force|Hemen sonlandırmaya zorla
+menu.tree|İşlemi ve alt işlemlerini kapat
+menu.info|İşlem bilgileri
+menu.location|Dosya konumunu aç
+menu.copypath|Yolu kopyala
+menu.efficiency|Verimlilik modu
+menu.priority|Öncelik
+menu.nprocesses|{0} işlem
+menu.relaunchadmin|Terminus'u yönetici olarak yeniden başlat
+prio.high|Yüksek
+prio.above|Normalin üstü
+prio.normal|Normal
+prio.below|Normalin altı
+prio.idle|Düşük
+confirm.title|Sonlandırmayı onayla
+confirm.heading1|{0} sonlandırılsın mı?
+confirm.headingN|{0} işlem sonlandırılsın mı?
+confirm.more|… ve {0} tane daha
+confirm.warning|Kaydedilmemiş veriler kaybolacak.
+confirm.explorer|Dikkat: explorer.exe görev çubuğunu, Başlat menüsünü ve masaüstünü yönetir. Sonlandırılırsa yeniden başlatılana kadar kaybolurlar (Ctrl+Shift+Esc, ardından «Yeni görev çalıştır» ve explorer.exe).
+confirm.ok|Sonlandır
+denied.heading|Korumalı işlem
+denied.body|Terminus şunu kapatmayı reddediyor: {0}. Bu işlemler Windows (veya Terminus'un kendisi) için vazgeçilmezdir.
+access.heading|Erişim reddedildi
+access.body|Windows şuna erişimi reddediyor: {0}. Bu program büyük olasılıkla yönetici olarak çalışıyor. Terminus'u yönetici olarak yeniden başlatabilirsiniz (Windows iznizi isteyecek).
+access.stillDenied|Yönetici olarak bile Windows şunu koruyor: {0}.
+access.relaunch|Yönetici olarak yeniden başlat
+changed.heading|Eylem güvenlik nedeniyle iptal edildi
+changed.body|«{0}» işlemi artık aynı program değil (PID'si yeniden kullanıldı). Hiçbir şey kapatılmadı.
+failed.heading|Eylem başarısız oldu
+failed.body|«{0}» için eylem tamamlanamadı ({1}).
+info.title|İşlem bilgileri
+info.path|Yol
+info.publisher|Yayımcı
+info.signature|İmza
+info.ram|Bellek
+info.private|özel
+info.cpu|CPU
+info.handles|Tutamaçlar
+info.threads|iş parçacığı
+info.started|Başlangıç
+info.priority|Öncelik
+info.access|Erişim
+info.accessdenied|Windows tarafından reddedildi (korumalı veya yönetici olarak çalışan işlem)
+info.user|Kullanıcı
+info.integrity|Bütünlük düzeyi
+info.cmdline|Komut satırı
+info.elevated|yükseltilmiş (yönetici)
+info.unavailable|Kullanılamıyor
+info.searchonline|Çevrimiçi ara
+integrity.untrusted|Güvenilmeyen
+integrity.low|Düşük
+integrity.medium|Orta
+integrity.high|Yüksek
+integrity.system|Sistem
+conn.search|Ara: tam bağlantı noktası, işlem, adres…
+conn.listenonly|Yalnızca dinleme ve UDP
+conn.close|Bağlantıyı kapat
+conn.proto|Proto.
+conn.process|İşlem
+conn.local|Yerel adres
+conn.remote|Uzak adres
+conn.state|Durum
+conn.count|{0} bağlantı
+conn.needadmin|Windows, bir bağlantıyı kapatmak için yönetici hakları gerektirir. Terminus yönetici olarak yeniden başlatılsın mı?
+conn.listening|Dinleme
+net.cannotclose|Yalnızca IPv4 TCP bağlantıları kapatılabilir.
+net.closefailed|Windows bağlantıyı kapatmayı reddetti (kod {0}).
+locks.drop|Hangi uygulamaların kullandığını görmek için bir dosyayı veya klasörü buraya (ya da pencerenin herhangi bir yerine) sürükleyin.
+locks.browsefile|Dosya seç…
+locks.browsefolder|Klasör seç…
+locks.hint|Henüz hiçbir dosya çözümlenmedi.
+locks.searching|«{0}» çözümleniyor…
+locks.none|Hiçbir uygulama «{0}» öğesini kullanmıyor.
+locks.found|«{1}» öğesini kullanan {0} uygulama var.
+locks.app|Uygulama
+locks.service|Hizmet
+locks.closeapp|Seçili uygulamayı kapat
+locks.gone|Bu uygulama artık çalışmıyor.
+history.processfilter|Program (ör. chrome) ve Enter
+history.clear|Geçmişi temizle
+history.nodata|Bu dönem için henüz veri yok.
+history.size|Boyut: {0}
+history.clickhint|O anda en etkin işlemleri görmek için eğriye tıklayın.
+history.topat|{0} saatinde en etkin işlemler
+range.1h|1 saat
+range.6h|6 saat
+range.24h|24 saat
+range.7d|7 gün
+svc.start|Başlat
+svc.stop|Durdur
+svc.restart|Yeniden başlat
+svc.applytype|Uygula
+svc.display|Görünen ad
+svc.name|Hizmet adı
+svc.status|Durum
+svc.starttype|Başlangıç türü
+svc.description|Açıklama
+svc.running|Çalışıyor
+svc.stopped|Durduruldu
+svc.starting|Başlatılıyor…
+svc.stopping|Durduruluyor…
+svc.auto|Otomatik
+svc.autodelayed|Otomatik (gecikmeli)
+svc.manual|El ile
+svc.disabled|Devre dışı
+svc.needadmin|Windows, bir hizmeti değiştirmek için yönetici hakları gerektirir. Terminus yönetici olarak yeniden başlatılsın mı?
+svc.protected|Windows bu hizmeti koruyor: bir yönetici bile değiştiremez.
+svc.openfailed|Hizmet açılamadı.
+svc.changefailed|Hizmet değiştirilemedi.
+startup.hint|Windows Görev Yöneticisi ile aynı konumlar: burada devre dışı bırakmak orada devre dışı bırakmakla aynıdır.
+startup.enable|Etkinleştir
+startup.disable|Devre dışı bırak
+startup.status|Durum
+startup.location|Konum
+startup.command|Komut
+startup.enabled|Etkin
+startup.disabled|Devre dışı
+startup.needadmin|Bu öğe tüm kullanıcılar için ortaktır: yönetici hakları gerekir. Terminus yönetici olarak yeniden başlatılsın mı?
+welcome.1.title|Herhangi bir uygulamayı sağ tıklamayla kapatın
+welcome.1.body|Herhangi bir pencerede {0} yapın. Terminus bir menü gösterir: sakince kapat, sonlandırmaya zorla, alt işlemlerle birlikte kapat, bilgi, öncelik. Normal sağ tık asla değiştirilmez.
+welcome.rightclick| + sağ tık
+welcome.2.title|Üç görünüm, iki mod
+welcome.2.body|Uygulamaya göre (Chrome ve Edge gruplanmış), ağaç veya liste. Basit mod yalnızca açık uygulamalarınızı Kapat düğmesiyle gösterir. F5 yeniler, Ctrl+F arar. Kimin kullandığını öğrenmek için bir dosyayı pencereye sürükleyin.
+welcome.3.title|Her zaman elinizin altında
+welcome.3.body|Terminus, neredeyse hiç kaynak harcamadan bildirim alanında kalır. Pencereyi göstermek veya gizlemek için {1} tuşlarına basın. Her şey bilgisayarınızda kalır: hiçbir veri gönderilmez.
+welcome.back|Geri
+welcome.next|İleri
+welcome.start|Başla
+alert.title|{0} çok fazla CPU kullanıyor
+alert.body|{1} saniyeden uzun süredir {0}.
+alert.close|Kapat
+alert.ignore|Yoksay
+taskbar.unknown|Terminus, görev çubuğundaki bu uygulamayı tanımlayamadı (Windows bu bilgiyi her zaman vermez). Kısayolu doğrudan uygulamanın penceresinde kullanın.
+admin.title|yönetici
+tray.open|Aç
+tray.settings|Ayarlar
+tray.quit|Çıkış
+key.shift|Shift
+key.escape|Esc
+theme.auto|Sistem (Windows'u izler)
+theme.light|Açık
+theme.dark|Koyu
+set.appearance|Görünüm
+set.theme|Tema
+set.palette|Renkler
+palette.vice|Vice: mavi ve pembe
+palette.classic|Klasik: mavi
+set.language|Dil
+set.rightclick|Genel sağ tık
+set.rightclick.enable|Genel sağ tıkı etkinleştir
+set.rightclick.hint|Sağ tık sırasında basılı tutulacak tuşlar (normal sağ tık asla değiştirilmez):
+set.rightclick.uipi|Windows sınırı: yönetici olarak çalışan bir uygulamaya yükseltilmemiş bir program ulaşamaz (UIPI). Bu durumda Terminus yönetici olarak yeniden başlamayı önerir.
+set.hotkey|Genel kısayol (göster / gizle)
+set.hotkey.reset|Sıfırla
+set.hotkey.hint|Kutuya tıklayıp istediğiniz kombinasyona basın (Ctrl, Alt, Shift veya Win ile).
+set.hotkey.press|Kombinasyona basın…
+set.hotkey.needmod|En az Ctrl, Alt, Shift veya Win ekleyin.
+set.startup|Başlangıç
+set.launch|Terminus'u Windows ile başlat
+set.starthidden|Bildirim alanında simge durumunda başlat
+set.alerts|Uyarılar
+set.alerts.enable|Bir uygulama çok fazla CPU kullandığında uyar
+set.alerts.cpu|CPU eşiği
+set.alerts.seconds|En az
+set.history|Geçmiş
+set.history.enable|Yerel geçmişi kaydet
+set.history.days|Saklama süresi
+set.history.max|En büyük boyut
+set.history.hint|Yalnızca bu bilgisayarda saklanır (%LocalAppData%\Terminus). Hiçbir şey gönderilmez.
+set.days|{0} gün
+set.rules|Program kuralları
+set.rules.enable|Kuralları otomatik uygula
+set.rules.hint|Öncelik ve verimlilik modu, program her başladığında uygulanır (ör. chrome.exe).
+rule.enabled|Etkin
+rule.program|Program
+rule.priority|Öncelik
+rule.efficiency|Verimlilik modu
+rule.add|Kural ekle
+rule.remove|Kaldır
+set.log|Eylem günlüğü
+set.log.open|Aç
+set.log.clear|Temizle
+set.admin|Yönetici hakları
+set.admin.on|Terminus yönetici olarak çalışıyor.
+set.admin.off|Terminus normal kullanıcı olarak çalışıyor (önerilir). Yönetici yalnızca yükseltilmiş uygulamalar, hizmetler ve bağlantıları kapatmak için gereklidir.
+set.privacy|Gizlilik
+set.privacy.text|Telemetri yok, veri gönderimi yok, güncelleme denetimi yok. Tarayıcı yalnızca «Çevrimiçi ara»ya tıklarsanız açılır.
+set.about|Hakkında
+set.about.text|Terminus {0}: ücretsiz, yerel, reklamsız. Geliştiren: {1}. WPF-UI arayüzü (MIT lisansı).
+set.about.discord|Discord'a katıl
+adv.critical|Windows için vazgeçilmez işlem: Terminus bunu kapatmayı reddediyor.
+adv.system|Windows çekirdeği. Vazgeçilmez.
+adv.registry|Windows kayıt defterini bellekte tutar. Vazgeçilmez.
+adv.smss|Windows oturum yöneticisi. Vazgeçilmez.
+adv.csrss|İstemci/sunucu çalışma zamanı alt sistemi. Sonlandırmak Windows'u çökertir.
+adv.wininit|Başlangıçta Windows'u hazırlar. Vazgeçilmez.
+adv.winlogon|Oturum açma ve kapatmayı yönetir. Vazgeçilmez.
+adv.services|Windows hizmet denetim yöneticisi. Vazgeçilmez.
+adv.lsass|Yerel güvenlik yetkilisi. Sonlandırmak Windows oturumunu kapatır.
+adv.dwm|Masaüstü pencere yöneticisi (görüntü). Vazgeçilmez.
+adv.fontdrvhost|Kullanıcı kipi yazı tipi sürücüsü. Vazgeçilmez.
+adv.svchost|Windows hizmet ana bilgisayarı: birkaç hizmet içinde çalışır. Hizmetleri tek tek Hizmetler sayfasından yönetin.
+adv.terminus|Terminus'un kendisi. Bildirim alanındaki «Çıkış»ı kullanın.
+adv.explorer|Windows Gezgini: görev çubuğu, Başlat menüsü, masaüstü. Kapatmak görev çubuğunu kaybettirir.
+adv.taskhostw|Windows görev ana bilgisayarı. Kapatmak sürmekte olan görevleri kesebilir.
+adv.sihost|Kabuk altyapısı ana bilgisayarı (menüler, bildirimler). Kapatmamak daha iyi.
+adv.runtimebroker|Mağaza uygulamalarının izinlerini yönetir. Kendiliğinden yeniden başlar.
+adv.searchhost|Windows araması (arama çubuğu). Kendiliğinden yeniden başlar.
+adv.searchindexer|Arama için dosya dizinleme. Güvenle durdurulabilir.
+adv.startmenu|Başlat menüsü. Kendiliğinden yeniden başlar.
+adv.shellexp|Windows arayüz öğeleri (takvim, ses…). Kendiliğinden yeniden başlar.
+adv.textinput|Metin girişi (dokunmatik klavye, emoji). Kendiliğinden yeniden başlar.
+adv.ctfmon|Giriş yöntemleri ve klavye dilleri. Kapatmamak daha iyi.
+adv.audiodg|Windows ses altyapısı: kapatmak sesi bir an keser.
+adv.spoolsv|Yazdırma kuyruğu. Kapatmak yazdırmayı engeller.
+adv.wudfhost|Kullanıcı kipi aygıt sürücüleri. Kapatmak bir aygıtın bağlantısını kesebilir.
+adv.dllhost|COM bileşenleri ana bilgisayarı. Kapatmak onu kullanan bir programı kesebilir.
+adv.conhost|Bir komut satırı programının konsol penceresi.
+adv.msmpeng|Microsoft Defender virüsten koruma. Kapatmak sizi korumasız bırakır.
+adv.securityhealth|Windows Güvenliği. Kapatmak koruma uyarılarını devre dışı bırakır.
+adv.appframehost|Mağaza uygulamalarını kendi pencerelerinde gösterir. Kendiliğinden yeniden başlar.
+adv.backgroundtask|Mağaza uygulamalarının arka plan görevleri. Risksiz.
+adv.widgets|Windows pencere öğeleri. Risksiz.
+adv.onedrive|OneDrive eşitlemesi. Kapatılabilir; eşitleme durur.
+adv.webview2|Uygulamaların kullandığı web bileşeni. Risksiz: ana uygulama yeniden başlatır.
+adv.phone|Telefon bağlantısı. Risksiz.
+adv.teams|Microsoft Teams. Gönderilmemiş veriler kaybolabilir.
+adv.userapp|Sizin açtığınız uygulama. Önce çalışmanızı kaydetmeyi unutmayın.
+adv.windowsunknown|Windows bileşeni. Dikkat: kapatmadan önce kontrol edin.
+adv.background|Arka plan programı. Kapatmadan önce ne yaptığını kontrol edin.
+sus.label|Kontrol et
+sus.title|Bu işlem neden işaretlendi:
+sus.impersonate|Bir Windows işleminin adını taşıyor ({0}) ama Windows klasöründe değil.
+sus.lookalike|Adı bir Windows işlemine ({0}) benziyor ve imzalı değil.
+sus.badsig|Dijital imzası geçersiz: dosya değiştirilmiş olabilir.
+sus.unsignedtemp|Geçici veya herkese açık bir klasörden çalıştırılan imzasız program.
+sus.unsigneddl|İndirilenler klasöründen çalıştırılan imzasız program.
+sus.hiddennet|Penceresiz, imzasız ve bir kullanıcı klasöründen etkin ağ bağlantıları olan program.
+sus.doubleext|Sahte belge adı: aslında bir program (.exe).
+sus.anomaly|Olağandışı davranış: tutamaç veya alt işlem sayısı sürekli artıyor.
+sus.footer|Bu, kötü amaçlı olduğunu kanıtlamaz: kapatmadan önce kontrol edin. Terminus hiçbir şeyi kendiliğinden kapatmaz.
+row.protected|Windows için vazgeçilmez: Terminus bunu kapatmayı reddediyor.
+rail.title|GEZİNME
+rail.user|Kullanıcı modu
+rail.admin|Yönetici
+total.processes|İşlemler
+set.expert|Uzman modu
+set.expert.hint|Teknik ayrıntıları gösterir: işlem kimlikleri (PID), ağ bağlantıları, geçmiş, hizmetler, öncelikler… Emin değilseniz kapalı bırakın.
+nav.checks|Denetimler
+checks.heading.ok|Her şey hazır
+checks.heading.todo|{0} öğe incelenmeli
+checks.sub|Bir düğmeye basmadığınız sürece hiçbir şey değişmez.
+checks.recheck|Yeniden denetle
+checks.applyall|Tümünü uygula ({0})
+checks.fix|Düzelt
+checks.badge.ok|Tamam
+checks.badge.rec|Önerilen
+checks.badge.bad|Düzeltilmeli
+checks.applying|Uygulanıyor…
+checks.admin.note|yönetici hakları ister
+chk.os.t|Windows sürümü
+chk.os.ok|Windows {0}: destekleniyor.
+chk.os.bad|Windows {0}: Terminus, Windows 10 22H2 veya Windows 11 için tasarlanmıştır.
+chk.hook.t|Genel sağ tık
+chk.hook.ok|Bir pencerede {0} + sağ tık Terminus menüsünü açar.
+chk.hook.off|Genel sağ tık ayarlarda kapalı.
+chk.hook.bad|Windows fare kancasının kurulmasına izin vermedi.
+chk.hotkey.t|Genel kısayol
+chk.hotkey.ok|{0} pencereyi gösterir veya gizler.
+chk.hotkey.bad|Bu kısayol başka bir uygulama tarafından kullanılıyor: ayarlardan başka bir tane seçin.
+chk.startup.t|Windows ile başlat
+chk.startup.on|Terminus oturum açıldığında başlar.
+chk.startup.off|Sağ tıkın her zaman hazır olması için Terminus'u Windows ile başlatın.
+chk.admin.t|Yönetici hakları
+chk.admin.on|Terminus, yönetici olarak çalışan uygulamalar üzerinde işlem yapabilir.
+chk.admin.off|Günlük kullanımda gerekmez. Yalnızca yönetici olarak çalışan uygulamalar ve hizmetler için gereklidir.
+chk.data.t|Yerel veriler
+chk.data.ok|Ayarlar ve günlük %LocalAppData%\Terminus içinde saklanıyor.
+chk.data.bad|%LocalAppData%\Terminus konumuna yazılamıyor: ayarlar korunmayacak.
+chk.enable|Etkinleştir
+chk.retry|Yeniden dene
+chk.openset|Ayarları aç
+set.tab.appearance|Görünüm
+set.tab.control|Denetim
+set.tab.system|Sistem
+set.tab.advanced|Gelişmiş
+set.tab.about|Hakkında
+set.saved|Kaydedildi
+set.resettab|Sekmeyi sıfırla
+set.resetone|Varsayılan değeri geri yükle
+set.modified|Değiştirildi
+net.state.1|Kapalı
+net.state.2|Dinleme
+net.state.3|SYN gönderildi
+net.state.4|SYN alındı
+net.state.5|Kuruldu
+net.state.6|FIN bekleme 1
+net.state.7|FIN bekleme 2
+net.state.8|Kapanıyor
+net.state.9|Kapanış bekleniyor
+net.state.10|Son ACK
+net.state.11|TIME_WAIT
+net.state.12|Silindi
+startup.folder|Başlangıç klasörü
+startup.folder.all|Başlangıç klasörü (tümü)

@@ -22,7 +22,7 @@ public sealed record Palette(
 /// </summary>
 public static class Skin
 {
-    public static readonly FontFamily Font = new("Segoe UI Variable Text, Segoe UI");
+    public static readonly FontFamily Font = new("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI, Malgun Gothic");
 
     /// <summary>Clair : « Neige ».</summary>
     public static readonly Palette Snow = new("snow", false,

@@ -4,7 +4,7 @@
 
     <!-- Les clés T… (TBgBrush, TPanelBrush, TAccentBrush…) sont définies par Skin.Apply selon l'ambiance claire ou sombre. -->
 
-    <FontFamily x:Key="TFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="TFont">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI, Malgun Gothic</FontFamily>
     <FontFamily x:Key="TIcons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
     <DropShadowEffect x:Key="SoftShadow" BlurRadius="20" ShadowDepth="2" Direction="270" Opacity="0.10" Color="#000000" />

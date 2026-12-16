@@ -13,6 +13,9 @@ public class StringsTests
         return dir?.FullName ?? throw new InvalidOperationException("Racine du dépôt introuvable");
     }
 
+    private static string[] Header() =>
+        File.ReadLines(Path.Combine(RepoRoot(), "src", "Terminus", "Resources", "Strings.tsv")).First().TrimEnd('\r').Split('\t');
+
     private static Dictionary<string, string[]> Load()
     {
         var path = Path.Combine(RepoRoot(), "src", "Terminus", "Resources", "Strings.tsv");
@@ -21,7 +24,7 @@ public class StringsTests
         {
             if (string.IsNullOrWhiteSpace(line)) continue;
             var parts = line.TrimEnd('\r').Split('\t');
-            Assert.AreEqual(3, parts.Length, $"Ligne mal formée : {line}");
+            Assert.AreEqual(Header().Length, parts.Length, $"Ligne mal formée : {line}");
             Assert.IsFalse(map.ContainsKey(parts[0]), $"Clé en double : {parts[0]}");
             map[parts[0]] = parts;
         }
@@ -36,6 +39,23 @@ public class StringsTests
             Assert.IsTrue(parts[1].Length > 0, $"{key} : français manquant");
             Assert.IsTrue(parts[2].Length > 0, $"{key} : anglais manquant");
         }
+    }
+
+    [TestMethod]
+    public void Every_language_is_complete_with_same_placeholders()
+    {
+        var header = Header();
+        var placeholder = new Regex(@"\{\d+\}");
+        var problems = new List<string>();
+        foreach (var (key, parts) in Load())
+            for (int c = 3; c < header.Length; c++)
+            {
+                if (parts[c].Length == 0) { problems.Add($"{header[c]}:{key} manquant"); continue; }
+                var want = placeholder.Matches(parts[2]).Select(m => m.Value).OrderBy(x => x);
+                var got = placeholder.Matches(parts[c]).Select(m => m.Value).OrderBy(x => x);
+                if (!want.SequenceEqual(got)) problems.Add($"{header[c]}:{key} marqueurs différents");
+            }
+        Assert.AreEqual(0, problems.Count, string.Join("; ", problems.Take(25)));
     }
 
     [TestMethod]

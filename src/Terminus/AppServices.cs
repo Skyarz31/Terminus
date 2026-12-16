@@ -26,6 +26,9 @@ public sealed class AppServices
     public Action ApplyHotkey { get; set; } = () => { };
     public Action ApplyPower { get; set; } = () => { };
     public Action ExpertChanged { get; set; } = () => { };
+    public Action ChangeLanguage { get; set; } = () => { };
+    /// <summary>Vrai pendant le remplacement de la fenêtre (changement de langue) : la fermeture n'est alors pas interceptée.</summary>
+    public bool Reloading { get; set; }
     public Action<string> ShowPage { get; set; } = _ => { };
     public Action Quit { get; set; } = () => { };
 }

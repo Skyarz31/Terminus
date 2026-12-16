@@ -1,3 +1,4 @@
+using Terminus.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -26,7 +27,7 @@ public sealed class AppSettings
     // ---- Affichage ----
     public string Theme { get; set; } = "auto";      // auto (système) | light | dark
     public string Palette { get; set; } = "vice";    // vice (bleu et rose, défaut) | classic (bleu)
-    public string Language { get; set; } = "fr";     // fr | en
+    public string Language { get; set; } = Loc.Detect();  // code de langue (voir Loc.Languages) ; au premier lancement : celle de Windows
     public ViewMode View { get; set; } = ViewMode.ByApp;
     public bool SimpleMode { get; set; } = false;
     /// <summary>Affiche les détails techniques (PID, connexions, historique, services…). Désactivé par défaut.</summary>
@@ -68,6 +69,9 @@ public sealed class AppSettings
     public static string DataFolder { get; set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Terminus");
 
+    /// <summary>Déclenché après chaque enregistrement réussi (sert à l'indicateur « Enregistré »).</summary>
+    public static event Action? Saved;
+
     public static string FilePath => Path.Combine(DataFolder, "settings.json");
 
     public static AppSettings Load()
@@ -91,6 +95,7 @@ public sealed class AppSettings
             File.WriteAllText(tmp, JsonSerializer.Serialize(this, Json));
             if (File.Exists(FilePath)) File.Replace(tmp, FilePath, null);
             else File.Move(tmp, FilePath);
+            Saved?.Invoke();
         }
         catch { /* réglages non critiques */ }
     }

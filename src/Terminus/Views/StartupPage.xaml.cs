@@ -17,17 +17,17 @@ public partial class StartupPage : UserControl
 
     private void Load()
     {
-        Grid.ItemsSource = StartupManager.GetAll()
+        List.ItemsSource = StartupManager.GetAll()
             .Select(a => new StartupRow(a, a.Enabled ? Loc.T("startup.enabled") : Loc.T("startup.disabled")))
             .OrderBy(r => r.App.Name).ToList();
     }
 
-    private void OnEnable(object sender, RoutedEventArgs e) => Set(true);
-    private void OnDisable(object sender, RoutedEventArgs e) => Set(false);
+    private void OnRowEnable(object sender, RoutedEventArgs e) => Set(sender, true);
+    private void OnRowDisable(object sender, RoutedEventArgs e) => Set(sender, false);
 
-    private void Set(bool enabled)
+    private void Set(object sender, bool enabled)
     {
-        if (Grid.SelectedItem is not StartupRow row) return;
+        if ((sender as FrameworkElement)?.DataContext is not StartupRow row) return;
         string? error = StartupManager.SetEnabled(row.App, enabled);
         ActionLog.Write(enabled ? "Démarrage activé" : "Démarrage désactivé", row.App.Name, 0, error ?? "OK");
         if (error == "ACCESS_DENIED")
@@ -42,6 +42,7 @@ public partial class StartupPage : UserControl
 
 public sealed record StartupRow(StartupApp App, string StatusText)
 {
+    public bool Enabled => App.Enabled;
     public string Name => App.Name;
     public string Location => App.Location;
     public string Command => App.Command;
