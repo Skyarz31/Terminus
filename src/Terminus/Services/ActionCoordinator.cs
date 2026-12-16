@@ -117,6 +117,9 @@ public sealed class ActionCoordinator
         foreach (var d in plan.Denied)
             ActionLog.Write("Refusé (protégé)", d.Identity.Name, d.Identity.Pid, "Processus protégé");
         if (plan.Denied.Count == 0) return true;
+        // Une action sur un groupe (ex. un navigateur et ses sous-processus) qui contient aussi un processus protégé :
+        // on ferme le reste sans interrompre l'utilisateur avec un refus. Le refus n'est affiché que s'il n'y a plus rien à faire.
+        if (!plan.IsEmpty) return true;
 
         string names = string.Join(", ", plan.Denied.Select(d => d.Identity.Name).Distinct().Take(6));
         MessageWindow.Show(Loc.T("app.name"), Loc.T("denied.heading"), Loc.T("denied.body", names));

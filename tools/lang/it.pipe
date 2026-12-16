@@ -37,7 +37,7 @@ col.path|Percorso
 net.count|{0} conn.
 section.app|Applicazioni
 section.bg|Programmi in background
-section.win|Windows
+section.win|Sistema
 badge.critical|Critico per il sistema
 badge.caution|Attenzione
 badge.safe|Si può chiudere
@@ -410,5 +410,5 @@ diag.done|Rapporto salvato: {0}
 diag.failed|Impossibile creare il rapporto: {0}
 diag.filter|Rapporto Terminus
 col.gpu|GPU
-head.free.cores|{0} / {1} core liberi
-head.free.mem|{0} / {1} GB liberi
+head.used.cores|{0} / {1} core in uso
+head.used.mem|{0} / {1} GB in uso

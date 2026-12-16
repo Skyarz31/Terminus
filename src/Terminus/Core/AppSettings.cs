@@ -50,6 +50,7 @@ public sealed class AppSettings
     /// <summary>Vrai une fois le passage de la conservation par défaut de 7 à 30 jours effectué (une seule fois).</summary>
     public bool HistoryDefault30Done { get; set; } = false;
     public bool GpuColumnDone { get; set; } = false;
+    public bool SystemSectionDone { get; set; } = false;
 
     // ---- Diagnostic ----
     /// <summary>Crée un rapport .zip (journal, réglages, historique) quand une erreur inattendue survient.</summary>
@@ -102,11 +103,22 @@ public sealed class AppSettings
                     if (!loaded.Columns.Contains("gpu")) loaded.Columns.Insert(at >= 0 ? at + 1 : 0, "gpu");
                     loaded.GpuColumnDone = true;
                 }
+                // La section « Système » est nouvelle pour tout le monde : repliée par défaut (une seule fois), un clic suffit pour la déplier.
+                if (!loaded.SystemSectionDone)
+                {
+                    if (!loaded.CollapsedSections.Contains("win")) loaded.CollapsedSections.Add("win");
+                    loaded.SystemSectionDone = true;
+                }
                 return loaded;
             }
         }
         catch { /* fichier corrompu : on repart des valeurs par défaut */ }
-        return new AppSettings();
+        // Première utilisation : les nouveautés sont déjà dans les valeurs par défaut, aucune migration à faire plus tard.
+        return new AppSettings
+        {
+            HistoryDefault30Done = true, GpuColumnDone = true, SystemSectionDone = true,
+            CollapsedSections = new() { "win" },
+        };
     }
 
     /// <summary>Écriture atomique : fichier temporaire puis remplacement, pour survivre à un plantage.</summary>

@@ -17,21 +17,24 @@ public sealed class GlobalHotkey : IDisposable
 
     public event Action? Pressed;
 
-    public GlobalHotkey()
+    // La fenêtre invisible qui reçoit le raccourci n'est créée qu'au premier enregistrement (après l'affichage de la fenêtre principale).
+    private HwndSource EnsureSource()
     {
+        if (_source != null) return _source;
         // HWND_MESSAGE (-3) : fenêtre « message seulement », invisible, sans coût.
         var p = new HwndSourceParameters("TerminusHotkeySink") { ParentWindow = new IntPtr(-3), Width = 0, Height = 0 };
         _source = new HwndSource(p);
         _source.AddHook(WndProc);
+        return _source;
     }
 
     /// <summary>Enregistre le raccourci. Retourne faux si une autre appli l'utilise déjà.</summary>
     public bool Register(ModifierKeys2 modifiers, int virtualKey)
     {
-        if (_source == null) return Registered = false;
-        NativeMethods.UnregisterHotKey(_source.Handle, HotkeyId);
+        var source = EnsureSource();
+        NativeMethods.UnregisterHotKey(source.Handle, HotkeyId);
         if (virtualKey == 0 || modifiers == ModifierKeys2.None) return Registered = false;
-        return Registered = NativeMethods.RegisterHotKey(_source.Handle, HotkeyId, (uint)modifiers | MOD_NOREPEAT, (uint)virtualKey);
+        return Registered = NativeMethods.RegisterHotKey(source.Handle, HotkeyId, (uint)modifiers | MOD_NOREPEAT, (uint)virtualKey);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

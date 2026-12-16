@@ -38,7 +38,7 @@ col.path	Chemin	Path	Ruta	Caminho	Pfad	Percorso	Путь	Ścieżka	Yol	경로	�
 net.count	{0} conn.	{0} conn.	{0} con.	{0} con.	{0} Verb.	{0} conn.	{0} согл.	{0} poł.	{0} bağ.	연결 {0}	{0} 个连接	{0} 個連線
 section.app	Applications	Apps	Aplicaciones	Aplicativos	Anwendungen	Applicazioni	Приложения	Aplikacje	Uygulamalar	앱	应用	應用程式
 section.bg	Programmes en arrière-plan	Background apps	Programas en segundo plano	Programas em segundo plano	Hintergrundprogramme	Programmi in background	Фоновые программы	Programy w tle	Arka plan programları	백그라운드 프로그램	后台程序	背景程式
-section.win	Windows	Windows	Windows	Windows	Windows	Windows	Windows	Windows	Windows	Windows	Windows	Windows
+section.win	Système	System	Sistema	Sistema	System	Sistema	Система	System	Sistem	시스템	系统	系統
 badge.critical	Système critique	System critical	Crítico para el sistema	Crítico para o sistema	Systemkritisch	Critico per il sistema	Критичен для системы	Krytyczny dla systemu	Sistem için kritik	시스템 필수	系统关键进程	系統關鍵處理序
 badge.caution	Prudence	Caution	Precaución	Cuidado	Vorsicht	Attenzione	Осторожно	Ostrożnie	Dikkat	주의	谨慎	請謹慎
 badge.safe	Sûr à fermer	Safe to close	Se puede cerrar	Seguro para fechar	Kann geschlossen werden	Si può chiudere	Можно закрыть	Można zamknąć	Kapatılabilir	닫아도 안전	可以关闭	可以關閉
@@ -411,5 +411,5 @@ diag.done	Rapport enregistré : {0}	Report saved: {0}	Informe guardado: {0}	Rela
 diag.failed	Impossible de créer le rapport : {0}	Could not create the report: {0}	No se pudo crear el informe: {0}	Não foi possível criar o relatório: {0}	Bericht konnte nicht erstellt werden: {0}	Impossibile creare il rapporto: {0}	Не удалось создать отчёт: {0}	Nie udało się utworzyć raportu: {0}	Rapor oluşturulamadı: {0}	보고서를 만들 수 없습니다: {0}	无法创建报告：{0}	無法建立報告：{0}
 diag.filter	Rapport Terminus	Terminus report	Informe de Terminus	Relatório do Terminus	Terminus-Bericht	Rapporto Terminus	Отчёт Terminus	Raport Terminus	Terminus raporu	Terminus 보고서	Terminus 报告	Terminus 報告
 col.gpu	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU
-head.free.cores	{0} / {1} cœurs libres	{0} / {1} cores free	{0} / {1} núcleos libres	{0} / {1} núcleos livres	{0} / {1} Kerne frei	{0} / {1} core liberi	свободно {0} / {1} ядер	wolne {0} / {1} rdzeni	{0} / {1} çekirdek boş	코어 {0} / {1} 여유	可用核心 {0} / {1}	可用核心 {0} / {1}
-head.free.mem	{0} / {1} Go libres	{0} / {1} GB free	{0} / {1} GB libres	{0} / {1} GB livres	{0} / {1} GB frei	{0} / {1} GB liberi	свободно {0} / {1} ГБ	wolne {0} / {1} GB	{0} / {1} GB boş	{0} / {1} GB 여유	可用 {0} / {1} GB	可用 {0} / {1} GB
+head.used.cores	{0} / {1} cœurs utilisés	{0} / {1} cores used	{0} / {1} núcleos en uso	{0} / {1} núcleos em uso	{0} / {1} Kerne belegt	{0} / {1} core in uso	занято {0} / {1} ядер	zajęte {0} / {1} rdzeni	{0} / {1} çekirdek kullanımda	코어 {0} / {1} 사용 중	已用核心 {0} / {1}	已用核心 {0} / {1}
+head.used.mem	{0} / {1} Go utilisés	{0} / {1} GB used	{0} / {1} GB en uso	{0} / {1} GB em uso	{0} / {1} GB belegt	{0} / {1} GB in uso	занято {0} / {1} ГБ	zajęte {0} / {1} GB	{0} / {1} GB kullanımda	{0} / {1} GB 사용 중	已用 {0} / {1} GB	已用 {0} / {1} GB

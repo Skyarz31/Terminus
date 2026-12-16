@@ -98,7 +98,6 @@ public partial class App : Application
             Settings = settings, Procs = procs, Actions = actions, Menus = menus, Vm = vm, Alerts = alerts, Hook = hook, Hotkey = hotkey,
             ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), ChangeLanguage = ChangeLanguage, Quit = Quit,
         };
-        try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
         UiMode.Expert = settings.ExpertMode;
         ApplyTheme();
@@ -109,6 +108,29 @@ public partial class App : Application
                 Dispatcher.BeginInvoke(ApplyTheme);
         };
         _main = CreateMain();
+
+        procs.SnapshotReady += OnSnapshot;
+        procs.Start();
+        ApplyPower();
+
+        // Le plus important d'abord : la fenêtre et sa liste. Tout le reste (icône de notification, clic droit global,
+        // raccourci, historique, toasts, minuteries) démarre juste après, sans retarder l'affichage.
+        if (!background && !settings.StartHidden) ShowMain();
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, () => FinishStartup(settings, alerts, hook, hotkey, vm));
+
+        if (!settings.FirstRunDone)
+        {
+            settings.FirstRunDone = true;
+            settings.Save();
+            new WelcomeWindow(settings).Show();
+        }
+    }
+
+    /// <summary>Services de fond, lancés une fois la fenêtre affichée.</summary>
+    private void FinishStartup(AppSettings settings, AlertService alerts, MouseHook hook, GlobalHotkey hotkey, MainViewModel vm)
+    {
+        alerts.RegisterToastActivation();
+        try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
         _tray = new TrayService();
         _tray.OpenRequested += () => Dispatcher.Invoke(() => ShowMain());
@@ -123,13 +145,12 @@ public partial class App : Application
         hotkey.Pressed += () => Dispatcher.BeginInvoke(ToggleMain);
         ApplyHotkey();
 
-        procs.SnapshotReady += OnSnapshot;
         // Réveil par une seconde instance ou par le chargement tardif d'icônes / métadonnées.
         var wait = new Thread(() =>
         {
             while (!_s.Exiting)
             {
-                if (_showEvent.WaitOne(500)) Dispatcher.BeginInvoke(() => ShowMain());
+                if (_showEvent!.WaitOne(500)) Dispatcher.BeginInvoke(() => ShowMain());
             }
         }) { IsBackground = true, Name = "Terminus.ShowSignal" };
         wait.Start();
@@ -147,17 +168,6 @@ public partial class App : Application
         var firstReport = new DispatcherTimer { Interval = TimeSpan.FromSeconds(45) };
         firstReport.Tick += (_, _) => { firstReport.Stop(); System.Threading.Tasks.Task.Run(() => DiagnosticsReport.CreateDailyIfDue(_s)); };
         firstReport.Start();
-
-        procs.Start();
-        ApplyPower();
-
-        if (!background && !settings.StartHidden) ShowMain();
-        if (!settings.FirstRunDone)
-        {
-            settings.FirstRunDone = true;
-            settings.Save();
-            new WelcomeWindow(settings).Show();
-        }
     }
 
     private volatile bool _pendingRefresh;

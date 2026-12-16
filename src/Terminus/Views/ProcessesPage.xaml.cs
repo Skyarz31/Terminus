@@ -75,7 +75,7 @@ public partial class ProcessesPage : UserControl
     private void BuildHeader()
     {
         // La barre de défilement fine du thème se superpose à la liste : aucune largeur à réserver.
-        _freeLabels.Clear();
+        _usageLabels.Clear();
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 240 });
         grid.Children.Add(HeaderCell("name", Loc.T("col.name"), false, 0, new Thickness(32, 0, 0, 0)));
@@ -87,7 +87,7 @@ public partial class ProcessesPage : UserControl
         }
         if (_settings.EffectiveSimple) grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(RowView.ActionColumnWidth) });
         HeaderHost.Child = grid;
-        UpdateFree();
+        UpdateUsage();
     }
 
     private UIElement HeaderCell(string id, string title, bool right, int column, Thickness margin)
@@ -100,7 +100,7 @@ public partial class ProcessesPage : UserControl
             Foreground = sorted ? Skin.Accent : Skin.Muted,
             TextAlignment = right ? TextAlignment.Right : TextAlignment.Left,
         };
-        // Processeur, GPU et mémoire : une seconde ligne indique ce qui reste de disponible.
+        // Processeur, GPU et mémoire : une seconde ligne indique « utilisé / total ».
         var cell = new StackPanel { Margin = margin, Cursor = Cursors.Hand, Background = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center };
         cell.Children.Add(tb);
         if (id is "cpu" or "gpu" or "ram")
@@ -108,31 +108,31 @@ public partial class ProcessesPage : UserControl
             var free = new TextBlock { FontSize = 10.5, TextAlignment = tb.TextAlignment, TextTrimming = TextTrimming.CharacterEllipsis };
             free.SetResourceReference(TextBlock.ForegroundProperty, "TFaintBrush");
             cell.Children.Add(free);
-            _freeLabels[id] = free;
+            _usageLabels[id] = free;
         }
         cell.MouseLeftButtonUp += (_, _) => _vm.SetSort(id);
         Grid.SetColumn(cell, column);
         return cell;
     }
 
-    private readonly Dictionary<string, TextBlock> _freeLabels = new();
+    private readonly Dictionary<string, TextBlock> _usageLabels = new();
 
-    /// <summary>Met à jour les capacités disponibles sous « Processeur », « GPU » et « Mémoire » (chiffres en Go comme dans le Gestionnaire des tâches).</summary>
-    private void UpdateFree()
+    /// <summary>Met à jour « utilisé / total » sous « Processeur », « GPU » et « Mémoire » (chiffres en Go comme dans le Gestionnaire des tâches).</summary>
+    private void UpdateUsage()
     {
         if (_vm.Snapshot is not { } s) return;
         const double Gb = 1024.0 * 1024 * 1024;
         string F(double v) => v.ToString(v >= 100 ? "0" : "0.0", System.Globalization.CultureInfo.CurrentCulture);
-        if (_freeLabels.TryGetValue("cpu", out var cpu))
+        if (_usageLabels.TryGetValue("cpu", out var cpu))
         {
             int n = Environment.ProcessorCount;
-            cpu.Text = Loc.T("head.free.cores", F(Math.Clamp(n * (1 - s.Cpu / 100.0), 0, n)), n);
+            cpu.Text = Loc.T("head.used.cores", F(Math.Clamp(n * s.Cpu / 100.0, 0, n)), n);
         }
-        if (_freeLabels.TryGetValue("ram", out var ram))
-            ram.Text = Loc.T("head.free.mem", F(Math.Max(0, s.RamTotal - s.RamUsed) / Gb), F(s.RamTotal / Gb));
-        if (_freeLabels.TryGetValue("gpu", out var gpu))
+        if (_usageLabels.TryGetValue("ram", out var ram))
+            ram.Text = Loc.T("head.used.mem", F(Math.Clamp(s.RamUsed, 0, s.RamTotal) / Gb), F(s.RamTotal / Gb));
+        if (_usageLabels.TryGetValue("gpu", out var gpu))
             gpu.Text = s.HasGpu && s.GpuMemTotal > 0
-                ? Loc.T("head.free.mem", F(Math.Max(0, s.GpuMemTotal - s.GpuMemUsed) / Gb), F(s.GpuMemTotal / Gb)) : "—";
+                ? Loc.T("head.used.mem", F(Math.Clamp(s.GpuMemUsed, 0, s.GpuMemTotal) / Gb), F(s.GpuMemTotal / Gb)) : "—";
     }
 
     // ===================== Barre d'outils =====================
@@ -278,7 +278,7 @@ public partial class ProcessesPage : UserControl
 
     private void OnRebuilt()
     {
-        UpdateFree();
+        UpdateUsage();
         UpdateSticky();
         UpdateDetails(selectionChanged: false);
     }

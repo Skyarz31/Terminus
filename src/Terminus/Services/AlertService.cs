@@ -24,9 +24,11 @@ public sealed class AlertService
     /// <summary>Levé quand l'alerte doit aussi être affichée dans la zone de notification (repli si les toasts échouent).</summary>
     public event Action<string, string>? FallbackNotice;
 
-    public AlertService(AppSettings settings)
+    public AlertService(AppSettings settings) => _settings = settings;
+
+    /// <summary>Branche la réponse au bouton « Fermer » des toasts (coûteux au premier appel : fait après l'affichage de la fenêtre).</summary>
+    public void RegisterToastActivation()
     {
-        _settings = settings;
         try
         {
             ToastNotificationManagerCompat.OnActivated += toast =>

@@ -37,7 +37,7 @@ col.path|경로
 net.count|연결 {0}
 section.app|앱
 section.bg|백그라운드 프로그램
-section.win|Windows
+section.win|시스템
 badge.critical|시스템 필수
 badge.caution|주의
 badge.safe|닫아도 안전
@@ -410,5 +410,5 @@ diag.done|보고서 저장됨: {0}
 diag.failed|보고서를 만들 수 없습니다: {0}
 diag.filter|Terminus 보고서
 col.gpu|GPU
-head.free.cores|코어 {0} / {1} 여유
-head.free.mem|{0} / {1} GB 여유
+head.used.cores|코어 {0} / {1} 사용 중
+head.used.mem|{0} / {1} GB 사용 중

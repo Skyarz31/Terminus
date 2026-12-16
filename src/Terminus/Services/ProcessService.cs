@@ -76,6 +76,23 @@ public sealed class ProcessService : IDisposable
 
     private readonly Dictionary<int, Tracker> _trackers = new();
     private readonly GpuSampler _gpu = new();
+    private volatile GpuSampler.Reading _gpuLast = new();
+    private int _gpuBusy;
+
+    /// <summary>
+    /// Les compteurs GPU de Windows mettent près d'une seconde à s'initialiser : on les lit à part, sans jamais retarder la liste.
+    /// Un cycle utilise la dernière mesure disponible (vide tout au début : la colonne GPU se remplit une seconde plus tard).
+    /// </summary>
+    private void RefreshGpuAsync()
+    {
+        if (Interlocked.Exchange(ref _gpuBusy, 1) == 1) return;
+        ThreadPool.QueueUserWorkItem(_ =>
+        {
+            try { _gpuLast = _gpu.Read(); }
+            catch { /* pas de mesure GPU : on garde la précédente */ }
+            finally { Volatile.Write(ref _gpuBusy, 0); }
+        });
+    }
     private readonly AutoResetEvent _wake = new(false);
     private readonly Thread _thread;
     private volatile bool _stop;
@@ -145,7 +162,8 @@ public sealed class ProcessService : IDisposable
             _lastServiceRefresh = DateTime.UtcNow;
         }
 
-        var gpu = _gpu.Read();
+        RefreshGpuAsync();
+        var gpu = _gpuLast;
         var samples = new List<ProcessSample>(entries.Count);
         var alive = new HashSet<int>();
         double diskTotal = 0;

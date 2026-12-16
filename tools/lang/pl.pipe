@@ -37,7 +37,7 @@ col.path|Ścieżka
 net.count|{0} poł.
 section.app|Aplikacje
 section.bg|Programy w tle
-section.win|Windows
+section.win|System
 badge.critical|Krytyczny dla systemu
 badge.caution|Ostrożnie
 badge.safe|Można zamknąć
@@ -410,5 +410,5 @@ diag.done|Zapisano raport: {0}
 diag.failed|Nie udało się utworzyć raportu: {0}
 diag.filter|Raport Terminus
 col.gpu|GPU
-head.free.cores|wolne {0} / {1} rdzeni
-head.free.mem|wolne {0} / {1} GB
+head.used.cores|zajęte {0} / {1} rdzeni
+head.used.mem|zajęte {0} / {1} GB

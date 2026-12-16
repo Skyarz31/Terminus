@@ -37,7 +37,7 @@ col.path|Путь
 net.count|{0} согл.
 section.app|Приложения
 section.bg|Фоновые программы
-section.win|Windows
+section.win|Система
 badge.critical|Критичен для системы
 badge.caution|Осторожно
 badge.safe|Можно закрыть
@@ -410,5 +410,5 @@ diag.done|Отчёт сохранён: {0}
 diag.failed|Не удалось создать отчёт: {0}
 diag.filter|Отчёт Terminus
 col.gpu|GPU
-head.free.cores|свободно {0} / {1} ядер
-head.free.mem|свободно {0} / {1} ГБ
+head.used.cores|занято {0} / {1} ядер
+head.used.mem|занято {0} / {1} ГБ

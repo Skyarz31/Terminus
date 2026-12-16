@@ -37,7 +37,7 @@ col.path|Pfad
 net.count|{0} Verb.
 section.app|Anwendungen
 section.bg|Hintergrundprogramme
-section.win|Windows
+section.win|System
 badge.critical|Systemkritisch
 badge.caution|Vorsicht
 badge.safe|Kann geschlossen werden
@@ -410,5 +410,5 @@ diag.done|Bericht gespeichert: {0}
 diag.failed|Bericht konnte nicht erstellt werden: {0}
 diag.filter|Terminus-Bericht
 col.gpu|GPU
-head.free.cores|{0} / {1} Kerne frei
-head.free.mem|{0} / {1} GB frei
+head.used.cores|{0} / {1} Kerne belegt
+head.used.mem|{0} / {1} GB belegt

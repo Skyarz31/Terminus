@@ -37,7 +37,7 @@ col.path|路径
 net.count|{0} 个连接
 section.app|应用
 section.bg|后台程序
-section.win|Windows
+section.win|系统
 badge.critical|系统关键进程
 badge.caution|谨慎
 badge.safe|可以关闭
@@ -410,5 +410,5 @@ diag.done|报告已保存：{0}
 diag.failed|无法创建报告：{0}
 diag.filter|Terminus 报告
 col.gpu|GPU
-head.free.cores|可用核心 {0} / {1}
-head.free.mem|可用 {0} / {1} GB
+head.used.cores|已用核心 {0} / {1}
+head.used.mem|已用 {0} / {1} GB

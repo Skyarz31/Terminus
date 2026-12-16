@@ -183,12 +183,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
         parent.Pid != child.Pid
         && (parent.StartTimeUtc == default || child.StartTimeUtc == default || child.StartTimeUtc >= parent.StartTimeUtc);
 
-    private static ProcessSample RootOf(ProcessSample s, Dictionary<int, ProcessSample> byPid)
+    private static ProcessSample RootOf(ProcessSample s, Dictionary<int, ProcessSample> byPid, Func<ProcessSample, bool> isSystem)
     {
+        // Terminus ne se range jamais sous le programme qui l'a lancé (navigateur, éditeur…) : fermer celui-ci ne doit pas le toucher.
+        if (s.Pid == Environment.ProcessId) return s;
         for (int guard = 0; guard < 64; guard++)
         {
             if (!byPid.TryGetValue(s.ParentPid, out var parent) || !IsValidParent(s, parent)) break;
             if (ShellHosts.Contains(ProcessIdentity.NormalizeName(parent.Name))) break;
+            // Un programme lancé par un service Windows n'entre pas dans le groupe « Système » : seul du vrai système y reste.
+            if (isSystem(parent) && !isSystem(s)) break;
             s = parent;
         }
         return s;
@@ -203,17 +207,31 @@ public sealed class MainViewModel : INotifyPropertyChanged
             || meta.Company.ToLowerInvariant().Contains(q);
     }
 
-    private static Category Classify(Group g)
+    /// <summary>Vrai si le processus est réellement un processus système de Windows (règle stricte : voir SystemProcesses).</summary>
+    private static bool IsSystem(ProcessSample p)
+    {
+        var meta = FileMetadata.Get(p.Path);
+        var trust = meta.Signature switch
+        {
+            SignatureState.Valid => Trust.Valid, SignatureState.Invalid => Trust.Invalid,
+            SignatureState.Unsigned => Trust.Unsigned, _ => Trust.Unknown,
+        };
+        return SystemProcesses.IsGenuine(p.Name, p.Pid, p.IsCritical, p.Path, p.AccessDenied, trust, meta.Company);
+    }
+
+    private static Category Classify(Group g, Func<ProcessSample, bool> isSystem)
     {
         if (g.Members.Any(m => m.HasWindow)) return Category.App;
-        var r = g.Root;
-        if (r.InWindowsFolder || r.IsCritical || ProtectedProcesses.IsProtected(r.Name, r.Pid, r.IsCritical, path: r.Path)) return Category.Windows;
-        return Category.Background;
+        return isSystem(g.Root) ? Category.Windows : Category.Background;
     }
 
     private void BuildSections(SystemSnapshot snap, Dictionary<int, ProcessSample> byPid, Ctx ctx, string q,
         List<RowItem> rows, HashSet<string> used)
     {
+        // Une seule évaluation « système ou non » par processus et par reconstruction.
+        var systemMemo = new Dictionary<int, bool>();
+        bool isSystem(ProcessSample p) => systemMemo.TryGetValue(p.Pid, out bool v) ? v : systemMemo[p.Pid] = IsSystem(p);
+
         // 1. Regrouper selon la vue.
         var groups = new List<Group>();
         if (_settings.View == ViewMode.Flat && !_settings.EffectiveSimple)
@@ -223,19 +241,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
             var byRoot = new Dictionary<int, Group>();
             foreach (var p in snap.Processes)
             {
-                var root = RootOf(p, byPid);
+                var root = RootOf(p, byPid, isSystem);
                 if (!byRoot.TryGetValue(root.Pid, out var g)) byRoot[root.Pid] = g = new Group { Root = root };
                 g.Members.Add(p);
             }
             groups.AddRange(byRoot.Values);
         }
-        foreach (var g in groups) g.Category = Classify(g);
+        foreach (var g in groups) g.Category = Classify(g, isSystem);
 
         // 2. Sections.
-        // Mode normal : « Applications » puis « En arrière-plan » (les programmes système de Windows restent cachés).
-        var sections = _settings.EffectiveSimple
-            ? new[] { (Category.App, "app"), (Category.Background, "bg") }
-            : new[] { (Category.App, "app"), (Category.Background, "bg"), (Category.Windows, "win") };
+        // « Applications », « En arrière-plan », puis « Système » (uniquement ce qui est authentiquement Windows).
+        var sections = new[] { (Category.App, "app"), (Category.Background, "bg"), (Category.Windows, "win") };
 
         foreach (var (cat, id) in sections)
         {
@@ -468,7 +484,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.IsSuspect = suspicion.IsSuspect;
 
         string tip = Loc.T(key) + (rep.Path.Length > 0 ? "\n" + rep.Path : "");
-        if (row.IsProtected) tip += "\n\n🔒 " + Loc.T("row.protected");
+        if (row.IsProtected && rep.Pid != Environment.ProcessId) tip += "\n\n" + Loc.T("row.protected");
         if (suspicion.IsSuspect) tip += "\n\n" + Describe(suspicion);
         row.Tooltip = tip;
     }

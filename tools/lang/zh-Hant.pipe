@@ -37,7 +37,7 @@ col.path|路徑
 net.count|{0} 個連線
 section.app|應用程式
 section.bg|背景程式
-section.win|Windows
+section.win|系統
 badge.critical|系統關鍵處理序
 badge.caution|請謹慎
 badge.safe|可以關閉
@@ -410,5 +410,5 @@ diag.done|報告已儲存：{0}
 diag.failed|無法建立報告：{0}
 diag.filter|Terminus 報告
 col.gpu|GPU
-head.free.cores|可用核心 {0} / {1}
-head.free.mem|可用 {0} / {1} GB
+head.used.cores|已用核心 {0} / {1}
+head.used.mem|已用 {0} / {1} GB

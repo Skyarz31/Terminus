@@ -37,7 +37,7 @@ col.path|Yol
 net.count|{0} bağ.
 section.app|Uygulamalar
 section.bg|Arka plan programları
-section.win|Windows
+section.win|Sistem
 badge.critical|Sistem için kritik
 badge.caution|Dikkat
 badge.safe|Kapatılabilir
@@ -410,5 +410,5 @@ diag.done|Rapor kaydedildi: {0}
 diag.failed|Rapor oluşturulamadı: {0}
 diag.filter|Terminus raporu
 col.gpu|GPU
-head.free.cores|{0} / {1} çekirdek boş
-head.free.mem|{0} / {1} GB boş
+head.used.cores|{0} / {1} çekirdek kullanımda
+head.used.mem|{0} / {1} GB kullanımda

@@ -113,7 +113,7 @@ public sealed class RowView : Grid
         _lock = new TextBlock
         {
             Text = "", FontFamily = IconFont, FontSize = 12, Margin = new Thickness(8, 0, 0, 0), Foreground = ProtectedBar,
-            VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed, ToolTip = Loc.T("row.protected"),
+            VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed,
         };
         _warn = new Border
         {
