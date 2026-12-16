@@ -23,11 +23,6 @@ refresh.half|0.5초
 refresh.1s|1초
 refresh.2s|2초
 refresh.pause|일시 중지
-total.cpu|프로세서
-total.ram|메모리
-total.disk|디스크
-total.net|네트워크
-status.processes|{0}
 col.name|이름
 col.status|상태
 col.cpu|프로세서
@@ -310,7 +305,6 @@ row.protected|Windows에 꼭 필요합니다. Terminus는 닫기를 거부합니
 rail.title|탐색
 rail.user|사용자 모드
 rail.admin|관리자
-total.processes|프로세스
 set.expert|전문가 모드
 set.expert.hint|기술 정보를 표시합니다: 프로세스 ID(PID), 네트워크 연결, 기록, 서비스, 우선순위… 잘 모르면 꺼 두세요.
 nav.checks|점검
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|삭제됨
 startup.folder|시작 폴더
 startup.folder.all|시작 폴더(모든 사용자)
+startup.action|작업
+startup.legend|사용 중: Windows와 함께 시작됩니다. 사용 안 함: 시작되지 않습니다.
+locks.drop.title|파일을 여기에 놓으세요
+locks.or|또는
+locks.again|다른 파일 분석
+locks.release|놓으면 분석합니다
+nav.perf|성능
+perf.cpu|프로세서
+perf.mem|메모리
+perf.disk|디스크 {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|사용량
+perf.speed|속도
+perf.procs|프로세스
+perf.uptime|가동 시간
+perf.inuse|사용 중
+perf.avail|사용 가능
+perf.capacity|용량
+perf.free|여유
+perf.active|활성 시간
+perf.read|읽기
+perf.write|쓰기
+perf.send|보내기
+perf.recv|받기
+perf.vram|전용 메모리
+perf.shared|공유 메모리
+perf.ip|IPv4 주소
+perf.graph|최근 60초
+perf.loading|측정 중…
+perf.threads|스레드
+perf.cores|코어
+perf.logical|논리 프로세서
+perf.base|기본 속도
+perf.cache|L3 캐시
+perf.commit|커밋됨
+perf.cached|캐시됨
+perf.paged|페이징 풀
+perf.nonpaged|비페이징 풀
+perf.memspeed|메모리 속도
+perf.slots|모듈
+perf.response|응답 시간
+perf.type|유형
+perf.link|링크 속도
+perf.ipv6|IPv6 주소
+perf.mac|MAC 주소
+perf.gateway|게이트웨이
+perf.driver|드라이버 버전
+diag.title|진단
+diag.hint|보고서는 로그, 설정, 저장된 기록을 하나의 .zip 파일로 묶어 문제를 파악하는 데 도움을 줍니다. 이 PC에만 보관되며 아무것도 전송되지 않습니다.
+diag.export|보고서 내보내기…
+diag.folder|보고서 폴더 열기
+diag.auto.error|오류가 발생하면 자동으로 보고서 만들기
+diag.auto.daily|매일 보고서도 만들기 (최근 10개 보관)
+diag.done|보고서 저장됨: {0}
+diag.failed|보고서를 만들 수 없습니다: {0}
+diag.filter|Terminus 보고서

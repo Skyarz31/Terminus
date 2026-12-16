@@ -23,11 +23,6 @@ refresh.half|0,5 s
 refresh.1s|1 s
 refresh.2s|2 s
 refresh.pause|Pauza
-total.cpu|Procesor
-total.ram|Pamięć
-total.disk|Dysk
-total.net|Sieć
-status.processes|{0}
 col.name|Nazwa
 col.status|Stan
 col.cpu|Procesor
@@ -310,7 +305,6 @@ row.protected|Niezbędny dla systemu Windows: Terminus odmawia jego zamknięcia.
 rail.title|NAWIGACJA
 rail.user|Tryb użytkownika
 rail.admin|Administrator
-total.processes|Procesy
 set.expert|Tryb eksperta
 set.expert.hint|Pokazuje szczegóły techniczne: identyfikatory procesów (PID), połączenia sieciowe, historię, usługi, priorytety… Zostaw wyłączony, jeśli nie jesteś pewien.
 nav.checks|Kontrole
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Usunięte
 startup.folder|Folder Autostart
 startup.folder.all|Folder Autostart (wszyscy)
+startup.action|Akcja
+startup.legend|Włączony: uruchamia się z systemem Windows. Wyłączony: nie uruchamia się.
+locks.drop.title|Upuść plik tutaj
+locks.or|lub
+locks.again|Sprawdź inny plik
+locks.release|Puść, aby sprawdzić
+nav.perf|Wydajność
+perf.cpu|Procesor
+perf.mem|Pamięć
+perf.disk|Dysk {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Użycie
+perf.speed|Szybkość
+perf.procs|Procesy
+perf.uptime|Czas pracy
+perf.inuse|W użyciu
+perf.avail|Dostępna
+perf.capacity|Pojemność
+perf.free|Wolne
+perf.active|Czas aktywności
+perf.read|Odczyt
+perf.write|Zapis
+perf.send|Wysyłanie
+perf.recv|Odbieranie
+perf.vram|Pamięć dedykowana
+perf.shared|Pamięć udostępniana
+perf.ip|Adres IPv4
+perf.graph|Ostatnie 60 sekund
+perf.loading|Pomiar…
+perf.threads|Wątki
+perf.cores|Rdzenie
+perf.logical|Procesory logiczne
+perf.base|Szybkość bazowa
+perf.cache|Pamięć podręczna L3
+perf.commit|Zatwierdzona
+perf.cached|W pamięci podręcznej
+perf.paged|Pula stronicowana
+perf.nonpaged|Pula niestronicowana
+perf.memspeed|Szybkość pamięci
+perf.slots|Moduły
+perf.response|Czas odpowiedzi
+perf.type|Typ
+perf.link|Szybkość łącza
+perf.ipv6|Adres IPv6
+perf.mac|Adres MAC
+perf.gateway|Brama
+perf.driver|Wersja sterownika
+diag.title|Diagnostyka
+diag.hint|Raport zbiera dziennik, ustawienia i zapisaną historię w pliku .zip, aby zrozumieć problem. Zostaje na tym komputerze: nic nie jest wysyłane.
+diag.export|Eksportuj raport…
+diag.folder|Otwórz folder raportów
+diag.auto.error|Automatycznie twórz raport w razie błędu
+diag.auto.daily|Twórz też raport codziennie (zachowywane jest 10 ostatnich)
+diag.done|Zapisano raport: {0}
+diag.failed|Nie udało się utworzyć raportu: {0}
+diag.filter|Raport Terminus

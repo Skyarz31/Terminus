@@ -23,11 +23,6 @@ refresh.half|0.5 秒
 refresh.1s|1 秒
 refresh.2s|2 秒
 refresh.pause|暂停
-total.cpu|处理器
-total.ram|内存
-total.disk|磁盘
-total.net|网络
-status.processes|{0}
 col.name|名称
 col.status|状态
 col.cpu|处理器
@@ -310,7 +305,6 @@ row.protected|Windows 不可或缺：Terminus 拒绝关闭它。
 rail.title|导航
 rail.user|用户模式
 rail.admin|管理员
-total.processes|进程
 set.expert|专家模式
 set.expert.hint|显示技术细节：进程 ID（PID）、网络连接、历史记录、服务、优先级……如果不确定，请保持关闭。
 nav.checks|检查
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|已删除
 startup.folder|启动文件夹
 startup.folder.all|启动文件夹（所有用户）
+startup.action|操作
+startup.legend|已启用：随 Windows 启动。已禁用：不启动。
+locks.drop.title|将文件拖到此处
+locks.or|或
+locks.again|分析其他文件
+locks.release|松开即可分析
+nav.perf|性能
+perf.cpu|处理器
+perf.mem|内存
+perf.disk|磁盘 {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|利用率
+perf.speed|速度
+perf.procs|进程
+perf.uptime|运行时间
+perf.inuse|使用中
+perf.avail|可用
+perf.capacity|容量
+perf.free|可用空间
+perf.active|活动时间
+perf.read|读取
+perf.write|写入
+perf.send|发送
+perf.recv|接收
+perf.vram|专用内存
+perf.shared|共享内存
+perf.ip|IPv4 地址
+perf.graph|最近 60 秒
+perf.loading|正在测量…
+perf.threads|线程
+perf.cores|内核
+perf.logical|逻辑处理器
+perf.base|基准速度
+perf.cache|L3 缓存
+perf.commit|已提交
+perf.cached|已缓存
+perf.paged|分页缓冲池
+perf.nonpaged|非分页缓冲池
+perf.memspeed|内存速度
+perf.slots|模块
+perf.response|响应时间
+perf.type|类型
+perf.link|链接速度
+perf.ipv6|IPv6 地址
+perf.mac|MAC 地址
+perf.gateway|网关
+perf.driver|驱动程序版本
+diag.title|诊断
+diag.hint|报告会把日志、您的设置和已保存的历史记录打包成一个 .zip 文件，便于排查问题。它只保存在这台电脑上，不会发送任何内容。
+diag.export|导出报告…
+diag.folder|打开报告文件夹
+diag.auto.error|出错时自动生成报告
+diag.auto.daily|同时每天生成一份报告（保留最近 10 份）
+diag.done|报告已保存：{0}
+diag.failed|无法创建报告：{0}
+diag.filter|Terminus 报告

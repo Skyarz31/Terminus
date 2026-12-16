@@ -42,7 +42,7 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 ## Fonctions
 
 - Liste par application, en arborescence ou à plat ; mode Simple et mode Détaillé (colonnes au choix)
-- Sections Applications / Processus en arrière-plan / Processus Windows, totaux CPU / RAM, carte de chaleur
+- Sections Applications / Processus en arrière-plan / Processus Windows, carte de chaleur
 - Détail : éditeur, signature, chemin, ligne de commande, utilisateur, niveau d'intégrité, mini-graphiques
 - Badges « Système critique », « Prudence », « Sûr à fermer » avec explication
 - Couleur de charge : les cellules CPU / mémoire / disque / réseau passent du jaune à l'orange puis au rouge quand un processus consomme beaucoup (un cœur saturé est déjà orange)
@@ -50,7 +50,9 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 - Processus « À vérifier » : bandeau violet et infobulle qui explique pourquoi (faux nom de processus Windows, signature invalide, programme non signé lancé depuis Temp ou Téléchargements, faux document `.pdf.exe`, comportement inhabituel…)
 - Qui utilise ce fichier ? (glisser-déposer, Restart Manager)
 - Connexions TCP/UDP par processus, recherche par port exact, fermeture d'une connexion
-- Historique local (SQLite, 7 jours par défaut), règles par programme, détection d'anomalies
+- **Performances** (comme le Gestionnaire des tâches) : processeur, mémoire, chaque disque, chaque carte réseau et chaque GPU, avec graphique des 60 dernières secondes. Mode simple = l'essentiel ; mode expert = threads, cache, mémoire engagée, temps de réponse du disque, IPv6/MAC/passerelle, pilote GPU…
+- Historique local (SQLite, **30 jours** par défaut : un point système toutes les 10 s, les 5 processus les plus actifs chaque minute), règles par programme, détection d'anomalies
+- **Rapport de diagnostic** : un .zip (résumé, journal, erreurs, réglages, historique en CSV) exporté à la demande (Réglages → À propos), ou créé automatiquement en cas d'erreur / chaque jour. Il reste sur le PC : Terminus ne l'envoie jamais.
 - Services et applications au démarrage, zone de notification, alertes CPU
 
 ## Sécurité
@@ -69,7 +71,7 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 - **Barre des tâches Windows 11** : le clic droit y est identifié via UI Automation, en « meilleur effort ». Si Windows ne fournit pas l'information, Terminus le dit et ne simule rien ; utilisez le raccourci directement sur la fenêtre.
 - **Réseau par processus** : seul le nombre de connexions est affiché (le débit par processus exige ETW, donc l'administrateur). **GPU par processus** : non disponible.
 - **« À vérifier » n'est pas un antivirus** : ce sont des indices simples, jamais une preuve. Il peut y avoir de faux positifs (un programme non signé légitime lancé depuis Téléchargements) et de faux négatifs. Terminus ne ferme jamais rien automatiquement.
-- **Faux processus Windows** : la protection par nom (svchost, lsass…) ne s'applique plus à un fichier dont le chemin est connu et situé hors du dossier Windows ; il peut être fermé après confirmation. Si le chemin est inconnu, Terminus protège par prudence.
+- **Faux processus Windows** : la protection par nom (svchost, lsass…) n'est valable que pour le vrai fichier : dans `System32` et signé. Un homonyme ailleurs (Temp, Téléchargements, même dans `C:\Windows\Temp`) ou non signé est démasqué : il est signalé « À vérifier » et peut être fermé après confirmation. Si le chemin est inconnu, Terminus protège par prudence. Un processus que Windows marque lui-même « critique » reste toujours protégé (l'arrêter provoquerait un écran bleu). Les mêmes règles existent pour Linux et macOS (`systemd`, `init`, `launchd`…), mais Terminus ne tourne que sous Windows.
 - **Fermer avec les sous-processus** : l'arrêt est forcé, avec confirmation.
 - **Mises à jour** : aucune vérification n'est implémentée.
 - **Non inclus** : pilote noyau, capteurs noyau, serveur MCP, SMART des disques.

@@ -3,51 +3,94 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:t="clr-namespace:Terminus">
-    <Grid>
+    <Grid x:Name="Root" AllowDrop="True" Background="Transparent"
+          DragEnter="OnDragEnter" DragOver="OnDragEnter" DragLeave="OnDragLeave" Drop="OnDropHere">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBlock Text="{t:Loc nav.locks}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
-        <Border Grid.Row="1" Height="130" CornerRadius="8" BorderThickness="2" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" AllowDrop="True" Drop="OnDropHere">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <ui:SymbolIcon Symbol="DocumentArrowLeft24" FontSize="34" Opacity="0.7" HorizontalAlignment="Center" />
-                <TextBlock Text="{t:Loc locks.drop}" Margin="0,8,0,10" HorizontalAlignment="Center" />
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <ui:Button Content="{t:Loc locks.browsefile}" Click="OnBrowseFile" Margin="0,0,8,0" />
-                    <ui:Button Content="{t:Loc locks.browsefolder}" Click="OnBrowseFolder" />
-                </StackPanel>
-            </StackPanel>
-        </Border>
-        <StackPanel Grid.Row="2" Margin="2,12,0,8">
-            <TextBlock x:Name="Status" TextWrapping="Wrap" />
-            <Grid x:Name="ScanPanel" Margin="0,10,0,0" Visibility="Collapsed">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <ProgressBar x:Name="ScanBar" Style="{StaticResource Gauge}" Maximum="100" VerticalAlignment="Center" />
-                <TextBlock x:Name="ScanPct" Grid.Column="1" Margin="12,0,0,0" Width="44" TextAlignment="Right" FontWeight="SemiBold"
-                           Foreground="{DynamicResource TAccentBrush}" />
+
+        <Grid Grid.Row="1">
+            <!-- 1. Dépôt : une seule grande carte au milieu -->
+            <Grid x:Name="IdlePanel" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform><ScaleTransform x:Name="IdleScale" /></Grid.RenderTransform>
+                <Border x:Name="DropCard" Width="520" CornerRadius="24" Background="{DynamicResource TPanelBrush}" Padding="40,44,40,40"
+                        BorderThickness="1.5" BorderBrush="{DynamicResource TLineStrongBrush}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Border Width="84" Height="84" CornerRadius="42" Background="{DynamicResource TAccentGradBrush}" HorizontalAlignment="Center">
+                            <ui:SymbolIcon Symbol="ArrowUpload24" FontSize="38" Foreground="{DynamicResource TOnAccentBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock x:Name="DropTitle" Text="{t:Loc locks.drop.title}" FontSize="24" FontWeight="SemiBold" Margin="0,26,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
+                        <TextBlock Text="{t:Loc locks.or}" Foreground="{DynamicResource TFaintBrush}" Margin="0,10,0,12" HorizontalAlignment="Center" />
+                        <ui:Button Content="{t:Loc locks.browsefile}" Appearance="Primary" Icon="{ui:SymbolIcon Document24}" Click="OnBrowseFile"
+                                   HorizontalAlignment="Center" MinWidth="220" Padding="22,10" FontSize="15" />
+                        <TextBlock HorizontalAlignment="Center" Margin="0,16,0,0" FontSize="13">
+                            <Hyperlink Click="OnBrowseFolder" Foreground="{DynamicResource TMutedBrush}"><Run Text="{t:Loc locks.browsefolder}" /></Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
             </Grid>
-        </StackPanel>
-        <Grid Grid.Row="3">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
-                      GridLinesVisibility="None" CanUserAddRows="False" Background="Transparent">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="{t:Loc locks.app}" Binding="{Binding AppName}" Width="*" />
-                    <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="80" />
-                    <DataGridTextColumn Header="{t:Loc locks.service}" Binding="{Binding ServiceName}" Width="200" />
-                </DataGrid.Columns>
-            </DataGrid>
-            <ui:Button x:Name="CloseApp" Grid.Row="1" Content="{t:Loc locks.closeapp}" Appearance="Danger" Margin="0,10,0,0" Click="OnCloseApp" />
+
+            <!-- 2. Chargement -->
+            <Border x:Name="LoadPanel" Visibility="Collapsed" Width="520" CornerRadius="24" Background="{DynamicResource TPanelBrush}" Padding="40,44,40,40"
+                    BorderThickness="1" BorderBrush="{DynamicResource TLineBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource TSelectBrush}" HorizontalAlignment="Center">
+                        <ui:SymbolIcon Symbol="Document24" FontSize="30" Foreground="{DynamicResource TAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="LoadTitle" FontSize="17" FontWeight="SemiBold" Margin="0,20,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+                    <Grid Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ProgressBar x:Name="ScanBar" Style="{StaticResource Gauge}" Maximum="100" VerticalAlignment="Center" />
+                        <TextBlock x:Name="ScanPct" Grid.Column="1" Margin="14,0,0,0" Width="46" TextAlignment="Right" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TAccentBrush}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. Résultat : seulement une fois l'analyse terminée -->
+            <Grid x:Name="ResultPanel" Visibility="Collapsed" MaxWidth="760" HorizontalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Margin="0,8,0,18" HorizontalAlignment="Center">
+                    <Border x:Name="ResultBadge" Width="64" Height="64" CornerRadius="32" HorizontalAlignment="Center">
+                        <ui:SymbolIcon x:Name="ResultIcon" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="ResultTitle" FontSize="19" FontWeight="SemiBold" Margin="0,16,0,0" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="ResultPath" Foreground="{DynamicResource TMutedBrush}" Margin="0,4,0,0" TextAlignment="Center" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" MaxWidth="700" />
+                </StackPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ResultList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,8" Padding="18,12,14,12" CornerRadius="12" Background="{DynamicResource TPanelBrush}"
+                                        BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding AppName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource TMutedBrush}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <ui:Button Grid.Column="1" Content="{t:Loc simple.close}" Appearance="Danger" Click="OnCloseRow" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <ui:Button Grid.Row="2" Content="{t:Loc locks.again}" Icon="{ui:SymbolIcon ArrowClockwise24}" Click="OnAgain" HorizontalAlignment="Center" Margin="0,16,0,0" />
+            </Grid>
         </Grid>
     </Grid>
 </UserControl>

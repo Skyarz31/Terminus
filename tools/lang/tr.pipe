@@ -23,11 +23,6 @@ refresh.half|0,5 sn
 refresh.1s|1 sn
 refresh.2s|2 sn
 refresh.pause|Duraklat
-total.cpu|İşlemci
-total.ram|Bellek
-total.disk|Disk
-total.net|Ağ
-status.processes|{0}
 col.name|Ad
 col.status|Durum
 col.cpu|İşlemci
@@ -310,7 +305,6 @@ row.protected|Windows için vazgeçilmez: Terminus bunu kapatmayı reddediyor.
 rail.title|GEZİNME
 rail.user|Kullanıcı modu
 rail.admin|Yönetici
-total.processes|İşlemler
 set.expert|Uzman modu
 set.expert.hint|Teknik ayrıntıları gösterir: işlem kimlikleri (PID), ağ bağlantıları, geçmiş, hizmetler, öncelikler… Emin değilseniz kapalı bırakın.
 nav.checks|Denetimler
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Silindi
 startup.folder|Başlangıç klasörü
 startup.folder.all|Başlangıç klasörü (tümü)
+startup.action|Eylem
+startup.legend|Etkin: Windows ile başlar. Devre dışı: başlamaz.
+locks.drop.title|Dosyayı buraya bırakın
+locks.or|veya
+locks.again|Başka bir dosyayı çözümle
+locks.release|Çözümlemek için bırakın
+nav.perf|Performans
+perf.cpu|İşlemci
+perf.mem|Bellek
+perf.disk|Disk {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Kullanım
+perf.speed|Hız
+perf.procs|İşlemler
+perf.uptime|Çalışma süresi
+perf.inuse|Kullanımda
+perf.avail|Kullanılabilir
+perf.capacity|Kapasite
+perf.free|Boş
+perf.active|Etkin süre
+perf.read|Okuma
+perf.write|Yazma
+perf.send|Gönderme
+perf.recv|Alma
+perf.vram|Ayrılmış bellek
+perf.shared|Paylaşılan bellek
+perf.ip|IPv4 adresi
+perf.graph|Son 60 saniye
+perf.loading|Ölçülüyor…
+perf.threads|İş parçacıkları
+perf.cores|Çekirdekler
+perf.logical|Mantıksal işlemciler
+perf.base|Temel hız
+perf.cache|L3 önbellek
+perf.commit|Ayrılan
+perf.cached|Önbelleğe alındı
+perf.paged|Disk belleği havuzu
+perf.nonpaged|Disk belleği olmayan havuz
+perf.memspeed|Bellek hızı
+perf.slots|Modüller
+perf.response|Yanıt süresi
+perf.type|Tür
+perf.link|Bağlantı hızı
+perf.ipv6|IPv6 adresi
+perf.mac|MAC adresi
+perf.gateway|Ağ geçidi
+perf.driver|Sürücü sürümü
+diag.title|Tanılama
+diag.hint|Rapor; günlüğü, ayarlarınızı ve kaydedilen geçmişi bir sorunu anlamak için tek bir .zip dosyasında toplar. Bu bilgisayarda kalır: hiçbir şey gönderilmez.
+diag.export|Rapor dışa aktar…
+diag.folder|Raporlar klasörünü aç
+diag.auto.error|Hata olduğunda otomatik rapor oluştur
+diag.auto.daily|Her gün de rapor oluştur (son 10 saklanır)
+diag.done|Rapor kaydedildi: {0}
+diag.failed|Rapor oluşturulamadı: {0}
+diag.filter|Terminus raporu

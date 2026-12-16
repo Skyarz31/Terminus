@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -11,24 +12,60 @@ using Terminus.Services;
 
 namespace Terminus.Views;
 
-/// <summary>« Qui utilise ce fichier ? » : fichier ou dossier glissé, processus qui le verrouillent (Restart Manager).</summary>
+/// <summary>
+/// « Qui utilise ce fichier ? » en trois temps : une grande zone de dépôt, un chargement animé, puis le résultat
+/// (jamais de résultat à moitié affiché).
+/// </summary>
 public partial class FileLocksPage : UserControl
 {
     private readonly AppServices _s;
+    private readonly DispatcherTimer _scanTimer = new() { Interval = TimeSpan.FromMilliseconds(30) };
+    private double _scanValue;
+    private int _scanRun;
 
     public FileLocksPage(AppServices services)
     {
         InitializeComponent();
         _s = services;
-        Status.Text = Loc.T("locks.hint");
-        CloseApp.IsEnabled = false;
-        Grid.SelectionChanged += (_, _) => CloseApp.IsEnabled = Grid.SelectedItem is LockingProcess;
+        _scanTimer.Tick += (_, _) => ShowScan(_scanValue + Math.Max(0.12, (92 - _scanValue) * 0.05));
+    }
+
+    // ----- Dépôt -----
+    private void OnDragEnter(object sender, DragEventArgs e)
+    {
+        bool ok = e.Data.GetDataPresent(DataFormats.FileDrop) && IdlePanel.Visibility == Visibility.Visible;
+        e.Effects = ok ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+        if (!ok) return;
+        DropTitle.Text = Loc.T("locks.release");
+        DropCard.BorderBrush = (Brush)FindResource("TAccentBrush");
+        DropCard.Background = (Brush)FindResource("TSelectBrush");
+        Animate(IdleScale, 1.03);
+    }
+
+    private void OnDragLeave(object sender, DragEventArgs e) => ResetDropVisual();
+
+    private void ResetDropVisual()
+    {
+        DropTitle.Text = Loc.T("locks.drop.title");
+        DropCard.BorderBrush = (Brush)FindResource("TLineStrongBrush");
+        DropCard.Background = (Brush)FindResource("TPanelBrush");
+        Animate(IdleScale, 1.0);
+    }
+
+    private static void Animate(ScaleTransform st, double to)
+    {
+        var a = new DoubleAnimation(to, TimeSpan.FromMilliseconds(160)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
+        st.BeginAnimation(ScaleTransform.ScaleXProperty, a);
+        st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
     }
 
     private void OnDropHere(object sender, DragEventArgs e)
     {
-        if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } files) Check(files[0]);
         e.Handled = true;
+        ResetDropVisual();
+        if (IdlePanel.Visibility != Visibility.Visible) return;
+        if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } files) Check(files[0]);
     }
 
     private void OnBrowseFile(object sender, RoutedEventArgs e)
@@ -43,12 +80,19 @@ public partial class FileLocksPage : UserControl
         if (dlg.ShowDialog() == true) Check(dlg.FolderName);
     }
 
+    // ----- Changement d'état avec un fondu discret -----
+    private void Show(UIElement panel)
+    {
+        foreach (var p in new UIElement[] { IdlePanel, LoadPanel, ResultPanel })
+            p.Visibility = p == panel ? Visibility.Visible : Visibility.Collapsed;
+        panel.Opacity = 0;
+        panel.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
+    }
+
+    private void OnAgain(object sender, RoutedEventArgs e) { _scanRun++; Show(IdlePanel); }
+
     // ----- Barre de progression : elle ne peut pas connaître la durée réelle de l'analyse, alors elle avance
     // vite puis ralentit (jamais au-delà de 92 %), et file à 100 % dès que le résultat arrive. -----
-    private readonly DispatcherTimer _scanTimer = new() { Interval = TimeSpan.FromMilliseconds(30) };
-    private double _scanValue;
-    private int _scanRun;
-
     private void ShowScan(double value)
     {
         _scanValue = value;
@@ -56,21 +100,22 @@ public partial class FileLocksPage : UserControl
         ScanPct.Text = $"{(int)value} %";
     }
 
-    private void StartScan()
+    public async void Check(string path)
     {
-        ScanPanel.BeginAnimation(OpacityProperty, null);
-        ScanPanel.Opacity = 1;
-        ScanPanel.Visibility = Visibility.Visible;
+        int run = ++_scanRun;
+        string name = System.IO.Path.GetFileName(path.TrimEnd('\\', '/'));
+        if (name.Length == 0) name = path;
+        LoadTitle.Text = Loc.T("locks.searching", name);
         ShowScan(0);
-        _scanTimer.Tick -= OnScanTick;
-        _scanTimer.Tick += OnScanTick;
+        Show(LoadPanel);
         _scanTimer.Start();
-    }
 
-    private void OnScanTick(object? sender, EventArgs e) => ShowScan(_scanValue + Math.Max(0.12, (92 - _scanValue) * 0.05));
+        var clock = Stopwatch.StartNew();
+        var found = await Task.Run(() => FileLockFinder.Find(path));
+        // Une analyse quasi instantanée garde au moins une animation visible.
+        if (clock.ElapsedMilliseconds < 1100) await Task.Delay(1100 - (int)clock.ElapsedMilliseconds);
+        if (run != _scanRun) return;
 
-    private async Task FinishScanAsync(int run)
-    {
         _scanTimer.Stop();
         while (_scanValue < 100 && run == _scanRun)
         {
@@ -78,36 +123,38 @@ public partial class FileLocksPage : UserControl
             await Task.Delay(16);
         }
         if (run != _scanRun) return;
-        await Task.Delay(260);
+        await Task.Delay(320);
         if (run != _scanRun) return;
-        var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(380)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
-        fade.Completed += (_, _) => { if (run == _scanRun) ScanPanel.Visibility = Visibility.Collapsed; };
-        ScanPanel.BeginAnimation(OpacityProperty, fade);
+
+        ActionLog.Write("Verrous fichier", name, 0, $"{found.Count} processus");
+        ShowResult(path, name, found);
     }
 
-    public async void Check(string path)
+    private void ShowResult(string path, string name, System.Collections.Generic.IReadOnlyList<LockingProcess> found)
     {
-        int run = ++_scanRun;
-        Status.Text = Loc.T("locks.searching", path);
-        Grid.ItemsSource = null;
-        StartScan();
-        var clock = Stopwatch.StartNew();
-        var found = await Task.Run(() => FileLockFinder.Find(path));
-        // Une analyse quasi instantanée garde au moins une animation visible.
-        if (clock.ElapsedMilliseconds < 900) await Task.Delay(900 - (int)clock.ElapsedMilliseconds);
-        if (run != _scanRun) return;
-        await FinishScanAsync(run);
-        if (run != _scanRun) return;
-        Grid.ItemsSource = found;
-        Status.Text = found.Count == 0 ? Loc.T("locks.none", path) : Loc.T("locks.found", found.Count, path);
-        ActionLog.Write("Verrous fichier", System.IO.Path.GetFileName(path), 0, $"{found.Count} processus");
+        bool none = found.Count == 0;
+        ResultBadge.Background = (Brush)FindResource(none ? "TOkSoftBrush" : "TWarnSoftBrush");
+        ResultIcon.Symbol = none ? Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24 : Wpf.Ui.Controls.SymbolRegular.LockClosed24;
+        ResultIcon.Foreground = (Brush)FindResource(none ? "TOkBrush" : "TWarnBrush");
+        ResultTitle.Text = none ? Loc.T("locks.none", name) : Loc.T("locks.found", found.Count, name);
+        ResultPath.Text = path;
+        ResultList.ItemsSource = found.Select(f => new LockRow(f, UiMode.Expert)).ToList();
+        Show(ResultPanel);
     }
 
-    private async void OnCloseApp(object sender, RoutedEventArgs e)
+    private async void OnCloseRow(object sender, RoutedEventArgs e)
     {
-        if (Grid.SelectedItem is not LockingProcess lp) return;
-        var sample = _s.Procs.Probe(lp.Pid);
+        if ((sender as FrameworkElement)?.DataContext is not LockRow row) return;
+        var sample = _s.Procs.Probe(row.Pid);
         if (sample == null) { MessageWindow.Show(Loc.T("app.name"), Loc.T("failed.heading"), Loc.T("locks.gone")); return; }
         await _s.Actions.CloseAsync(new[] { sample });
     }
+}
+
+public sealed record LockRow(LockingProcess P, bool Expert)
+{
+    public int Pid => P.Pid;
+    public string AppName => P.AppName;
+    /// <summary>Le service éventuel ; le PID seulement en mode expert.</summary>
+    public string Detail => string.Join("  ·  ", new[] { P.IsService || P.ServiceName.Length > 0 ? P.ServiceName : "", Expert ? "PID " + P.Pid : "" }.Where(x => x.Length > 0));
 }

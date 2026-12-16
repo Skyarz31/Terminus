@@ -23,11 +23,6 @@ refresh.half|0.5 秒
 refresh.1s|1 秒
 refresh.2s|2 秒
 refresh.pause|暫停
-total.cpu|處理器
-total.ram|記憶體
-total.disk|磁碟
-total.net|網路
-status.processes|{0}
 col.name|名稱
 col.status|狀態
 col.cpu|處理器
@@ -310,7 +305,6 @@ row.protected|Windows 不可或缺：Terminus 拒絕關閉它。
 rail.title|導覽
 rail.user|使用者模式
 rail.admin|系統管理員
-total.processes|處理序
 set.expert|專家模式
 set.expert.hint|顯示技術細節：處理序 ID（PID）、網路連線、歷程記錄、服務、優先順序……如果不確定，請保持關閉。
 nav.checks|檢查
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|已刪除
 startup.folder|啟動資料夾
 startup.folder.all|啟動資料夾（所有使用者）
+startup.action|動作
+startup.legend|已啟用：隨 Windows 啟動。已停用：不啟動。
+locks.drop.title|將檔案拖曳到此處
+locks.or|或
+locks.again|分析其他檔案
+locks.release|放開即可分析
+nav.perf|效能
+perf.cpu|處理器
+perf.mem|記憶體
+perf.disk|磁碟 {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|使用率
+perf.speed|速度
+perf.procs|處理程序
+perf.uptime|運作時間
+perf.inuse|使用中
+perf.avail|可用
+perf.capacity|容量
+perf.free|可用空間
+perf.active|作用時間
+perf.read|讀取
+perf.write|寫入
+perf.send|傳送
+perf.recv|接收
+perf.vram|專用記憶體
+perf.shared|共用記憶體
+perf.ip|IPv4 位址
+perf.graph|最近 60 秒
+perf.loading|正在測量…
+perf.threads|執行緒
+perf.cores|核心
+perf.logical|邏輯處理器
+perf.base|基本速度
+perf.cache|L3 快取
+perf.commit|已認可
+perf.cached|快取
+perf.paged|分頁集區
+perf.nonpaged|非分頁集區
+perf.memspeed|記憶體速度
+perf.slots|模組
+perf.response|回應時間
+perf.type|類型
+perf.link|連結速度
+perf.ipv6|IPv6 位址
+perf.mac|MAC 位址
+perf.gateway|閘道
+perf.driver|驅動程式版本
+diag.title|診斷
+diag.hint|報告會將記錄檔、您的設定和已儲存的歷程記錄打包成一個 .zip 檔案，方便排查問題。它只會保存在這台電腦上，不會傳送任何內容。
+diag.export|匯出報告…
+diag.folder|開啟報告資料夾
+diag.auto.error|發生錯誤時自動建立報告
+diag.auto.daily|同時每天建立一份報告（保留最近 10 份）
+diag.done|報告已儲存：{0}
+diag.failed|無法建立報告：{0}
+diag.filter|Terminus 報告

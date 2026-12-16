@@ -25,6 +25,7 @@
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
     <PackageReference Include="WPF-UI" Version="4.3.0" />                          <!-- MIT : style Windows 11 -->
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />          <!-- MIT : historique local -->
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.1" /> <!-- MIT : disques, GPU, mémoire (comme le Gestionnaire des tâches) -->
     <PackageReference Include="System.Management" Version="8.0.0" />               <!-- MIT : ligne de commande d'un processus -->
     <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" /> <!-- MIT : toasts avec bouton -->
   </ItemGroup>

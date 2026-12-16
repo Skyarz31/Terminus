@@ -115,7 +115,7 @@ public static class Skin
         Set("TSelect", A(p.Accent, dark ? (byte)46 : (byte)26));
         Set("TSection", A(p.Accent, dark ? (byte)26 : (byte)16));
         Set("TOverlay", A(p.Text, dark ? (byte)14 : (byte)9));   // survol : un voile de la couleur du texte
-        Set("TWarnSoft", A(p.Warn, 46));
+        Set("TWarnSoft", A(p.Warn, 46)); Set("TOkSoft", A(p.Ok, 40));
         Set("TDangerSoft", A(p.Danger, 34));
 
         // --- Fonds ---

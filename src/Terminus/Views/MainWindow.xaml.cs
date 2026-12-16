@@ -23,6 +23,7 @@ public partial class MainWindow
     private static readonly (string Id, string Key, SymbolRegular Icon, bool Expert)[] Entries =
     {
         ("processes", "nav.processes", SymbolRegular.AppsListDetail24, false),
+        ("performance", "nav.perf", SymbolRegular.DataArea24, false),
         ("locks", "nav.locks", SymbolRegular.LockClosed24, false),
         ("startup", "nav.startup", SymbolRegular.Rocket24, false),
         ("checks", "nav.checks", SymbolRegular.ShieldCheckmark24, false),
@@ -37,6 +38,9 @@ public partial class MainWindow
         InitializeComponent();
         Skin.AnimateStateChanges(this);
         _s = services;
+        ExpertBtn.Content = Loc.T("set.expert");
+        ExpertBtn.ToolTip = Loc.T("set.expert.hint");
+        ExpertBtn.IsChecked = _s.Settings.ExpertMode;
         RailVersion.Text = "v" + (typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
         BuildNav("processes");
     }
@@ -60,7 +64,6 @@ public partial class MainWindow
         RailMode.Text = string.Join("  ·  ", new[]
         {
             ElevationHelper.IsElevated ? Loc.T("rail.admin") : "",
-            _s.Settings.ExpertMode ? Loc.T("set.expert") : "",
         }.Where(t => t.Length > 0));
         RailMode.Visibility = RailMode.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         int index = 0;
@@ -72,12 +75,23 @@ public partial class MainWindow
 
     public string CurrentPageId => Nav.SelectedItem is ListBoxItem { Tag: string id } ? id : "processes";
 
+    /// <summary>Clic sur le bouton « Mode expert » du rail.</summary>
+    private void OnExpertClick(object sender, RoutedEventArgs e)
+    {
+        _s.Settings.ExpertMode = ExpertBtn.IsChecked == true;
+        _s.Settings.Save();
+        _s.ExpertChanged();
+    }
+
     /// <summary>Le mode expert vient de changer.</summary>
     public void ApplyExpert()
     {
         string current = Nav.SelectedItem is ListBoxItem { Tag: string id } ? id : "settings";
         if (!_s.Settings.ExpertMode && Entries.Any(e => e.Id == current && e.Expert)) current = "processes";
+        ExpertBtn.IsChecked = _s.Settings.ExpertMode;
         BuildNav(current);
+        (_pages.GetValueOrDefault("settings") as SettingsPage)?.RefreshExpert();
+        (_pages.GetValueOrDefault("performance") as PerformancePage)?.RefreshExpert();
         if (_pages.TryGetValue("processes", out var p)) ((ProcessesPage)p).ApplyColumns();
     }
 
@@ -101,6 +115,7 @@ public partial class MainWindow
         {
             "processes" => new ProcessesPage(_s.Vm, _s.Settings, _s.Procs, _s.Actions, _s.Menus),
             "connections" => new ConnectionsPage(_s),
+            "performance" => new PerformancePage(),
             "locks" => new FileLocksPage(_s),
             "history" => new HistoryPage(_s),
             "services" => new ServicesPage(_s),

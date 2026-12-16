@@ -14,6 +14,8 @@ public sealed class Sparkline : FrameworkElement
     /// <summary>Vrai : l'échelle s'adapte au maximum des valeurs ; sinon elle va de 0 à FixedMax.</summary>
     public bool AutoScale { get; set; }
     public double FixedMax { get; set; } = 100;
+    /// <summary>Nombre de points qui remplissent toute la largeur (par défaut : 5 minutes à 1 s).</summary>
+    public int Capacity { get; set; } = ViewModels.Series.Length;
 
     public void SetValues(double[] values)
     {
@@ -34,7 +36,7 @@ public sealed class Sparkline : FrameworkElement
         var geo = new StreamGeometry();
         using (var ctx = geo.Open())
         {
-            double step = w / (Series_Length - 1);
+            double step = w / (Math.Max(2, Capacity) - 1);
             double x0 = w - (_values.Length - 1) * step; // les valeurs récentes sont à droite
             ctx.BeginFigure(new Point(x0, h - 1), true, true);
             for (int i = 0; i < _values.Length; i++)
@@ -47,8 +49,6 @@ public sealed class Sparkline : FrameworkElement
         fill.Opacity = 0.25;
         dc.DrawGeometry(fill, new Pen(Stroke, 1.5), geo);
     }
-
-    private const int Series_Length = ViewModels.Series.Length;
 
     private double Y(double v, double h) => h - 1 - Math.Clamp(v / _max, 0, 1) * (h - 4);
 }

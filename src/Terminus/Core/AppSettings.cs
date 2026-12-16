@@ -46,8 +46,16 @@ public sealed class AppSettings
 
     // ---- Historique ----
     public bool HistoryEnabled { get; set; } = true;
-    public int HistoryRetentionDays { get; set; } = 7;
+    public int HistoryRetentionDays { get; set; } = 30;
     public int HistoryMaxMegabytes { get; set; } = 200;
+    /// <summary>Vrai une fois le passage de la conservation par défaut de 7 à 30 jours effectué (une seule fois).</summary>
+    public bool HistoryDefault30Done { get; set; } = false;
+
+    // ---- Diagnostic ----
+    /// <summary>Crée un rapport .zip (journal, réglages, historique) quand une erreur inattendue survient.</summary>
+    public bool AutoReportOnError { get; set; } = true;
+    /// <summary>Crée en plus un rapport par jour (les 10 derniers sont conservés).</summary>
+    public bool AutoReportDaily { get; set; } = false;
 
     // ---- Alertes ----
     public bool AlertsEnabled { get; set; } = true;
@@ -79,7 +87,16 @@ public sealed class AppSettings
         try
         {
             if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Json) ?? new AppSettings();
+            {
+                var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Json) ?? new AppSettings();
+                // Ancienne valeur par défaut (7 jours) : on passe à 30 jours une seule fois ; un autre choix est respecté.
+                if (!loaded.HistoryDefault30Done)
+                {
+                    if (loaded.HistoryRetentionDays == 7) loaded.HistoryRetentionDays = 30;
+                    loaded.HistoryDefault30Done = true;
+                }
+                return loaded;
+            }
         }
         catch { /* fichier corrompu : on repart des valeurs par défaut */ }
         return new AppSettings();

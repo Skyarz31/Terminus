@@ -321,3 +321,98 @@ public class FormatTests
         StringAssert.Contains(Format.Bytes(3L * 1024 * 1024 * 1024), "Go");
     }
 }
+
+[TestClass]
+public class ImpostorTests
+{
+    private const string Win = @"C:\Windows";
+
+    [TestMethod]
+    public void Genuine_system_file_in_System32_is_protected()
+    {
+        Assert.IsTrue(ProtectedProcesses.IsProtected("lsass.exe", 900, selfPid: 1, path: @"C:\Windows\System32\lsass.exe",
+            windowsDir: Win, trustOf: _ => Trust.Valid));
+    }
+
+    [DataTestMethod]
+    [DataRow(@"C:\Users\bob\AppData\Local\Temp\lsass.exe")]
+    [DataRow(@"C:\Windows\Temp\csrss.exe")]          // dans C:\Windows mais pas dans System32
+    [DataRow(@"D:\Downloads\svchost.exe")]
+    public void Impostor_in_wrong_place_is_not_protected(string path)
+    {
+        string name = System.IO.Path.GetFileName(path);
+        Assert.IsFalse(ProtectedProcesses.IsProtected(name, 4321, selfPid: 1, path: path, windowsDir: Win, trustOf: _ => Trust.Valid));
+    }
+
+    [DataTestMethod]
+    [DataRow(Trust.Unsigned)]
+    [DataRow(Trust.Invalid)]
+    public void Right_place_but_not_signed_is_an_impostor(Trust trust)
+    {
+        Assert.IsFalse(ProtectedProcesses.IsProtected("winlogon.exe", 4321, selfPid: 1, path: @"C:\Windows\System32\winlogon.exe",
+            windowsDir: Win, trustOf: _ => trust));
+    }
+
+    [TestMethod]
+    public void Unknown_path_stays_protected_out_of_caution()
+    {
+        Assert.IsTrue(ProtectedProcesses.IsProtected("lsass.exe", 900, selfPid: 1, path: null, windowsDir: Win));
+    }
+
+    [TestMethod]
+    public void Windows_critical_flag_always_protects_even_an_impostor()
+    {
+        Assert.IsTrue(ProtectedProcesses.IsProtected("lsass.exe", 4321, isCriticalFlag: true, selfPid: 1,
+            path: @"C:\Temp\lsass.exe", windowsDir: Win));
+    }
+
+    [DataTestMethod]
+    [DataRow("systemd", "/usr/lib/systemd/systemd", true)]
+    [DataRow("init", "/sbin/init", true)]
+    [DataRow("systemd", "/tmp/systemd", false)]
+    [DataRow("dbus-daemon", "/home/bob/.cache/dbus-daemon", false)]
+    public void Linux_critical_processes_follow_the_same_rule(string name, string path, bool expected)
+    {
+        Assert.AreEqual(expected, ProtectedProcesses.IsProtected(name, 500, selfPid: 1, path: path, platform: ProtectedProcesses.Platform.Linux));
+    }
+
+    [TestMethod]
+    public void Linux_pid_1_and_2_are_always_protected()
+    {
+        Assert.IsTrue(ProtectedProcesses.IsProtected("anything", 1, selfPid: 99999, platform: ProtectedProcesses.Platform.Linux));
+        Assert.IsTrue(ProtectedProcesses.IsProtected("anything", 2, selfPid: 99999, platform: ProtectedProcesses.Platform.Linux));
+    }
+
+    [TestMethod]
+    public void MacOS_launchd_outside_its_folder_is_an_impostor()
+    {
+        Assert.IsTrue(ProtectedProcesses.IsProtected("launchd", 500, selfPid: 1, path: "/sbin/launchd", platform: ProtectedProcesses.Platform.MacOS));
+        Assert.IsFalse(ProtectedProcesses.IsProtected("launchd", 500, selfPid: 1, path: "/Users/bob/launchd", platform: ProtectedProcesses.Platform.MacOS));
+    }
+}
+
+[TestClass]
+public class HistoryExportTests
+{
+    [TestMethod]
+    public void Csv_export_contains_header_and_points()
+    {
+        string file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "terminus-test-" + Guid.NewGuid() + ".db");
+        var settings = new AppSettings { HistoryEnabled = true };
+        using (var store = new Terminus.Services.HistoryStore(settings, file))
+        {
+            store.Offer(new Terminus.Services.SystemSnapshot { Time = DateTime.Now, Cpu = 12.5, RamUsed = 50, RamTotal = 100 });
+            System.Threading.Thread.Sleep(600);
+            var sys = new System.IO.StringWriter(); var proc = new System.IO.StringWriter();
+            store.ExportCsv(sys, proc);
+            StringAssert.StartsWith(sys.ToString(), "time,cpu_percent,ram_percent");
+            StringAssert.Contains(sys.ToString(), ",12.5,50,");
+            StringAssert.StartsWith(proc.ToString(), "time,process,pid");
+        }
+        foreach (var f in new[] { file, file + "-wal", file + "-shm" }) try { System.IO.File.Delete(f); } catch { }
+    }
+
+    [TestMethod]
+    public void Default_retention_is_30_days()
+        => Assert.AreEqual(30, new AppSettings().HistoryRetentionDays);
+}

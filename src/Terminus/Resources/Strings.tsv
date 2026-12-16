@@ -24,11 +24,6 @@ refresh.half	0,5 s	0.5 s	0,5 s	0,5 s	0,5 s	0,5 s	0,5 с	0,5 s	0,5 sn	0.5초	0.5 
 refresh.1s	1 s	1 s	1 s	1 s	1 s	1 s	1 с	1 s	1 sn	1초	1 秒	1 秒
 refresh.2s	2 s	2 s	2 s	2 s	2 s	2 s	2 с	2 s	2 sn	2초	2 秒	2 秒
 refresh.pause	Pause	Paused	Pausa	Pausa	Pause	Pausa	Пауза	Pauza	Duraklat	일시 중지	暂停	暫停
-total.cpu	Processeur	Processor	Procesador	Processador	Prozessor	Processore	Процессор	Procesor	İşlemci	프로세서	处理器	處理器
-total.ram	Mémoire	Memory	Memoria	Memória	Arbeitsspeicher	Memoria	Память	Pamięć	Bellek	메모리	内存	記憶體
-total.disk	Disque	Disk	Disco	Disco	Datenträger	Disco	Диск	Dysk	Disk	디스크	磁盘	磁碟
-total.net	Réseau	Network	Red	Rede	Netzwerk	Rete	Сеть	Sieć	Ağ	네트워크	网络	網路
-status.processes	{0}	{0}	{0}	{0}	{0}	{0}	{0}	{0}	{0}	{0}	{0}	{0}
 col.name	Nom	Name	Nombre	Nome	Name	Nome	Имя	Nazwa	Ad	이름	名称	名稱
 col.status	Statut	Status	Estado	Status	Status	Stato	Состояние	Stan	Durum	상태	状态	狀態
 col.cpu	Processeur	Processor	Procesador	Processador	Prozessor	Processore	Процессор	Procesor	İşlemci	프로세서	处理器	處理器
@@ -311,7 +306,6 @@ row.protected	Indispensable à Windows : Terminus refuse de le fermer.	Essential
 rail.title	NAVIGATION	NAVIGATION	NAVEGACIÓN	NAVEGAÇÃO	NAVIGATION	NAVIGAZIONE	НАВИГАЦИЯ	NAWIGACJA	GEZİNME	탐색	导航	導覽
 rail.user	Mode utilisateur	User mode	Modo usuario	Modo usuário	Benutzermodus	Modalità utente	Режим пользователя	Tryb użytkownika	Kullanıcı modu	사용자 모드	用户模式	使用者模式
 rail.admin	Administrateur	Administrator	Administrador	Administrador	Administrator	Amministratore	Администратор	Administrator	Yönetici	관리자	管理员	系統管理員
-total.processes	Processus	Processes	Procesos	Processos	Prozesse	Processi	Процессы	Procesy	İşlemler	프로세스	进程	處理序
 set.expert	Mode expert	Expert mode	Modo experto	Modo especialista	Expertenmodus	Modalità esperto	Режим эксперта	Tryb eksperta	Uzman modu	전문가 모드	专家模式	專家模式
 set.expert.hint	Affiche les détails techniques : identifiants de processus (PID), connexions réseau, historique, services, priorités… À laisser désactivé si vous n'êtes pas sûr.	Shows technical details: process IDs (PID), network connections, history, services, priorities… Leave off if unsure.	Muestra los detalles técnicos: identificadores de proceso (PID), conexiones de red, historial, servicios, prioridades… Déjalo desactivado si no estás seguro.	Mostra os detalhes técnicos: identificadores de processo (PID), conexões de rede, histórico, serviços, prioridades… Deixe desativado se não tiver certeza.	Zeigt technische Details: Prozess-IDs (PID), Netzwerkverbindungen, Verlauf, Dienste, Prioritäten… Lass ihn aus, wenn du unsicher bist.	Mostra i dettagli tecnici: identificatori di processo (PID), connessioni di rete, cronologia, servizi, priorità… Lasciala disattivata se non sei sicuro.	Показывает технические сведения: идентификаторы процессов (PID), сетевые соединения, историю, службы, приоритеты… Оставьте выключенным, если не уверены.	Pokazuje szczegóły techniczne: identyfikatory procesów (PID), połączenia sieciowe, historię, usługi, priorytety… Zostaw wyłączony, jeśli nie jesteś pewien.	Teknik ayrıntıları gösterir: işlem kimlikleri (PID), ağ bağlantıları, geçmiş, hizmetler, öncelikler… Emin değilseniz kapalı bırakın.	기술 정보를 표시합니다: 프로세스 ID(PID), 네트워크 연결, 기록, 서비스, 우선순위… 잘 모르면 꺼 두세요.	显示技术细节：进程 ID（PID）、网络连接、历史记录、服务、优先级……如果不确定，请保持关闭。	顯示技術細節：處理序 ID（PID）、網路連線、歷程記錄、服務、優先順序……如果不確定，請保持關閉。
 nav.checks	Vérifications	Checks	Comprobaciones	Verificações	Prüfungen	Verifiche	Проверки	Kontrole	Denetimler	점검	检查	檢查
@@ -371,3 +365,61 @@ net.state.11	TIME_WAIT	TIME_WAIT	TIME_WAIT	TIME_WAIT	TIME_WAIT	TIME_WAIT	TIME_WA
 net.state.12	Supprimée	Deleted	Eliminada	Excluída	Gelöscht	Eliminata	Удалено	Usunięte	Silindi	삭제됨	已删除	已刪除
 startup.folder	Dossier Démarrage	Startup folder	Carpeta Inicio	Pasta Inicializar	Autostart-Ordner	Cartella Esecuzione automatica	Папка автозагрузки	Folder Autostart	Başlangıç klasörü	시작 폴더	启动文件夹	啟動資料夾
 startup.folder.all	Dossier Démarrage (tous)	Startup folder (all users)	Carpeta Inicio (todos)	Pasta Inicializar (todos)	Autostart-Ordner (alle)	Cartella Esecuzione automatica (tutti)	Папка автозагрузки (все)	Folder Autostart (wszyscy)	Başlangıç klasörü (tümü)	시작 폴더(모든 사용자)	启动文件夹（所有用户）	啟動資料夾（所有使用者）
+startup.action	Action	Action	Acción	Ação	Aktion	Azione	Действие	Akcja	Eylem	작업	操作	動作
+startup.legend	Activé : se lance avec Windows. Désactivé : ne se lance pas.	On: starts with Windows. Off: does not start.	Activado: se inicia con Windows. Desactivado: no se inicia.	Ativado: inicia com o Windows. Desativado: não inicia.	Aktiviert: startet mit Windows. Deaktiviert: startet nicht.	Attivato: si avvia con Windows. Disattivato: non si avvia.	Включено: запускается вместе с Windows. Отключено: не запускается.	Włączony: uruchamia się z systemem Windows. Wyłączony: nie uruchamia się.	Etkin: Windows ile başlar. Devre dışı: başlamaz.	사용 중: Windows와 함께 시작됩니다. 사용 안 함: 시작되지 않습니다.	已启用：随 Windows 启动。已禁用：不启动。	已啟用：隨 Windows 啟動。已停用：不啟動。
+locks.drop.title	Déposez un fichier ici	Drop a file here	Suelta un archivo aquí	Solte um arquivo aqui	Datei hier ablegen	Rilascia un file qui	Перетащите файл сюда	Upuść plik tutaj	Dosyayı buraya bırakın	파일을 여기에 놓으세요	将文件拖到此处	將檔案拖曳到此處
+locks.or	ou	or	o	ou	oder	oppure	или	lub	veya	또는	或	或
+locks.again	Analyser un autre fichier	Check another file	Analizar otro archivo	Analisar outro arquivo	Weitere Datei prüfen	Analizza un altro file	Проверить другой файл	Sprawdź inny plik	Başka bir dosyayı çözümle	다른 파일 분석	分析其他文件	分析其他檔案
+locks.release	Relâchez pour analyser	Release to check	Suelta para analizar	Solte para analisar	Zum Prüfen loslassen	Rilascia per analizzare	Отпустите, чтобы проверить	Puść, aby sprawdzić	Çözümlemek için bırakın	놓으면 분석합니다	松开即可分析	放開即可分析
+nav.perf	Performances	Performance	Rendimiento	Desempenho	Leistung	Prestazioni	Производительность	Wydajność	Performans	성능	性能	效能
+perf.cpu	Processeur	Processor	Procesador	Processador	Prozessor	Processore	Процессор	Procesor	İşlemci	프로세서	处理器	處理器
+perf.mem	Mémoire	Memory	Memoria	Memória	Arbeitsspeicher	Memoria	Память	Pamięć	Bellek	메모리	内存	記憶體
+perf.disk	Disque {0}	Disk {0}	Disco {0}	Disco {0}	Datenträger {0}	Disco {0}	Диск {0}	Dysk {0}	Disk {0}	디스크 {0}	磁盘 {0}	磁碟 {0}
+perf.eth	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet
+perf.wifi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi
+perf.gpu	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}	GPU {0}
+perf.usage	Utilisation	Usage	Uso	Utilização	Auslastung	Utilizzo	Загрузка	Użycie	Kullanım	사용량	利用率	使用率
+perf.speed	Vitesse	Speed	Velocidad	Velocidade	Geschwindigkeit	Velocità	Скорость	Szybkość	Hız	속도	速度	速度
+perf.procs	Processus	Processes	Procesos	Processos	Prozesse	Processi	Процессы	Procesy	İşlemler	프로세스	进程	處理程序
+perf.uptime	Disponibilité	Up time	Tiempo activo	Tempo de atividade	Betriebszeit	Tempo di attività	Время работы	Czas pracy	Çalışma süresi	가동 시간	运行时间	運作時間
+perf.inuse	Utilisée	In use	En uso	Em uso	In Verwendung	In uso	Используется	W użyciu	Kullanımda	사용 중	使用中	使用中
+perf.avail	Disponible	Available	Disponible	Disponível	Verfügbar	Disponibile	Доступно	Dostępna	Kullanılabilir	사용 가능	可用	可用
+perf.capacity	Capacité	Capacity	Capacidad	Capacidade	Kapazität	Capacità	Ёмкость	Pojemność	Kapasite	용량	容量	容量
+perf.free	Libre	Free	Libre	Livre	Frei	Libero	Свободно	Wolne	Boş	여유	可用空间	可用空間
+perf.active	Temps d'activité	Active time	Tiempo activo	Tempo ativo	Aktive Zeit	Tempo attivo	Время активности	Czas aktywności	Etkin süre	활성 시간	活动时间	作用時間
+perf.read	Lecture	Read	Lectura	Leitura	Lesen	Lettura	Чтение	Odczyt	Okuma	읽기	读取	讀取
+perf.write	Écriture	Write	Escritura	Gravação	Schreiben	Scrittura	Запись	Zapis	Yazma	쓰기	写入	寫入
+perf.send	Envoi	Send	Envío	Envio	Senden	Invio	Отправка	Wysyłanie	Gönderme	보내기	发送	傳送
+perf.recv	Réception	Receive	Recepción	Recebimento	Empfangen	Ricezione	Приём	Odbieranie	Alma	받기	接收	接收
+perf.vram	Mémoire dédiée	Dedicated memory	Memoria dedicada	Memória dedicada	Dedizierter Speicher	Memoria dedicata	Выделенная память	Pamięć dedykowana	Ayrılmış bellek	전용 메모리	专用内存	專用記憶體
+perf.shared	Mémoire partagée	Shared memory	Memoria compartida	Memória compartilhada	Gemeinsamer Speicher	Memoria condivisa	Общая память	Pamięć udostępniana	Paylaşılan bellek	공유 메모리	共享内存	共用記憶體
+perf.ip	Adresse IPv4	IPv4 address	Dirección IPv4	Endereço IPv4	IPv4-Adresse	Indirizzo IPv4	Адрес IPv4	Adres IPv4	IPv4 adresi	IPv4 주소	IPv4 地址	IPv4 位址
+perf.graph	Dernières 60 secondes	Last 60 seconds	Últimos 60 segundos	Últimos 60 segundos	Letzte 60 Sekunden	Ultimi 60 secondi	Последние 60 секунд	Ostatnie 60 sekund	Son 60 saniye	최근 60초	最近 60 秒	最近 60 秒
+perf.loading	Mesure en cours…	Measuring…	Midiendo…	Medindo…	Messung läuft …	Misurazione in corso…	Измерение…	Pomiar…	Ölçülüyor…	측정 중…	正在测量…	正在測量…
+perf.threads	Threads	Threads	Subprocesos	Threads	Threads	Thread	Потоки	Wątki	İş parçacıkları	스레드	线程	執行緒
+perf.cores	Cœurs	Cores	Núcleos	Núcleos	Kerne	Core	Ядра	Rdzenie	Çekirdekler	코어	内核	核心
+perf.logical	Processeurs logiques	Logical processors	Procesadores lógicos	Processadores lógicos	Logische Prozessoren	Processori logici	Логические процессоры	Procesory logiczne	Mantıksal işlemciler	논리 프로세서	逻辑处理器	邏輯處理器
+perf.base	Vitesse de base	Base speed	Velocidad base	Velocidade base	Basisgeschwindigkeit	Velocità di base	Базовая скорость	Szybkość bazowa	Temel hız	기본 속도	基准速度	基本速度
+perf.cache	Cache L3	L3 cache	Caché L3	Cache L3	L3-Cache	Cache L3	Кэш L3	Pamięć podręczna L3	L3 önbellek	L3 캐시	L3 缓存	L3 快取
+perf.commit	Mémoire engagée	Committed	Confirmada	Confirmada	Zugesichert	Memoria vincolata	Выделено	Zatwierdzona	Ayrılan	커밋됨	已提交	已認可
+perf.cached	En cache	Cached	En caché	Em cache	Zwischengespeichert	In cache	Кэшировано	W pamięci podręcznej	Önbelleğe alındı	캐시됨	已缓存	快取
+perf.paged	Pool paginé	Paged pool	Grupo paginado	Pool paginado	Ausgelagerter Pool	Pool di paging	Выгружаемый пул	Pula stronicowana	Disk belleği havuzu	페이징 풀	分页缓冲池	分頁集區
+perf.nonpaged	Pool non paginé	Non-paged pool	Grupo no paginado	Pool não paginado	Nicht ausgelagerter Pool	Pool non di paging	Невыгружаемый пул	Pula niestronicowana	Disk belleği olmayan havuz	비페이징 풀	非分页缓冲池	非分頁集區
+perf.memspeed	Vitesse de la mémoire	Memory speed	Velocidad de memoria	Velocidade da memória	Speichergeschwindigkeit	Velocità memoria	Скорость памяти	Szybkość pamięci	Bellek hızı	메모리 속도	内存速度	記憶體速度
+perf.slots	Barrettes	Modules	Módulos	Módulos	Module	Moduli	Модули	Moduły	Modüller	모듈	模块	模組
+perf.response	Temps de réponse	Response time	Tiempo de respuesta	Tempo de resposta	Antwortzeit	Tempo di risposta	Время отклика	Czas odpowiedzi	Yanıt süresi	응답 시간	响应时间	回應時間
+perf.type	Type	Type	Tipo	Tipo	Typ	Tipo	Тип	Typ	Tür	유형	类型	類型
+perf.link	Vitesse de liaison	Link speed	Velocidad del enlace	Velocidade do link	Verbindungsgeschwindigkeit	Velocità del collegamento	Скорость соединения	Szybkość łącza	Bağlantı hızı	링크 속도	链接速度	連結速度
+perf.ipv6	Adresse IPv6	IPv6 address	Dirección IPv6	Endereço IPv6	IPv6-Adresse	Indirizzo IPv6	Адрес IPv6	Adres IPv6	IPv6 adresi	IPv6 주소	IPv6 地址	IPv6 位址
+perf.mac	Adresse MAC	MAC address	Dirección MAC	Endereço MAC	MAC-Adresse	Indirizzo MAC	MAC-адрес	Adres MAC	MAC adresi	MAC 주소	MAC 地址	MAC 位址
+perf.gateway	Passerelle	Gateway	Puerta de enlace	Gateway	Gateway	Gateway	Шлюз	Brama	Ağ geçidi	게이트웨이	网关	閘道
+perf.driver	Version du pilote	Driver version	Versión del controlador	Versão do driver	Treiberversion	Versione driver	Версия драйвера	Wersja sterownika	Sürücü sürümü	드라이버 버전	驱动程序版本	驅動程式版本
+diag.title	Diagnostic	Diagnostics	Diagnóstico	Diagnóstico	Diagnose	Diagnostica	Диагностика	Diagnostyka	Tanılama	진단	诊断	診斷
+diag.hint	Un rapport regroupe le journal, vos réglages et l'historique enregistré dans un fichier .zip pour comprendre un problème. Il reste sur ce PC : rien n'est envoyé.	A report bundles the log, your settings and the recorded history into a .zip file to help understand a problem. It stays on this PC: nothing is sent.	Un informe reúne el registro, tus ajustes y el historial guardado en un archivo .zip para entender un problema. Se queda en este PC: no se envía nada.	Um relatório reúne o registro, suas configurações e o histórico salvo em um arquivo .zip para entender um problema. Ele fica neste PC: nada é enviado.	Ein Bericht fasst das Protokoll, Ihre Einstellungen und den gespeicherten Verlauf in einer .zip-Datei zusammen, um ein Problem zu verstehen. Er bleibt auf diesem PC: Es wird nichts gesendet.	Un rapporto riunisce il registro, le impostazioni e la cronologia salvata in un file .zip per capire un problema. Resta su questo PC: non viene inviato nulla.	Отчёт объединяет журнал, ваши настройки и сохранённую историю в один .zip-файл, чтобы разобраться в проблеме. Он остаётся на этом ПК: ничего не отправляется.	Raport zbiera dziennik, ustawienia i zapisaną historię w pliku .zip, aby zrozumieć problem. Zostaje na tym komputerze: nic nie jest wysyłane.	Rapor; günlüğü, ayarlarınızı ve kaydedilen geçmişi bir sorunu anlamak için tek bir .zip dosyasında toplar. Bu bilgisayarda kalır: hiçbir şey gönderilmez.	보고서는 로그, 설정, 저장된 기록을 하나의 .zip 파일로 묶어 문제를 파악하는 데 도움을 줍니다. 이 PC에만 보관되며 아무것도 전송되지 않습니다.	报告会把日志、您的设置和已保存的历史记录打包成一个 .zip 文件，便于排查问题。它只保存在这台电脑上，不会发送任何内容。	報告會將記錄檔、您的設定和已儲存的歷程記錄打包成一個 .zip 檔案，方便排查問題。它只會保存在這台電腦上，不會傳送任何內容。
+diag.export	Exporter un rapport…	Export a report…	Exportar un informe…	Exportar um relatório…	Bericht exportieren …	Esporta un rapporto…	Экспортировать отчёт…	Eksportuj raport…	Rapor dışa aktar…	보고서 내보내기…	导出报告…	匯出報告…
+diag.folder	Ouvrir le dossier des rapports	Open the reports folder	Abrir la carpeta de informes	Abrir a pasta de relatórios	Berichtordner öffnen	Apri la cartella dei rapporti	Открыть папку отчётов	Otwórz folder raportów	Raporlar klasörünü aç	보고서 폴더 열기	打开报告文件夹	開啟報告資料夾
+diag.auto.error	Créer un rapport automatiquement en cas d'erreur	Create a report automatically when an error occurs	Crear un informe automáticamente si hay un error	Criar um relatório automaticamente em caso de erro	Bei einem Fehler automatisch einen Bericht erstellen	Crea un rapporto automaticamente in caso di errore	Автоматически создавать отчёт при ошибке	Automatycznie twórz raport w razie błędu	Hata olduğunda otomatik rapor oluştur	오류가 발생하면 자동으로 보고서 만들기	出错时自动生成报告	發生錯誤時自動建立報告
+diag.auto.daily	Créer aussi un rapport chaque jour (les 10 derniers sont conservés)	Also create a report every day (the last 10 are kept)	Crear también un informe cada día (se conservan los 10 últimos)	Criar também um relatório todos os dias (os 10 últimos são mantidos)	Zusätzlich täglich einen Bericht erstellen (die letzten 10 bleiben erhalten)	Crea anche un rapporto ogni giorno (gli ultimi 10 vengono conservati)	Также создавать отчёт каждый день (хранятся последние 10)	Twórz też raport codziennie (zachowywane jest 10 ostatnich)	Her gün de rapor oluştur (son 10 saklanır)	매일 보고서도 만들기 (최근 10개 보관)	同时每天生成一份报告（保留最近 10 份）	同時每天建立一份報告（保留最近 10 份）
+diag.done	Rapport enregistré : {0}	Report saved: {0}	Informe guardado: {0}	Relatório salvo: {0}	Bericht gespeichert: {0}	Rapporto salvato: {0}	Отчёт сохранён: {0}	Zapisano raport: {0}	Rapor kaydedildi: {0}	보고서 저장됨: {0}	报告已保存：{0}	報告已儲存：{0}
+diag.failed	Impossible de créer le rapport : {0}	Could not create the report: {0}	No se pudo crear el informe: {0}	Não foi possível criar o relatório: {0}	Bericht konnte nicht erstellt werden: {0}	Impossibile creare il rapporto: {0}	Не удалось создать отчёт: {0}	Nie udało się utworzyć raportu: {0}	Rapor oluşturulamadı: {0}	보고서를 만들 수 없습니다: {0}	无法创建报告：{0}	無法建立報告：{0}
+diag.filter	Rapport Terminus	Terminus report	Informe de Terminus	Relatório do Terminus	Terminus-Bericht	Rapporto Terminus	Отчёт Terminus	Raport Terminus	Terminus raporu	Terminus 보고서	Terminus 报告	Terminus 報告

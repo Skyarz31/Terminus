@@ -23,11 +23,6 @@ refresh.half|0,5 s
 refresh.1s|1 s
 refresh.2s|2 s
 refresh.pause|Pause
-total.cpu|Prozessor
-total.ram|Arbeitsspeicher
-total.disk|Datenträger
-total.net|Netzwerk
-status.processes|{0}
 col.name|Name
 col.status|Status
 col.cpu|Prozessor
@@ -310,7 +305,6 @@ row.protected|Für Windows unverzichtbar: Terminus weigert sich, es zu schließe
 rail.title|NAVIGATION
 rail.user|Benutzermodus
 rail.admin|Administrator
-total.processes|Prozesse
 set.expert|Expertenmodus
 set.expert.hint|Zeigt technische Details: Prozess-IDs (PID), Netzwerkverbindungen, Verlauf, Dienste, Prioritäten… Lass ihn aus, wenn du unsicher bist.
 nav.checks|Prüfungen
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Gelöscht
 startup.folder|Autostart-Ordner
 startup.folder.all|Autostart-Ordner (alle)
+startup.action|Aktion
+startup.legend|Aktiviert: startet mit Windows. Deaktiviert: startet nicht.
+locks.drop.title|Datei hier ablegen
+locks.or|oder
+locks.again|Weitere Datei prüfen
+locks.release|Zum Prüfen loslassen
+nav.perf|Leistung
+perf.cpu|Prozessor
+perf.mem|Arbeitsspeicher
+perf.disk|Datenträger {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Auslastung
+perf.speed|Geschwindigkeit
+perf.procs|Prozesse
+perf.uptime|Betriebszeit
+perf.inuse|In Verwendung
+perf.avail|Verfügbar
+perf.capacity|Kapazität
+perf.free|Frei
+perf.active|Aktive Zeit
+perf.read|Lesen
+perf.write|Schreiben
+perf.send|Senden
+perf.recv|Empfangen
+perf.vram|Dedizierter Speicher
+perf.shared|Gemeinsamer Speicher
+perf.ip|IPv4-Adresse
+perf.graph|Letzte 60 Sekunden
+perf.loading|Messung läuft …
+perf.threads|Threads
+perf.cores|Kerne
+perf.logical|Logische Prozessoren
+perf.base|Basisgeschwindigkeit
+perf.cache|L3-Cache
+perf.commit|Zugesichert
+perf.cached|Zwischengespeichert
+perf.paged|Ausgelagerter Pool
+perf.nonpaged|Nicht ausgelagerter Pool
+perf.memspeed|Speichergeschwindigkeit
+perf.slots|Module
+perf.response|Antwortzeit
+perf.type|Typ
+perf.link|Verbindungsgeschwindigkeit
+perf.ipv6|IPv6-Adresse
+perf.mac|MAC-Adresse
+perf.gateway|Gateway
+perf.driver|Treiberversion
+diag.title|Diagnose
+diag.hint|Ein Bericht fasst das Protokoll, Ihre Einstellungen und den gespeicherten Verlauf in einer .zip-Datei zusammen, um ein Problem zu verstehen. Er bleibt auf diesem PC: Es wird nichts gesendet.
+diag.export|Bericht exportieren …
+diag.folder|Berichtordner öffnen
+diag.auto.error|Bei einem Fehler automatisch einen Bericht erstellen
+diag.auto.daily|Zusätzlich täglich einen Bericht erstellen (die letzten 10 bleiben erhalten)
+diag.done|Bericht gespeichert: {0}
+diag.failed|Bericht konnte nicht erstellt werden: {0}
+diag.filter|Terminus-Bericht

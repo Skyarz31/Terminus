@@ -18,8 +18,10 @@ public sealed record ProcessPoint(DateTime Time, string Name, int Pid, double Cp
 /// </summary>
 public sealed class HistoryStore : IDisposable
 {
-    private const int SampleEverySeconds = 5;
-    private const int TopProcesses = 10;
+    // 30 jours d'historique restent légers : un point système toutes les 10 s, les 5 plus actifs chaque minute.
+    private const int SampleEverySeconds = 10;
+    private const int ProcessEverySeconds = 60;
+    private const int TopProcesses = 5;
 
     private readonly string _path;
     private readonly AppSettings _settings;
@@ -27,6 +29,7 @@ public sealed class HistoryStore : IDisposable
     private readonly BlockingCollection<SystemSnapshot> _queue = new(boundedCapacity: 4);
     private readonly Thread _writer;
     private DateTime _lastSample = DateTime.MinValue;
+    private DateTime _lastProcSample = DateTime.MinValue;
     private DateTime _lastPurge = DateTime.MinValue;
 
     public HistoryStore(AppSettings settings, string? path = null)
@@ -58,7 +61,9 @@ public sealed class HistoryStore : IDisposable
         if (!_settings.HistoryEnabled) return;
         if ((snap.Time - _lastSample).TotalSeconds < SampleEverySeconds) return;
         _lastSample = snap.Time;
-        _queue.TryAdd(snap);
+        bool withProcesses = (snap.Time - _lastProcSample).TotalSeconds >= ProcessEverySeconds;
+        if (withProcesses) _lastProcSample = snap.Time;
+        _queue.TryAdd(withProcesses ? snap : new SystemSnapshot { Time = snap.Time, Cpu = snap.Cpu, RamUsed = snap.RamUsed, RamTotal = snap.RamTotal, DiskBps = snap.DiskBps, NetBps = snap.NetBps });
     }
 
     private void WriterLoop()
@@ -79,6 +84,11 @@ public sealed class HistoryStore : IDisposable
     private void Write(SystemSnapshot s)
     {
         long ts = Ts(s.Time);
+        lock (_db) WriteLocked(s, ts);
+    }
+
+    private void WriteLocked(SystemSnapshot s, long ts)
+    {
         using var tx = _db.BeginTransaction();
         using (var cmd = _db.CreateCommand())
         {
@@ -190,6 +200,31 @@ public sealed class HistoryStore : IDisposable
                     r.GetString(1), r.GetInt32(5), r.GetDouble(2), r.GetInt64(3), r.GetDouble(4)));
         }
         return list;
+    }
+
+    /// <summary>Écrit tout l'historique conservé en CSV (valeurs avec point décimal, heure ISO) pour un rapport de diagnostic.</summary>
+    public void ExportCsv(TextWriter sys, TextWriter proc)
+    {
+        static string F(double d) => d.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+        static string T(long ts) => DateTimeOffset.FromUnixTimeSeconds(ts).LocalDateTime.ToString("yyyy-MM-dd HH:mm:ss");
+        lock (_db)
+        {
+            sys.WriteLine("time,cpu_percent,ram_percent,disk_bytes_per_s,net_bytes_per_s");
+            using (var c = _db.CreateCommand())
+            {
+                c.CommandText = "SELECT ts,cpu,ram,disk,net FROM sys ORDER BY ts";
+                using var r = c.ExecuteReader();
+                while (r.Read()) sys.WriteLine($"{T(r.GetInt64(0))},{F(r.GetDouble(1))},{F(r.GetDouble(2))},{F(r.GetDouble(3))},{F(r.GetDouble(4))}");
+            }
+            proc.WriteLine("time,process,pid,cpu_percent,ram_bytes,disk_bytes_per_s");
+            using (var c = _db.CreateCommand())
+            {
+                c.CommandText = "SELECT ts,name,pid,cpu,ram,disk FROM proc ORDER BY ts, cpu DESC";
+                using var r = c.ExecuteReader();
+                while (r.Read())
+                    proc.WriteLine($"{T(r.GetInt64(0))},\"{r.GetString(1).Replace("\"", "\"\"")}\",{r.GetInt32(2)},{F(r.GetDouble(3))},{r.GetInt64(4)},{F(r.GetDouble(5))}");
+            }
+        }
     }
 
     public void Clear()

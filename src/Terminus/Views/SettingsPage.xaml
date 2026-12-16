@@ -101,8 +101,6 @@
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.palette}" Margin="0,0,0,4" /><ComboBox x:Name="PaletteCombo" Width="220" SelectionChanged="OnPaletteChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.language}" Margin="0,0,0,4" /><ComboBox x:Name="LanguageCombo" Width="180" SelectionChanged="OnLanguageChanged" /></StackPanel>
             </WrapPanel>
-            <ui:ToggleSwitch x:Name="ExpertToggle" Content="{t:Loc set.expert}" Click="OnExpertChanged" Margin="0,6,0,0" />
-            <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.expert.hint}" />
 
             </StackPanel>
             <StackPanel x:Name="PanelControl" Visibility="Collapsed">
@@ -190,6 +188,15 @@
             <!-- Vie privée / À propos -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.privacy}" />
             <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.privacy.text}" />
+            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc diag.title}" />
+            <TextBlock Style="{StaticResource Hint}" Text="{t:Loc diag.hint}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <ui:Button Content="{t:Loc diag.export}" Icon="{ui:SymbolIcon DocumentArrowRight24}" Click="OnReportExport" />
+                <ui:Button Content="{t:Loc diag.folder}" Icon="{ui:SymbolIcon FolderOpen24}" Margin="8,0,0,0" Click="OnReportFolder" />
+            </StackPanel>
+            <TextBlock x:Name="ReportStatus" Style="{StaticResource Hint}" Visibility="Collapsed" />
+            <ui:ToggleSwitch x:Name="AutoReportErrorToggle" Content="{t:Loc diag.auto.error}" Click="OnAutoReport" Margin="0,0,0,6" />
+            <ui:ToggleSwitch x:Name="AutoReportDailyToggle" Content="{t:Loc diag.auto.daily}" Click="OnAutoReport" />
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.about}" />
             <TextBlock x:Name="AboutText" Style="{StaticResource Hint}" />
             <TextBlock Margin="0,2,0,0" FontWeight="SemiBold">

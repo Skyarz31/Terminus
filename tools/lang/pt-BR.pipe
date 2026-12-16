@@ -23,11 +23,6 @@ refresh.half|0,5 s
 refresh.1s|1 s
 refresh.2s|2 s
 refresh.pause|Pausa
-total.cpu|Processador
-total.ram|Memória
-total.disk|Disco
-total.net|Rede
-status.processes|{0}
 col.name|Nome
 col.status|Status
 col.cpu|Processador
@@ -310,7 +305,6 @@ row.protected|Indispensável ao Windows: o Terminus se recusa a fechá-lo.
 rail.title|NAVEGAÇÃO
 rail.user|Modo usuário
 rail.admin|Administrador
-total.processes|Processos
 set.expert|Modo especialista
 set.expert.hint|Mostra os detalhes técnicos: identificadores de processo (PID), conexões de rede, histórico, serviços, prioridades… Deixe desativado se não tiver certeza.
 nav.checks|Verificações
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Excluída
 startup.folder|Pasta Inicializar
 startup.folder.all|Pasta Inicializar (todos)
+startup.action|Ação
+startup.legend|Ativado: inicia com o Windows. Desativado: não inicia.
+locks.drop.title|Solte um arquivo aqui
+locks.or|ou
+locks.again|Analisar outro arquivo
+locks.release|Solte para analisar
+nav.perf|Desempenho
+perf.cpu|Processador
+perf.mem|Memória
+perf.disk|Disco {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Utilização
+perf.speed|Velocidade
+perf.procs|Processos
+perf.uptime|Tempo de atividade
+perf.inuse|Em uso
+perf.avail|Disponível
+perf.capacity|Capacidade
+perf.free|Livre
+perf.active|Tempo ativo
+perf.read|Leitura
+perf.write|Gravação
+perf.send|Envio
+perf.recv|Recebimento
+perf.vram|Memória dedicada
+perf.shared|Memória compartilhada
+perf.ip|Endereço IPv4
+perf.graph|Últimos 60 segundos
+perf.loading|Medindo…
+perf.threads|Threads
+perf.cores|Núcleos
+perf.logical|Processadores lógicos
+perf.base|Velocidade base
+perf.cache|Cache L3
+perf.commit|Confirmada
+perf.cached|Em cache
+perf.paged|Pool paginado
+perf.nonpaged|Pool não paginado
+perf.memspeed|Velocidade da memória
+perf.slots|Módulos
+perf.response|Tempo de resposta
+perf.type|Tipo
+perf.link|Velocidade do link
+perf.ipv6|Endereço IPv6
+perf.mac|Endereço MAC
+perf.gateway|Gateway
+perf.driver|Versão do driver
+diag.title|Diagnóstico
+diag.hint|Um relatório reúne o registro, suas configurações e o histórico salvo em um arquivo .zip para entender um problema. Ele fica neste PC: nada é enviado.
+diag.export|Exportar um relatório…
+diag.folder|Abrir a pasta de relatórios
+diag.auto.error|Criar um relatório automaticamente em caso de erro
+diag.auto.daily|Criar também um relatório todos os dias (os 10 últimos são mantidos)
+diag.done|Relatório salvo: {0}
+diag.failed|Não foi possível criar o relatório: {0}
+diag.filter|Relatório do Terminus

@@ -23,11 +23,6 @@ refresh.half|0,5 s
 refresh.1s|1 s
 refresh.2s|2 s
 refresh.pause|Pausa
-total.cpu|Processore
-total.ram|Memoria
-total.disk|Disco
-total.net|Rete
-status.processes|{0}
 col.name|Nome
 col.status|Stato
 col.cpu|Processore
@@ -310,7 +305,6 @@ row.protected|Indispensabile per Windows: Terminus rifiuta di chiuderlo.
 rail.title|NAVIGAZIONE
 rail.user|Modalità utente
 rail.admin|Amministratore
-total.processes|Processi
 set.expert|Modalità esperto
 set.expert.hint|Mostra i dettagli tecnici: identificatori di processo (PID), connessioni di rete, cronologia, servizi, priorità… Lasciala disattivata se non sei sicuro.
 nav.checks|Verifiche
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Eliminata
 startup.folder|Cartella Esecuzione automatica
 startup.folder.all|Cartella Esecuzione automatica (tutti)
+startup.action|Azione
+startup.legend|Attivato: si avvia con Windows. Disattivato: non si avvia.
+locks.drop.title|Rilascia un file qui
+locks.or|oppure
+locks.again|Analizza un altro file
+locks.release|Rilascia per analizzare
+nav.perf|Prestazioni
+perf.cpu|Processore
+perf.mem|Memoria
+perf.disk|Disco {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Utilizzo
+perf.speed|Velocità
+perf.procs|Processi
+perf.uptime|Tempo di attività
+perf.inuse|In uso
+perf.avail|Disponibile
+perf.capacity|Capacità
+perf.free|Libero
+perf.active|Tempo attivo
+perf.read|Lettura
+perf.write|Scrittura
+perf.send|Invio
+perf.recv|Ricezione
+perf.vram|Memoria dedicata
+perf.shared|Memoria condivisa
+perf.ip|Indirizzo IPv4
+perf.graph|Ultimi 60 secondi
+perf.loading|Misurazione in corso…
+perf.threads|Thread
+perf.cores|Core
+perf.logical|Processori logici
+perf.base|Velocità di base
+perf.cache|Cache L3
+perf.commit|Memoria vincolata
+perf.cached|In cache
+perf.paged|Pool di paging
+perf.nonpaged|Pool non di paging
+perf.memspeed|Velocità memoria
+perf.slots|Moduli
+perf.response|Tempo di risposta
+perf.type|Tipo
+perf.link|Velocità del collegamento
+perf.ipv6|Indirizzo IPv6
+perf.mac|Indirizzo MAC
+perf.gateway|Gateway
+perf.driver|Versione driver
+diag.title|Diagnostica
+diag.hint|Un rapporto riunisce il registro, le impostazioni e la cronologia salvata in un file .zip per capire un problema. Resta su questo PC: non viene inviato nulla.
+diag.export|Esporta un rapporto…
+diag.folder|Apri la cartella dei rapporti
+diag.auto.error|Crea un rapporto automaticamente in caso di errore
+diag.auto.daily|Crea anche un rapporto ogni giorno (gli ultimi 10 vengono conservati)
+diag.done|Rapporto salvato: {0}
+diag.failed|Impossibile creare il rapporto: {0}
+diag.filter|Rapporto Terminus

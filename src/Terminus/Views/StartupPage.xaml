@@ -13,6 +13,11 @@
             <Setter Property="Visibility" Value="Collapsed" />
             <Style.Triggers><DataTrigger Binding="{Binding Enabled}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
         </Style>
+        <Style x:Key="ColHead" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TFaintBrush}" />
+        </Style>
         <Style x:Key="StatusDot" TargetType="Ellipse">
             <Setter Property="Width" Value="8" /><Setter Property="Height" Value="8" />
             <Setter Property="Fill" Value="{DynamicResource TFaintBrush}" />
@@ -25,12 +30,28 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBlock Text="{t:Loc nav.startup}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <TextBlock Grid.Row="1" Text="{t:Loc startup.hint}" Foreground="{DynamicResource TMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <TextBlock Grid.Row="1" Foreground="{DynamicResource TMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,10"><Run Text="{t:Loc startup.hint}" /><LineBreak /><Run Text="{t:Loc startup.legend}" FontWeight="SemiBold" /></TextBlock>
         <ui:Button Grid.Row="2" Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,0,10" HorizontalAlignment="Left" Click="OnRefresh" />
-        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+        <!-- En-têtes de colonnes : on comprend ce que chaque valeur veut dire -->
+        <Border Grid.Row="3" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,6" Padding="18,0,14,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="132" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{t:Loc col.name}" Style="{StaticResource ColHead}" />
+                <TextBlock Grid.Column="1" Text="{t:Loc startup.location}" Style="{StaticResource ColHead}" />
+                <TextBlock Grid.Column="2" Text="{t:Loc startup.status}" Style="{StaticResource ColHead}" ToolTip="{t:Loc startup.legend}" />
+                <TextBlock Grid.Column="3" Text="{t:Loc startup.action}" Style="{StaticResource ColHead}" HorizontalAlignment="Right" />
+            </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
             <ItemsControl x:Name="List" Margin="0,0,0,8">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>

@@ -7,61 +7,11 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Tuiles de totaux : l'état de la machine d'un coup d'œil -->
-        <Grid Grid.Row="0" Margin="0,0,0,16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition x:Name="ColDisk" Width="*" />
-                <ColumnDefinition x:Name="ColNet" Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.cpu}" />
-                    <TextBlock x:Name="TotalCpu" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
-                    <ProgressBar x:Name="CpuBar" Style="{StaticResource Gauge}" />
-                </StackPanel>
-            </Border>
-            <Border Grid.Column="1" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.ram}" />
-                    <StackPanel Orientation="Horizontal" Margin="0,3,0,9">
-                        <TextBlock x:Name="TotalRam" Style="{StaticResource TileValue}" />
-                        <TextBlock x:Name="TotalRamDetail" Foreground="{DynamicResource TMutedBrush}" FontSize="12" Margin="8,0,0,4" VerticalAlignment="Bottom" />
-                    </StackPanel>
-                    <ProgressBar x:Name="RamBar" Style="{StaticResource Gauge}" />
-                </StackPanel>
-            </Border>
-            <Border Grid.Column="2" x:Name="TileDisk" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.disk}" />
-                    <TextBlock x:Name="TotalDisk" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
-                    <Border Height="5" CornerRadius="3" Background="{DynamicResource THoverBrush}" />
-                </StackPanel>
-            </Border>
-            <Border Grid.Column="3" x:Name="TileNet" Style="{StaticResource TileShadow}" Margin="0,0,10,0">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.net}" />
-                    <TextBlock x:Name="TotalNet" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
-                    <Border Height="5" CornerRadius="3" Background="{DynamicResource THoverBrush}" />
-                </StackPanel>
-            </Border>
-            <Border Grid.Column="4" Style="{StaticResource TileShadow}">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource Caption}" Text="{t:Loc total.processes}" />
-                    <TextBlock x:Name="TotalCount" Style="{StaticResource TileValue}" Margin="0,3,0,9" />
-                    <Border Height="5" CornerRadius="3" Background="{DynamicResource THoverBrush}" />
-                </StackPanel>
-            </Border>
-        </Grid>
-
         <!-- Barre d'outils -->
-        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+        <WrapPanel Grid.Row="0" Margin="0,0,0,10">
             <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,14,6" PlaceholderText="{t:Loc toolbar.search}"
                         ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
             <Border x:Name="ViewGroup" Style="{StaticResource SegTrack}">
@@ -86,7 +36,7 @@
         </WrapPanel>
 
         <!-- Liste (carte arrondie, avec son en-tête de colonnes) + panneau de détails -->
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />

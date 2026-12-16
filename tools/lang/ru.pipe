@@ -23,11 +23,6 @@ refresh.half|0,5 с
 refresh.1s|1 с
 refresh.2s|2 с
 refresh.pause|Пауза
-total.cpu|Процессор
-total.ram|Память
-total.disk|Диск
-total.net|Сеть
-status.processes|{0}
 col.name|Имя
 col.status|Состояние
 col.cpu|Процессор
@@ -310,7 +305,6 @@ row.protected|Необходим Windows: Terminus отказывается ег
 rail.title|НАВИГАЦИЯ
 rail.user|Режим пользователя
 rail.admin|Администратор
-total.processes|Процессы
 set.expert|Режим эксперта
 set.expert.hint|Показывает технические сведения: идентификаторы процессов (PID), сетевые соединения, историю, службы, приоритеты… Оставьте выключенным, если не уверены.
 nav.checks|Проверки
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Удалено
 startup.folder|Папка автозагрузки
 startup.folder.all|Папка автозагрузки (все)
+startup.action|Действие
+startup.legend|Включено: запускается вместе с Windows. Отключено: не запускается.
+locks.drop.title|Перетащите файл сюда
+locks.or|или
+locks.again|Проверить другой файл
+locks.release|Отпустите, чтобы проверить
+nav.perf|Производительность
+perf.cpu|Процессор
+perf.mem|Память
+perf.disk|Диск {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Загрузка
+perf.speed|Скорость
+perf.procs|Процессы
+perf.uptime|Время работы
+perf.inuse|Используется
+perf.avail|Доступно
+perf.capacity|Ёмкость
+perf.free|Свободно
+perf.active|Время активности
+perf.read|Чтение
+perf.write|Запись
+perf.send|Отправка
+perf.recv|Приём
+perf.vram|Выделенная память
+perf.shared|Общая память
+perf.ip|Адрес IPv4
+perf.graph|Последние 60 секунд
+perf.loading|Измерение…
+perf.threads|Потоки
+perf.cores|Ядра
+perf.logical|Логические процессоры
+perf.base|Базовая скорость
+perf.cache|Кэш L3
+perf.commit|Выделено
+perf.cached|Кэшировано
+perf.paged|Выгружаемый пул
+perf.nonpaged|Невыгружаемый пул
+perf.memspeed|Скорость памяти
+perf.slots|Модули
+perf.response|Время отклика
+perf.type|Тип
+perf.link|Скорость соединения
+perf.ipv6|Адрес IPv6
+perf.mac|MAC-адрес
+perf.gateway|Шлюз
+perf.driver|Версия драйвера
+diag.title|Диагностика
+diag.hint|Отчёт объединяет журнал, ваши настройки и сохранённую историю в один .zip-файл, чтобы разобраться в проблеме. Он остаётся на этом ПК: ничего не отправляется.
+diag.export|Экспортировать отчёт…
+diag.folder|Открыть папку отчётов
+diag.auto.error|Автоматически создавать отчёт при ошибке
+diag.auto.daily|Также создавать отчёт каждый день (хранятся последние 10)
+diag.done|Отчёт сохранён: {0}
+diag.failed|Не удалось создать отчёт: {0}
+diag.filter|Отчёт Terminus

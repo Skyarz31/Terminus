@@ -69,17 +69,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _alerts = alerts;
     }
 
-    // ---------------- Totaux de la barre d'état ----------------
-    private string _cpuTotal = "0 %", _ramTotal = "", _diskTotal = "", _netTotal = "", _count = "";
-    public string CpuTotalText { get => _cpuTotal; private set => Set(ref _cpuTotal, value); }
-    public string RamTotalText { get => _ramTotal; private set => Set(ref _ramTotal, value); }
-    /// <summary>Utilisation du processeur et de la mémoire, de 0 à 100 (pour les jauges).</summary>
-    public double CpuPercent { get; private set; }
-    public double RamPercent { get; private set; }
-    public string RamDetailText { get; private set; } = "";
-    public string DiskTotalText { get => _diskTotal; private set => Set(ref _diskTotal, value); }
-    public string NetTotalText { get => _netTotal; private set => Set(ref _netTotal, value); }
-    public string CountText { get => _count; private set => Set(ref _count, value); }
     public SystemSnapshot? Snapshot => _snap;
 
     private void Set<T>(ref T field, T value, [CallerMemberName] string? prop = null)
@@ -107,14 +96,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void OnSnapshot(SystemSnapshot snap)
     {
         _snap = snap;
-        CpuTotalText = Format.Percent(snap.Cpu);
-        CpuPercent = Math.Clamp(snap.Cpu, 0, 100);
-        RamPercent = snap.RamTotal > 0 ? Math.Clamp(snap.RamUsed * 100.0 / snap.RamTotal, 0, 100) : 0;
-        RamTotalText = snap.RamTotal > 0 ? $"{snap.RamUsed * 100 / snap.RamTotal} %" : "";
-        RamDetailText = snap.RamTotal > 0 ? $"{Format.Bytes(snap.RamUsed)} / {Format.Bytes(snap.RamTotal)}" : "";
-        DiskTotalText = Format.Rate(snap.DiskBps);
-        NetTotalText = Format.Rate(snap.NetBps);
-        CountText = Loc.T("status.processes", snap.Processes.Count);
         UpdateSeries(snap);
         Rebuild();
     }

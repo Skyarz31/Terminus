@@ -60,11 +60,28 @@ public partial class App : Application
 
         DispatcherUnhandledException += (_, ex) =>
         {
-            ActionLog.Write("Erreur interne", "Terminus", Environment.ProcessId, ex.Exception.Message);
             ex.Handled = true; // une erreur d'affichage ne doit pas fermer l'appli
+            var s = _s;
+            System.Threading.Tasks.Task.Run(() => DiagnosticsReport.OnUnexpectedError(s, ex.Exception, "interface"));
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, ex) =>
+            DiagnosticsReport.OnUnexpectedError(_s, ex.ExceptionObject as Exception, "plantage");
+        System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (_, ex) =>
+        {
+            ex.SetObserved();
+            var s = _s;
+            System.Threading.Tasks.Task.Run(() => DiagnosticsReport.OnUnexpectedError(s, ex.Exception, "tâche"));
         };
 
         var settings = AppSettings.Load();
+        // Un fichier système authentique est toujours signé par Microsoft : sert à démasquer les imposteurs.
+        ProtectedProcesses.TrustResolver = path => FileMetadata.Get(path).Signature switch
+        {
+            SignatureState.Valid => Trust.Valid,
+            SignatureState.Invalid => Trust.Invalid,
+            SignatureState.Unsigned => Trust.Unsigned,
+            _ => Trust.Unknown,
+        };
         Loc.Load(settings.Language);
 
         var procs = new ProcessService { IntervalMs = settings.RefreshMs };
@@ -122,6 +139,14 @@ public partial class App : Application
         refreshTimer.Start();
         IconCache.Loaded += _ => _pendingRefresh = true;
         FileMetadata.Loaded += _ => _pendingRefresh = true;
+
+        // Rapport quotidien optionnel : un peu après le démarrage, puis une vérification par heure.
+        var reportTimer = new DispatcherTimer { Interval = TimeSpan.FromHours(1) };
+        reportTimer.Tick += (_, _) => System.Threading.Tasks.Task.Run(() => DiagnosticsReport.CreateDailyIfDue(_s));
+        reportTimer.Start();
+        var firstReport = new DispatcherTimer { Interval = TimeSpan.FromSeconds(45) };
+        firstReport.Tick += (_, _) => { firstReport.Stop(); System.Threading.Tasks.Task.Run(() => DiagnosticsReport.CreateDailyIfDue(_s)); };
+        firstReport.Start();
 
         procs.Start();
         ApplyPower();

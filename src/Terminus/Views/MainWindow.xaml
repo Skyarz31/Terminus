@@ -34,9 +34,48 @@
                          ItemContainerStyle="{StaticResource NavItem}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
 
-                <StackPanel Grid.Row="2" Margin="22,0,16,20">
-                    <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" />
-                    <TextBlock x:Name="RailVersion" FontSize="11.5" Foreground="{DynamicResource TFaintBrush}" Margin="0,2,0,0" />
+                <StackPanel Grid.Row="2" Margin="0,0,0,20">
+                    <ToggleButton x:Name="ExpertBtn" Click="OnExpertClick" Cursor="Hand" Margin="10,0,10,12" Focusable="False">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="Bd" CornerRadius="10" Padding="12,10" Background="Transparent" BorderThickness="1" BorderBrush="Transparent">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="Ic" Text="&#xE9D9;" FontFamily="{StaticResource TIcons}" FontSize="17" Margin="0,0,12,0"
+                                                   VerticalAlignment="Center" Foreground="{DynamicResource TMutedBrush}" />
+                                        <TextBlock x:Name="Lb" Grid.Column="1" Text="{TemplateBinding Content}" FontSize="14" FontWeight="Medium"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TMutedBrush}" />
+                                        <!-- Petit interrupteur : l'état se lit au premier coup d'œil -->
+                                        <Border x:Name="Track" Grid.Column="2" Margin="10,0,0,0" Width="32" Height="18" CornerRadius="9" VerticalAlignment="Center"
+                                                Background="{DynamicResource TLineStrongBrush}">
+                                            <Ellipse x:Name="Knob" Width="12" Height="12" Fill="{DynamicResource TThumbBrush}" HorizontalAlignment="Left" Margin="3,0,0,0" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource THoverBrush}" />
+                                        <Setter TargetName="Lb" Property="Foreground" Value="{DynamicResource TTextBrush}" />
+                                    </Trigger>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TSelectBrush}" />
+                                        <Setter TargetName="Ic" Property="Foreground" Value="{DynamicResource TAccentBrush}" />
+                                        <Setter TargetName="Lb" Property="Foreground" Value="{DynamicResource TAccentBrush}" />
+                                        <Setter TargetName="Track" Property="Background" Value="{DynamicResource TAccentBrush}" />
+                                        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                        <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0" />
+                                        <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource TOnAccentBrush}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" Margin="22,0,16,0" />
+                    <TextBlock x:Name="RailVersion" FontSize="11.5" Foreground="{DynamicResource TFaintBrush}" Margin="22,2,0,0" />
                 </StackPanel>
             </Grid>
         </Border>

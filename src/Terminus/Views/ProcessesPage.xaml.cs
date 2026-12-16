@@ -120,9 +120,6 @@ public partial class ProcessesPage : UserControl
         ModeGroup.Visibility = expert ? Visibility.Visible : Visibility.Collapsed;
         RefreshCombo.Visibility = expert ? Visibility.Visible : Visibility.Collapsed;
         ColumnsButton.Visibility = detailed ? Visibility.Visible : Visibility.Collapsed;
-        ColDisk.Width = expert ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
-        ColNet.Width = expert ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
-        TileDisk.Visibility = TileNet.Visibility = expert ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnViewClick(object sender, RoutedEventArgs e)
@@ -251,7 +248,6 @@ public partial class ProcessesPage : UserControl
     private void OnRebuilt()
     {
         UpdateSticky();
-        UpdateTotals();
         UpdateDetails(selectionChanged: false);
     }
 
@@ -281,18 +277,6 @@ public partial class ProcessesPage : UserControl
             if (deeper != null) return deeper;
         }
         return null;
-    }
-
-    private void UpdateTotals()
-    {
-        TotalCpu.Text = _vm.CpuTotalText;
-        CpuBar.Value = _vm.CpuPercent;
-        RamBar.Value = _vm.RamPercent;
-        TotalRam.Text = _vm.RamTotalText;
-        TotalRamDetail.Text = _vm.RamDetailText;
-        TotalDisk.Text = _vm.DiskTotalText;
-        TotalNet.Text = _vm.NetTotalText;
-        TotalCount.Text = _vm.CountText;
     }
 
     // ===================== Panneau de détails =====================

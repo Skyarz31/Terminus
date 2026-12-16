@@ -29,6 +29,8 @@ public sealed class RowView : Grid
     private readonly Border _indent = new();
     private readonly Border _chevron;
     private readonly RotateTransform _arrowAngle = new(0);
+    private long _lastToggle;
+    private double _animTo = double.NaN;
     private readonly System.Windows.Shapes.Path _arrow;
     private readonly Image _icon;
     private readonly TextBlock _name;
@@ -77,7 +79,18 @@ public sealed class RowView : Grid
         };
         _chevron.MouseEnter += (_, _) => { _chevron.SetResourceReference(Border.BackgroundProperty, "TSelectBrush"); _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TAccentBrush"); };
         _chevron.MouseLeave += (_, _) => { _chevron.Background = Brushes.Transparent; _arrow.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TMutedBrush"); };
-        _chevron.MouseLeftButtonUp += (_, e) => { if (DataContext is RowItem r) { ToggleRequested?.Invoke(r); e.Handled = true; } };
+        // Réagit dès l'appui (la ligne peut être reconstruite avant le relâchement) et ignore les clics répétés
+        // en moins de 250 ms : un double-clic ou un clic nerveux ne replie pas aussitôt ce qui vient de s'ouvrir.
+        _chevron.MouseLeftButtonDown += (_, e) =>
+        {
+            e.Handled = true;
+            if (DataContext is not RowItem r) return;
+            long now = Environment.TickCount64;
+            if (now - _lastToggle < 250) return;
+            _lastToggle = now;
+            ToggleRequested?.Invoke(r);
+        };
+        _chevron.MouseLeftButtonUp += (_, e) => e.Handled = true;
         SetCol(_chevron, 1); nameGrid.Children.Add(_chevron);
 
         _icon = new Image { Width = 18, Height = 18, HorizontalAlignment = HorizontalAlignment.Left };
@@ -201,9 +214,22 @@ public sealed class RowView : Grid
         _chevron.Visibility = section0 || r.CanExpand ? Visibility.Visible : Visibility.Hidden;
         double target = r.IsExpanded ? 90 : 0;
         if (animate && Math.Abs(_arrowAngle.Angle - target) > 1)
-            _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
-                { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
-        else { _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, null); _arrowAngle.Angle = target; }
+        {
+            // L'animation part de l'angle actuel : un second clic en cours de route inverse le mouvement sans saut.
+            _animTo = target;
+            var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
+                { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } };
+            anim.Completed += (_, _) => { if (_animTo == target) _animTo = double.NaN; };
+            _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, anim);
+        }
+        else if (_animTo != target)
+        {
+            // Pas d'animation en cours vers cette valeur : on s'aligne directement. Sinon (simple rafraîchissement
+            // de la ligne pendant l'animation) on la laisse finir au lieu de la couper net.
+            _arrowAngle.BeginAnimation(RotateTransform.AngleProperty, null);
+            _arrowAngle.Angle = target;
+            _animTo = double.NaN;
+        }
         _indent.Width = r.Depth * 22;
         bool section = r.Kind == RowKind.Section;
         bool service = r.Kind == RowKind.Service;

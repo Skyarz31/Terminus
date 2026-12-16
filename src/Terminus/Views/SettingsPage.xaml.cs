@@ -78,7 +78,8 @@ public partial class SettingsPage : UserControl
         HiddenToggle.IsChecked = _set.StartHidden;
         AlertsToggle.IsChecked = _set.AlertsEnabled;
         HistoryToggle.IsChecked = _set.HistoryEnabled;
-        ExpertToggle.IsChecked = _set.ExpertMode;
+        AutoReportErrorToggle.IsChecked = _set.AutoReportOnError;
+        AutoReportDailyToggle.IsChecked = _set.AutoReportDaily;
         ShowExpertParts();
         RulesToggle.IsChecked = _set.RulesEnabled;
         LogPath.Text = ActionLog.FilePath;
@@ -87,6 +88,8 @@ public partial class SettingsPage : UserControl
         AdminButton.Visibility = elevated ? Visibility.Collapsed : Visibility.Visible;
         _loading = false;
     }
+
+    public void RefreshExpert() => ShowExpertParts();
 
     private void ShowExpertParts()
     {
@@ -170,15 +173,6 @@ public partial class SettingsPage : UserControl
         _s.ApplyTheme();
         _s.ApplyHotkey();
         _s.ApplyPower();
-    }
-
-    private void OnExpertChanged(object sender, RoutedEventArgs e)
-    {
-        if (_loading) return;
-        _set.ExpertMode = ExpertToggle.IsChecked == true;
-        _set.Save();
-        ShowExpertParts();
-        _s.ExpertChanged();
     }
 
     private void Persist()
@@ -315,7 +309,7 @@ public partial class SettingsPage : UserControl
     {
         if (_loading) return;
         _set.HistoryEnabled = HistoryToggle.IsChecked == true;
-        _set.HistoryRetentionDays = Selected(RetentionCombo, 7);
+        _set.HistoryRetentionDays = Selected(RetentionCombo, 30);
         _set.HistoryMaxMegabytes = Selected(MaxMbCombo, 200);
         _set.Save();
         _s.ApplyPower();
@@ -346,6 +340,36 @@ public partial class SettingsPage : UserControl
         Dispatcher.BeginInvoke(new Action(Persist), System.Windows.Threading.DispatcherPriority.Background);
 
     // ----- Journal, admin -----
+    private void OnAutoReport(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        _set.AutoReportOnError = AutoReportErrorToggle.IsChecked == true;
+        _set.AutoReportDaily = AutoReportDailyToggle.IsChecked == true;
+        _set.Save();
+    }
+
+    private void OnReportFolder(object sender, RoutedEventArgs e) => DiagnosticsReport.OpenFolder();
+
+    private async void OnReportExport(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = $"terminus-rapport-{DateTime.Now:yyyyMMdd-HHmm}.zip",
+            Filter = Loc.T("diag.filter") + " (*.zip)|*.zip",
+            DefaultExt = ".zip",
+            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+        };
+        if (dlg.ShowDialog() != true) return;
+        string target = dlg.FileName;
+        try
+        {
+            string path = await System.Threading.Tasks.Task.Run(() => DiagnosticsReport.Create(_s, "manuel", target));
+            ReportStatus.Text = Loc.T("diag.done", path);
+        }
+        catch (Exception ex) { ReportStatus.Text = Loc.T("diag.failed", ex.Message); }
+        ReportStatus.Visibility = Visibility.Visible;
+    }
+
     private void OnLogOpen(object sender, RoutedEventArgs e) => ActionLog.Open();
     private void OnLogClear(object sender, RoutedEventArgs e) => ActionLog.Clear();
     private void OnAdmin(object sender, RoutedEventArgs e) => _s.Actions.RelaunchAsAdmin();

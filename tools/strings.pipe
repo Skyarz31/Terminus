@@ -24,11 +24,6 @@ refresh.half|0,5 s|0.5 s
 refresh.1s|1 s|1 s
 refresh.2s|2 s|2 s
 refresh.pause|Pause|Paused
-total.cpu|Processeur|Processor
-total.ram|Mémoire|Memory
-total.disk|Disque|Disk
-total.net|Réseau|Network
-status.processes|{0}|{0}
 col.name|Nom|Name
 col.status|Statut|Status
 col.cpu|Processeur|Processor
@@ -311,7 +306,6 @@ row.protected|Indispensable à Windows : Terminus refuse de le fermer.|Essential
 rail.title|NAVIGATION|NAVIGATION
 rail.user|Mode utilisateur|User mode
 rail.admin|Administrateur|Administrator
-total.processes|Processus|Processes
 set.expert|Mode expert|Expert mode
 set.expert.hint|Affiche les détails techniques : identifiants de processus (PID), connexions réseau, historique, services, priorités… À laisser désactivé si vous n'êtes pas sûr.|Shows technical details: process IDs (PID), network connections, history, services, priorities… Leave off if unsure.
 nav.checks|Vérifications|Checks
@@ -371,3 +365,61 @@ net.state.11|TIME_WAIT|TIME_WAIT
 net.state.12|Supprimée|Deleted
 startup.folder|Dossier Démarrage|Startup folder
 startup.folder.all|Dossier Démarrage (tous)|Startup folder (all users)
+startup.action|Action|Action
+startup.legend|Activé : se lance avec Windows. Désactivé : ne se lance pas.|On: starts with Windows. Off: does not start.
+locks.drop.title|Déposez un fichier ici|Drop a file here
+locks.or|ou|or
+locks.again|Analyser un autre fichier|Check another file
+locks.release|Relâchez pour analyser|Release to check
+nav.perf|Performances|Performance
+perf.cpu|Processeur|Processor
+perf.mem|Mémoire|Memory
+perf.disk|Disque {0}|Disk {0}
+perf.eth|Ethernet|Ethernet
+perf.wifi|Wi-Fi|Wi-Fi
+perf.gpu|GPU {0}|GPU {0}
+perf.usage|Utilisation|Usage
+perf.speed|Vitesse|Speed
+perf.procs|Processus|Processes
+perf.uptime|Disponibilité|Up time
+perf.inuse|Utilisée|In use
+perf.avail|Disponible|Available
+perf.capacity|Capacité|Capacity
+perf.free|Libre|Free
+perf.active|Temps d'activité|Active time
+perf.read|Lecture|Read
+perf.write|Écriture|Write
+perf.send|Envoi|Send
+perf.recv|Réception|Receive
+perf.vram|Mémoire dédiée|Dedicated memory
+perf.shared|Mémoire partagée|Shared memory
+perf.ip|Adresse IPv4|IPv4 address
+perf.graph|Dernières 60 secondes|Last 60 seconds
+perf.loading|Mesure en cours…|Measuring…
+perf.threads|Threads|Threads
+perf.cores|Cœurs|Cores
+perf.logical|Processeurs logiques|Logical processors
+perf.base|Vitesse de base|Base speed
+perf.cache|Cache L3|L3 cache
+perf.commit|Mémoire engagée|Committed
+perf.cached|En cache|Cached
+perf.paged|Pool paginé|Paged pool
+perf.nonpaged|Pool non paginé|Non-paged pool
+perf.memspeed|Vitesse de la mémoire|Memory speed
+perf.slots|Barrettes|Modules
+perf.response|Temps de réponse|Response time
+perf.type|Type|Type
+perf.link|Vitesse de liaison|Link speed
+perf.ipv6|Adresse IPv6|IPv6 address
+perf.mac|Adresse MAC|MAC address
+perf.gateway|Passerelle|Gateway
+perf.driver|Version du pilote|Driver version
+diag.title|Diagnostic|Diagnostics
+diag.hint|Un rapport regroupe le journal, vos réglages et l'historique enregistré dans un fichier .zip pour comprendre un problème. Il reste sur ce PC : rien n'est envoyé.|A report bundles the log, your settings and the recorded history into a .zip file to help understand a problem. It stays on this PC: nothing is sent.
+diag.export|Exporter un rapport…|Export a report…
+diag.folder|Ouvrir le dossier des rapports|Open the reports folder
+diag.auto.error|Créer un rapport automatiquement en cas d'erreur|Create a report automatically when an error occurs
+diag.auto.daily|Créer aussi un rapport chaque jour (les 10 derniers sont conservés)|Also create a report every day (the last 10 are kept)
+diag.done|Rapport enregistré : {0}|Report saved: {0}
+diag.failed|Impossible de créer le rapport : {0}|Could not create the report: {0}
+diag.filter|Rapport Terminus|Terminus report

@@ -23,11 +23,6 @@ refresh.half|0,5 s
 refresh.1s|1 s
 refresh.2s|2 s
 refresh.pause|Pausa
-total.cpu|Procesador
-total.ram|Memoria
-total.disk|Disco
-total.net|Red
-status.processes|{0}
 col.name|Nombre
 col.status|Estado
 col.cpu|Procesador
@@ -310,7 +305,6 @@ row.protected|Indispensable para Windows: Terminus se niega a cerrarlo.
 rail.title|NAVEGACIÓN
 rail.user|Modo usuario
 rail.admin|Administrador
-total.processes|Procesos
 set.expert|Modo experto
 set.expert.hint|Muestra los detalles técnicos: identificadores de proceso (PID), conexiones de red, historial, servicios, prioridades… Déjalo desactivado si no estás seguro.
 nav.checks|Comprobaciones
@@ -370,3 +364,61 @@ net.state.11|TIME_WAIT
 net.state.12|Eliminada
 startup.folder|Carpeta Inicio
 startup.folder.all|Carpeta Inicio (todos)
+startup.action|Acción
+startup.legend|Activado: se inicia con Windows. Desactivado: no se inicia.
+locks.drop.title|Suelta un archivo aquí
+locks.or|o
+locks.again|Analizar otro archivo
+locks.release|Suelta para analizar
+nav.perf|Rendimiento
+perf.cpu|Procesador
+perf.mem|Memoria
+perf.disk|Disco {0}
+perf.eth|Ethernet
+perf.wifi|Wi-Fi
+perf.gpu|GPU {0}
+perf.usage|Uso
+perf.speed|Velocidad
+perf.procs|Procesos
+perf.uptime|Tiempo activo
+perf.inuse|En uso
+perf.avail|Disponible
+perf.capacity|Capacidad
+perf.free|Libre
+perf.active|Tiempo activo
+perf.read|Lectura
+perf.write|Escritura
+perf.send|Envío
+perf.recv|Recepción
+perf.vram|Memoria dedicada
+perf.shared|Memoria compartida
+perf.ip|Dirección IPv4
+perf.graph|Últimos 60 segundos
+perf.loading|Midiendo…
+perf.threads|Subprocesos
+perf.cores|Núcleos
+perf.logical|Procesadores lógicos
+perf.base|Velocidad base
+perf.cache|Caché L3
+perf.commit|Confirmada
+perf.cached|En caché
+perf.paged|Grupo paginado
+perf.nonpaged|Grupo no paginado
+perf.memspeed|Velocidad de memoria
+perf.slots|Módulos
+perf.response|Tiempo de respuesta
+perf.type|Tipo
+perf.link|Velocidad del enlace
+perf.ipv6|Dirección IPv6
+perf.mac|Dirección MAC
+perf.gateway|Puerta de enlace
+perf.driver|Versión del controlador
+diag.title|Diagnóstico
+diag.hint|Un informe reúne el registro, tus ajustes y el historial guardado en un archivo .zip para entender un problema. Se queda en este PC: no se envía nada.
+diag.export|Exportar un informe…
+diag.folder|Abrir la carpeta de informes
+diag.auto.error|Crear un informe automáticamente si hay un error
+diag.auto.daily|Crear también un informe cada día (se conservan los 10 últimos)
+diag.done|Informe guardado: {0}
+diag.failed|No se pudo crear el informe: {0}
+diag.filter|Informe de Terminus
