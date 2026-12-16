@@ -52,7 +52,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <Border Grid.Row="0" x:Name="HeaderHost" Padding="0,9,0,9" Background="{DynamicResource TPanelBrush}"
+                    <Border Grid.Row="0" x:Name="HeaderHost" Padding="0,6,0,6" Background="{DynamicResource TPanelBrush}"
                             CornerRadius="13,13,0,0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource TLineBrush}" />
 
                     <Grid Grid.Row="1">

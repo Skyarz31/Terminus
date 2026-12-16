@@ -409,3 +409,6 @@ diag.auto.daily|Также создавать отчёт каждый день (
 diag.done|Отчёт сохранён: {0}
 diag.failed|Не удалось создать отчёт: {0}
 diag.filter|Отчёт Terminus
+col.gpu|GPU
+head.free.cores|свободно {0} / {1} ядер
+head.free.mem|свободно {0} / {1} ГБ

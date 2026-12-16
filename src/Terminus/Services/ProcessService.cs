@@ -20,6 +20,8 @@ public sealed class ProcessSample
     public string Path { get; init; } = "";
     public DateTime StartTimeUtc { get; init; }
     public double Cpu { get; init; }
+    /// <summary>Utilisation du GPU en % (0 si le processus n'utilise pas la carte graphique ou si Windows ne la mesure pas).</summary>
+    public double Gpu { get; init; }
     public long WorkingSet { get; init; }
     public long PrivateBytes { get; init; }
     public double DiskBps { get; init; }
@@ -43,6 +45,11 @@ public sealed class SystemSnapshot
     public double Cpu { get; init; }
     public long RamUsed { get; init; }
     public long RamTotal { get; init; }
+    /// <summary>Carte graphique principale : utilisation, mémoire vidéo (dédiée, ou partagée pour un GPU intégré). HasGpu = false si rien n'est mesurable.</summary>
+    public bool HasGpu { get; init; }
+    public double GpuUsage { get; init; }
+    public long GpuMemUsed { get; init; }
+    public long GpuMemTotal { get; init; }
     public double DiskBps { get; init; }
     public double NetBps { get; init; }
     public List<ServiceEntry> Services { get; init; } = new();
@@ -68,6 +75,7 @@ public sealed class ProcessService : IDisposable
     }
 
     private readonly Dictionary<int, Tracker> _trackers = new();
+    private readonly GpuSampler _gpu = new();
     private readonly AutoResetEvent _wake = new(false);
     private readonly Thread _thread;
     private volatile bool _stop;
@@ -137,6 +145,7 @@ public sealed class ProcessService : IDisposable
             _lastServiceRefresh = DateTime.UtcNow;
         }
 
+        var gpu = _gpu.Read();
         var samples = new List<ProcessSample>(entries.Count);
         var alive = new HashSet<int>();
         double diskTotal = 0;
@@ -147,7 +156,7 @@ public sealed class ProcessService : IDisposable
             if (pid == 0) continue; // « System Idle Process » n'est pas un vrai processus
             alive.Add(pid);
             var t = GetTracker(pid);
-            var s = Build(pid, (int)e.th32ParentProcessID, e.szExeFile, (int)e.cntThreads, t, nowTs, windows);
+            var s = Build(pid, (int)e.th32ParentProcessID, e.szExeFile, (int)e.cntThreads, t, nowTs, windows, gpu.PerProcess.GetValueOrDefault(pid));
             diskTotal += s.DiskBps;
             samples.Add(s);
         }
@@ -162,8 +171,15 @@ public sealed class ProcessService : IDisposable
         var mem = new NativeMethods.MEMORYSTATUSEX { dwLength = (uint)Marshal.SizeOf<NativeMethods.MEMORYSTATUSEX>() };
         NativeMethods.GlobalMemoryStatusEx(ref mem);
 
+        var card = gpu.Adapters.FirstOrDefault();
+        // Carte dédiée : sa mémoire vidéo ; GPU intégré (sans mémoire dédiée) : la part de mémoire système qu'il peut utiliser.
+        bool dedicated = card != null && card.DedicatedTotal > 0;
         return new SystemSnapshot
         {
+            HasGpu = card != null,
+            GpuUsage = card?.Usage ?? 0,
+            GpuMemTotal = card == null ? 0 : dedicated ? card.DedicatedTotal : card.SharedTotal,
+            GpuMemUsed = card == null ? 0 : dedicated ? card.DedicatedUsed : card.SharedUsed,
             Time = DateTime.Now,
             Processes = samples,
             Cpu = ReadSystemCpu(),
@@ -237,7 +253,7 @@ public sealed class ProcessService : IDisposable
         return NativeMethods.QueryFullProcessImageName(handle, 0, sb, ref size) ? sb.ToString() : "";
     }
 
-    private ProcessSample Build(int pid, int ppid, string exe, int threads, Tracker t, long nowTs, Dictionary<int, string> windows)
+    private ProcessSample Build(int pid, int ppid, string exe, int threads, Tracker t, long nowTs, Dictionary<int, string> windows, double gpuUse)
     {
         double cpu = 0, disk = 0;
         long ws = 0, priv = 0;
@@ -283,7 +299,7 @@ public sealed class ProcessService : IDisposable
         return new ProcessSample
         {
             Pid = pid, ParentPid = ppid, Name = name, Path = t.Path, StartTimeUtc = t.Start,
-            Cpu = cpu, WorkingSet = ws, PrivateBytes = priv, DiskBps = disk, Handles = (int)handles, Threads = threads,
+            Cpu = cpu, Gpu = gpuUse, WorkingSet = ws, PrivateBytes = priv, DiskBps = disk, Handles = (int)handles, Threads = threads,
             NetConnections = conns, AccessDenied = t.Denied, IsCritical = t.Critical,
             HasWindow = title != null, WindowTitle = title ?? "",
             InWindowsFolder = t.Path.Length > 0 && t.Path.StartsWith(_windowsDir, StringComparison.OrdinalIgnoreCase),

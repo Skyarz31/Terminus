@@ -57,11 +57,10 @@ public sealed class PerformanceService : IDisposable
     public string CpuName = "", CpuCache = "", MemSpeed = "", MemSlots = "";
     public int CpuCores, CpuLogical; public double CpuBaseGHz;
     private readonly Dictionary<int, (string Model, string Kind)> _diskModels = new();
-    private readonly Dictionary<string, (string Name, long Vram, long Shared, string Driver)> _gpuInfo = new();
+    private readonly GpuSampler _gpu = new();
 
     private PerformanceCounter? _cpu, _perf, _procs, _threads, _commit, _commitLimit, _cache, _paged, _nonPaged;
     private readonly Dictionary<string, CounterSample> _prevDisk = new();
-    private readonly Dictionary<string, CounterSample> _prevGpu = new();
     private readonly Dictionary<string, (long Sent, long Recv)> _prevNet = new();
     private DateTime _prevNetTime = DateTime.MinValue;
     private bool _staticLoaded;
@@ -107,22 +106,6 @@ public sealed class PerformanceService : IDisposable
                 if (!int.TryParse(o["DeviceId"]?.ToString(), out int id)) continue;
                 string kind = Convert.ToInt32(o["MediaType"] ?? 0) switch { 3 => "HDD", 4 => "SSD", 5 => "SCM", _ => "" };
                 _diskModels[id] = ((o["FriendlyName"]?.ToString() ?? "").Trim(), kind);
-            }
-        });
-        Try(() =>
-        {
-            using var dx = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\DirectX");
-            if (dx == null) return;
-            foreach (string sub in dx.GetSubKeyNames())
-            {
-                using var k = dx.OpenSubKey(sub);
-                if (k?.GetValue("AdapterLuid") is not long luid || k.GetValue("Description") is not string desc) continue;
-                string key = $"0x{(uint)(luid >> 32):X8}_0x{(uint)luid:X8}";
-                long vram = k.GetValue("DedicatedVideoMemory") is long v ? v : 0;
-                long shared = k.GetValue("SharedSystemMemory") is long sh ? sh : 0;
-                string drv = k.GetValue("DriverVersion") is long dv && dv > 0
-                    ? $"{(dv >> 48) & 0xFFFF}.{(dv >> 32) & 0xFFFF}.{(dv >> 16) & 0xFFFF}.{dv & 0xFFFF}" : "";
-                _gpuInfo[key.ToUpperInvariant()] = (desc, vram, shared, drv);
             }
         });
     }
@@ -254,52 +237,7 @@ public sealed class PerformanceService : IDisposable
     }
 
     // ---------- GPU ----------
-    private void ReadGpus(PerfSample s)
-    {
-        if (!PerformanceCounterCategory.Exists("GPU Engine")) return;
-        var engines = new PerformanceCounterCategory("GPU Engine").ReadCategory();
-        // luid -> type de moteur -> somme des utilisations de tous les processus
-        var perLuid = new Dictionary<string, Dictionary<string, double>>();
-        if (engines.Contains("Utilization Percentage"))
-        {
-            foreach (System.Collections.DictionaryEntry e in engines["Utilization Percentage"])
-            {
-                string inst = (string)e.Key;
-                var cur = ((InstanceData)e.Value!).Sample;
-                double v = _prevGpu.TryGetValue(inst, out var prev) ? CounterSample.Calculate(prev, cur) : 0;
-                _prevGpu[inst] = cur;
-                int li = inst.IndexOf("luid_", StringComparison.Ordinal), pi = inst.IndexOf("_phys_", StringComparison.Ordinal), ti = inst.IndexOf("engtype_", StringComparison.Ordinal);
-                if (li < 0 || pi < 0 || ti < 0) continue;
-                string luid = inst.Substring(li + 5, pi - li - 5).ToUpperInvariant(), type = inst[(ti + 8)..];
-                if (!perLuid.TryGetValue(luid, out var types)) perLuid[luid] = types = new();
-                types[type] = types.GetValueOrDefault(type) + v;
-            }
-        }
-        var mem = new Dictionary<string, (long Ded, long Sh)>();
-        if (PerformanceCounterCategory.Exists("GPU Adapter Memory"))
-        {
-            var am = new PerformanceCounterCategory("GPU Adapter Memory").ReadCategory();
-            foreach (string inst in am.Contains("Dedicated Usage") ? am["Dedicated Usage"].Keys.Cast<string>() : Array.Empty<string>())
-            {
-                int li = inst.IndexOf("luid_", StringComparison.Ordinal), pi = inst.IndexOf("_phys_", StringComparison.Ordinal);
-                if (li < 0 || pi < 0) continue;
-                string luid = inst.Substring(li + 5, pi - li - 5).ToUpperInvariant();
-                long ded = am["Dedicated Usage"][inst].RawValue;
-                long sh = am.Contains("Shared Usage") && am["Shared Usage"].Contains(inst) ? am["Shared Usage"][inst].RawValue : 0;
-                mem[luid] = (ded, sh);
-            }
-        }
-        foreach (string luid in perLuid.Keys.Union(mem.Keys))
-        {
-            var g = new GpuStats { Luid = luid, Valid = true };
-            if (_gpuInfo.TryGetValue(luid, out var info)) { g.Name = info.Name; g.DedicatedTotal = info.Vram; g.SharedTotal = info.Shared; g.Driver = info.Driver; }
-            if (g.Name.Length == 0 || g.Name.StartsWith("Microsoft Basic", StringComparison.OrdinalIgnoreCase)) continue; // adaptateur sans description (ex. pilote d'affichage de base) : on l'ignore
-            if (perLuid.TryGetValue(luid, out var t) && t.Count > 0) g.Usage = Math.Clamp(t.Values.Max(), 0, 100);
-            if (mem.TryGetValue(luid, out var mm)) { g.DedicatedUsed = mm.Ded; g.SharedUsed = mm.Sh; }
-            s.Gpus.Add(g);
-        }
-        s.Gpus.Sort((a, b) => b.DedicatedTotal.CompareTo(a.DedicatedTotal));
-    }
+    private void ReadGpus(PerfSample s) => s.Gpus.AddRange(_gpu.Read().Adapters);
 
     public void Dispose()
     {

@@ -57,6 +57,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _search = "";
 
     public ObservableCollection<RowItem> Rows { get; } = new();
+    /// <summary>Dernière mesure reçue (pour les capacités affichées dans l'en-tête).</summary>
+    public SystemSnapshot? Snapshot => _snap;
     public string SortColumn { get; private set; } = "name";
     public bool SortDescending { get; private set; }
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -86,7 +88,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void SetSort(string column)
     {
         if (SortColumn == column) SortDescending = !SortDescending;
-        else { SortColumn = column; SortDescending = column is "cpu" or "ram" or "disk" or "net"; }
+        else { SortColumn = column; SortDescending = column is "cpu" or "gpu" or "ram" or "disk" or "net"; }
         Rebuild();
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SortColumn)));
     }
@@ -375,14 +377,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         row.Name = $"{title}  ({groups.Sum(g => g.Members.Count)})";
         row.Cpu = groups.Sum(g => g.Members.Sum(m => m.Cpu));
+        row.Gpu = Math.Min(100, groups.Sum(g => g.Members.Sum(m => m.Gpu)));
         row.Ram = groups.Sum(g => g.Members.Sum(m => m.WorkingSet));
         row.DiskBps = groups.Sum(g => g.Members.Sum(m => m.DiskBps));
         row.NetConnections = groups.Sum(g => g.Members.Sum(m => m.NetConnections));
         row.CpuText = Format.Percent(row.Cpu);
+        row.GpuText = GpuText(row.Gpu, ctx);
         row.RamText = Format.Bytes(row.Ram);
         row.DiskText = Format.Rate(row.DiskBps);
         row.NetText = row.NetConnections > 0 ? Loc.T("net.count", row.NetConnections) : "";
         row.CpuHeat = HeatBrushes.For(row.Cpu / 100.0);
+        row.GpuHeat = HeatBrushes.For(row.Gpu / 100.0);
         row.RamHeat = HeatBrushes.For(ctx.Snap.RamTotal > 0 ? row.Ram / (ctx.Snap.RamTotal * 0.5) : 0);
         row.DiskHeat = HeatBrushes.For(row.DiskBps / (80 * 1024 * 1024.0));
         row.NetHeat = Brushes_Transparent;
@@ -393,6 +398,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.Sample = null;
         row.Members = groups.SelectMany(g => g.Members).ToList();
     }
+
+    /// <summary>« — » quand Windows ne mesure pas le GPU sur ce PC (au lieu d'un faux 0 %).</summary>
+    private static string GpuText(double gpu, Ctx ctx) => ctx.Snap.HasGpu ? Format.Percent(gpu) : "—";
 
     private static readonly System.Windows.Media.Brush Brushes_Transparent = System.Windows.Media.Brushes.Transparent;
 
@@ -413,6 +421,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.Members = members;
 
         row.Cpu = members.Sum(m => m.Cpu);
+        row.Gpu = Math.Min(100, members.Sum(m => m.Gpu));
         row.Ram = members.Sum(m => m.WorkingSet);
         row.DiskBps = members.Sum(m => m.DiskBps);
         row.NetConnections = members.Sum(m => m.NetConnections);
@@ -424,10 +433,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.Icon = IconCache.Get(rep.Path);
         row.PidText = rep.Pid.ToString();
         row.CpuText = Format.Percent(row.Cpu);
+        row.GpuText = GpuText(row.Gpu, ctx);
         row.RamText = Format.Bytes(row.Ram);
         row.DiskText = row.DiskBps >= 1024 ? Format.Rate(row.DiskBps) : "0";
         row.NetText = row.NetConnections > 0 ? Loc.T("net.count", row.NetConnections) : "";
         row.CpuHeat = HeatBrushes.For(row.Cpu / CpuHot);
+        row.GpuHeat = HeatBrushes.For(row.Gpu / 50.0);
         row.RamHeat = HeatBrushes.For(ctx.Snap.RamTotal > 0 ? row.Ram / (ctx.Snap.RamTotal * 0.25) : 0);
         row.DiskHeat = HeatBrushes.For(row.DiskBps / (40 * 1024 * 1024.0));
         row.NetHeat = HeatBrushes.For(row.NetConnections / 40.0);
@@ -515,6 +526,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         int c = SortColumn switch
         {
             "cpu" => a.Cpu.CompareTo(b.Cpu),
+            "gpu" => a.Gpu.CompareTo(b.Gpu),
             "ram" => a.Ram.CompareTo(b.Ram),
             "disk" => a.DiskBps.CompareTo(b.DiskBps),
             "net" => a.NetConnections.CompareTo(b.NetConnections),

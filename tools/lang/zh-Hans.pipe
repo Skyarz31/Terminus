@@ -409,3 +409,6 @@ diag.auto.daily|同时每天生成一份报告（保留最近 10 份）
 diag.done|报告已保存：{0}
 diag.failed|无法创建报告：{0}
 diag.filter|Terminus 报告
+col.gpu|GPU
+head.free.cores|可用核心 {0} / {1}
+head.free.mem|可用 {0} / {1} GB

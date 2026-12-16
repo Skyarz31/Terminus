@@ -34,22 +34,23 @@ public sealed class RowItem : INotifyPropertyChanged
     public bool IsGroup => Members.Count > 1;
 
     // ----- Valeurs numériques pour le tri -----
-    public double Cpu, DiskBps;
+    public double Cpu, Gpu, DiskBps;
     public long Ram;
     public int NetConnections;
     public Safety Level;
 
     // ----- Texte affiché (avec notification de changement) -----
-    private string _name = "", _secondary = "", _cpuText = "", _ramText = "", _diskText = "", _netText = "", _pidText = "";
+    private string _name = "", _secondary = "", _cpuText = "", _gpuText = "", _ramText = "", _diskText = "", _netText = "", _pidText = "";
     private string _publisher = "", _signature = "", _started = "", _path = "", _badge = "", _chevron = "";
     private ImageSource? _icon;
-    private Brush _cpuHeat = Brushes.Transparent, _ramHeat = Brushes.Transparent, _diskHeat = Brushes.Transparent, _netHeat = Brushes.Transparent;
+    private Brush _cpuHeat = Brushes.Transparent, _gpuHeat = Brushes.Transparent, _ramHeat = Brushes.Transparent, _diskHeat = Brushes.Transparent, _netHeat = Brushes.Transparent;
     private Brush _badgeBg = Brushes.Transparent, _badgeFg = Brushes.Transparent;
     private bool _anomalous, _protected, _suspect;
 
     public string Name { get => _name; set => Set(ref _name, value); }
     public string Secondary { get => _secondary; set => Set(ref _secondary, value); }
     public string CpuText { get => _cpuText; set => Set(ref _cpuText, value); }
+    public string GpuText { get => _gpuText; set => Set(ref _gpuText, value); }
     public string RamText { get => _ramText; set => Set(ref _ramText, value); }
     public string DiskText { get => _diskText; set => Set(ref _diskText, value); }
     public string NetText { get => _netText; set => Set(ref _netText, value); }
@@ -62,6 +63,7 @@ public sealed class RowItem : INotifyPropertyChanged
     public string Chevron { get => _chevron; set => Set(ref _chevron, value); }
     public ImageSource? Icon { get => _icon; set => Set(ref _icon, value); }
     public Brush CpuHeat { get => _cpuHeat; set => Set(ref _cpuHeat, value); }
+    public Brush GpuHeat { get => _gpuHeat; set => Set(ref _gpuHeat, value); }
     public Brush RamHeat { get => _ramHeat; set => Set(ref _ramHeat, value); }
     public Brush DiskHeat { get => _diskHeat; set => Set(ref _diskHeat, value); }
     public Brush NetHeat { get => _netHeat; set => Set(ref _netHeat, value); }

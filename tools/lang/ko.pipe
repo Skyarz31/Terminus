@@ -409,3 +409,6 @@ diag.auto.daily|매일 보고서도 만들기 (최근 10개 보관)
 diag.done|보고서 저장됨: {0}
 diag.failed|보고서를 만들 수 없습니다: {0}
 diag.filter|Terminus 보고서
+col.gpu|GPU
+head.free.cores|코어 {0} / {1} 여유
+head.free.mem|{0} / {1} GB 여유

@@ -409,3 +409,6 @@ diag.auto.daily|Zusätzlich täglich einen Bericht erstellen (die letzten 10 ble
 diag.done|Bericht gespeichert: {0}
 diag.failed|Bericht konnte nicht erstellt werden: {0}
 diag.filter|Terminus-Bericht
+col.gpu|GPU
+head.free.cores|{0} / {1} Kerne frei
+head.free.mem|{0} / {1} GB frei

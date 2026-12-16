@@ -409,3 +409,6 @@ diag.auto.daily|Crear también un informe cada día (se conservan los 10 último
 diag.done|Informe guardado: {0}
 diag.failed|No se pudo crear el informe: {0}
 diag.filter|Informe de Terminus
+col.gpu|GPU
+head.free.cores|{0} / {1} núcleos libres
+head.free.mem|{0} / {1} GB libres

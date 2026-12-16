@@ -409,3 +409,6 @@ diag.auto.daily|Her gün de rapor oluştur (son 10 saklanır)
 diag.done|Rapor kaydedildi: {0}
 diag.failed|Rapor oluşturulamadı: {0}
 diag.filter|Terminus raporu
+col.gpu|GPU
+head.free.cores|{0} / {1} çekirdek boş
+head.free.mem|{0} / {1} GB boş

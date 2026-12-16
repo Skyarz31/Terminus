@@ -35,7 +35,7 @@ public sealed class AppSettings
     /// <summary>Sans mode expert, l'affichage est toujours le mode « Simple » (liste claire, bouton Fermer).</summary>
     [JsonIgnore] public bool EffectiveSimple => SimpleMode || !ExpertMode;
     public int RefreshMs { get; set; } = 1000;       // 0 = pause
-    public List<string> Columns { get; set; } = new() { "cpu", "ram", "disk", "net", "pid", "publisher" };
+    public List<string> Columns { get; set; } = new() { "cpu", "gpu", "ram", "disk", "net", "pid", "publisher" };
     public List<string> CollapsedSections { get; set; } = new();
 
     // ---- Comportement ----
@@ -49,6 +49,7 @@ public sealed class AppSettings
     public int HistoryMaxMegabytes { get; set; } = 200;
     /// <summary>Vrai une fois le passage de la conservation par défaut de 7 à 30 jours effectué (une seule fois).</summary>
     public bool HistoryDefault30Done { get; set; } = false;
+    public bool GpuColumnDone { get; set; } = false;
 
     // ---- Diagnostic ----
     /// <summary>Crée un rapport .zip (journal, réglages, historique) quand une erreur inattendue survient.</summary>
@@ -93,6 +94,13 @@ public sealed class AppSettings
                 {
                     if (loaded.HistoryRetentionDays == 7) loaded.HistoryRetentionDays = 30;
                     loaded.HistoryDefault30Done = true;
+                }
+                // La colonne GPU est nouvelle : on l'ajoute une seule fois aux colonnes déjà choisies (elle reste retirable).
+                if (!loaded.GpuColumnDone)
+                {
+                    int at = loaded.Columns.IndexOf("cpu");
+                    if (!loaded.Columns.Contains("gpu")) loaded.Columns.Insert(at >= 0 ? at + 1 : 0, "gpu");
+                    loaded.GpuColumnDone = true;
                 }
                 return loaded;
             }
