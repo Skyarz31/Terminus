@@ -77,7 +77,7 @@ confirm.heading1|Zakończyć {0}?
 confirm.headingN|Zakończyć procesy: {0}?
 confirm.more|… i {0} więcej
 confirm.warning|Niezapisane dane zostaną utracone.
-confirm.explorer|Uwaga: explorer.exe obsługuje pasek zadań, menu Start i pulpit. Po jego zakończeniu znikną, dopóki nie zostanie uruchomiony ponownie (Ctrl+Shift+Esc, potem „Uruchom nowe zadanie” i explorer.exe).
+confirm.explorer|Uwaga: explorer.exe obsługuje pasek zadań, menu Start, pulpit i okna Eksploratora. Zostanie zakończony, a Windows zwykle sam uruchomi go ponownie w ciągu kilku sekund. Otwarte okna Eksploratora zostaną zamknięte.
 confirm.ok|Zakończ
 denied.heading|Proces chroniony
 denied.body|Terminus odmawia zamknięcia: {0}. Te procesy są niezbędne dla systemu Windows (lub samego Terminusa).
@@ -257,7 +257,7 @@ adv.dwm|Menedżer okien pulpitu (obraz). Niezbędny.
 adv.fontdrvhost|Sterownik czcionek w trybie użytkownika. Niezbędny.
 adv.svchost|Host usług systemu Windows: działa w nim kilka usług. Zarządzaj nimi pojedynczo na stronie Usługi.
 adv.terminus|Sam Terminus. Użyj „Zakończ” w obszarze powiadomień.
-adv.explorer|Eksplorator Windows: pasek zadań, menu Start, pulpit. Zamknięcie powoduje zniknięcie paska zadań.
+adv.explorer|Eksplorator Windows: pasek zadań, menu Start, pulpit. Po zamknięciu znikają na kilka sekund, potem Windows uruchamia go ponownie.
 adv.taskhostw|Host zadań systemu Windows. Zamknięcie może przerwać trwające zadania.
 adv.sihost|Host infrastruktury powłoki (menu, powiadomienia). Lepiej nie zamykać.
 adv.runtimebroker|Zarządza uprawnieniami aplikacji ze Sklepu. Uruchamia się sam.

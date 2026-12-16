@@ -77,7 +77,7 @@ confirm.heading1|Encerrar {0}?
 confirm.headingN|Encerrar {0} processos?
 confirm.more|… e mais {0}
 confirm.warning|Os dados não salvos serão perdidos.
-confirm.explorer|Atenção: o explorer.exe controla a barra de tarefas, o menu Iniciar e a área de trabalho. Se for encerrado, eles somem até ele reiniciar (Ctrl+Shift+Esc, depois «Executar nova tarefa» e explorer.exe).
+confirm.explorer|Atenção: o explorer.exe controla a barra de tarefas, o menu Iniciar, a área de trabalho e as janelas do Explorador. Ele será encerrado e o Windows normalmente o reinicia sozinho em poucos segundos. As janelas do Explorador abertas serão fechadas.
 confirm.ok|Encerrar
 denied.heading|Processo protegido
 denied.body|O Terminus se recusa a fechar: {0}. Esses processos são indispensáveis ao Windows (ou ao próprio Terminus).
@@ -257,7 +257,7 @@ adv.dwm|Gerenciador de janelas da área de trabalho (vídeo). Indispensável.
 adv.fontdrvhost|Driver de fontes em modo de usuário. Indispensável.
 adv.svchost|Host de serviços do Windows: vários serviços rodam nele. Use a página Serviços para gerenciá-los um a um.
 adv.terminus|O próprio Terminus. Use «Sair» na área de notificação.
-adv.explorer|Explorador do Windows: barra de tarefas, menu Iniciar, área de trabalho. Fechá-lo faz a barra de tarefas desaparecer.
+adv.explorer|Explorador do Windows: barra de tarefas, menu Iniciar, área de trabalho. Ao fechá-lo, somem por alguns segundos e o Windows o reinicia.
 adv.taskhostw|Host de tarefas do Windows. Fechar pode interromper tarefas em andamento.
 adv.sihost|Host de infraestrutura do shell (menus, notificações). Melhor não fechar.
 adv.runtimebroker|Gerencia as permissões dos aplicativos da Loja. Reinicia sozinho.

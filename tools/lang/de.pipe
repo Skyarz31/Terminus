@@ -77,7 +77,7 @@ confirm.heading1|{0} beenden?
 confirm.headingN|{0} Prozesse beenden?
 confirm.more|… und {0} weitere
 confirm.warning|Nicht gespeicherte Daten gehen verloren.
-confirm.explorer|Achtung: explorer.exe steuert Taskleiste, Startmenü und Desktop. Wird er beendet, verschwinden sie, bis er neu startet (Strg+Umschalt+Esc, dann „Neuen Task ausführen“ und explorer.exe).
+confirm.explorer|Achtung: explorer.exe steuert Taskleiste, Startmenü, Desktop und Explorer-Fenster. Er wird beendet, danach startet Windows ihn normalerweise innerhalb weniger Sekunden von selbst neu. Geöffnete Explorer-Fenster werden geschlossen.
 confirm.ok|Beenden
 denied.heading|Geschützter Prozess
 denied.body|Terminus weigert sich zu schließen: {0}. Diese Prozesse sind für Windows (oder für Terminus selbst) unverzichtbar.
@@ -257,7 +257,7 @@ adv.dwm|Desktopfenster-Manager (Anzeige). Unverzichtbar.
 adv.fontdrvhost|Schriftartentreiber im Benutzermodus. Unverzichtbar.
 adv.svchost|Windows-Diensthost: Mehrere Dienste laufen darin. Verwalte sie einzeln auf der Seite „Dienste“.
 adv.terminus|Terminus selbst. Verwende „Beenden“ im Infobereich.
-adv.explorer|Windows-Explorer: Taskleiste, Startmenü, Desktop. Wird er geschlossen, verschwindet die Taskleiste.
+adv.explorer|Windows-Explorer: Taskleiste, Startmenü, Desktop. Beim Schließen verschwinden sie für einige Sekunden, dann startet Windows ihn neu.
 adv.taskhostw|Windows-Taskhost. Schließen kann laufende Aufgaben unterbrechen.
 adv.sihost|Shell-Infrastrukturhost (Menüs, Benachrichtigungen). Besser nicht schließen.
 adv.runtimebroker|Verwaltet die Berechtigungen von Store-Apps. Startet von selbst neu.

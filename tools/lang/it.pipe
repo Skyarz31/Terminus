@@ -77,7 +77,7 @@ confirm.heading1|Arrestare {0}?
 confirm.headingN|Arrestare {0} processi?
 confirm.more|… e altri {0}
 confirm.warning|I dati non salvati andranno persi.
-confirm.explorer|Attenzione: explorer.exe gestisce la barra delle applicazioni, il menu Start e il desktop. Se viene arrestato, spariscono finché non riparte (Ctrl+Maiusc+Esc, poi «Esegui nuova attività» ed explorer.exe).
+confirm.explorer|Attenzione: explorer.exe gestisce la barra delle applicazioni, il menu Start, il desktop e le finestre di Esplora file. Verrà arrestato e Windows di norma lo riavvia da solo in pochi secondi. Le finestre di Esplora file aperte verranno chiuse.
 confirm.ok|Arresta
 denied.heading|Processo protetto
 denied.body|Terminus rifiuta di chiudere: {0}. Questi processi sono indispensabili per Windows (o per Terminus stesso).
@@ -257,7 +257,7 @@ adv.dwm|Gestione finestre del desktop (schermo). Indispensabile.
 adv.fontdrvhost|Driver dei tipi di carattere in modalità utente. Indispensabile.
 adv.svchost|Host dei servizi di Windows: diversi servizi vi girano dentro. Usa la pagina Servizi per gestirli uno a uno.
 adv.terminus|Terminus stesso. Usa «Esci» nell'area di notifica.
-adv.explorer|Esplora risorse: barra delle applicazioni, menu Start, desktop. Chiuderlo fa sparire la barra delle applicazioni.
+adv.explorer|Esplora risorse: barra delle applicazioni, menu Start, desktop. Chiuderlo li fa sparire per qualche secondo, poi Windows lo riavvia.
 adv.taskhostw|Host attività di Windows. Chiuderlo può interrompere attività in corso.
 adv.sihost|Host dell'infrastruttura della shell (menu, notifiche). Meglio non chiuderlo.
 adv.runtimebroker|Gestisce le autorizzazioni delle app dello Store. Riparte da solo.

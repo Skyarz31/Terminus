@@ -77,7 +77,7 @@ confirm.heading1|要結束 {0} 嗎？
 confirm.headingN|要結束 {0} 個處理序嗎？
 confirm.more|……以及其他 {0} 個
 confirm.warning|未儲存的資料將會遺失。
-confirm.explorer|注意：explorer.exe 負責工作列、開始功能表與桌面。結束後它們會消失，直到重新啟動（Ctrl+Shift+Esc，然後選擇「執行新工作」並輸入 explorer.exe）。
+confirm.explorer|注意：explorer.exe 負責工作列、開始功能表、桌面與檔案總管視窗。它會被結束，之後 Windows 通常會在幾秒內自動重新啟動。已開啟的檔案總管視窗將被關閉。
 confirm.ok|結束
 denied.heading|受保護的處理序
 denied.body|Terminus 拒絕關閉：{0}。這些處理序對 Windows（或 Terminus 本身）不可或缺。
@@ -257,7 +257,7 @@ adv.dwm|桌面視窗管理員（顯示）。不可或缺。
 adv.fontdrvhost|使用者模式字型驅動程式。不可或缺。
 adv.svchost|Windows 服務主機：多個服務在其中執行。請在「服務」頁面逐一管理。
 adv.terminus|Terminus 本身。請使用通知區域中的「結束」。
-adv.explorer|Windows 檔案總管：工作列、開始功能表、桌面。關閉它會讓工作列消失。
+adv.explorer|Windows 檔案總管：工作列、開始功能表、桌面。關閉後它們會消失數秒，之後 Windows 會重新啟動。
 adv.taskhostw|Windows 工作主機。關閉可能中斷進行中的工作。
 adv.sihost|殼層基礎結構主機（選單、通知）。最好不要關閉。
 adv.runtimebroker|管理市集應用程式的權限。會自動重新啟動。

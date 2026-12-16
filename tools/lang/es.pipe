@@ -77,7 +77,7 @@ confirm.heading1|¿Detener {0}?
 confirm.headingN|¿Detener {0} procesos?
 confirm.more|… y {0} más
 confirm.warning|Se perderán los datos sin guardar.
-confirm.explorer|Atención: explorer.exe gestiona la barra de tareas, el menú Inicio y el escritorio. Si se detiene, desaparecen hasta que se reinicie (Ctrl+Mayús+Esc, luego «Ejecutar nueva tarea» y explorer.exe).
+confirm.explorer|Atención: explorer.exe gestiona la barra de tareas, el menú Inicio, el escritorio y las ventanas del Explorador. Se detendrá y Windows lo reiniciará normalmente por sí solo en unos segundos. Las ventanas del Explorador abiertas se cerrarán.
 confirm.ok|Detener
 denied.heading|Proceso protegido
 denied.body|Terminus se niega a cerrar: {0}. Estos procesos son indispensables para Windows (o para el propio Terminus).
@@ -257,7 +257,7 @@ adv.dwm|Administrador de ventanas del escritorio (pantalla). Indispensable.
 adv.fontdrvhost|Controlador de fuentes en modo usuario. Indispensable.
 adv.svchost|Host de servicios de Windows: varios servicios se ejecutan dentro. Usa la página Servicios para gestionarlos uno a uno.
 adv.terminus|El propio Terminus. Usa «Salir» en el área de notificación.
-adv.explorer|Explorador de Windows: barra de tareas, menú Inicio, escritorio. Cerrarlo hace desaparecer la barra de tareas.
+adv.explorer|Explorador de Windows: barra de tareas, menú Inicio, escritorio. Al cerrarlo desaparecen unos segundos y Windows lo reinicia.
 adv.taskhostw|Host de tareas de Windows. Cerrarlo puede interrumpir tareas en curso.
 adv.sihost|Host de infraestructura del shell (menús, notificaciones). Mejor no cerrarlo.
 adv.runtimebroker|Gestiona los permisos de las aplicaciones de la Tienda. Se reinicia solo.

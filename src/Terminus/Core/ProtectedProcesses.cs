@@ -103,7 +103,7 @@ public static class ProtectedProcesses
 
     private static readonly string DefaultWindowsDir = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
 
-    /// <summary>explorer.exe : on peut le fermer, mais la barre des tâches disparaît.</summary>
+    /// <summary>explorer.exe : on peut le fermer ; la barre des tâches disparaît quelques secondes, puis Windows le relance.</summary>
     public static bool IsExplorer(string name) =>
         string.Equals(ProcessIdentity.NormalizeName(name), "explorer", StringComparison.OrdinalIgnoreCase);
 }

@@ -77,7 +77,7 @@ confirm.heading1|{0}을(를) 종료할까요?
 confirm.headingN|프로세스 {0}개를 종료할까요?
 confirm.more|… 외 {0}개
 confirm.warning|저장하지 않은 데이터는 사라집니다.
-confirm.explorer|주의: explorer.exe는 작업 표시줄, 시작 메뉴, 바탕 화면을 담당합니다. 종료하면 다시 시작될 때까지 사라집니다 (Ctrl+Shift+Esc, 그다음 «새 작업 실행»에서 explorer.exe).
+confirm.explorer|주의: explorer.exe는 작업 표시줄, 시작 메뉴, 바탕 화면, 파일 탐색기 창을 담당합니다. 종료되면 Windows가 보통 몇 초 안에 자동으로 다시 시작합니다. 열려 있는 파일 탐색기 창은 닫힙니다.
 confirm.ok|종료
 denied.heading|보호된 프로세스
 denied.body|Terminus는 다음을 닫기를 거부합니다: {0}. 이 프로세스는 Windows(또는 Terminus 자체)에 꼭 필요합니다.
@@ -257,7 +257,7 @@ adv.dwm|바탕 화면 창 관리자(화면 표시)입니다. 필수.
 adv.fontdrvhost|사용자 모드 글꼴 드라이버입니다. 필수.
 adv.svchost|Windows 서비스 호스트입니다. 여러 서비스가 안에서 실행됩니다. 서비스 페이지에서 하나씩 관리하세요.
 adv.terminus|Terminus 자체입니다. 알림 영역에서 «끝내기»를 사용하세요.
-adv.explorer|Windows 탐색기: 작업 표시줄, 시작 메뉴, 바탕 화면. 닫으면 작업 표시줄이 사라집니다.
+adv.explorer|Windows 탐색기: 작업 표시줄, 시작 메뉴, 바탕 화면. 닫으면 몇 초간 사라졌다가 Windows가 다시 시작합니다.
 adv.taskhostw|Windows 작업 호스트입니다. 닫으면 진행 중인 작업이 중단될 수 있습니다.
 adv.sihost|셸 인프라 호스트(메뉴, 알림)입니다. 닫지 않는 편이 좋습니다.
 adv.runtimebroker|스토어 앱의 권한을 관리합니다. 저절로 다시 시작됩니다.

@@ -77,7 +77,7 @@ confirm.heading1|{0} sonlandırılsın mı?
 confirm.headingN|{0} işlem sonlandırılsın mı?
 confirm.more|… ve {0} tane daha
 confirm.warning|Kaydedilmemiş veriler kaybolacak.
-confirm.explorer|Dikkat: explorer.exe görev çubuğunu, Başlat menüsünü ve masaüstünü yönetir. Sonlandırılırsa yeniden başlatılana kadar kaybolurlar (Ctrl+Shift+Esc, ardından «Yeni görev çalıştır» ve explorer.exe).
+confirm.explorer|Dikkat: explorer.exe görev çubuğunu, Başlat menüsünü, masaüstünü ve Dosya Gezgini pencerelerini yönetir. Sonlandırılacak ve Windows onu genellikle birkaç saniye içinde kendiliğinden yeniden başlatır. Açık Dosya Gezgini pencereleri kapanır.
 confirm.ok|Sonlandır
 denied.heading|Korumalı işlem
 denied.body|Terminus şunu kapatmayı reddediyor: {0}. Bu işlemler Windows (veya Terminus'un kendisi) için vazgeçilmezdir.
@@ -257,7 +257,7 @@ adv.dwm|Masaüstü pencere yöneticisi (görüntü). Vazgeçilmez.
 adv.fontdrvhost|Kullanıcı kipi yazı tipi sürücüsü. Vazgeçilmez.
 adv.svchost|Windows hizmet ana bilgisayarı: birkaç hizmet içinde çalışır. Hizmetleri tek tek Hizmetler sayfasından yönetin.
 adv.terminus|Terminus'un kendisi. Bildirim alanındaki «Çıkış»ı kullanın.
-adv.explorer|Windows Gezgini: görev çubuğu, Başlat menüsü, masaüstü. Kapatmak görev çubuğunu kaybettirir.
+adv.explorer|Windows Gezgini: görev çubuğu, Başlat menüsü, masaüstü. Kapatınca birkaç saniye kaybolurlar, sonra Windows yeniden başlatır.
 adv.taskhostw|Windows görev ana bilgisayarı. Kapatmak sürmekte olan görevleri kesebilir.
 adv.sihost|Kabuk altyapısı ana bilgisayarı (menüler, bildirimler). Kapatmamak daha iyi.
 adv.runtimebroker|Mağaza uygulamalarının izinlerini yönetir. Kendiliğinden yeniden başlar.

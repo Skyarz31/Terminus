@@ -77,7 +77,7 @@ confirm.heading1|结束 {0}？
 confirm.headingN|结束 {0} 个进程？
 confirm.more|……以及另外 {0} 个
 confirm.warning|未保存的数据将会丢失。
-confirm.explorer|注意：explorer.exe 负责任务栏、开始菜单和桌面。结束它们后会消失，直到它重新启动（Ctrl+Shift+Esc，然后选择“运行新任务”并输入 explorer.exe）。
+confirm.explorer|注意：explorer.exe 负责任务栏、开始菜单、桌面和文件资源管理器窗口。它会被结束，之后 Windows 通常会在几秒内自动重新启动它。已打开的文件资源管理器窗口将被关闭。
 confirm.ok|结束
 denied.heading|受保护的进程
 denied.body|Terminus 拒绝关闭：{0}。这些进程对 Windows（或 Terminus 自身）不可或缺。
@@ -257,7 +257,7 @@ adv.dwm|桌面窗口管理器（显示）。不可或缺。
 adv.fontdrvhost|用户模式字体驱动程序。不可或缺。
 adv.svchost|Windows 服务主机：多个服务在其中运行。请在“服务”页面逐个管理。
 adv.terminus|Terminus 本身。请使用通知区域中的“退出”。
-adv.explorer|Windows 资源管理器：任务栏、开始菜单、桌面。关闭它会让任务栏消失。
+adv.explorer|Windows 资源管理器：任务栏、开始菜单、桌面。关闭后它们会消失几秒，随后 Windows 会重新启动它。
 adv.taskhostw|Windows 任务主机。关闭可能中断正在运行的任务。
 adv.sihost|外壳基础结构主机（菜单、通知）。最好不要关闭。
 adv.runtimebroker|管理应用商店应用的权限。会自动重新启动。
