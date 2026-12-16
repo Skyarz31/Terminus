@@ -412,3 +412,11 @@ diag.filter|Rapporto Terminus
 col.gpu|GPU
 head.used.cores|{0} / {1} core in uso
 head.used.mem|{0} / {1} GB in uso
+gpu.eng.3d|3D
+gpu.eng.copy|Copia
+gpu.eng.videodecode|Decodifica video
+gpu.eng.videoencode|Codifica video
+gpu.eng.videoprocessing|Elaborazione video
+gpu.eng.compute|Calcolo
+gpu.eng.other|Altro
+gpu.tip.note|Ogni motore della scheda ha il suo 100%, quindi più righe possono superare il 100% in totale.

@@ -51,6 +51,9 @@ public sealed class RowItem : INotifyPropertyChanged
     public string Secondary { get => _secondary; set => Set(ref _secondary, value); }
     public string CpuText { get => _cpuText; set => Set(ref _cpuText, value); }
     public string GpuText { get => _gpuText; set => Set(ref _gpuText, value); }
+    private string? _gpuTip;
+    /// <summary>Détail par moteur du GPU (infobulle de la cellule), ou null.</summary>
+    public string? GpuTip { get => _gpuTip; set => Set(ref _gpuTip, value); }
     public string RamText { get => _ramText; set => Set(ref _ramText, value); }
     public string DiskText { get => _diskText; set => Set(ref _diskText, value); }
     public string NetText { get => _netText; set => Set(ref _netText, value); }

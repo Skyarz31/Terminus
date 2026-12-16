@@ -412,3 +412,11 @@ diag.filter|Raport Terminus
 col.gpu|GPU
 head.used.cores|zajęte {0} / {1} rdzeni
 head.used.mem|zajęte {0} / {1} GB
+gpu.eng.3d|3D
+gpu.eng.copy|Kopiowanie
+gpu.eng.videodecode|Dekodowanie wideo
+gpu.eng.videoencode|Kodowanie wideo
+gpu.eng.videoprocessing|Przetwarzanie wideo
+gpu.eng.compute|Obliczenia
+gpu.eng.other|Inne
+gpu.tip.note|Każdy silnik karty ma własne 100 %, więc kilka wierszy może razem przekraczać 100 %.

@@ -412,3 +412,11 @@ diag.filter|Relatório do Terminus
 col.gpu|GPU
 head.used.cores|{0} / {1} núcleos em uso
 head.used.mem|{0} / {1} GB em uso
+gpu.eng.3d|3D
+gpu.eng.copy|Cópia
+gpu.eng.videodecode|Decodificação de vídeo
+gpu.eng.videoencode|Codificação de vídeo
+gpu.eng.videoprocessing|Processamento de vídeo
+gpu.eng.compute|Computação
+gpu.eng.other|Outro
+gpu.tip.note|Cada mecanismo da placa tem seu próprio 100%, então várias linhas podem somar mais de 100%.

@@ -412,3 +412,11 @@ diag.filter|Terminus 报告
 col.gpu|GPU
 head.used.cores|已用核心 {0} / {1}
 head.used.mem|已用 {0} / {1} GB
+gpu.eng.3d|3D
+gpu.eng.copy|复制
+gpu.eng.videodecode|视频解码
+gpu.eng.videoencode|视频编码
+gpu.eng.videoprocessing|视频处理
+gpu.eng.compute|计算
+gpu.eng.other|其他
+gpu.tip.note|显卡的每个引擎都有各自的 100%，因此多行相加可能超过 100%。

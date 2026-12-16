@@ -412,3 +412,11 @@ diag.filter|Terminus-Bericht
 col.gpu|GPU
 head.used.cores|{0} / {1} Kerne belegt
 head.used.mem|{0} / {1} GB belegt
+gpu.eng.3d|3D
+gpu.eng.copy|Kopieren
+gpu.eng.videodecode|Videodecodierung
+gpu.eng.videoencode|Videocodierung
+gpu.eng.videoprocessing|Videoverarbeitung
+gpu.eng.compute|Berechnung
+gpu.eng.other|Sonstige
+gpu.tip.note|Jede Engine der Karte hat ihre eigenen 100 %, daher können mehrere Zeilen zusammen über 100 % liegen.

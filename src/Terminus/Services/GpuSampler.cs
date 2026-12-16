@@ -18,6 +18,8 @@ public sealed class GpuSampler
         public List<GpuStats> Adapters { get; } = new();
         /// <summary>Utilisation (0-100 %) de chaque processus : le moteur le plus sollicité, comme dans le Gestionnaire des tâches.</summary>
         public Dictionary<int, double> PerProcess { get; } = new();
+        /// <summary>Utilisation de chaque processus, moteur par moteur (clés de <see cref="Terminus.Core.GpuEngines.Normalize"/>).</summary>
+        public Dictionary<int, Dictionary<string, double>> PerProcessEngines { get; } = new();
     }
 
     private readonly Dictionary<string, (string Name, long Vram, long Shared, string Driver)> _info = new();
@@ -70,6 +72,7 @@ public sealed class GpuSampler
         var engines = new PerformanceCounterCategory("GPU Engine").ReadCategory();
         var perLuid = new Dictionary<string, Dictionary<string, double>>();
         var perPid = new Dictionary<int, Dictionary<string, double>>();
+        var perPidEngines = new Dictionary<int, Dictionary<string, double>>();
         var seen = new HashSet<string>();
         if (engines.Contains("Utilization Percentage"))
         {
@@ -90,12 +93,17 @@ public sealed class GpuSampler
                 {
                     if (!perPid.TryGetValue(pid, out var pt)) perPid[pid] = pt = new();
                     pt[type] = pt.GetValueOrDefault(type) + v;
+                    if (!perPidEngines.TryGetValue(pid, out var pe)) perPidEngines[pid] = pe = new();
+                    string eng = Terminus.Core.GpuEngines.Normalize(type);
+                    pe[eng] = pe.GetValueOrDefault(eng) + v;
                 }
             }
         }
         // Les instances disparues (processus terminés) ne doivent pas s'accumuler.
         foreach (string gone in _prev.Keys.Where(k => !seen.Contains(k)).ToList()) _prev.Remove(gone);
         foreach (var (pid, types) in perPid) r.PerProcess[pid] = Math.Clamp(types.Values.Max(), 0, 100);
+        foreach (var (pid, byEngine) in perPidEngines)
+            r.PerProcessEngines[pid] = byEngine.ToDictionary(e => e.Key, e => Math.Clamp(e.Value, 0, 100));
 
         var mem = new Dictionary<string, (long Ded, long Sh)>();
         if (PerformanceCounterCategory.Exists("GPU Adapter Memory"))

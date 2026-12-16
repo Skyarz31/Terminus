@@ -393,12 +393,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         row.Name = $"{title}  ({groups.Sum(g => g.Members.Count)})";
         row.Cpu = groups.Sum(g => g.Members.Sum(m => m.Cpu));
-        row.Gpu = Math.Min(100, groups.Sum(g => g.Members.Sum(m => m.Gpu)));
+        var gpuEngines = GpuEngines.Combine(groups.SelectMany(g => g.Members).Select(m => m.GpuEngines));
+        row.Gpu = GpuEngines.Peak(gpuEngines);
         row.Ram = groups.Sum(g => g.Members.Sum(m => m.WorkingSet));
         row.DiskBps = groups.Sum(g => g.Members.Sum(m => m.DiskBps));
         row.NetConnections = groups.Sum(g => g.Members.Sum(m => m.NetConnections));
         row.CpuText = Format.Percent(row.Cpu);
         row.GpuText = GpuText(row.Gpu, ctx);
+        row.GpuTip = GpuTip(gpuEngines);
         row.RamText = Format.Bytes(row.Ram);
         row.DiskText = Format.Rate(row.DiskBps);
         row.NetText = row.NetConnections > 0 ? Loc.T("net.count", row.NetConnections) : "";
@@ -416,6 +418,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     /// <summary>« — » quand Windows ne mesure pas le GPU sur ce PC (au lieu d'un faux 0 %).</summary>
+    private static string? GpuTip(Dictionary<string, double> engines) =>
+        GpuEngines.Tip(engines, e => Loc.T("gpu.eng." + e), Loc.T("gpu.tip.note"));
+
     private static string GpuText(double gpu, Ctx ctx) => ctx.Snap.HasGpu ? Format.Percent(gpu) : "—";
 
     private static readonly System.Windows.Media.Brush Brushes_Transparent = System.Windows.Media.Brushes.Transparent;
@@ -437,7 +442,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.Members = members;
 
         row.Cpu = members.Sum(m => m.Cpu);
-        row.Gpu = Math.Min(100, members.Sum(m => m.Gpu));
+        var gpuEngines = GpuEngines.Combine(members.Select(m => m.GpuEngines));
+        row.Gpu = GpuEngines.Peak(gpuEngines);
         row.Ram = members.Sum(m => m.WorkingSet);
         row.DiskBps = members.Sum(m => m.DiskBps);
         row.NetConnections = members.Sum(m => m.NetConnections);
@@ -450,6 +456,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.PidText = rep.Pid.ToString();
         row.CpuText = Format.Percent(row.Cpu);
         row.GpuText = GpuText(row.Gpu, ctx);
+        row.GpuTip = GpuTip(gpuEngines);
         row.RamText = Format.Bytes(row.Ram);
         row.DiskText = row.DiskBps >= 1024 ? Format.Rate(row.DiskBps) : "0";
         row.NetText = row.NetConnections > 0 ? Loc.T("net.count", row.NetConnections) : "";

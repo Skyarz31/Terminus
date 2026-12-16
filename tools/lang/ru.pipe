@@ -412,3 +412,11 @@ diag.filter|Отчёт Terminus
 col.gpu|GPU
 head.used.cores|занято {0} / {1} ядер
 head.used.mem|занято {0} / {1} ГБ
+gpu.eng.3d|3D
+gpu.eng.copy|Копирование
+gpu.eng.videodecode|Декодирование видео
+gpu.eng.videoencode|Кодирование видео
+gpu.eng.videoprocessing|Обработка видео
+gpu.eng.compute|Вычисления
+gpu.eng.other|Другое
+gpu.tip.note|У каждого движка видеокарты свои 100 %, поэтому сумма по нескольким строкам может превышать 100 %.

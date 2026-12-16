@@ -412,3 +412,11 @@ diag.filter|Informe de Terminus
 col.gpu|GPU
 head.used.cores|{0} / {1} núcleos en uso
 head.used.mem|{0} / {1} GB en uso
+gpu.eng.3d|3D
+gpu.eng.copy|Copia
+gpu.eng.videodecode|Decodificación de vídeo
+gpu.eng.videoencode|Codificación de vídeo
+gpu.eng.videoprocessing|Procesamiento de vídeo
+gpu.eng.compute|Cálculo
+gpu.eng.other|Otro
+gpu.tip.note|Cada motor de la tarjeta tiene su propio 100 %, así que varias filas pueden sumar más de 100 %.

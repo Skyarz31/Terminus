@@ -156,6 +156,7 @@ public sealed class RowView : Grid
                 text.SetBinding(TextBlock.TextProperty, new Binding(def.TextPath));
                 cell = new Border { Child = text, Margin = new Thickness(0, 1, 0, 1) };
                 if (def.HeatPath != null) cell.SetBinding(Border.BackgroundProperty, new Binding(def.HeatPath));
+                if (def.Id == "gpu") cell.SetBinding(ToolTipProperty, new Binding(nameof(RowItem.GpuTip)));
             }
             SetColumn(cell, col++);
             Children.Add(cell);

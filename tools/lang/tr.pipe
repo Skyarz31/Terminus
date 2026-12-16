@@ -412,3 +412,11 @@ diag.filter|Terminus raporu
 col.gpu|GPU
 head.used.cores|{0} / {1} çekirdek kullanımda
 head.used.mem|{0} / {1} GB kullanımda
+gpu.eng.3d|3D
+gpu.eng.copy|Kopyalama
+gpu.eng.videodecode|Video kod çözme
+gpu.eng.videoencode|Video kodlama
+gpu.eng.videoprocessing|Video işleme
+gpu.eng.compute|Hesaplama
+gpu.eng.other|Diğer
+gpu.tip.note|Kartın her motorunun kendi %100'ü vardır; bu yüzden birkaç satırın toplamı %100'ü aşabilir.
