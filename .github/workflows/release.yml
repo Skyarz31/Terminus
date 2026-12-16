@@ -22,7 +22,7 @@ jobs:
         run: >
           dotnet publish src/Terminus -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:DebugType=none -o dist
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
       - name: Release GitHub
         uses: softprops/action-gh-release@v2
         with:
