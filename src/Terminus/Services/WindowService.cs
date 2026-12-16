@@ -84,6 +84,25 @@ internal static class WindowService
         return map;
     }
 
+    /// <summary>Fenêtres d'application visibles avec le PID de leur vrai processus et leur identifiant d'application (barre des tâches).</summary>
+    public static List<(IntPtr Hwnd, int Pid, string AppId)> GetAppWindowHandles()
+    {
+        var list = new List<(IntPtr, int, string)>();
+        NativeMethods.EnumWindows((hwnd, _) =>
+        {
+            if (!IsAppWindow(hwnd)) return true;
+            int pid = GetPid(hwnd);
+            if (GetClass(hwnd) == UwpFrameClass)
+            {
+                int real = ResolveUwpChildPid(hwnd);
+                if (real != 0) pid = real;
+            }
+            list.Add((hwnd, pid, AppUserModel.ForWindow(hwnd)));
+            return true;
+        }, IntPtr.Zero);
+        return list;
+    }
+
     /// <summary>Toutes les fenêtres de haut niveau (visibles ou non) appartenant à un PID.</summary>
     public static List<IntPtr> GetWindowsOfProcess(int pid)
     {
