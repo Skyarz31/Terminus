@@ -103,4 +103,6 @@ Page **Vérifications** : l'état de ce dont Terminus a besoin (version de Windo
 
 Arrêt forcé : une confirmation est **toujours** demandée (menu, clic droit global, touche Suppr, escalade après la fermeture douce), sans option « ne plus demander ».
 
+Licence de Terminus : [MIT](LICENSE) © 2026 Skyarz.
+
 Interface : [WPF-UI](https://github.com/lepoco/wpfui) (MIT). Terminus s'inspire de l'ergonomie d'Argus, sans reprise de code, de textes ni d'icônes.
