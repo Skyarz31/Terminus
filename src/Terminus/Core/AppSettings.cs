@@ -52,6 +52,14 @@ public sealed class AppSettings
     public bool GpuColumnDone { get; set; } = false;
     public bool SystemSectionDone { get; set; } = false;
 
+    // ---- Mises à jour ----
+    /// <summary>Chercher les nouvelles versions au démarrage (au plus toutes les 12 h, une requête anonyme vers GitHub). Rien n'est installé sans clic.</summary>
+    public bool CheckUpdates { get; set; } = true;
+    public long LastUpdateCheck { get; set; } = 0;
+    public string KnownLatest { get; set; } = "";
+    /// <summary>Dernière version lancée : sert à n'afficher les nouveautés qu'une fois, après une mise à jour.</summary>
+    public string LastRunVersion { get; set; } = "";
+
     // ---- Diagnostic ----
     /// <summary>Crée un rapport .zip (journal, réglages, historique) quand une erreur inattendue survient.</summary>
     public bool AutoReportOnError { get; set; } = true;

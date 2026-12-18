@@ -422,3 +422,49 @@ gpu.eng.other|Inne
 gpu.tip.note|Każdy silnik karty ma własne 100 %, więc kilka wierszy może razem przekraczać 100 %.
 hook.nothing|Terminus nie znalazł w tym miejscu żadnej aplikacji do zamknięcia.
 taskbar.notrunning|Ta aplikacja nie jest otwarta: nie ma czego zamykać.
+upd.section|Aktualizacje
+upd.setting|Automatycznie szukaj nowych wersji
+upd.setting.hint|Najwyżej jedno anonimowe zapytanie do api.github.com co 12 godzin. Nic nie jest instalowane bez Twojego kliknięcia, a Terminus nigdy nie prosi o uprawnienia administratora do aktualizacji.
+upd.title|Wersje
+upd.heading|Terminus {0}
+upd.check|Sprawdź aktualizacje
+upd.checking|Sprawdzanie…
+upd.available|Dostępna jest wersja {0}.
+upd.uptodate|Masz najnowszą wersję.
+upd.checkfail|Nie udało się sprawdzić aktualizacji: {0}
+upd.offline|brak połączenia
+upd.none|Brak opublikowanych wersji.
+upd.installed|Zainstalowana
+upd.latest|Najnowsza
+upd.todownload|{0} do pobrania
+upd.nofile|Brak pliku dla tej wersji
+upd.reinstall|Zainstaluj ponownie
+upd.update|Aktualizuj
+upd.install|Zainstaluj
+upd.rollback|Wróć do tej wersji
+upd.notes.tip|Nowości w tej wersji
+upd.loading|Wczytywanie…
+upd.nonotes|Brak notatek dla tej wersji.
+upd.installing|Instalowanie…
+upd.cantwrite.title|Nie można tu zainstalować
+upd.cantwrite|Terminus nie może zapisywać we własnym folderze ({0}). Przenieś Terminus.exe do folderu, którego jesteś właścicielem, i spróbuj ponownie. Terminus nigdy sam nie prosi o uprawnienia administratora.
+upd.confirm.reinstall|Zainstalować ponownie wersję {0}? Terminus uruchomi się ponownie. Ustawienia zostaną zachowane.
+upd.confirm.update|Zaktualizować do wersji {0}? Terminus uruchomi się ponownie. Ustawienia zostaną zachowane.
+upd.confirm.rollback|Wrócić do wersji {0}? Terminus uruchomi się ponownie. Ustawienia zostaną zachowane, ale funkcji dodanych później może brakować.
+upd.fail.title|Instalacja nie powiodła się
+upd.fail|Nic nie zostało zastąpione. {0}
+upd.whatsnew.title|Nowości w Terminus {0}
+upd.whatsnew.all|Wszystkie wersje
+upd.badge.tip|Wersje i aktualizacje
+upd.badge.new|Dostępna jest wersja {0}. Kliknij, aby zobaczyć.
+upd.err.nofile|Ta wersja nie ma pliku do pobrania.
+upd.err.nosum|Ta wersja nie publikuje sumy kontrolnej, więc nie można sprawdzić jej integralności.
+upd.err.host|Odrzucono pobieranie z nieoczekiwanego hosta.
+upd.err.size|Rozmiar pliku różni się od opublikowanego albo pobieranie jest niepełne.
+upd.err.hash|Suma kontrolna nie pasuje: plik jest uszkodzony lub został zmodyfikowany.
+upd.err.notexe|Pobrany plik nie jest programem Windows.
+upd.err.version|Pobrany program zgłasza inną wersję ({0}).
+upd.err.big|Odpowiedź jest zbyt duża.
+upd.err.404|Nie znaleziono publicznych wersji (GitHub odpowiedział 404). Repozytorium może być prywatne.
+upd.err.limit|GitHub chwilowo ogranicza liczbę zapytań. Spróbuj ponownie za kilka minut.
+upd.err.http|GitHub odpowiedział błędem ({0}).

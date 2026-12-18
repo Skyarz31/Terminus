@@ -11,7 +11,7 @@ Gestionnaire de processus Windows **gratuit, léger et local**, avec un clic dro
 
 Terminus utilise uniquement des API Windows (`TerminateProcess`, `WM_CLOSE`, Restart Manager, SCM…).
 Il n'appelle ni `taskmgr.exe`, ni `taskkill.exe`, ni l'option développeur « Terminer la tâche » de Windows 11.
-Aucune télémétrie, aucun accès réseau (le bouton « Rechercher en ligne » ouvre simplement votre navigateur, à la demande).
+Aucune télémétrie. Le seul accès réseau est facultatif : la recherche de nouvelles versions (voir « Mises à jour » ci-dessous) ; le bouton « Rechercher en ligne » ouvre simplement votre navigateur, à la demande.
 
 ## Prérequis
 
@@ -54,6 +54,21 @@ L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.
 - Historique local (SQLite, **30 jours** par défaut : un point système toutes les 10 s, les 5 processus les plus actifs chaque minute), règles par programme, détection d'anomalies
 - **Rapport de diagnostic** : un .zip (résumé, journal, erreurs, réglages, historique en CSV) exporté à la demande (Réglages → À propos), ou créé automatiquement en cas d'erreur / chaque jour. Il reste sur le PC : Terminus ne l'envoie jamais.
 - Services et applications au démarrage, zone de notification, alertes CPU
+
+## Mises à jour
+
+- Le numéro de version, en bas à gauche, devient « ↑ x.y.z » quand une version plus récente existe. Un clic ouvre la fenêtre **Versions** : une carte par version publiée (date, taille, notes), avec **Mettre à jour**, **Réinstaller** ou **Revenir à cette version**. Revenir en arrière est aussi simple que mettre à jour ; les réglages sont conservés.
+- Après une mise à jour, la fenêtre **Nouveautés** s'affiche une seule fois (notes embarquées dans le programme, sans réseau).
+- **Rien n'est installé sans votre clic. Jamais de droits administrateur** (si le dossier n'est pas modifiable, Terminus l'explique) ; aucune télémétrie.
+- La recherche automatique fait au plus une requête anonyme vers `api.github.com` toutes les 12 h (User-Agent `Terminus/<version>`, rien qui identifie la machine). Elle se désactive dans Réglages → À propos ; le bouton « Rechercher des mises à jour » reste disponible. Le dépôt doit être public pour que cette requête anonyme fonctionne.
+- Avant de remplacer quoi que ce soit : versions stables du dépôt de Terminus uniquement, adresses en https chez GitHub, fichier de la **taille** et du **SHA-256** publiés, exécutable Windows qui annonce **la bonne version**. Sinon rien n'est remplacé et le fichier temporaire est supprimé. L'ancien exe est gardé en `Terminus.exe.old` jusqu'au démarrage suivant.
+- Sans fenêtre (scripts, tests) : `Terminus.exe --install-version 1.7.0 [--no-restart] [--out resultat.txt]`.
+
+### Publier une version (pour les mainteneurs)
+
+1. Changer `<Version>` dans `src/Terminus/Terminus.csproj` et créer `release-notes/<version>/en.md` (+ `fr.md`) **avant** de compiler : ces notes sont embarquées dans le programme.
+2. Commit, puis étiquette `vX.Y.Z` poussée : le workflow `release.yml` lance les tests, publie l'exe, génère `SHA256SUMS.txt` et `release-notes.json` (`tools/make-release-assets.py`), crée la release en **brouillon**, envoie les trois fichiers, puis la publie.
+3. Chaque release doit donc contenir `Terminus.exe`, `SHA256SUMS.txt` et `release-notes.json`. Une version sans `Terminus.exe` est listée comme indisponible.
 
 ## Sécurité
 

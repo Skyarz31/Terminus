@@ -42,6 +42,25 @@ public partial class MainWindow
         ExpertBtn.ToolTip = Loc.T("set.expert.hint");
         ExpertBtn.IsChecked = _s.Settings.ExpertMode;
         BuildNav("processes");
+        UpdateVersionBadge();
+        UpdateChecker.AvailabilityChanged += OnAvailabilityChanged;
+        Closed += (_, _) => UpdateChecker.AvailabilityChanged -= OnAvailabilityChanged;
+    }
+
+    private void OnAvailabilityChanged() => Dispatcher.BeginInvoke(UpdateVersionBadge);
+
+    private void OnVersionClick(object sender, RoutedEventArgs e) => VersionsWindow.Show(_s, this);
+
+    /// <summary>« v1.6.6 » en gris ; « ↑ 1.7.0 » dans la couleur d'accent quand une version plus récente est publiée. Pas de fenêtre qui s'impose.</summary>
+    private void UpdateVersionBadge()
+    {
+        var available = UpdateChecker.Available;
+        bool newer = available != null && available > Updater.Current;
+        VersionBadgeText.Text = newer ? "↑ " + available : "v" + Updater.Current;
+        VersionBadgeText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, newer ? "TAccentBrush" : "TFaintBrush");
+        VersionBadge.SetResourceReference(System.Windows.Controls.Control.BorderBrushProperty, newer ? "TAccentBrush" : "TLineBrush");
+        VersionBadge.Background = System.Windows.Media.Brushes.Transparent;
+        VersionBadge.ToolTip = newer ? Loc.T("upd.badge.new", available!) : Loc.T("upd.badge.tip");
     }
 
     /// <summary>(Re)construit le menu de gauche selon le mode expert, en gardant la page courante si possible.</summary>

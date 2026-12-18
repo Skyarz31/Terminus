@@ -422,3 +422,49 @@ gpu.eng.other|Diğer
 gpu.tip.note|Kartın her motorunun kendi %100'ü vardır; bu yüzden birkaç satırın toplamı %100'ü aşabilir.
 hook.nothing|Terminus burada kapatılacak bir uygulama bulamadı.
 taskbar.notrunning|Bu uygulama açık değil: kapatılacak bir şey yok.
+upd.section|Güncellemeler
+upd.setting|Yeni sürümleri otomatik ara
+upd.setting.hint|12 saatte en fazla bir anonim istek (api.github.com). Tıklamanız olmadan hiçbir şey kurulmaz ve Terminus güncellenmek için asla yönetici hakkı istemez.
+upd.title|Sürümler
+upd.heading|Terminus {0}
+upd.check|Güncellemeleri denetle
+upd.checking|Denetleniyor…
+upd.available|{0} sürümü mevcut.
+upd.uptodate|Güncelsiniz.
+upd.checkfail|Güncellemeler denetlenemedi: {0}
+upd.offline|bağlantı yok
+upd.none|Henüz yayımlanmış sürüm yok.
+upd.installed|Kurulu
+upd.latest|En yeni
+upd.todownload|{0} indirilecek
+upd.nofile|Bu sürüm için dosya yok
+upd.reinstall|Yeniden kur
+upd.update|Güncelle
+upd.install|Kur
+upd.rollback|Bu sürüme dön
+upd.notes.tip|Bu sürümdeki yenilikler
+upd.loading|Yükleniyor…
+upd.nonotes|Bu sürüm için not yok.
+upd.installing|Kuruluyor…
+upd.cantwrite.title|Burada kurulamıyor
+upd.cantwrite|Terminus kendi klasörüne ({0}) yazamıyor. Terminus.exe dosyasını size ait bir klasöre taşıyıp tekrar deneyin. Terminus kendiliğinden asla yönetici hakkı istemez.
+upd.confirm.reinstall|{0} sürümü yeniden kurulsun mu? Terminus yeniden başlar. Ayarlarınız korunur.
+upd.confirm.update|{0} sürümüne güncellensin mi? Terminus yeniden başlar. Ayarlarınız korunur.
+upd.confirm.rollback|{0} sürümüne dönülsün mü? Terminus yeniden başlar. Ayarlarınız korunur, ancak o zamandan sonra eklenen özellikler eksik olabilir.
+upd.fail.title|Kurulum başarısız oldu
+upd.fail|Hiçbir şey değiştirilmedi. {0}
+upd.whatsnew.title|Terminus {0} yenilikleri
+upd.whatsnew.all|Tüm sürümler
+upd.badge.tip|Sürümler ve güncellemeler
+upd.badge.new|{0} sürümü mevcut. Görmek için tıklayın.
+upd.err.nofile|Bu sürümün indirilecek dosyası yok.
+upd.err.nosum|Bu sürüm sağlama toplamı yayımlamıyor; bütünlüğü doğrulanamaz.
+upd.err.host|Beklenmeyen bir sunucudan indirme reddedildi.
+upd.err.size|Dosya boyutu yayımlanan boyuttan farklı ya da indirme eksik.
+upd.err.hash|Sağlama toplamı uyuşmuyor: dosya bozuk veya değiştirilmiş.
+upd.err.notexe|İndirilen dosya bir Windows programı değil.
+upd.err.version|İndirilen program başka bir sürüm bildiriyor ({0}).
+upd.err.big|Yanıt çok büyük.
+upd.err.404|Herkese açık sürüm bulunamadı (GitHub 404 yanıtı verdi). Depo özel olabilir.
+upd.err.limit|GitHub şu anda istekleri sınırlıyor. Birkaç dakika sonra tekrar deneyin.
+upd.err.http|GitHub bir hatayla yanıt verdi ({0}).

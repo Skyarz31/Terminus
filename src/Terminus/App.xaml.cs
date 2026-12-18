@@ -29,6 +29,17 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // Installation d'une version sans fenêtre (scripts, tests) : Terminus.exe --install-version 1.7.0 [--no-restart] [--out fichier]
+        int iv = Array.IndexOf(e.Args, "--install-version");
+        if (iv >= 0 && iv + 1 < e.Args.Length) Environment.Exit(UpdaterCli.Run(e.Args[iv + 1], e.Args));
+        // Après une mise à jour, le nouvel exe démarre pendant que l'ancien se ferme : on l'attend avant de prendre le verrou d'instance unique.
+        int wp = Array.IndexOf(e.Args, "--wait-pid");
+        if (wp >= 0 && wp + 1 < e.Args.Length && int.TryParse(e.Args[wp + 1], out int waitPid))
+        {
+            try { using var old = System.Diagnostics.Process.GetProcessById(waitPid); old.WaitForExit(15000); } catch { }
+        }
+
         Skin.Install();
         bool elevatedRelaunch = e.Args.Contains("--elevated");
         bool background = e.Args.Contains("--background");
@@ -41,6 +52,7 @@ public partial class App : Application
         if (suffix.Length > 0)
             AppSettings.DataFolder = System.IO.Path.Combine(AppSettings.DataFolder, "test-" + suffix);
 #endif
+        UpdateChecker.Disabled = suffix.Length > 0;   // une instance de test ne contacte jamais le réseau d'elle-même
         _mutex = new Mutex(true, @"Local\Terminus.SingleInstance" + suffix, out bool created);
         _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Terminus.ShowWindow" + suffix);
         if (!created)
@@ -130,6 +142,9 @@ public partial class App : Application
     private void FinishStartup(AppSettings settings, AlertService alerts, MouseHook hook, GlobalHotkey hotkey, MainViewModel vm)
     {
         alerts.RegisterToastActivation();
+        // Ménage laissé par une mise à jour (ancien exe, téléchargement interrompu), puis vérification discrète des versions.
+        if (Environment.ProcessPath is { } exePath) Updater.CleanupOld(exePath);
+        UpdateChecker.CheckInBackground(settings);
         try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
         _tray = new TrayService();
@@ -188,6 +203,19 @@ public partial class App : Application
     {
         var w = new MainWindow(_s);
         w.IsVisibleChanged += (_, _) => { _windowVisible = w.IsVisible; };
+#if DEBUG
+        // Tests uniquement : ouvrir la fenêtre sur le second écran, sans voler le focus de l'écran principal.
+        if (Environment.GetEnvironmentVariable("TERMINUS_TEST_SECONDARY") == "1")
+        {
+            var other = System.Windows.Forms.Screen.AllScreens.FirstOrDefault(sc => !sc.Primary);
+            if (other != null)
+            {
+                w.ShowActivated = false;
+                w.SourceInitialized += (_, _) => Terminus.Native.NativeMethods.SetWindowPos(new System.Windows.Interop.WindowInteropHelper(w).Handle,
+                    IntPtr.Zero, other.Bounds.X + 60, other.Bounds.Y + 60, 1320, 800, 0x0010 | 0x0004);
+            }
+        }
+#endif
         if (ElevationHelper.IsElevated) w.Title = "Terminus — " + Loc.T("admin.title");
         return w;
     }
@@ -269,6 +297,9 @@ public partial class App : Application
         _main.Activate();
         _main.Topmost = true; _main.Topmost = false; // amène la fenêtre devant
         if (page != null) _main.ShowPage(page);
+        // Première ouverture après une mise à jour : les nouveautés, une seule fois.
+        var main = _main;
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () => WhatsNew.ShowIfNeeded(_s.Settings, main, () => VersionsWindow.Show(_s, main)));
     }
 
     private void ToggleMain()

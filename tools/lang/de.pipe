@@ -422,3 +422,49 @@ gpu.eng.other|Sonstige
 gpu.tip.note|Jede Engine der Karte hat ihre eigenen 100 %, daher können mehrere Zeilen zusammen über 100 % liegen.
 hook.nothing|Terminus hat an dieser Stelle keine Anwendung zum Schließen gefunden.
 taskbar.notrunning|Diese Anwendung ist nicht geöffnet: Es gibt nichts zu schließen.
+upd.section|Updates
+upd.setting|Automatisch nach neuen Versionen suchen
+upd.setting.hint|Höchstens eine anonyme Anfrage an api.github.com alle 12 Stunden. Nichts wird ohne Ihren Klick installiert, und Terminus verlangt für Updates nie Administratorrechte.
+upd.title|Versionen
+upd.heading|Terminus {0}
+upd.check|Nach Updates suchen
+upd.checking|Prüfe…
+upd.available|Version {0} ist verfügbar.
+upd.uptodate|Sie sind auf dem neuesten Stand.
+upd.checkfail|Updates konnten nicht geprüft werden: {0}
+upd.offline|keine Verbindung
+upd.none|Noch keine veröffentlichte Version.
+upd.installed|Installiert
+upd.latest|Neueste
+upd.todownload|{0} Download
+upd.nofile|Keine Datei für diese Version
+upd.reinstall|Neu installieren
+upd.update|Aktualisieren
+upd.install|Installieren
+upd.rollback|Zu dieser Version zurückkehren
+upd.notes.tip|Neuigkeiten dieser Version
+upd.loading|Wird geladen…
+upd.nonotes|Keine Notizen für diese Version.
+upd.installing|Installiere…
+upd.cantwrite.title|Hier nicht installierbar
+upd.cantwrite|Terminus kann nicht in seinen eigenen Ordner schreiben ({0}). Verschieben Sie Terminus.exe in einen Ordner, der Ihnen gehört, und versuchen Sie es erneut. Terminus fordert nie von sich aus Administratorrechte an.
+upd.confirm.reinstall|Version {0} neu installieren? Terminus startet neu. Ihre Einstellungen bleiben erhalten.
+upd.confirm.update|Auf Version {0} aktualisieren? Terminus startet neu. Ihre Einstellungen bleiben erhalten.
+upd.confirm.rollback|Zu Version {0} zurückkehren? Terminus startet neu. Ihre Einstellungen bleiben erhalten, aber seitdem hinzugekommene Funktionen können fehlen.
+upd.fail.title|Installation fehlgeschlagen
+upd.fail|Es wurde nichts ersetzt. {0}
+upd.whatsnew.title|Neuigkeiten in Terminus {0}
+upd.whatsnew.all|Alle Versionen
+upd.badge.tip|Versionen und Updates
+upd.badge.new|Version {0} ist verfügbar. Klicken zum Ansehen.
+upd.err.nofile|Diese Version hat keine Datei zum Herunterladen.
+upd.err.nosum|Diese Version veröffentlicht keine Prüfsumme, daher kann ihre Integrität nicht geprüft werden.
+upd.err.host|Download von einem unerwarteten Host abgelehnt.
+upd.err.size|Die Dateigröße weicht von der veröffentlichten ab, oder der Download ist unvollständig.
+upd.err.hash|Die Prüfsumme stimmt nicht überein: Die Datei ist beschädigt oder wurde verändert.
+upd.err.notexe|Die heruntergeladene Datei ist kein Windows-Programm.
+upd.err.version|Das heruntergeladene Programm meldet eine andere Version ({0}).
+upd.err.big|Die Antwort ist zu groß.
+upd.err.404|Keine öffentlichen Versionen gefunden (GitHub antwortete 404). Das Repository ist möglicherweise privat.
+upd.err.limit|GitHub begrenzt gerade die Anfragen. Versuchen Sie es in ein paar Minuten erneut.
+upd.err.http|GitHub antwortete mit einem Fehler ({0}).

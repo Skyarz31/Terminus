@@ -8,13 +8,13 @@ public partial class MessageWindow
     /// <summary>Vrai si l'utilisateur a cliqué sur le bouton supplémentaire.</summary>
     public bool ExtraClicked { get; private set; }
 
-    public MessageWindow(string title, string heading, string message, string? extraText = null)
+    public MessageWindow(string title, string heading, string message, string? extraText = null, string? okText = null)
     {
         InitializeComponent();
         Title = title;
         Heading.Text = heading;
         Body.Text = message;
-        OkButton.Content = Loc.T("common.ok");
+        OkButton.Content = okText ?? Loc.T("common.ok");
         if (extraText != null)
         {
             ExtraButton.Content = extraText;
@@ -31,9 +31,9 @@ public partial class MessageWindow
     }
 
     /// <summary>Affiche le message ; retourne vrai si le bouton supplémentaire a été choisi.</summary>
-    public static bool Show(string title, string heading, string message, string? extraText = null)
+    public static bool Show(string title, string heading, string message, string? extraText = null, string? okText = null)
     {
-        var w = new MessageWindow(title, heading, message, extraText);
+        var w = new MessageWindow(title, heading, message, extraText, okText);
         w.ShowDialog();
         return w.ExtraClicked;
     }

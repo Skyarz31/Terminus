@@ -422,3 +422,49 @@ gpu.eng.other|Outro
 gpu.tip.note|Cada mecanismo da placa tem seu próprio 100%, então várias linhas podem somar mais de 100%.
 hook.nothing|O Terminus não encontrou nenhum aplicativo para fechar nesse local.
 taskbar.notrunning|Este aplicativo não está aberto: não há nada para fechar.
+upd.section|Atualizações
+upd.setting|Procurar novas versões automaticamente
+upd.setting.hint|No máximo uma solicitação anônima a api.github.com a cada 12 horas. Nada é instalado sem o seu clique, e o Terminus nunca pede direitos de administrador para atualizar.
+upd.title|Versões
+upd.heading|Terminus {0}
+upd.check|Procurar atualizações
+upd.checking|Verificando…
+upd.available|A versão {0} está disponível.
+upd.uptodate|Você está em dia.
+upd.checkfail|Não foi possível procurar atualizações: {0}
+upd.offline|sem conexão
+upd.none|Nenhuma versão publicada ainda.
+upd.installed|Instalada
+upd.latest|Mais recente
+upd.todownload|{0} para baixar
+upd.nofile|Nenhum arquivo para esta versão
+upd.reinstall|Reinstalar
+upd.update|Atualizar
+upd.install|Instalar
+upd.rollback|Voltar para esta versão
+upd.notes.tip|Novidades desta versão
+upd.loading|Carregando…
+upd.nonotes|Sem notas para esta versão.
+upd.installing|Instalando…
+upd.cantwrite.title|Não é possível instalar aqui
+upd.cantwrite|O Terminus não consegue gravar na própria pasta ({0}). Mova o Terminus.exe para uma pasta sua e tente de novo. O Terminus nunca pede direitos de administrador por conta própria.
+upd.confirm.reinstall|Reinstalar a versão {0}? O Terminus reinicia. Suas configurações são mantidas.
+upd.confirm.update|Atualizar para a versão {0}? O Terminus reinicia. Suas configurações são mantidas.
+upd.confirm.rollback|Voltar para a versão {0}? O Terminus reinicia. Suas configurações são mantidas, mas recursos adicionados desde então podem faltar.
+upd.fail.title|Falha na instalação
+upd.fail|Nada foi substituído. {0}
+upd.whatsnew.title|Novidades do Terminus {0}
+upd.whatsnew.all|Todas as versões
+upd.badge.tip|Versões e atualizações
+upd.badge.new|A versão {0} está disponível. Clique para vê-la.
+upd.err.nofile|Esta versão não tem arquivo para baixar.
+upd.err.nosum|Esta versão não publica soma de verificação, então sua integridade não pode ser conferida.
+upd.err.host|Download recusado de um host inesperado.
+upd.err.size|O tamanho do arquivo difere do publicado, ou o download está incompleto.
+upd.err.hash|A soma de verificação não confere: o arquivo está corrompido ou foi adulterado.
+upd.err.notexe|O arquivo baixado não é um programa do Windows.
+upd.err.version|O programa baixado indica outra versão ({0}).
+upd.err.big|A resposta é grande demais.
+upd.err.404|Nenhuma versão pública encontrada (o GitHub respondeu 404). O repositório pode ser privado.
+upd.err.limit|O GitHub está limitando as solicitações no momento. Tente novamente em alguns minutos.
+upd.err.http|O GitHub respondeu com um erro ({0}).

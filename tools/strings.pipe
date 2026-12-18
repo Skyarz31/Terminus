@@ -423,3 +423,49 @@ gpu.eng.other|Autre|Other
 gpu.tip.note|Chaque moteur de la carte a son propre 100 % : plusieurs lignes peuvent donc dépasser 100 % au total.|Each engine of the card has its own 100%, so several rows can add up to more than 100%.
 hook.nothing|Terminus n'a trouvé aucune application à fermer à cet endroit.|Terminus found no application to close at that spot.
 taskbar.notrunning|Cette application n'est pas ouverte : il n'y a rien à fermer.|This application is not open: there is nothing to close.
+upd.section|Mises à jour|Updates
+upd.setting|Rechercher automatiquement les nouvelles versions|Check for new versions automatically
+upd.setting.hint|Au plus une requête anonyme vers api.github.com toutes les 12 h. Rien n'est jamais installé sans votre clic, et Terminus ne demande jamais les droits administrateur pour se mettre à jour.|At most one anonymous request to api.github.com every 12 hours. Nothing is ever installed without your click, and Terminus never asks for administrator rights to update.
+upd.title|Versions|Versions
+upd.heading|Terminus {0}|Terminus {0}
+upd.check|Rechercher des mises à jour|Check for updates
+upd.checking|Vérification…|Checking…
+upd.available|La version {0} est disponible.|Version {0} is available.
+upd.uptodate|Vous êtes à jour.|You are up to date.
+upd.checkfail|Impossible de vérifier les mises à jour : {0}|Could not check for updates: {0}
+upd.offline|pas de connexion|no connection
+upd.none|Aucune version publiée pour l'instant.|No published version yet.
+upd.installed|Installée|Installed
+upd.latest|Dernière|Latest
+upd.todownload|{0} à télécharger|{0} to download
+upd.nofile|Aucun fichier pour cette version|No file for this version
+upd.reinstall|Réinstaller|Reinstall
+upd.update|Mettre à jour|Update
+upd.install|Installer|Install
+upd.rollback|Revenir à cette version|Go back to this version
+upd.notes.tip|Nouveautés de cette version|What's new in this version
+upd.loading|Chargement…|Loading…
+upd.nonotes|Aucune note pour cette version.|No notes for this version.
+upd.installing|Installation…|Installing…
+upd.cantwrite.title|Installation impossible ici|Cannot install here
+upd.cantwrite|Terminus ne peut pas écrire dans son propre dossier ({0}). Déplacez Terminus.exe dans un dossier qui vous appartient, puis réessayez. Terminus ne demande jamais les droits administrateur de lui-même.|Terminus cannot write to its own folder ({0}). Move Terminus.exe to a folder you own, then try again. Terminus never asks for administrator rights on its own.
+upd.confirm.reinstall|Réinstaller la version {0} ? Terminus redémarre. Vos réglages sont conservés.|Reinstall version {0}? Terminus restarts. Your settings are kept.
+upd.confirm.update|Mettre à jour vers la version {0} ? Terminus redémarre. Vos réglages sont conservés.|Update to version {0}? Terminus restarts. Your settings are kept.
+upd.confirm.rollback|Revenir à la version {0} ? Terminus redémarre. Vos réglages sont conservés, mais les nouveautés ajoutées depuis peuvent manquer.|Go back to version {0}? Terminus restarts. Your settings are kept, but features added since may be missing.
+upd.fail.title|L'installation a échoué|Installation failed
+upd.fail|Rien n'a été remplacé. {0}|Nothing was replaced. {0}
+upd.whatsnew.title|Nouveautés de Terminus {0}|What's new in Terminus {0}
+upd.whatsnew.all|Toutes les versions|All versions
+upd.badge.tip|Versions et mises à jour|Versions and updates
+upd.badge.new|La version {0} est disponible. Cliquez pour la voir.|Version {0} is available. Click to see it.
+upd.err.nofile|Cette version n'a pas de fichier à télécharger.|This release has no file to download.
+upd.err.nosum|Cette version ne publie aucune somme de contrôle : son intégrité ne peut pas être vérifiée.|This release publishes no checksum, so its integrity cannot be verified.
+upd.err.host|Téléchargement refusé depuis un hôte inattendu.|Refusing a download from an unexpected host.
+upd.err.size|La taille du fichier diffère de la taille publiée, ou le téléchargement est incomplet.|The file size differs from the published size, or the download is incomplete.
+upd.err.hash|La somme de contrôle ne correspond pas : le fichier est corrompu ou a été modifié.|The checksum does not match: the file is corrupted or has been tampered with.
+upd.err.notexe|Le fichier téléchargé n'est pas un programme Windows.|The downloaded file is not a Windows program.
+upd.err.version|Le programme téléchargé indique une autre version ({0}).|The downloaded program reports another version ({0}).
+upd.err.big|La réponse est trop volumineuse.|The response is too large.
+upd.err.404|Aucune version publique trouvée (GitHub a répondu 404). Le dépôt est peut-être privé.|No public releases found (GitHub answered 404). The repository may be private.
+upd.err.limit|GitHub limite les requêtes pour le moment. Réessayez dans quelques minutes.|GitHub is limiting requests right now. Try again in a few minutes.
+upd.err.http|GitHub a répondu par une erreur ({0}).|GitHub answered with an error ({0}).

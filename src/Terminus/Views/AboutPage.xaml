@@ -35,6 +35,11 @@
                                Foreground="{DynamicResource TAccentBrush}"><Run Text="{t:Loc set.about.discord}" /></Hyperlink>
                 </TextBlock>
 
+                <TextBlock Style="{StaticResource Heading}" Text="{t:Loc upd.section}" />
+                <TextBlock Style="{StaticResource Hint}" Text="{t:Loc upd.setting.hint}" />
+                <ui:ToggleSwitch x:Name="CheckUpdatesToggle" Content="{t:Loc upd.setting}" Click="OnCheckUpdates" Margin="0,0,0,8" />
+                <ui:Button Content="{t:Loc upd.title}" Icon="{ui:SymbolIcon ArrowSync24}" Click="OnVersions" />
+
                 <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.privacy}" />
                 <TextBlock Style="{StaticResource Hint}" Text="{t:Loc set.privacy.text}" />
 

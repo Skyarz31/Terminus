@@ -77,6 +77,23 @@
                     <!-- « À propos » tout en bas à gauche, juste sous le mode expert -->
                     <ListBox x:Name="NavFoot" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource NavItem}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
+                    <!-- Numéro de version, discret ; devient « ↑ x.y.z » quand une version plus récente existe -->
+                    <Button x:Name="VersionBadge" Click="OnVersionClick" Cursor="Hand" Focusable="False" Margin="20,6,16,0" HorizontalAlignment="Left">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" CornerRadius="10" Padding="10,3,10,4" Background="{TemplateBinding Background}"
+                                        BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}">
+                                    <ContentPresenter />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource THoverBrush}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock x:Name="VersionBadgeText" FontSize="12" FontWeight="Medium" />
+                    </Button>
                     <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" Margin="22,6,16,0" />
                 </StackPanel>
             </Grid>

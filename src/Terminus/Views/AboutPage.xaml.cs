@@ -20,6 +20,7 @@ public partial class AboutPage : UserControl
         string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
         VersionText.Text = "v" + version;
         AboutText.Text = Loc.T("set.about.text", version, "Skyarz");
+        CheckUpdatesToggle.IsChecked = _s.Settings.CheckUpdates;
         AutoReportErrorToggle.IsChecked = _s.Settings.AutoReportOnError;
         AutoReportDailyToggle.IsChecked = _s.Settings.AutoReportDaily;
     }
@@ -29,6 +30,14 @@ public partial class AboutPage : UserControl
         e.Handled = true;
         try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); } catch { }
     }
+
+    private void OnCheckUpdates(object sender, RoutedEventArgs e)
+    {
+        _s.Settings.CheckUpdates = CheckUpdatesToggle.IsChecked == true;
+        _s.Settings.Save();
+    }
+
+    private void OnVersions(object sender, RoutedEventArgs e) => VersionsWindow.Show(_s, Window.GetWindow(this));
 
     private void OnAutoReport(object sender, RoutedEventArgs e)
     {

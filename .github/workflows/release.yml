@@ -23,8 +23,23 @@ jobs:
           dotnet publish src/Terminus -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
+      - name: Fichiers de la release (somme SHA-256, notes par langue)
+        shell: bash
+        run: python tools/make-release-assets.py dist "${GITHUB_REF_NAME#v}"
+      # Brouillon d'abord, publication une fois tous les fichiers envoyés : personne ne voit une release sans son exe.
       - name: Release GitHub
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/Terminus.exe
-          generate_release_notes: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"; ver="${tag#v}"
+          notes="release-notes/$ver/en.md"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            if [ -f "$notes" ]; then
+              gh release create "$tag" --draft --verify-tag --title "Terminus $ver" --notes-file "$notes"
+            else
+              gh release create "$tag" --draft --verify-tag --title "Terminus $ver" --generate-notes
+            fi
+          fi
+          gh release upload "$tag" dist/Terminus.exe dist/SHA256SUMS.txt dist/release-notes.json --clobber
+          gh release edit "$tag" --draft=false --latest

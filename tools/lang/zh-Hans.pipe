@@ -422,3 +422,49 @@ gpu.eng.other|其他
 gpu.tip.note|显卡的每个引擎都有各自的 100%，因此多行相加可能超过 100%。
 hook.nothing|Terminus 在此处没有找到可关闭的应用程序。
 taskbar.notrunning|此应用程序未打开，没有可关闭的内容。
+upd.section|更新
+upd.setting|自动检查新版本
+upd.setting.hint|每 12 小时最多向 api.github.com 发送一次匿名请求。未经你点击不会安装任何内容，Terminus 也绝不会为更新而索取管理员权限。
+upd.title|版本
+upd.heading|Terminus {0}
+upd.check|检查更新
+upd.checking|正在检查…
+upd.available|版本 {0} 可用。
+upd.uptodate|已是最新版本。
+upd.checkfail|无法检查更新：{0}
+upd.offline|无网络连接
+upd.none|尚无已发布的版本。
+upd.installed|已安装
+upd.latest|最新
+upd.todownload|需下载 {0}
+upd.nofile|此版本没有文件
+upd.reinstall|重新安装
+upd.update|更新
+upd.install|安装
+upd.rollback|回到此版本
+upd.notes.tip|此版本的新功能
+upd.loading|正在加载…
+upd.nonotes|此版本没有说明。
+upd.installing|正在安装…
+upd.cantwrite.title|无法在此处安装
+upd.cantwrite|Terminus 无法写入自己的文件夹（{0}）。请将 Terminus.exe 移到你拥有的文件夹后重试。Terminus 绝不会自行索取管理员权限。
+upd.confirm.reinstall|重新安装版本 {0}？Terminus 将重新启动，你的设置会保留。
+upd.confirm.update|更新到版本 {0}？Terminus 将重新启动，你的设置会保留。
+upd.confirm.rollback|回到版本 {0}？Terminus 将重新启动，你的设置会保留，但此后新增的功能可能缺失。
+upd.fail.title|安装失败
+upd.fail|未替换任何内容。{0}
+upd.whatsnew.title|Terminus {0} 的新功能
+upd.whatsnew.all|所有版本
+upd.badge.tip|版本与更新
+upd.badge.new|版本 {0} 可用。点击查看。
+upd.err.nofile|此版本没有可下载的文件。
+upd.err.nosum|此版本未发布校验和，因此无法验证其完整性。
+upd.err.host|已拒绝来自意外主机的下载。
+upd.err.size|文件大小与发布的大小不符，或下载不完整。
+upd.err.hash|校验和不匹配：文件已损坏或被篡改。
+upd.err.notexe|下载的文件不是 Windows 程序。
+upd.err.version|下载的程序报告了另一个版本（{0}）。
+upd.err.big|响应过大。
+upd.err.404|未找到公开版本（GitHub 返回 404）。仓库可能是私有的。
+upd.err.limit|GitHub 目前正在限制请求，请几分钟后重试。
+upd.err.http|GitHub 返回了错误（{0}）。
