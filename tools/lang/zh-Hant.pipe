@@ -352,6 +352,7 @@ net.state.11|TIME_WAIT
 net.state.12|已刪除
 startup.folder|啟動資料夾
 startup.folder.all|啟動資料夾（所有使用者）
+startup.task|排程工作（登入時）
 startup.action|動作
 startup.legend|已啟用：隨 Windows 啟動。已停用：不啟動。
 locks.drop.title|將檔案拖曳到此處

@@ -352,6 +352,7 @@ net.state.11|TIME_WAIT
 net.state.12|Eliminada
 startup.folder|Carpeta Inicio
 startup.folder.all|Carpeta Inicio (todos)
+startup.task|Tarea programada (al iniciar sesión)
 startup.action|Acción
 startup.legend|Activado: se inicia con Windows. Desactivado: no se inicia.
 locks.drop.title|Suelta un archivo aquí

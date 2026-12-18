@@ -352,6 +352,7 @@ net.state.11|TIME_WAIT
 net.state.12|Usunięte
 startup.folder|Folder Autostart
 startup.folder.all|Folder Autostart (wszyscy)
+startup.task|Zaplanowane zadanie (przy logowaniu)
 startup.action|Akcja
 startup.legend|Włączony: uruchamia się z systemem Windows. Wyłączony: nie uruchamia się.
 locks.drop.title|Upuść plik tutaj

@@ -352,6 +352,7 @@ net.state.11|TIME_WAIT
 net.state.12|Eliminata
 startup.folder|Cartella Esecuzione automatica
 startup.folder.all|Cartella Esecuzione automatica (tutti)
+startup.task|Attività pianificata (all'accesso)
 startup.action|Azione
 startup.legend|Attivato: si avvia con Windows. Disattivato: non si avvia.
 locks.drop.title|Rilascia un file qui

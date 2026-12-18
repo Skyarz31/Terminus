@@ -353,6 +353,7 @@ net.state.11|TIME_WAIT|TIME_WAIT
 net.state.12|Supprimée|Deleted
 startup.folder|Dossier Démarrage|Startup folder
 startup.folder.all|Dossier Démarrage (tous)|Startup folder (all users)
+startup.task|Tâche planifiée (ouverture de session)|Scheduled task (at sign-in)
 startup.action|Action|Action
 startup.legend|Activé : se lance avec Windows. Désactivé : ne se lance pas.|On: starts with Windows. Off: does not start.
 locks.drop.title|Déposez un fichier ici|Drop a file here

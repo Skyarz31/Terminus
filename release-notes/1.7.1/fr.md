@@ -1,0 +1,3 @@
+### Page Démarrage : les applis lancées par une tâche planifiée
+- **NordVPN, OneDrive et les applis du même genre apparaissent maintenant** dans la page Démarrage. Elles n'utilisent pas les clés Run habituelles : elles se lancent par une tâche planifiée à l'ouverture de session, que Terminus ne listait pas. On peut les activer ou les désactiver comme les autres.
+- **« Lancer avec Windows » se répare tout seul.** Si l'entrée de démarrage de Terminus pointait vers un fichier qui n'existe plus (dossier déplacé ou supprimé), elle est repointée vers la copie en cours au prochain lancement. Une entrée valide n'est jamais modifiée.

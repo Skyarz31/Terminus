@@ -145,6 +145,8 @@ public partial class App : Application
         // Ménage laissé par une mise à jour (ancien exe, téléchargement interrompu), puis vérification discrète des versions.
         if (Environment.ProcessPath is { } exePath) Updater.CleanupOld(exePath);
         UpdateChecker.CheckInBackground(settings);
+        // Le lancement avec Windows ne doit pas rester cassé si le dossier de Terminus a été déplacé ou supprimé.
+        if (!UpdateChecker.Disabled) StartupManager.RepairLaunchAtLogin();
         try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
         _tray = new TrayService();

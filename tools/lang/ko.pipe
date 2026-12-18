@@ -352,6 +352,7 @@ net.state.11|TIME_WAIT
 net.state.12|삭제됨
 startup.folder|시작 폴더
 startup.folder.all|시작 폴더(모든 사용자)
+startup.task|예약된 작업(로그온 시)
 startup.action|작업
 startup.legend|사용 중: Windows와 함께 시작됩니다. 사용 안 함: 시작되지 않습니다.
 locks.drop.title|파일을 여기에 놓으세요
