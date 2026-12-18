@@ -353,6 +353,8 @@ net.state.12|Usunięte
 startup.folder|Folder Autostart
 startup.folder.all|Folder Autostart (wszyscy)
 startup.task|Zaplanowane zadanie (przy logowaniu)
+startup.package|Aplikacja ze Sklepu (MSIX)
+startup.service|Usługa (uruchamiana automatycznie)
 startup.action|Akcja
 startup.legend|Włączony: uruchamia się z systemem Windows. Wyłączony: nie uruchamia się.
 locks.drop.title|Upuść plik tutaj

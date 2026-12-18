@@ -33,6 +33,8 @@ public partial class App : Application
         // Installation d'une version sans fenêtre (scripts, tests) : Terminus.exe --install-version 1.7.0 [--no-restart] [--out fichier]
         int iv = Array.IndexOf(e.Args, "--install-version");
         if (iv >= 0 && iv + 1 < e.Args.Length) Environment.Exit(UpdaterCli.Run(e.Args[iv + 1], e.Args));
+        // Liste de démarrage sans fenêtre (vérification de l'exe publié) : Terminus.exe --list-startup --out liste.txt
+        if (Array.IndexOf(e.Args, "--list-startup") >= 0) Environment.Exit(StartupCli.Run(e.Args));
         // Après une mise à jour, le nouvel exe démarre pendant que l'ancien se ferme : on l'attend avant de prendre le verrou d'instance unique.
         int wp = Array.IndexOf(e.Args, "--wait-pid");
         if (wp >= 0 && wp + 1 < e.Args.Length && int.TryParse(e.Args[wp + 1], out int waitPid))

@@ -353,6 +353,8 @@ net.state.12|Silindi
 startup.folder|Başlangıç klasörü
 startup.folder.all|Başlangıç klasörü (tümü)
 startup.task|Zamanlanmış görev (oturum açıldığında)
+startup.package|Mağaza uygulaması (MSIX)
+startup.service|Hizmet (otomatik başlar)
 startup.action|Eylem
 startup.legend|Etkin: Windows ile başlar. Devre dışı: başlamaz.
 locks.drop.title|Dosyayı buraya bırakın

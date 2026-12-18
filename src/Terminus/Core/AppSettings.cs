@@ -37,6 +37,8 @@ public sealed class AppSettings
     public int RefreshMs { get; set; } = 1000;       // 0 = pause
     public List<string> Columns { get; set; } = new() { "cpu", "gpu", "ram", "disk", "net", "pid", "publisher" };
     public List<string> CollapsedSections { get; set; } = new();
+    /// <summary>Services passés en démarrage manuel depuis la page Démarrage : on les garde affichés pour pouvoir les réactiver.</summary>
+    public List<string> StartupServicesOff { get; set; } = new();
 
     // ---- Comportement ----
     public bool LaunchAtStartup { get; set; } = false;

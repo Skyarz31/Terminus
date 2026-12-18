@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
@@ -9,7 +10,7 @@ namespace Terminus.Services;
 
 public sealed class StartupApp
 {
-    public string Name { get; init; } = "";
+    public string Name { get; set; } = "";
     public string Command { get; init; } = "";
     public string Location { get; init; } = "";
     public bool Enabled { get; set; }
@@ -18,6 +19,10 @@ public sealed class StartupApp
     internal bool UsesHklm { get; init; }
     /// <summary>Chemin complet d'une tâche planifiée (ex. « \\NordVPN scheduled start ») ; vide pour une clé Run ou un dossier.</summary>
     internal string TaskPath { get; init; } = "";
+    /// <summary>« NomDuPaquet_xxx\\IdTâche » pour une application du Store (MSIX) qui se lance à l'ouverture de session.</summary>
+    internal string PackageKey { get; init; } = "";
+    /// <summary>Nom du service Windows (démarrage automatique) ; vide pour les autres types.</summary>
+    public string ServiceName { get; init; } = "";
 }
 
 /// <summary>
@@ -95,7 +100,8 @@ public static class StartupManager
 
     // ---------- Liste des applis au démarrage ----------
 
-    public static List<StartupApp> GetAll()
+    /// <param name="servicesOff">Services que Terminus a lui-même passés en manuel : on continue de les afficher pour pouvoir les réactiver.</param>
+    public static List<StartupApp> GetAll(ICollection<string>? servicesOff = null)
     {
         var list = new List<StartupApp>();
         ReadRun(list, Registry.CurrentUser, RunKey, ApprovedRun, "HKCU\\Run", hklm: false);
@@ -104,7 +110,108 @@ public static class StartupManager
         ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.Startup), Loc.T("startup.folder"), hklm: false);
         ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), Loc.T("startup.folder.all"), hklm: true);
         ReadTasks(list);
+        ReadPackaged(list);
+        ReadServices(list, servicesOff);
         return list;
+    }
+
+    // ---------- Applications du Store (MSIX) : même liste que le Gestionnaire des tâches ----------
+
+    private const string PackagedRoot = @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\SystemAppData";
+
+    /// <summary>State : 0 désactivée par défaut, 1 désactivée par l'utilisateur, 2 activée, 3 désactivée par stratégie, 4 activée par stratégie.</summary>
+    private static void ReadPackaged(List<StartupApp> list)
+    {
+        try
+        {
+            using var root = Registry.CurrentUser.OpenSubKey(PackagedRoot);
+            if (root == null) return;
+            foreach (string pfn in root.GetSubKeyNames())
+            {
+                using var pkg = root.OpenSubKey(pfn);
+                if (pkg == null) continue;
+                var tasks = new List<(string Id, int State)>();
+                foreach (string id in pkg.GetSubKeyNames())
+                {
+                    using var task = pkg.OpenSubKey(id);
+                    if (task?.GetValue("State") is int state) tasks.Add((id, state));
+                }
+                foreach (var (id, state) in tasks)
+                    list.Add(new StartupApp
+                    {
+                        Name = PackageDisplayName(pfn, id, tasks.Count > 1), Command = pfn, Location = Loc.T("startup.package"),
+                        Enabled = state == 2 || state == 4, NeedsAdmin = false, PackageKey = pfn + "\\" + id,
+                    });
+            }
+        }
+        catch { }
+    }
+
+    /// <summary>« Microsoft.WindowsTerminal_8wekyb3d8bbwe » devient « Windows Terminal » ; « – Id » s'ajoute si le paquet a plusieurs tâches.</summary>
+    internal static string PackageDisplayName(string packageFamily, string taskId, bool several)
+    {
+        string name = packageFamily.Contains('_') ? packageFamily[..packageFamily.IndexOf('_')] : packageFamily;
+        var parts = name.Split('.', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length > 1)
+        {
+            // « LocalSend.App » : le dernier mot est trop générique, le précédent est le vrai nom.
+            string last = parts[^1];
+            bool generic = last is "App" or "Application" or "Desktop" or "Client" or "Windows";
+            name = generic ? parts[^2] : last;
+        }
+        name = Regex.Replace(name, "(?<=[a-z])(?=[A-Z])", " ");
+        return several ? $"{name} – {taskId}" : name;
+    }
+
+    // ---------- Services Windows en démarrage automatique (hors Windows lui-même) ----------
+
+    private const int ServiceWin32 = 0x30, ServiceUser = 0xC0, StartAuto = 2, StartManual = 3;
+
+    private static void ReadServices(List<StartupApp> list, ICollection<string>? servicesOff)
+    {
+        try
+        {
+            using var root = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services");
+            if (root == null) return;
+            string win = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+            foreach (string name in root.GetSubKeyNames())
+            {
+                using var k = root.OpenSubKey(name);
+                if (k == null) continue;
+                if (k.GetValue("Type") is not int type || (type & ServiceWin32) == 0 || (type & ServiceUser) != 0) continue;
+                if (k.GetValue("Start") is not int start) continue;
+                bool remembered = servicesOff?.Contains(name, StringComparer.OrdinalIgnoreCase) == true;
+                if (start != StartAuto && !remembered) continue;
+                string image = k.GetValue("ImagePath")?.ToString() ?? "";
+                if (IsWindowsOwned(image, win)) continue;
+                string display = k.GetValue("DisplayName")?.ToString() ?? name;
+                if (display.StartsWith('@'))
+                {
+                    var sb = new System.Text.StringBuilder(512);
+                    display = Native.NativeMethods.SHLoadIndirectString(display, sb, (uint)sb.Capacity, IntPtr.Zero) == 0 ? sb.ToString() : name;
+                }
+                list.Add(new StartupApp
+                {
+                    Name = display, Command = image, Location = Loc.T("startup.service"),
+                    Enabled = start == StartAuto, NeedsAdmin = true, ServiceName = name,
+                });
+            }
+        }
+        catch { }
+        // Deux services peuvent porter le même nom affiché (« Gaming Services ») : on ajoute alors leur nom technique.
+        var services = list.Where(a => a.ServiceName.Length > 0).ToList();
+        foreach (var dup in services.GroupBy(a => a.Name, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1).SelectMany(g => g))
+            dup.Name = $"{dup.Name} ({dup.ServiceName})";
+    }
+
+    /// <summary>Vrai pour les services fournis par Windows (dossier Windows, Windows Defender) : ils n'ont rien à faire dans cette liste.</summary>
+    internal static bool IsWindowsOwned(string imagePath, string windowsDir)
+    {
+        string p = Environment.ExpandEnvironmentVariables(imagePath.Trim().Trim('"')).Replace('/', '\\');
+        if (p.StartsWith(@"\SystemRoot\", StringComparison.OrdinalIgnoreCase)) p = windowsDir + p[@"\SystemRoot".Length..];
+        if (p.StartsWith(@"\??\")) p = p[4..];
+        return p.StartsWith(windowsDir.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)
+            || p.Contains(@"\Windows Defender\", StringComparison.OrdinalIgnoreCase);
     }
 
     // ---------- Tâches planifiées « à l'ouverture de session » (NordVPN, OneDrive, etc.) ----------
@@ -237,6 +344,13 @@ public static class StartupManager
     public static string? SetEnabled(StartupApp app, bool enabled)
     {
         if (app.TaskPath.Length > 0) return SetTaskEnabled(app, enabled);
+        if (app.PackageKey.Length > 0) return SetPackageEnabled(app, enabled);
+        if (app.ServiceName.Length > 0)
+        {
+            string? err = ServiceCatalog.SetStartType(app.ServiceName, enabled ? StartAuto : StartManual);
+            if (err == null) app.Enabled = enabled;
+            return err;
+        }
         try
         {
             var hive = app.UsesHklm ? Registry.LocalMachine : Registry.CurrentUser;
@@ -277,5 +391,40 @@ public static class StartupManager
         catch (COMException ex) when (ex.HResult == unchecked((int)0x80070005)) { return "ACCESS_DENIED"; }
         catch (Exception ex) { return ex.Message; }
         finally { if (service != null) try { Marshal.ReleaseComObject(service); } catch { } }
+    }
+
+    private static string? SetPackageEnabled(StartupApp app, bool enabled)
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(PackagedRoot + "\\" + app.PackageKey, writable: true);
+            if (key == null) return "ACCESS_DENIED";
+            key.SetValue("State", enabled ? 2 : 1, RegistryValueKind.DWord);
+            app.Enabled = enabled;
+            return null;
+        }
+        catch (UnauthorizedAccessException) { return "ACCESS_DENIED"; }
+        catch (System.Security.SecurityException) { return "ACCESS_DENIED"; }
+        catch (Exception ex) { return ex.Message; }
+    }
+}
+
+/// <summary>Liste de démarrage sans fenêtre, pour vérifier l'exe publié : <c>Terminus.exe --list-startup --out liste.txt</c>.</summary>
+internal static class StartupCli
+{
+    public static int Run(string[] args)
+    {
+        int o = Array.IndexOf(args, "--out");
+        string outFile = o >= 0 && o + 1 < args.Length ? args[o + 1] : Path.Combine(Path.GetTempPath(), "terminus-startup.txt");
+        try
+        {
+            Loc.Load("en");
+            var lines = new List<string>();
+            foreach (var a in StartupManager.GetAll())
+                lines.Add($"{a.Location} | {a.Name} | {(a.Enabled ? "on" : "off")} | admin={a.NeedsAdmin} | {a.Command}");
+            File.WriteAllLines(outFile, lines);
+            return 0;
+        }
+        catch (Exception ex) { try { File.WriteAllText(outFile, "error: " + ex); } catch { } return 1; }
     }
 }

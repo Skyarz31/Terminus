@@ -353,6 +353,8 @@ net.state.12|Gelöscht
 startup.folder|Autostart-Ordner
 startup.folder.all|Autostart-Ordner (alle)
 startup.task|Geplante Aufgabe (bei Anmeldung)
+startup.package|Store-App (MSIX)
+startup.service|Dienst (startet automatisch)
 startup.action|Aktion
 startup.legend|Aktiviert: startet mit Windows. Deaktiviert: startet nicht.
 locks.drop.title|Datei hier ablegen

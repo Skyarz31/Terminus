@@ -353,6 +353,8 @@ net.state.12|Excluída
 startup.folder|Pasta Inicializar
 startup.folder.all|Pasta Inicializar (todos)
 startup.task|Tarefa agendada (ao entrar)
+startup.package|Aplicativo da Loja (MSIX)
+startup.service|Serviço (início automático)
 startup.action|Ação
 startup.legend|Ativado: inicia com o Windows. Desativado: não inicia.
 locks.drop.title|Solte um arquivo aqui

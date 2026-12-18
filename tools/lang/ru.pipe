@@ -353,6 +353,8 @@ net.state.12|Удалено
 startup.folder|Папка автозагрузки
 startup.folder.all|Папка автозагрузки (все)
 startup.task|Запланированная задача (при входе)
+startup.package|Приложение из Store (MSIX)
+startup.service|Служба (автозапуск)
 startup.action|Действие
 startup.legend|Включено: запускается вместе с Windows. Отключено: не запускается.
 locks.drop.title|Перетащите файл сюда
