@@ -1,108 +1,162 @@
 # Terminus
 
-## Télécharger
+A **free, light and local** process manager for Windows, with a global right-click:
+hold **Ctrl + Shift** and **right-click any application** → **Close process**.
 
-Va dans l'onglet **Releases** du dépôt, télécharge **Terminus.exe** et double-clique dessus : rien à installer (.NET est inclus dans le fichier).
-Comme le fichier n'est pas signé numériquement, Windows SmartScreen peut afficher « Windows a protégé votre PC » : clique sur **Informations complémentaires** puis **Exécuter quand même**.
+- No installer, no .NET to install: one self-contained `Terminus.exe`.
+- No ads, no account, **no telemetry**. The only network access is an optional, anonymous check for new versions (see [Updates](#updates)).
+- Uses Windows APIs only (`TerminateProcess`, `WM_CLOSE`, Restart Manager, the Service Control Manager…). It never calls `taskmgr.exe`, `taskkill.exe` or the Windows 11 developer option "End task".
+- Safe by design: it refuses to close what Windows needs, and always asks before forcing anything to stop.
 
+## Install
 
-Gestionnaire de processus Windows **gratuit, léger et local**, avec un clic droit global :
-**Ctrl + Maj + clic droit** sur n'importe quelle application → menu « Fermer le processus ».
+You do not need to install anything. Terminus is a single portable file.
 
-Terminus utilise uniquement des API Windows (`TerminateProcess`, `WM_CLOSE`, Restart Manager, SCM…).
-Il n'appelle ni `taskmgr.exe`, ni `taskkill.exe`, ni l'option développeur « Terminer la tâche » de Windows 11.
-Aucune télémétrie. Le seul accès réseau est facultatif : la recherche de nouvelles versions (voir « Mises à jour » ci-dessous) ; le bouton « Rechercher en ligne » ouvre simplement votre navigateur, à la demande.
+1. Open the [**latest release**](https://github.com/Skyarz31/Terminus/releases/latest).
+2. Under **Assets**, download **`Terminus.exe`** (about 76 MB: it contains .NET).
+3. Put it in a folder you own and want to keep it in, for example `C:\Users\<you>\Apps\Terminus\`.
+   Do not run it from a temporary folder, and do not move it later without reading the note on *Start with Windows* below.
+4. Double-click `Terminus.exe`.
+5. **If Windows SmartScreen shows "Windows protected your PC":** the file is not code-signed yet. Click **More info**, then **Run anyway**.
+6. On the first launch Terminus picks your Windows language (12 languages are available) and opens its main window. A Terminus icon appears in the notification area.
+7. Try it: hold **Ctrl + Shift**, **right-click** any window, and choose **Close process**.
 
-## Prérequis
-
-- Windows 10 22H2 ou Windows 11, x64
-- [SDK .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0) pour compiler (le runtime .NET 8 Desktop suffit pour lancer)
-
-## Compiler et lancer
+**Optional: check your download.** Each release has a `SHA256SUMS.txt` file. In PowerShell, from the folder that contains the exe:
 
 ```powershell
-dotnet build
-dotnet run --project src/Terminus
-dotnet test
+Get-FileHash .\Terminus.exe -Algorithm SHA256
 ```
 
-L'exécutable se trouve ensuite dans `src/Terminus/bin/Debug/net8.0-windows10.0.17763.0/Terminus.exe`.
+The hash printed must match the one in `SHA256SUMS.txt`.
 
-## Raccourcis
+**Optional: start with Windows.** Open **Settings → System** and turn on **Launch Terminus when Windows starts** (or use the **Checks** page, whose **Start with Windows** item can fix it with one click). Terminus then starts hidden in the notification area. If the exe is later moved or deleted, Terminus repairs its own startup entry the next time you run it from its new place.
 
-| Raccourci | Action |
+**Optional: pin it.** Right-click the running Terminus window in the taskbar → **Pin to taskbar**.
+
+### Requirements
+
+- Windows 10 version 22H2 or Windows 11, 64-bit (x64).
+- Nothing else to run the downloaded `Terminus.exe`. (You only need the .NET 8 SDK to [build it yourself](#build-from-source).)
+
+### Update
+
+Terminus updates itself **only when you click**: see [Updates](#updates). To update by hand instead: right-click the Terminus icon in the notification area → **Quit**, replace `Terminus.exe` with the new file, and start it again. Your settings and history are kept (they live in `%LocalAppData%\Terminus`).
+
+### Uninstall
+
+1. Right-click the Terminus icon in the notification area → **Quit**.
+2. In **Settings → System**, turn off **Launch Terminus when Windows starts** first.
+3. Delete `Terminus.exe`.
+4. Optional: delete `%LocalAppData%\Terminus` to remove the settings, log and history.
+
+Nothing else is installed: no service, no driver, no registry key besides the optional *Start with Windows* entry.
+
+## Shortcuts
+
+| Shortcut | Action |
 |---|---|
-| Ctrl + Maj + clic droit | Menu de fermeture sur n'importe quelle appli (modifiable dans les réglages) |
-| Ctrl + Alt + Échap | Afficher / masquer Terminus (modifiable) |
-| Ctrl + F | Rechercher |
-| F5 | Actualiser |
-| Suppr / Maj + Suppr | Fermer / forcer l'arrêt de la sélection |
-| Entrée | Infos du processus |
+| Ctrl + Shift + right-click | Close menu on any application (can be changed in Settings) |
+| Ctrl + Alt + Esc | Show / hide Terminus (can be changed) |
+| Ctrl + F | Search |
+| F5 | Refresh |
+| Del / Shift + Del | Close / force-stop the selection |
+| Enter | Process details |
 
-## Fonctions
+## Features
 
-- Liste par application, en arborescence ou à plat ; mode Simple et mode Détaillé (colonnes au choix)
-- Sections Applications / Processus en arrière-plan / Processus Windows, carte de chaleur
-- Détail : éditeur, signature, chemin, ligne de commande, utilisateur, niveau d'intégrité, mini-graphiques
-- Badges « Système critique », « Prudence », « Sûr à fermer » avec explication
-- Couleur de charge : les cellules CPU / mémoire / disque / réseau passent du jaune à l'orange puis au rouge quand un processus consomme beaucoup (un cœur saturé est déjà orange)
-- Processus indispensables à Windows : cadenas, barre et fond bleus (Terminus refuse de les fermer)
-- Processus « À vérifier » : bandeau violet et infobulle qui explique pourquoi (faux nom de processus Windows, signature invalide, programme non signé lancé depuis Temp ou Téléchargements, faux document `.pdf.exe`, comportement inhabituel…)
-- Qui utilise ce fichier ? (glisser-déposer, Restart Manager)
-- Connexions TCP/UDP par processus, recherche par port exact, fermeture d'une connexion
-- **Performances** (comme le Gestionnaire des tâches) : processeur, mémoire, chaque disque, chaque carte réseau et chaque GPU, avec graphique des 60 dernières secondes. Mode simple = l'essentiel ; mode expert = threads, cache, mémoire engagée, temps de réponse du disque, IPv6/MAC/passerelle, pilote GPU…
-- Historique local (SQLite, **30 jours** par défaut : un point système toutes les 10 s, les 5 processus les plus actifs chaque minute), règles par programme, détection d'anomalies
-- **Rapport de diagnostic** : un .zip (résumé, journal, erreurs, réglages, historique en CSV) exporté à la demande (Réglages → À propos), ou créé automatiquement en cas d'erreur / chaque jour. Il reste sur le PC : Terminus ne l'envoie jamais.
-- Services et applications au démarrage, zone de notification, alertes CPU
+- **Process list** grouped by application, as a tree or flat. *Simple* mode (applications, background programs, a **Close** button, no PIDs or paths) and *Detailed* mode (choose your columns). The three sections are Applications, Background processes and Windows processes, with a heat map.
+- **Load colors**: CPU, memory, disk, network and GPU cells go from yellow to orange to red as a process uses more (a fully busy core is already orange). The GPU tooltip shows which engine (3D, video encode…) the percentage comes from.
+- **Details**: publisher, signature, path, command line, user, integrity level, mini graphs.
+- **Safety badges**: *Critical system*, *Careful*, *Safe to close*, each with an explanation. Processes Windows needs get a padlock and a blue bar; Terminus refuses to close them.
+- **"Check this" flag** (purple banner and tooltip) for suspicious processes: a fake Windows process name, an invalid signature, an unsigned program started from Temp or Downloads, a fake `.pdf.exe` document, unusual behaviour… These are hints, not proof.
+- **Who is using this file?** Drag and drop a file (Restart Manager).
+- **Connections**: TCP/UDP connections per process, search by exact port, close a connection.
+- **Performance** (like Task Manager): CPU, memory, each disk, each network adapter and each GPU, with a 60-second graph. Expert mode adds threads, cache, committed memory, disk response time, IPv6/MAC/gateway, GPU driver…
+- **Startup page**: everything that starts with Windows, in one place, with an on/off switch:
+  - `Run` registry keys and the Startup folders,
+  - scheduled tasks that run at sign-in (NordVPN, OneDrive…),
+  - Microsoft Store apps that start with Windows (the same state as the Task Manager),
+  - third-party services set to start automatically (Windows' own services are left out).
+  Switching a service off sets it to manual start; it stays in the list so you can switch it back on.
+- **Services** page, with the PID of the process hosting each one (useful for `svchost`).
+- **Local history** (SQLite, **30 days** by default: one system sample every 10 s, the 5 busiest processes every minute), per-program rules, anomaly detection.
+- **Diagnostic report**: a .zip (summary, log, errors, settings, history as CSV) exported on demand from **Settings → About**, or created automatically on an error and once a day. It stays on your PC; Terminus never sends it anywhere.
+- **Expert mode** (**Settings → Expert mode**): PID, disk and network details, connections, history, services, priorities and rules. Off by default to keep the app simple.
+- **Look**: inspired by Apple's design, with GTA VI colors by default (blue `#395FCE`, pink `#FF8395`, the "Vice" theme, light or dark). **Settings → Appearance**: Theme (System, Light or Dark) and Colors ("Vice" or "Classic", blue only). All colors are in `Views/Skin.cs`.
+- **12 languages**: Français, English, Español, Português (Brasil), Deutsch, Italiano, Русский, Polski, Türkçe, 한국어, 简体中文, 繁體中文. Change it in **Settings → Appearance → Language**; the whole interface switches at once, with no restart. Only the action log (`log.txt`) stays in French.
+- **Checks page**: the state of what Terminus needs (Windows version, global right-click, shortcut, start with Windows, administrator rights, data folder), with **Fix**, **Apply all** and **Check again**. Nothing changes without a click.
+- Notification-area icon and CPU alerts.
 
-## Mises à jour
+## Updates
 
-- Le numéro de version, en bas à gauche, devient « ↑ x.y.z » quand une version plus récente existe. Un clic ouvre la fenêtre **Versions** : une carte par version publiée (date, taille, notes), avec **Mettre à jour**, **Réinstaller** ou **Revenir à cette version**. Revenir en arrière est aussi simple que mettre à jour ; les réglages sont conservés.
-- Après une mise à jour, la fenêtre **Nouveautés** s'affiche une seule fois (notes embarquées dans le programme, sans réseau).
-- **Rien n'est installé sans votre clic. Jamais de droits administrateur** (si le dossier n'est pas modifiable, Terminus l'explique) ; aucune télémétrie.
-- La recherche automatique fait au plus une requête anonyme vers `api.github.com` toutes les 12 h (User-Agent `Terminus/<version>`, rien qui identifie la machine). Elle se désactive dans Réglages → À propos ; le bouton « Rechercher des mises à jour » reste disponible. Le dépôt doit être public pour que cette requête anonyme fonctionne.
-- Avant de remplacer quoi que ce soit : versions stables du dépôt de Terminus uniquement, adresses en https chez GitHub, fichier de la **taille** et du **SHA-256** publiés, exécutable Windows qui annonce **la bonne version**. Sinon rien n'est remplacé et le fichier temporaire est supprimé. L'ancien exe est gardé en `Terminus.exe.old` jusqu'au démarrage suivant.
-- Sans fenêtre (scripts, tests) : `Terminus.exe --install-version 1.7.0 [--no-restart] [--out resultat.txt]`.
+- The version number at the bottom left becomes **"↑ x.y.z"** when a newer release exists. Click it to open the **Versions** window: one card per published release (date, size, notes) with **Update**, **Reinstall** or **Go back to this version**. Going back is as easy as updating, and your settings are kept.
+- After an update, a **What's new** window appears once (the notes are embedded in the program, no network needed).
+- **Nothing is installed without your click, and Terminus never asks for administrator rights.** If its folder is not writable it says so. No telemetry.
+- The automatic check makes **at most one anonymous request to `api.github.com` every 12 hours** (User-Agent `Terminus/<version>`, nothing that identifies your machine). Turn it off in **Settings → About**; the **Check for updates** button stays available.
+- Before replacing anything, Terminus checks that the file comes from a **stable release of this repository**, over https from a GitHub host, that it has exactly the **published size and SHA-256**, and that it is a Windows executable reporting **the right version**. If any check fails, nothing is replaced and the temporary file is deleted. The previous exe is kept as `Terminus.exe.old` until the next start.
+- Headless install, for scripts and tests: `Terminus.exe --install-version 1.7.2 [--no-restart] [--out result.txt]`.
+- Diagnostic: `Terminus.exe --list-startup --out list.txt` writes everything the Startup page would show, without opening a window.
 
-### Publier une version (pour les mainteneurs)
+## Safety
 
-1. Changer `<Version>` dans `src/Terminus/Terminus.csproj` et créer `release-notes/<version>/en.md` (+ `fr.md`) **avant** de compiler : ces notes sont embarquées dans le programme.
-2. Commit, puis étiquette `vX.Y.Z` poussée : le workflow `release.yml` lance les tests, publie l'exe, génère `SHA256SUMS.txt` et `release-notes.json` (`tools/make-release-assets.py`), crée la release en **brouillon**, envoie les trois fichiers, puis la publie.
-3. Chaque release doit donc contenir `Terminus.exe`, `SHA256SUMS.txt` et `release-notes.json`. Une version sans `Terminus.exe` est listée comme indisponible.
+- **Never closed**: System, Registry, smss, csrss, wininit, winlogon, services, lsass, dwm, fontdrvhost, svchost, and Terminus itself.
+- `explorer.exe`: a special warning and a mandatory confirmation.
+- A **confirmation is always asked** before a forced stop (menu, global right-click, the Del key, escalation after a soft close), with no "don't ask again" option.
+- The PID, name and start time are re-checked on the same handle before acting, so a reused PID is never mistaken for another process.
+- Terminus runs as a normal user (`asInvoker`). Administrator mode is optional, goes through UAC and is never silent. No kernel driver.
+- Local log: `%LocalAppData%\Terminus\log.txt`.
 
-## Sécurité
+## Known limits (honestly)
 
-- Jamais fermés : System, Registry, smss, csrss, wininit, winlogon, services, lsass, dwm, fontdrvhost, svchost, Terminus lui-même.
-- `explorer.exe` : avertissement spécial et confirmation obligatoire.
-- Confirmation avant tout arrêt forcé ; PID, nom et heure de démarrage revérifiés sur le même handle avant d'agir (pas de confusion si un PID est réutilisé).
-- Terminus tourne en utilisateur normal (`asInvoker`). Le mode administrateur est optionnel, via UAC, jamais silencieux. Aucun pilote noyau.
-- Journal local : `%LocalAppData%\Terminus\log.txt`.
+- **Applications running as administrator**: Windows (UIPI) stops a non-elevated program from intercepting or closing them. Terminus then offers **Relaunch as administrator**.
+- **Protected processes**: Windows refuses access to some processes, even as administrator.
+- **svchost**: all protected. Use the Services page to act service by service.
+- **Windows 11 taskbar**: the right-click there is identified through UI Automation, on a best-effort basis. When Windows does not provide the information, Terminus says so and does not simulate anything; use the shortcut directly on the window instead.
+- **Network per process**: only the number of connections is shown (throughput per process needs ETW, hence administrator rights). **GPU per process** is an estimate from the Windows performance counters.
+- **"Check this" is not an antivirus**: these are simple hints, never proof. There can be false positives (a legitimate unsigned program started from Downloads) and false negatives. Terminus never closes anything automatically.
+- **Fake Windows processes**: protection by name (`svchost`, `lsass`…) only applies to the real file: in `System32` and signed. A namesake anywhere else (Temp, Downloads, even `C:\Windows\Temp`) or unsigned is flagged "Check this" and can be closed after confirmation. If the path is unknown, Terminus protects it to be safe. A process that Windows itself marks as *critical* always stays protected (stopping it would cause a blue screen). The same rules exist for Linux and macOS names (`systemd`, `init`, `launchd`…), but Terminus only runs on Windows.
+- **Close with child processes**: the stop is forced, with a confirmation.
+- **Not included**: kernel driver, kernel sensors, MCP server, disk SMART.
 
-## Limites connues (honnêtement)
+## Build from source
 
-- **Applications lancées en administrateur** : Windows (UIPI) empêche un programme non élevé de les intercepter ou de les fermer. Terminus propose alors « Relancer en administrateur ».
-- **Processus protégés** : Windows refuse l'accès à certains processus, même en administrateur.
-- **svchost** : tous protégés ; utilisez la page Services pour agir service par service.
-- **Barre des tâches Windows 11** : le clic droit y est identifié via UI Automation, en « meilleur effort ». Si Windows ne fournit pas l'information, Terminus le dit et ne simule rien ; utilisez le raccourci directement sur la fenêtre.
-- **Réseau par processus** : seul le nombre de connexions est affiché (le débit par processus exige ETW, donc l'administrateur). **GPU par processus** : non disponible.
-- **« À vérifier » n'est pas un antivirus** : ce sont des indices simples, jamais une preuve. Il peut y avoir de faux positifs (un programme non signé légitime lancé depuis Téléchargements) et de faux négatifs. Terminus ne ferme jamais rien automatiquement.
-- **Faux processus Windows** : la protection par nom (svchost, lsass…) n'est valable que pour le vrai fichier : dans `System32` et signé. Un homonyme ailleurs (Temp, Téléchargements, même dans `C:\Windows\Temp`) ou non signé est démasqué : il est signalé « À vérifier » et peut être fermé après confirmation. Si le chemin est inconnu, Terminus protège par prudence. Un processus que Windows marque lui-même « critique » reste toujours protégé (l'arrêter provoquerait un écran bleu). Les mêmes règles existent pour Linux et macOS (`systemd`, `init`, `launchd`…), mais Terminus ne tourne que sous Windows.
-- **Fermer avec les sous-processus** : l'arrêt est forcé, avec confirmation.
-- **Mises à jour** : aucune vérification n'est implémentée.
-- **Non inclus** : pilote noyau, capteurs noyau, serveur MCP, SMART des disques.
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) on Windows 10/11 x64.
 
-## Licences
+```powershell
+git clone https://github.com/Skyarz31/Terminus.git
+cd Terminus
 
-Look : inspiré d'Apple, aux couleurs de GTA VI par défaut — le bleu `#395FCE` et le rose `#FF8395` (thème « Vice », clair ou sombre). Réglages → Thème : Système (suit Windows), Clair ou Sombre ; Réglages → Couleurs : « Vice » ou « Classique » (bleu seul). Cartes arrondies, contrôles segmentés, police Segoe UI Variable. La barre de titre est dessinée par Terminus ; toutes les couleurs sont dans `Views/Skin.cs`.
+dotnet build
+dotnet test
+dotnet run --project src/Terminus
+```
 
-Mode expert : par défaut Terminus reste simple (applications, programmes en arrière-plan, bouton « Fermer », pas de PID ni de chemins). Les détails techniques — PID, disque et réseau, connexions, historique, services, priorités, règles — apparaissent en activant **Réglages → Mode expert**.
+The debug build is in `src/Terminus/bin/Debug/net8.0-windows10.0.17763.0/Terminus.exe`.
 
-Langues : 12 langues — Français, English, Español, Português (Brasil), Deutsch, Italiano, Русский, Polski, Türkçe, 한국어, 简体中文, 繁體中文. La langue de Windows est choisie au premier lancement ; **Réglages → Apparence → Langue** change tout l'interface immédiatement, sans redémarrer. Les textes sont dans `tools/strings.pipe` (français + anglais) et `tools/lang/<code>.pipe` (autres langues) ; `tools/make-strings.ps1` les assemble dans `Resources/Strings.tsv`, et un test vérifie que chaque langue est complète avec les mêmes `{0}`/`{1}`. Seul le journal d'actions (`log.txt`) reste en français.
+To produce the same single compressed file as the releases:
 
-Page **Vérifications** : l'état de ce dont Terminus a besoin (version de Windows, clic droit global, raccourci, lancement avec Windows, droits administrateur, dossier de données) avec « Corriger », « Tout appliquer » et « Revérifier ». Rien ne change sans clic. Les Réglages sont rangés en onglets (Apparence, Contrôle, Système, Avancé en mode expert, À propos), avec un indicateur « Enregistré » et « Réinitialiser l'onglet ».
+```powershell
+dotnet publish src/Terminus -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
+```
 
-Arrêt forcé : une confirmation est **toujours** demandée (menu, clic droit global, touche Suppr, escalade après la fermeture douce), sans option « ne plus demander ».
+### Translations
 
-Licence de Terminus : [MIT](LICENSE) © 2026 Skyarz.
+The texts are in `tools/strings.pipe` (French + English) and `tools/lang/<code>.pipe` (the other languages). `tools/make-strings.ps1` assembles them into `src/Terminus/Resources/Strings.tsv`, and a test checks that every language is complete and keeps the same `{0}` / `{1}` placeholders.
 
-Interface : [WPF-UI](https://github.com/lepoco/wpfui) (MIT). Terminus s'inspire de l'ergonomie d'Argus, sans reprise de code, de textes ni d'icônes.
+```powershell
+powershell -NoProfile -File tools/make-strings.ps1
+```
+
+### Publishing a release (maintainers)
+
+1. Change `<Version>` in `src/Terminus/Terminus.csproj` and create `release-notes/<version>/en.md` (+ `fr.md`) **before** building: these notes are embedded in the program.
+2. Commit, then push a `vX.Y.Z` tag. The `release.yml` workflow runs the tests, publishes the exe, generates `SHA256SUMS.txt` and `release-notes.json` (`tools/make-release-assets.py`), creates the release as a **draft**, uploads the three files, then publishes it.
+3. Every release must therefore contain `Terminus.exe`, `SHA256SUMS.txt` and `release-notes.json`. A version without `Terminus.exe` is listed as unavailable in the Versions window.
+
+## License
+
+Terminus is released under the [MIT License](LICENSE) © 2026 Skyarz.
+
+The interface uses [WPF-UI](https://github.com/lepoco/wpfui) (MIT). Terminus is inspired by the ergonomics of Argus, with no code, text or icon taken from it.
