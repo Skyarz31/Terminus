@@ -337,6 +337,9 @@ set.tab.system|System
 set.tab.advanced|Zaawansowane
 set.tab.about|Informacje
 set.saved|Zapisano
+restart.text|Ustawienie zapisane. Uruchom ponownie Terminus, aby wystartował ze wszystkimi nowymi ustawieniami.
+restart.now|Uruchom ponownie
+restart.later|Później
 set.resettab|Resetuj kartę
 net.state.1|Zamknięte
 net.state.2|Nasłuchiwanie

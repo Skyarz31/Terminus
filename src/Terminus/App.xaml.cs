@@ -110,7 +110,7 @@ public partial class App : Application
         _s = new AppServices
         {
             Settings = settings, Procs = procs, Actions = actions, Menus = menus, Vm = vm, Alerts = alerts, Hook = hook, Hotkey = hotkey,
-            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), ChangeLanguage = ChangeLanguage, Quit = Quit,
+            ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), ChangeLanguage = ChangeLanguage, Quit = Quit, Restart = Restart,
         };
 
         UiMode.Expert = settings.ExpertMode;
@@ -129,7 +129,10 @@ public partial class App : Application
 
         // Le plus important d'abord : la fenêtre et sa liste. Tout le reste (icône de notification, clic droit global,
         // raccourci, historique, toasts, minuteries) démarre juste après, sans retarder l'affichage.
-        if (!background && !settings.StartHidden) ShowMain();
+        // Après « Redémarrer » : la fenêtre revient toujours, sur la page d'où l'on venait (même si « Démarrer masqué » est actif).
+        string? showPage = ShowArgument(e.Args);
+        if (showPage != null) ShowMain(showPage.Length > 0 ? showPage : null);
+        else if (!background && !settings.StartHidden) ShowMain();
         Dispatcher.BeginInvoke(DispatcherPriority.Background, () => FinishStartup(settings, alerts, hook, hotkey, vm));
 
         if (!settings.FirstRunDone)
@@ -281,6 +284,8 @@ public partial class App : Application
     /// </summary>
     private void ApplyPower()
     {
+        // Pendant la fermeture, la fenêtre qui se cache rappelle ceci alors que la collecte est déjà libérée.
+        if (_s.Exiting) return;
         var s = _s.Settings;
         bool visible = _main?.IsVisible == true;
         _windowVisible = visible;
@@ -310,6 +315,36 @@ public partial class App : Application
     {
         if (_main == null) return;
         if (_main.IsVisible && _main.IsActive) _main.Hide(); else ShowMain();
+    }
+
+    /// <summary>« --show » seul donne "", « --show settings » donne "settings", absent donne null.</summary>
+    internal static string? ShowArgument(string[] args)
+    {
+        int i = Array.IndexOf(args, "--show");
+        if (i < 0) return null;
+        return i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[i + 1] : "";
+    }
+
+    /// <summary>
+    /// Relance le même exe (il hérite des mêmes droits et des mêmes variables), puis quitte proprement.
+    /// La nouvelle instance attend la fin de celle-ci (--wait-pid) avant de prendre le verrou d'instance unique.
+    /// </summary>
+    private void Restart()
+    {
+        string? exe = Environment.ProcessPath;
+        if (string.IsNullOrEmpty(exe)) return;
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, $"--wait-pid {Environment.ProcessId} --show settings") { UseShellExecute = false });
+        }
+        catch (Exception ex)
+        {
+            ActionLog.Write("Redémarrage impossible", "Terminus", Environment.ProcessId, ex.Message);
+            MessageWindow.Show(Loc.T("app.name"), Loc.T("failed.heading"), ex.Message);
+            return;
+        }
+        ActionLog.Write("Redémarrage", "Terminus", Environment.ProcessId, "OK");
+        Quit();
     }
 
     private void Quit()

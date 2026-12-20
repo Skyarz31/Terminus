@@ -337,6 +337,9 @@ set.tab.system|Система
 set.tab.advanced|Дополнительно
 set.tab.about|О программе
 set.saved|Сохранено
+restart.text|Настройка сохранена. Перезапустите Terminus, чтобы он запустился со всеми новыми настройками.
+restart.now|Перезапустить
+restart.later|Позже
 set.resettab|Сбросить вкладку
 net.state.1|Закрыто
 net.state.2|Прослушивание

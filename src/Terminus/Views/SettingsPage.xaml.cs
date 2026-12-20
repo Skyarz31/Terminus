@@ -169,6 +169,7 @@ public partial class SettingsPage : UserControl
         _s.ApplyTheme();
         _s.ApplyHotkey();
         _s.ApplyPower();
+        _s.OfferRestart();
     }
 
     private void Persist()
@@ -184,6 +185,7 @@ public partial class SettingsPage : UserControl
         _set.Theme = Selected(ThemeCombo, "auto");
         _set.Save();
         _s.ApplyTheme();
+        _s.OfferRestart();
     }
 
     private void OnPaletteChanged(object sender, SelectionChangedEventArgs e)
@@ -192,6 +194,7 @@ public partial class SettingsPage : UserControl
         _set.Palette = Selected(PaletteCombo, "vice");
         _set.Save();
         _s.ApplyTheme();
+        _s.OfferRestart();
     }
 
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
@@ -201,6 +204,7 @@ public partial class SettingsPage : UserControl
         if (lang == _set.Language) return;
         _set.Language = lang;
         _set.Save();
+        _s.OfferRestart();
         // La page courante est détruite par le changement : on laisse d'abord finir ce gestionnaire.
         Dispatcher.BeginInvoke(_s.ChangeLanguage);
     }
@@ -226,6 +230,7 @@ public partial class SettingsPage : UserControl
         _set.Save();
         _s.Hook.Modifiers = mods;
         _s.Hook.Enabled = _set.GlobalRightClickEnabled;
+        _s.OfferRestart();
     }
 
     // ----- Raccourci global -----
@@ -252,6 +257,7 @@ public partial class SettingsPage : UserControl
         HotkeyBox.Text = HotkeyText(mods, _set.HotkeyVirtualKey);
         _s.ApplyHotkey();
         HotkeyHint.Text = Loc.T("set.hotkey.hint");
+        _s.OfferRestart();
     }
 
     private void OnHotkeyReset(object sender, RoutedEventArgs e)
@@ -261,6 +267,7 @@ public partial class SettingsPage : UserControl
         _set.Save();
         HotkeyBox.Text = HotkeyText(_set.HotkeyModifiers, _set.HotkeyVirtualKey);
         _s.ApplyHotkey();
+        _s.OfferRestart();
     }
 
     public static string HotkeyText(ModifierKeys2 mods, int vk)
@@ -283,6 +290,7 @@ public partial class SettingsPage : UserControl
         _set.LaunchAtStartup = LaunchToggle.IsChecked == true;
         _set.StartHidden = HiddenToggle.IsChecked == true;
         _set.Save();
+        _s.OfferRestart();
     }
 
     private void OnAlertsChanged(object sender, RoutedEventArgs e)
@@ -293,6 +301,7 @@ public partial class SettingsPage : UserControl
         _set.AlertSeconds = Selected(AlertSecCombo, 30);
         _set.Save();
         _s.ApplyPower();
+        _s.OfferRestart();
     }
 
     private void OnHistoryChanged(object sender, RoutedEventArgs e)
@@ -303,6 +312,7 @@ public partial class SettingsPage : UserControl
         _set.HistoryMaxMegabytes = Selected(MaxMbCombo, 200);
         _set.Save();
         _s.ApplyPower();
+        _s.OfferRestart();
     }
 
     // ----- Règles -----
@@ -312,6 +322,7 @@ public partial class SettingsPage : UserControl
         _set.RulesEnabled = RulesToggle.IsChecked == true;
         _set.Save();
         _s.ApplyPower();
+        _s.OfferRestart();
     }
 
     private void OnRuleAdd(object sender, RoutedEventArgs e)
@@ -319,15 +330,16 @@ public partial class SettingsPage : UserControl
         _rules.Add(new ProgramRule { ProgramName = "program.exe", Priority = PriorityLevel.BelowNormal });
         Persist();
         _s.ApplyPower();
+        _s.OfferRestart();
     }
 
     private void OnRuleRemove(object sender, RoutedEventArgs e)
     {
-        if (RulesGrid.SelectedItem is ProgramRule r) { _rules.Remove(r); Persist(); }
+        if (RulesGrid.SelectedItem is ProgramRule r) { _rules.Remove(r); Persist(); _s.OfferRestart(); }
     }
 
     private void OnRuleEdited(object sender, DataGridCellEditEndingEventArgs e) =>
-        Dispatcher.BeginInvoke(new Action(Persist), System.Windows.Threading.DispatcherPriority.Background);
+        Dispatcher.BeginInvoke(new Action(() => { Persist(); _s.OfferRestart(); }), System.Windows.Threading.DispatcherPriority.Background);
 
     // ----- Journal, admin -----
     private void OnLogOpen(object sender, RoutedEventArgs e) => ActionLog.Open();

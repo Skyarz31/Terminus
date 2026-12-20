@@ -337,6 +337,9 @@ set.tab.system|System
 set.tab.advanced|Erweitert
 set.tab.about|Info
 set.saved|Gespeichert
+restart.text|Einstellung gespeichert. Starten Sie Terminus neu, damit alle neuen Einstellungen übernommen werden.
+restart.now|Neu starten
+restart.later|Später
 set.resettab|Registerkarte zurücksetzen
 net.state.1|Geschlossen
 net.state.2|Empfang

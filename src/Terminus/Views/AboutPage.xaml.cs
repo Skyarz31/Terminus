@@ -35,6 +35,7 @@ public partial class AboutPage : UserControl
     {
         _s.Settings.CheckUpdates = CheckUpdatesToggle.IsChecked == true;
         _s.Settings.Save();
+        _s.OfferRestart();
     }
 
     private void OnVersions(object sender, RoutedEventArgs e) => VersionsWindow.Show(_s, Window.GetWindow(this));
@@ -44,6 +45,7 @@ public partial class AboutPage : UserControl
         _s.Settings.AutoReportOnError = AutoReportErrorToggle.IsChecked == true;
         _s.Settings.AutoReportDaily = AutoReportDailyToggle.IsChecked == true;
         _s.Settings.Save();
+        _s.OfferRestart();
     }
 
     private void OnReportFolder(object sender, RoutedEventArgs e) => DiagnosticsReport.OpenFolder();

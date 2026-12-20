@@ -337,6 +337,9 @@ set.tab.system|Sistema
 set.tab.advanced|Avanzado
 set.tab.about|Acerca de
 set.saved|Guardado
+restart.text|Ajuste guardado. Reinicie Terminus para que arranque con todos sus nuevos ajustes.
+restart.now|Reiniciar
+restart.later|Más tarde
 set.resettab|Restablecer la pestaña
 net.state.1|Cerrada
 net.state.2|Escucha

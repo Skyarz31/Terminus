@@ -337,6 +337,9 @@ set.tab.system|Sistem
 set.tab.advanced|Gelişmiş
 set.tab.about|Hakkında
 set.saved|Kaydedildi
+restart.text|Ayar kaydedildi. Tüm yeni ayarlarla başlaması için Terminus'u yeniden başlatın.
+restart.now|Yeniden başlat
+restart.later|Daha sonra
 set.resettab|Sekmeyi sıfırla
 net.state.1|Kapalı
 net.state.2|Dinleme

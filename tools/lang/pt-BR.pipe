@@ -337,6 +337,9 @@ set.tab.system|Sistema
 set.tab.advanced|Avançado
 set.tab.about|Sobre
 set.saved|Salvo
+restart.text|Configuração salva. Reinicie o Terminus para que ele volte com todas as novas configurações.
+restart.now|Reiniciar
+restart.later|Mais tarde
 set.resettab|Redefinir a aba
 net.state.1|Fechada
 net.state.2|Escuta

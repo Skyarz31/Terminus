@@ -45,6 +45,46 @@ public partial class MainWindow
         UpdateVersionBadge();
         UpdateChecker.AvailabilityChanged += OnAvailabilityChanged;
         Closed += (_, _) => UpdateChecker.AvailabilityChanged -= OnAvailabilityChanged;
+        _s.RestartPendingChanged += OnRestartPendingChanged;
+        Closed += (_, _) => _s.RestartPendingChanged -= OnRestartPendingChanged;
+        // Fenêtre recréée (changement de langue) : le bandeau revient s'il était affiché.
+        if (_s.RestartPending) SetRestartBar(true, animate: false);
+    }
+
+    // ----- Bandeau « Redémarrer » après un changement de réglage -----
+
+    private void OnRestartPendingChanged() => Dispatcher.BeginInvoke(() => SetRestartBar(_s.RestartPending, animate: true));
+
+    private void OnRestartNow(object sender, RoutedEventArgs e)
+    {
+        RestartNowBtn.IsEnabled = false;
+        _s.Restart();
+        RestartNowBtn.IsEnabled = true;   // seulement si le redémarrage a échoué (sinon l'appli est déjà fermée)
+    }
+
+    private void OnRestartLater(object sender, RoutedEventArgs e) => _s.DismissRestart();
+
+    private void SetRestartBar(bool show, bool animate)
+    {
+        bool visible = RestartBar.Visibility == Visibility.Visible && RestartBar.Opacity > 0.5;
+        if (show == visible && animate) return;
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+        var duration = TimeSpan.FromMilliseconds(animate ? 260 : 0);
+        if (show)
+        {
+            RestartBar.Visibility = Visibility.Visible;
+            RestartBar.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(1, duration) { EasingFunction = ease });
+            RestartBarShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(0, duration) { EasingFunction = ease });
+        }
+        else
+        {
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(animate ? 180 : 0));
+            fade.Completed += (_, _) => { if (!_s.RestartPending) RestartBar.Visibility = Visibility.Collapsed; };
+            RestartBar.BeginAnimation(OpacityProperty, fade);
+            RestartBarShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(24, TimeSpan.FromMilliseconds(animate ? 180 : 0)));
+        }
     }
 
     private void OnAvailabilityChanged() => Dispatcher.BeginInvoke(UpdateVersionBadge);

@@ -338,6 +338,9 @@ set.tab.system	Système	System	Sistema	Sistema	System	Sistema	Система	Sys
 set.tab.advanced	Avancé	Advanced	Avanzado	Avançado	Erweitert	Avanzate	Дополнительно	Zaawansowane	Gelişmiş	고급	高级	進階
 set.tab.about	À propos	About	Acerca de	Sobre	Info	Informazioni	О программе	Informacje	Hakkında	정보	关于	關於
 set.saved	Enregistré	Saved	Guardado	Salvo	Gespeichert	Salvato	Сохранено	Zapisano	Kaydedildi	저장됨	已保存	已儲存
+restart.text	Réglage enregistré. Redémarrez Terminus pour qu'il reparte avec tous vos nouveaux réglages.	Setting saved. Restart Terminus so it starts again with all your new settings.	Ajuste guardado. Reinicie Terminus para que arranque con todos sus nuevos ajustes.	Configuração salva. Reinicie o Terminus para que ele volte com todas as novas configurações.	Einstellung gespeichert. Starten Sie Terminus neu, damit alle neuen Einstellungen übernommen werden.	Impostazione salvata. Riavvia Terminus perché riparta con tutte le nuove impostazioni.	Настройка сохранена. Перезапустите Terminus, чтобы он запустился со всеми новыми настройками.	Ustawienie zapisane. Uruchom ponownie Terminus, aby wystartował ze wszystkimi nowymi ustawieniami.	Ayar kaydedildi. Tüm yeni ayarlarla başlaması için Terminus'u yeniden başlatın.	설정이 저장되었습니다. 새 설정을 모두 적용하려면 Terminus를 다시 시작하세요.	设置已保存。重新启动 Terminus，让它使用全部新设置。	設定已儲存。重新啟動 Terminus，讓它套用所有新設定。
+restart.now	Redémarrer	Restart	Reiniciar	Reiniciar	Neu starten	Riavvia	Перезапустить	Uruchom ponownie	Yeniden başlat	다시 시작	重新启动	重新啟動
+restart.later	Plus tard	Later	Más tarde	Mais tarde	Später	Più tardi	Позже	Później	Daha sonra	나중에	稍后	稍後
 set.resettab	Réinitialiser l'onglet	Reset tab	Restablecer la pestaña	Redefinir a aba	Registerkarte zurücksetzen	Reimposta la scheda	Сбросить вкладку	Resetuj kartę	Sekmeyi sıfırla	탭 초기화	重置此标签页	重設此索引標籤
 net.state.1	Fermée	Closed	Cerrada	Fechada	Geschlossen	Chiusa	Закрыто	Zamknięte	Kapalı	닫힘	已关闭	已關閉
 net.state.2	Écoute	Listen	Escucha	Escuta	Empfang	Ascolto	Прослушивание	Nasłuchiwanie	Dinleme	수신 대기	监听	接聽

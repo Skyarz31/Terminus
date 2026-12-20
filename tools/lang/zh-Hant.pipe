@@ -337,6 +337,9 @@ set.tab.system|系統
 set.tab.advanced|進階
 set.tab.about|關於
 set.saved|已儲存
+restart.text|設定已儲存。重新啟動 Terminus，讓它套用所有新設定。
+restart.now|重新啟動
+restart.later|稍後
 set.resettab|重設此索引標籤
 net.state.1|已關閉
 net.state.2|接聽

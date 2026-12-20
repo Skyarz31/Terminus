@@ -120,10 +120,17 @@ public sealed class ProcessService : IDisposable
 
     public void Start() => _thread.Start();
 
-    public void RequestRefresh() { _refreshNow = true; _wake.Set(); }
+    public void RequestRefresh() { _refreshNow = true; Wake(); }
 
     /// <summary>Appelé quand l'intervalle change pour réveiller la boucle immédiatement.</summary>
-    public void Poke() => _wake.Set();
+    public void Poke() => Wake();
+
+    /// <summary>Un réveil qui arrive après Dispose (fermeture de l'appli) est simplement ignoré.</summary>
+    private void Wake()
+    {
+        if (_stop) return;
+        try { _wake.Set(); } catch (ObjectDisposedException) { }
+    }
 
     private void Run()
     {

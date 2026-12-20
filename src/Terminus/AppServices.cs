@@ -31,4 +31,24 @@ public sealed class AppServices
     public bool Reloading { get; set; }
     public Action<string> ShowPage { get; set; } = _ => { };
     public Action Quit { get; set; } = () => { };
+    /// <summary>Ferme Terminus et le relance aussitôt (même exe, mêmes droits), rouvert sur la page Réglages.</summary>
+    public Action Restart { get; set; } = () => { };
+
+    /// <summary>Vrai quand un réglage a changé depuis le démarrage et que l'utilisateur n'a pas répondu « Plus tard ».</summary>
+    public bool RestartPending { get; private set; }
+    /// <summary>Le bandeau « Redémarrer » doit apparaître ou disparaître.</summary>
+    public event Action? RestartPendingChanged;
+
+    /// <summary>Appelé après chaque changement de réglage fait par l'utilisateur : propose de redémarrer Terminus.</summary>
+    public void OfferRestart()
+    {
+        RestartPending = true;
+        RestartPendingChanged?.Invoke();
+    }
+
+    public void DismissRestart()
+    {
+        RestartPending = false;
+        RestartPendingChanged?.Invoke();
+    }
 }

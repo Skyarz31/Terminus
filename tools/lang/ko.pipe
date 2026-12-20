@@ -337,6 +337,9 @@ set.tab.system|시스템
 set.tab.advanced|고급
 set.tab.about|정보
 set.saved|저장됨
+restart.text|설정이 저장되었습니다. 새 설정을 모두 적용하려면 Terminus를 다시 시작하세요.
+restart.now|다시 시작
+restart.later|나중에
 set.resettab|탭 초기화
 net.state.1|닫힘
 net.state.2|수신 대기

@@ -338,6 +338,9 @@ set.tab.system|Système|System
 set.tab.advanced|Avancé|Advanced
 set.tab.about|À propos|About
 set.saved|Enregistré|Saved
+restart.text|Réglage enregistré. Redémarrez Terminus pour qu'il reparte avec tous vos nouveaux réglages.|Setting saved. Restart Terminus so it starts again with all your new settings.
+restart.now|Redémarrer|Restart
+restart.later|Plus tard|Later
 set.resettab|Réinitialiser l'onglet|Reset tab
 net.state.1|Fermée|Closed
 net.state.2|Écoute|Listen

@@ -337,6 +337,9 @@ set.tab.system|Sistema
 set.tab.advanced|Avanzate
 set.tab.about|Informazioni
 set.saved|Salvato
+restart.text|Impostazione salvata. Riavvia Terminus perché riparta con tutte le nuove impostazioni.
+restart.now|Riavvia
+restart.later|Più tardi
 set.resettab|Reimposta la scheda
 net.state.1|Chiusa
 net.state.2|Ascolto
