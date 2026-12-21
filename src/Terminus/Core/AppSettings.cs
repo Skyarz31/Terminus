@@ -59,6 +59,8 @@ public sealed class AppSettings
     public bool CheckUpdates { get; set; } = true;
     public long LastUpdateCheck { get; set; } = 0;
     public string KnownLatest { get; set; } = "";
+    /// <summary>Newer version already announced by a notification (each new version is announced once).</summary>
+    public string AnnouncedUpdate { get; set; } = "";
     /// <summary>Dernière version lancée : sert à n'afficher les nouveautés qu'une fois, après une mise à jour.</summary>
     public string LastRunVersion { get; set; } = "";
 

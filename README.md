@@ -90,7 +90,7 @@ Nothing else is installed: no service, no driver, no registry key besides the op
 
 ## Updates
 
-- The version number at the bottom left becomes **"↑ x.y.z"** when a newer release exists. Click it to open the **Versions** window: one card per published release (date, size, notes) with **Update**, **Reinstall** or **Go back to this version**. Going back is as easy as updating, and your settings are kept.
+- When a newer release exists, **a notification appears once** for that version (click it to open the Versions window), the version number at the bottom left becomes a **filled colored "↑ x.y.z" pill**, and the notification-area tooltip says so. Terminus looks again every hour while it runs. Click it to open the **Versions** window: one card per published release (date, size, notes) with **Update**, **Reinstall** or **Go back to this version**. Going back is as easy as updating, and your settings are kept.
 - After an update, a **What's new** window appears once (the notes are embedded in the program, no network needed).
 - **Nothing is installed without your click, and Terminus never asks for administrator rights.** If its folder is not writable it says so. No telemetry.
 - The automatic check makes **at most one anonymous request to `api.github.com` every 12 hours** (User-Agent `Terminus/<version>`, nothing that identifies your machine). Turn it off in **Settings → About**; the **Check for updates** button stays available.

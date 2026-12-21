@@ -23,6 +23,8 @@ public sealed class TrayService : IDisposable
 
         Rebuild();
         _icon.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) OpenRequested?.Invoke(); };
+        _icon.BalloonTipClicked += (_, _) => { var a = _balloonClick; _balloonClick = null; a?.Invoke(); };
+        _icon.BalloonTipClosed += (_, _) => _balloonClick = null;
     }
 
     /// <summary>(Re)construit le menu avec la langue courante.</summary>
@@ -44,12 +46,23 @@ public sealed class TrayService : IDisposable
         if ((DateTime.Now - _lastTooltip).TotalSeconds < 1) return;
         _lastTooltip = DateTime.Now;
         int ram = snap.RamTotal > 0 ? (int)(snap.RamUsed * 100 / snap.RamTotal) : 0;
-        string text = $"Terminus — CPU {snap.Cpu:0} %  ·  RAM {ram} %";
+        var up = UpdateChecker.Available;
+        string text = (up != null && up > Updater.Current ? $"Terminus ↑ {up}" : "Terminus") + $" — CPU {snap.Cpu:0} %  ·  RAM {ram} %";
         _icon.Text = text.Length > 63 ? text[..63] : text;
+    }
+
+    private Action? _balloonClick;
+
+    /// <summary>Information bubble; a click on it runs <paramref name="onClick"/>.</summary>
+    public void NotifyInfo(string title, string text, Action onClick)
+    {
+        _balloonClick = onClick;
+        try { _icon.ShowBalloonTip(15000, title, text, ToolTipIcon.Info); } catch { }
     }
 
     public void Notify(string title, string text)
     {
+        _balloonClick = null;
         try { _icon.ShowBalloonTip(5000, title, text, ToolTipIcon.Warning); } catch { }
     }
 

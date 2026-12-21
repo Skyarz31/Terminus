@@ -166,6 +166,14 @@ public partial class App : Application
         alerts.FallbackNotice += (t, b) => Dispatcher.BeginInvoke(() => _tray?.Notify(t, b));
         alerts.CloseRequested += OnToastClose;
 
+        // A newer version: a notification once per version (click: the Versions window), and a fresh look every hour,
+        // since Terminus often runs for days in the notification area (GitHub is still asked at most every 12 hours).
+        UpdateChecker.AvailabilityChanged += () => Dispatcher.BeginInvoke(AnnounceUpdate);
+        AnnounceUpdate();
+        var updateTimer = new DispatcherTimer { Interval = TimeSpan.FromHours(1) };
+        updateTimer.Tick += (_, _) => UpdateChecker.CheckInBackground(settings);
+        updateTimer.Start();
+
         hook.Triggered += OnHookTriggered;
         if (!hook.Install())
             ActionLog.Write("Hook souris", "Terminus", Environment.ProcessId, "Installation impossible");
@@ -350,6 +358,17 @@ public partial class App : Application
         }
         ActionLog.Write("Redémarrage", "Terminus", Environment.ProcessId, "OK");
         Quit();
+    }
+
+    private void AnnounceUpdate()
+    {
+        var v = UpdateChecker.Available;
+        if (v == null || v <= Updater.Current || _tray == null || _s.Settings.AnnouncedUpdate == v.ToString()) return;
+        _s.Settings.AnnouncedUpdate = v.ToString();
+        _s.Settings.Save();
+        ActionLog.Write("Update announced", "Terminus", Environment.ProcessId, v.ToString() + (_suffix.Length > 0 ? " (test instance: no bubble)" : ""));
+        if (_suffix.Length > 0) return;   // a test instance never shows a notification on the user's screen
+        _tray.NotifyInfo("Terminus", Loc.T("upd.badge.new", v), () => { ShowMain(); VersionsWindow.Show(_s, _main); });
     }
 
     private void Quit()

@@ -91,15 +91,18 @@ public partial class MainWindow
 
     private void OnVersionClick(object sender, RoutedEventArgs e) => VersionsWindow.Show(_s, this);
 
-    /// <summary>« v1.6.6 » en gris ; « ↑ 1.7.0 » dans la couleur d'accent quand une version plus récente est publiée. Pas de fenêtre qui s'impose.</summary>
+    /// <summary>« v1.6.6 » en gris ; « ↑ 1.7.0 » en pastille pleine (couleur d'accent) quand une version plus récente est publiée.</summary>
     private void UpdateVersionBadge()
     {
         var available = UpdateChecker.Available;
         bool newer = available != null && available > Updater.Current;
         VersionBadgeText.Text = newer ? "↑ " + available : "v" + Updater.Current;
-        VersionBadgeText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, newer ? "TAccentBrush" : "TFaintBrush");
+        // a newer version: a filled accent pill with white text, hard to miss; otherwise a faint label
+        if (newer) VersionBadgeText.Foreground = System.Windows.Media.Brushes.White;
+        else VersionBadgeText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TFaintBrush");
         VersionBadge.SetResourceReference(System.Windows.Controls.Control.BorderBrushProperty, newer ? "TAccentBrush" : "TLineBrush");
-        VersionBadge.Background = System.Windows.Media.Brushes.Transparent;
+        if (newer) VersionBadge.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "TAccentBrush");
+        else VersionBadge.Background = System.Windows.Media.Brushes.Transparent;
         VersionBadge.ToolTip = newer ? Loc.T("upd.badge.new", available!) : Loc.T("upd.badge.tip");
     }
 

@@ -5,7 +5,7 @@ using Terminus.Core;
 namespace Terminus.Services;
 
 /// <summary>
-/// Vérification discrète au démarrage (au plus toutes les 12 h) : enregistre seulement s'il existe une version stable plus récente.
+/// Vérification au démarrage puis toutes les heures tant que Terminus tourne (GitHub est interrogé au plus toutes les 12 h) : enregistre seulement s'il existe une version stable plus récente.
 /// Rien n'est téléchargé ni installé sans le clic de l'utilisateur.
 /// </summary>
 public static class UpdateChecker
@@ -19,6 +19,10 @@ public static class UpdateChecker
 
     public static async void CheckInBackground(AppSettings s)
     {
+#if DEBUG
+        // Tests only (Debug build): pretend a newer version is out, nothing is downloaded
+        if (Environment.GetEnvironmentVariable("TERMINUS_FAKE_UPDATE") is { } fake && Version.TryParse(fake, out var fv)) { SetAvailable(fv); return; }
+#endif
         if (!s.CheckUpdates || Disabled) return;
         if (s.KnownLatest.Length > 0 && Version.TryParse(s.KnownLatest, out var known) && known > Updater.Current) SetAvailable(known);
         if ((DateTime.UtcNow - new DateTime(Math.Clamp(s.LastUpdateCheck, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks), DateTimeKind.Utc)).TotalHours < 12) return;
