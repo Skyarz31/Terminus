@@ -86,6 +86,7 @@ Nothing else is installed: no service, no driver, no registry key besides the op
 - **12 languages**: Français, English, Español, Português (Brasil), Deutsch, Italiano, Русский, Polski, Türkçe, 한국어, 简体中文, 繁體中文. Change it in **Settings → Appearance → Language**; the whole interface switches at once, with no restart. Only the action log (`log.txt`) stays in French.
 - **Checks page**: the state of what Terminus needs (Windows version, global right-click, shortcut, start with Windows, administrator rights, data folder), with **Fix**, **Apply all** and **Check again**. Nothing changes without a click.
 - Notification-area icon and CPU alerts.
+- **Works with Quai** (the file explorer): right-click a running program in Quai → **Close the program**, and Quai hands it to Terminus, which closes it exactly like its own *Close process* (protected programs refused, a forced stop always confirmed). Quai first makes sure it is talking to the real Terminus: see *Safety*.
 
 ## Updates
 
@@ -105,6 +106,7 @@ Nothing else is installed: no service, no driver, no registry key besides the op
 - The PID, name and start time are re-checked on the same handle before acting, so a reused PID is never mistaken for another process.
 - Terminus runs as a normal user (`asInvoker`). Administrator mode is optional, goes through UAC and is never silent. No kernel driver.
 - Local log: `%LocalAppData%\Terminus\log.txt`.
+- **Quai channel**: a named pipe open to your Windows account only (`\\.\pipe\Terminus.Bridge.<your SID>`), nothing on the network. Terminus creates a random 256-bit key once, in `%LocalAppData%\Terminus\bridge.key` (readable by your account only). Quai asks a fresh random question, and Terminus must answer with an HMAC-SHA256 of it made with that key; a program that merely calls itself `Terminus.exe` cannot. Quai's request to close a program is signed the same way, so no other program can make Terminus close anything through this channel. The key never travels on the pipe.
 
 ## Known limits (honestly)
 

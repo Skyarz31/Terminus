@@ -1,0 +1,3 @@
+### Works with Quai
+- **Quai** (the file explorer) can now hand a running program to Terminus: right-click a running `.exe`, or the folder it runs from, in Quai → **Close the program**. Terminus closes it exactly like its own *Close process*: protected programs are refused, and a forced stop is always confirmed.
+- Quai makes sure it talks to the real Terminus: a private channel open to your Windows account only, and a random 256-bit key created on your PC (`%LocalAppData%\Terminus\bridge.key`). Terminus answers a fresh question with an HMAC of that key, and Quai's requests are signed the same way. A program that merely calls itself `Terminus.exe` is not trusted. Nothing goes over the network.

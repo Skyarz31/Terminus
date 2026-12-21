@@ -17,6 +17,7 @@ namespace Terminus;
 public partial class App : Application
 {
     private Mutex? _mutex;
+    private string _suffix = "";
     private EventWaitHandle? _showEvent;
     private AppServices _s = null!;
     private MainWindow? _main;
@@ -55,6 +56,7 @@ public partial class App : Application
             AppSettings.DataFolder = System.IO.Path.Combine(AppSettings.DataFolder, "test-" + suffix);
 #endif
         UpdateChecker.Disabled = suffix.Length > 0;   // une instance de test ne contacte jamais le réseau d'elle-même
+        _suffix = suffix;
         _mutex = new Mutex(true, @"Local\Terminus.SingleInstance" + suffix, out bool created);
         _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Terminus.ShowWindow" + suffix);
         if (!created)
@@ -153,6 +155,9 @@ public partial class App : Application
         // Le lancement avec Windows ne doit pas rester cassé si le dossier de Terminus a été déplacé ou supprimé.
         if (!UpdateChecker.Disabled) StartupManager.RepairLaunchAtLogin();
         try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
+
+        // Private channel for Quai (the file explorer): it recognizes Terminus with a shared key and can ask it to close a program.
+        QuaiBridge.Start(_s, _suffix);
 
         _tray = new TrayService();
         _tray.OpenRequested += () => Dispatcher.Invoke(() => ShowMain());

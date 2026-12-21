@@ -14,7 +14,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Resources\terminus.ico</ApplicationIcon>
-    <Version>1.7.3</Version>
+    <Version>1.8.0</Version>
     <Product>Terminus</Product>
     <Description>Gestionnaire de processus moderne avec clic droit « Fermer le processus »</Description>
     <SatelliteResourceLanguages>fr;en</SatelliteResourceLanguages>
