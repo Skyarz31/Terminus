@@ -15,11 +15,12 @@
                 Background="{DynamicResource TWarnSoftBrush}" CornerRadius="10">
             <TextBlock x:Name="ExplorerText" TextWrapping="Wrap" />
         </Border>
-        <Border Margin="0,14,0,0" Padding="12,10" Background="{DynamicResource TDangerSoftBrush}" CornerRadius="10">
+        <Border x:Name="WarningBox" Margin="0,14,0,0" Padding="12,10" Background="{DynamicResource TDangerSoftBrush}" CornerRadius="10">
             <TextBlock x:Name="Warning" TextWrapping="Wrap" />
         </Border>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
             <ui:Button x:Name="CancelButton" Margin="0,0,8,0" MinWidth="96" IsCancel="True" Click="OnCancel" />
+            <ui:Button x:Name="FoldersButton" Margin="0,0,8,0" Visibility="Collapsed" Click="OnFolders" />
             <ui:Button x:Name="OkButton" Appearance="Danger" MinWidth="120" Click="OnOk" />
         </StackPanel>
     </StackPanel>

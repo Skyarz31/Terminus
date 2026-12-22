@@ -44,9 +44,12 @@ internal static class WindowService
         if ((ex & NativeMethods.WS_EX_TOOLWINDOW) != 0 && (ex & NativeMethods.WS_EX_APPWINDOW) == 0) return false;
         if (!allowCloaked && IsCloaked(hwnd)) return false;
         if (NativeMethods.GetWindowTextLength(hwnd) <= 0) return false;
-        string cls = GetClass(hwnd);
-        return cls is not ("Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd");
+        return !IsShellWindow(hwnd);
     }
+
+    /// <summary>The desktop and the taskbar: WM_CLOSE there opens the "Shut down Windows" dialog, so nobody ever sends it.</summary>
+    private static bool IsShellWindow(IntPtr hwnd) =>
+        GetClass(hwnd) is "Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd";
 
     /// <summary>PID du vrai processus d'une application UWP/Store derrière ApplicationFrameHost (0 si introuvable).</summary>
     public static int ResolveUwpChildPid(IntPtr frameWindow)
@@ -103,16 +106,59 @@ internal static class WindowService
         return list;
     }
 
-    /// <summary>Toutes les fenêtres de haut niveau (visibles ou non) appartenant à un PID.</summary>
+    /// <summary>The windows of a program one can see (minimized or on another desktop included), without the desktop and the taskbar.</summary>
+    public static List<IntPtr> GetMainWindows(int pid)
+    {
+        var list = new List<IntPtr>();
+        NativeMethods.EnumWindows((hwnd, _) =>
+        {
+            // The owner is checked first: it is the cheap test, and it rules out almost every window.
+            int owner = GetPid(hwnd);
+            if (owner != pid && (GetClass(hwnd) != UwpFrameClass || ResolveUwpChildPid(hwnd) != pid)) return true;
+            if (IsAppWindow(hwnd, allowCloaked: true)) list.Add(hwnd);
+            return true;
+        }, IntPtr.Zero);
+        return list;
+    }
+
+    /// <summary>Toutes les fenêtres de haut niveau (visibles ou non) appartenant à un PID, sauf le bureau et la barre des tâches.</summary>
     public static List<IntPtr> GetWindowsOfProcess(int pid)
     {
         var list = new List<IntPtr>();
         NativeMethods.EnumWindows((hwnd, _) =>
         {
-            if (GetPid(hwnd) == pid && NativeMethods.GetWindow(hwnd, NativeMethods.GW_OWNER) == IntPtr.Zero) list.Add(hwnd);
+            if (GetPid(hwnd) == pid && NativeMethods.GetWindow(hwnd, NativeMethods.GW_OWNER) == IntPtr.Zero && !IsShellWindow(hwnd)) list.Add(hwnd);
             return true;
         }, IntPtr.Zero);
         return list;
+    }
+
+    /// <summary>Every visible top-level window of a program, dialogs included (they have an owner).</summary>
+    public static HashSet<IntPtr> GetVisibleWindows(int pid)
+    {
+        var set = new HashSet<IntPtr>();
+        NativeMethods.EnumWindows((hwnd, _) =>
+        {
+            if (GetPid(hwnd) == pid && NativeMethods.IsWindowVisible(hwnd) && !IsCloaked(hwnd) && !IsShellWindow(hwnd)
+                && NativeMethods.GetWindowRect(hwnd, out var r) && r.Right - r.Left > 60 && r.Bottom - r.Top > 40) set.Add(hwnd);
+            return true;
+        }, IntPtr.Zero);
+        return set;
+    }
+
+    /// <summary>The program shown by this window (Store apps: the real process behind the frame).</summary>
+    public static int OwnerPid(IntPtr hwnd)
+    {
+        if (GetClass(hwnd) == UwpFrameClass && ResolveUwpChildPid(hwnd) is var real and not 0) return real;
+        return GetPid(hwnd);
+    }
+
+    /// <summary>Restores a window if it is minimized and brings it to the front.</summary>
+    public static void BringForward(IntPtr hwnd)
+    {
+        if (TestLock.Active) return; // a test never takes the focus
+        if (NativeMethods.IsIconic(hwnd)) NativeMethods.ShowWindowAsync(hwnd, 9 /* SW_RESTORE */);
+        NativeMethods.SetForegroundWindow(hwnd);
     }
 
     public enum HitKind { None, Application, Taskbar, Desktop }

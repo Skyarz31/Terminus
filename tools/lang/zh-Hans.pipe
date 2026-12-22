@@ -27,7 +27,7 @@ col.name|名称
 col.status|状态
 col.cpu|处理器
 col.ram|内存
-col.disk|磁盘
+col.disk|读/写
 col.net|网络
 col.pid|PID
 col.publisher|发布者
@@ -74,8 +74,7 @@ prio.below|低于正常
 prio.idle|低
 confirm.title|确认结束
 confirm.heading1|结束 {0}？
-confirm.headingN|结束 {0} 个进程？
-confirm.more|……以及另外 {0} 个
+confirm.headingN|停止 {0} 个程序？
 confirm.warning|未保存的数据将会丢失。
 confirm.explorer|注意：explorer.exe 负责任务栏、开始菜单、桌面和文件资源管理器窗口。它会被结束，之后 Windows 通常会在几秒内自动重新启动它。已打开的文件资源管理器窗口将被关闭。
 confirm.ok|结束
@@ -123,7 +122,6 @@ conn.remote|远程地址
 conn.state|状态
 conn.count|{0} 个连接
 conn.needadmin|Windows 要求管理员权限才能关闭连接。是否以管理员身份重新启动 Terminus？
-conn.listening|监听
 net.cannotclose|只能关闭 IPv4 TCP 连接。
 net.closefailed|Windows 拒绝关闭该连接（代码 {0}）。
 locks.drop|将文件或文件夹拖到此处（或窗口的任意位置），查看哪些应用正在使用它。
@@ -173,17 +171,16 @@ startup.enabled|已启用
 startup.disabled|已禁用
 startup.needadmin|此项目对所有用户通用：需要管理员权限。是否以管理员身份重新启动 Terminus？
 welcome.1.title|右键一点，关闭任何应用
-welcome.1.body|在任意窗口上执行 {0}。Terminus 会显示菜单：正常关闭、强制结束、连同子进程一起关闭、信息、优先级。普通右键永远不会被改动。
+welcome.1.body|在任意窗口上执行 {0}。Terminus 会显示菜单：关闭程序、仅关闭此窗口、强制停止、查看信息。普通右键单击不受影响。
 welcome.rightclick| + 右键
-welcome.2.title|三种视图，两种模式
-welcome.2.body|按应用（Chrome 和 Edge 归为一组）、树状或列表。简单模式只显示你打开的应用，并带有“关闭”按钮。F5 刷新，Ctrl+F 搜索。把文件拖进窗口即可知道谁在使用它。
+welcome.2.title|清晰的列表，简单的答案
+welcome.2.body|每个程序占一行，并带有关闭按钮。电脑变慢时，点击“电脑为什么慢？”。将文件拖入窗口即可查看谁在使用它。技术细节位于左下角的专家模式中。
 welcome.3.title|随时待命
 welcome.3.body|Terminus 驻留在通知区域，几乎不占资源。按 {1} 显示或隐藏窗口。一切都留在你的电脑上：不会发送任何数据。
 welcome.back|上一步
 welcome.next|下一步
 welcome.start|开始使用
 alert.title|{0} 占用大量 CPU
-alert.body|{0}，已超过 {1} 秒。
 alert.close|关闭
 alert.ignore|忽略
 taskbar.unknown|Terminus 无法识别任务栏中的这个应用（Windows 并不总是提供该信息）。请直接在应用窗口中使用快捷键。
@@ -215,7 +212,7 @@ set.startup|启动
 set.launch|随 Windows 启动 Terminus
 set.starthidden|启动时最小化到通知区域
 set.alerts|提醒
-set.alerts.enable|应用占用 CPU 过多时提醒
+set.alerts.enable|后台程序占用处理器过多时提醒
 set.alerts.cpu|CPU 阈值
 set.alerts.seconds|至少持续
 set.history|历史记录
@@ -240,7 +237,7 @@ set.admin|管理员权限
 set.admin.on|Terminus 正以管理员身份运行。
 set.admin.off|Terminus 正以普通用户身份运行（推荐）。只有处理提升权限的应用、服务和关闭连接时才需要管理员权限。
 set.privacy|隐私
-set.privacy.text|无遥测，不发送数据，不检查更新。只有点击“在线搜索”时才会打开浏览器。
+set.privacy.text|无遥测，不发送数据。Terminus 仅向 GitHub 查询是否有新版本，最多每 12 小时一次，且不会识别您的身份（可在上方关闭）。只有点击“在线搜索”时才会打开浏览器。
 set.about|关于
 set.about.text|Terminus {0}：免费、本地运行、无广告。作者：{1}。WPF-UI 界面（MIT 许可证）。
 set.about.discord|加入 Discord
@@ -474,3 +471,56 @@ upd.err.big|响应过大。
 upd.err.404|未找到公开版本（GitHub 返回 404）。仓库可能是私有的。
 upd.err.limit|GitHub 目前正在限制请求，请几分钟后重试。
 upd.err.http|GitHub 返回了错误（{0}）。
+units.bytes|B,KB,MB,GB,TB
+units.time|天,小时,分,秒
+col.disk.tip|程序读取和写入的全部内容：磁盘，以及网络和程序之间的交换。
+confirm.close.title|关闭前确认
+confirm.close.heading1|关闭 {0}？
+confirm.close.headingN|关闭 {0} 个程序？
+confirm.close.note|这些程序一起运行：其中一个启动了其他程序。每个程序都会正常关闭，仍可提示您保存。
+confirm.folders|仅关闭文件夹
+asking.heading|{0} 仍处于打开状态
+asking.body|它可能正在等待您的答复，例如是否保存工作。强制停止会丢失未保存的内容。
+asking.show|显示该程序
+locks.missing|此文件或文件夹不存在（或已被删除）。
+locks.failed|Windows 无法给出答复：{0}
+locks.gone.body|请重新检查该文件：它现在可能已可用。
+menu.closewindow|仅关闭此窗口
+menu.windows|关闭单个窗口
+detail.multi|已选择 {0} 行。处理器：{1}。内存：{2}。
+history.unavailable|历史记录目前不可用。请重新启动 Terminus 再试。
+history.clear.heading|清除所有历史记录？
+history.clear.body|所有已记录的测量数据都将被删除，且无法撤消。
+svc.stop.heading|停止“{0}”？
+svc.stop.body|依赖此服务的程序可能会停止工作。您可以在此处重新启动它。
+alert.body.cores|后台占用核心数：{0}，已超过 {1} 秒。
+alert.mem.title|内存即将用尽（{0}）
+alert.mem.body|占用最多的是 {0}：{1}。
+alert.show|查看
+alert.startup.title|{0} 现在会随 Windows 启动
+alert.startup.body|该程序刚刚将自己添加到启动项。禁用不会卸载它。
+startup.run|您的帐户
+startup.run.all|所有帐户
+set.alerts.core1|1 个满载核心
+set.alerts.cores|{0} 个核心
+set.alerts.allcores|整个处理器
+set.alerts.hint|前台程序（例如游戏）不会触发提醒。
+set.alerts.memory|电脑内存即将用尽时提醒
+set.alerts.startup|程序将自己添加到 Windows 启动项时提醒
+slow.button|电脑为什么慢？
+slow.measuring|正在测量，请稍候几秒…
+slow.again|重新测量
+slow.close|关闭 {0}
+slow.free|释放空间
+slow.cores|{1} 个核心中的 {0} 个
+slow.top|占用最多的是 {0}（{1}）。
+slow.notop|没有特别突出的程序。
+slow.memory|内存即将用尽（{0}）。
+slow.cpu|处理器几乎满载（{0}）。
+slow.onecore|{0} 正在全力运行（{1}）。如果它变慢，原因就在这里：请等它完成或将其关闭。电脑其余部分正常。
+slow.disk|磁盘几乎满载（{0}）。
+slow.gpu|显卡几乎满载（{0}）。
+slow.space|Windows 驱动器即将用尽：剩余 {0}。Windows 需要可用空间才能正常运行。
+slow.nothing|目前一切正常：处理器 {0}，内存 {1}。请在电脑变慢时重新测量；如果只有网络慢，则是连接问题。
+damaged.settings|无法读取您的设置：Terminus 已恢复默认值。旧文件已保留为 {0}。
+damaged.history|历史记录文件已损坏：现在开始新的记录。

@@ -4,7 +4,7 @@
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Style="{StaticResource TerminusWindow}"
         Width="480" SizeToContent="Height" ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True">
+        PreviewKeyDown="OnKey" WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True">
     <StackPanel Margin="26,22,26,22">
         <TextBlock x:Name="Heading" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" />
         <Border Height="1" Background="{DynamicResource TLineBrush}" Margin="0,12,0,12" />

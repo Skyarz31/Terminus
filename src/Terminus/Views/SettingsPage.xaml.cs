@@ -28,10 +28,11 @@ public partial class SettingsPage : UserControl
         Fill(ThemeCombo, new[] { ("auto", Loc.T("theme.auto")), ("light", Loc.T("theme.light")), ("dark", Loc.T("theme.dark")) }, _set.Theme);
         Fill(PaletteCombo, new[] { ("vice", Loc.T("palette.vice")), ("classic", Loc.T("palette.classic")) }, _set.Palette);
         Fill(LanguageCombo, Loc.Languages.Select(l => (l.Code, l.Name)), _set.Language);
-        Fill(AlertCpuCombo, new[] { 50, 60, 70, 80, 90, 95 }.Select(v => ((object)(double)v, v + " %")), (double)_set.AlertCpuPercent);
-        Fill(AlertSecCombo, new[] { 5, 10, 15, 30, 60, 120, 300 }.Select(v => ((object)v, v + " s")), _set.AlertSeconds);
+        Fill(AlertCpuCombo, new[] { 1, 2, 4, 8, 0 }.Where(v => v < Environment.ProcessorCount).Select(v => ((object)(double)v,
+            v == 0 ? Loc.T("set.alerts.allcores") : v == 1 ? Loc.T("set.alerts.core1") : Loc.T("set.alerts.cores", v))), _set.AlertCores);
+        Fill(AlertSecCombo, new[] { 30, 60, 120, 300, 600 }.Select(v => ((object)v, Format.Duration(TimeSpan.FromSeconds(v)))), _set.AlertSeconds);
         Fill(RetentionCombo, new[] { 1, 3, 7, 14, 30 }.Select(v => ((object)v, Loc.T("set.days", v))), _set.HistoryRetentionDays);
-        Fill(MaxMbCombo, new[] { 50, 100, 200, 500, 1000 }.Select(v => ((object)v, v + " MB")), _set.HistoryMaxMegabytes);
+        Fill(MaxMbCombo, new[] { 50, 100, 200, 500, 1000 }.Select(v => ((object)v, Format.Bytes(v * 1048576.0))), _set.HistoryMaxMegabytes);
 
         PriorityColumn.ItemsSource = Enum.GetValues<PriorityLevel>();
         _rules = new ObservableCollection<ProgramRule>(_set.Rules);
@@ -76,6 +77,8 @@ public partial class SettingsPage : UserControl
         LaunchToggle.IsChecked = StartupManager.IsLaunchAtLoginEnabled();
         HiddenToggle.IsChecked = _set.StartHidden;
         AlertsToggle.IsChecked = _set.AlertsEnabled;
+        MemoryAlertsToggle.IsChecked = _set.MemoryAlertsEnabled;
+        StartupWatchToggle.IsChecked = _set.StartupWatch;
         HistoryToggle.IsChecked = _set.HistoryEnabled;
         ShowExpertParts();
         RulesToggle.IsChecked = _set.RulesEnabled;
@@ -154,8 +157,9 @@ public partial class SettingsPage : UserControl
             case "system":
                 _set.LaunchAtStartup = d.LaunchAtStartup; _set.StartHidden = d.StartHidden;
                 StartupManager.SetLaunchAtLogin(d.LaunchAtStartup);
-                _set.AlertsEnabled = d.AlertsEnabled; _set.AlertCpuPercent = d.AlertCpuPercent; _set.AlertSeconds = d.AlertSeconds;
-                Pick(AlertCpuCombo, (object)(double)d.AlertCpuPercent); Pick(AlertSecCombo, (object)d.AlertSeconds);
+                _set.AlertsEnabled = d.AlertsEnabled; _set.AlertCores = d.AlertCores; _set.AlertSeconds = d.AlertSeconds;
+                _set.MemoryAlertsEnabled = d.MemoryAlertsEnabled; _set.StartupWatch = d.StartupWatch;
+                Pick(AlertCpuCombo, (object)d.AlertCores); Pick(AlertSecCombo, (object)d.AlertSeconds);
                 break;
             case "advanced":
                 _set.HistoryEnabled = d.HistoryEnabled; _set.HistoryRetentionDays = d.HistoryRetentionDays; _set.HistoryMaxMegabytes = d.HistoryMaxMegabytes;
@@ -185,7 +189,6 @@ public partial class SettingsPage : UserControl
         _set.Theme = Selected(ThemeCombo, "auto");
         _set.Save();
         _s.ApplyTheme();
-        _s.OfferRestart();
     }
 
     private void OnPaletteChanged(object sender, SelectionChangedEventArgs e)
@@ -194,7 +197,6 @@ public partial class SettingsPage : UserControl
         _set.Palette = Selected(PaletteCombo, "vice");
         _set.Save();
         _s.ApplyTheme();
-        _s.OfferRestart();
     }
 
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
@@ -297,11 +299,12 @@ public partial class SettingsPage : UserControl
     {
         if (_loading) return;
         _set.AlertsEnabled = AlertsToggle.IsChecked == true;
-        _set.AlertCpuPercent = Selected(AlertCpuCombo, 90.0);
-        _set.AlertSeconds = Selected(AlertSecCombo, 30);
+        _set.AlertCores = Selected(AlertCpuCombo, 1.0);
+        _set.AlertSeconds = Selected(AlertSecCombo, 120);
+        _set.MemoryAlertsEnabled = MemoryAlertsToggle.IsChecked == true;
+        _set.StartupWatch = StartupWatchToggle.IsChecked == true;
         _set.Save();
         _s.ApplyPower();
-        _s.OfferRestart();
     }
 
     private void OnHistoryChanged(object sender, RoutedEventArgs e)

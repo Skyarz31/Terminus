@@ -23,6 +23,11 @@ public sealed class StartupApp
     internal string PackageKey { get; init; } = "";
     /// <summary>Nom du service Windows (démarrage automatique) ; vide pour les autres types.</summary>
     public string ServiceName { get; init; } = "";
+    /// <summary>Technical place of the entry ("HKCU\\Run", "task", "service"…), the same in every language.</summary>
+    public string Kind { get; init; } = "";
+    /// <summary>Identifies the entry from one look to the next, whatever its command line becomes after an update.</summary>
+    public string Key => Kind + "|" + (TaskPath + PackageKey + ServiceName is { Length: > 0 } id ? id : Name);
+    public bool IsTerminus => Name.Equals("Terminus", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>
@@ -41,11 +46,18 @@ public static class StartupManager
 
     public static void SetLaunchAtLogin(bool enabled)
     {
+        if (Native.TestLock.BlocksSystem("SetLaunchAtLogin")) return;
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
             if (key == null) return;
-            if (enabled) key.SetValue("Terminus", $"\"{Environment.ProcessPath}\" --background");
+            if (enabled)
+            {
+                key.SetValue("Terminus", $"\"{Environment.ProcessPath}\" --background");
+                // Switched off in the Task Manager before: the entry alone would not be enough.
+                using var approved = Registry.CurrentUser.OpenSubKey(ApprovedRun, writable: true);
+                approved?.DeleteValue("Terminus", false);
+            }
             else key.DeleteValue("Terminus", false);
         }
         catch { }
@@ -56,7 +68,7 @@ public static class StartupManager
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-            return key?.GetValue("Terminus") != null;
+            return key?.GetValue("Terminus") != null && IsApproved(Registry.CurrentUser, ApprovedRun, "Terminus");
         }
         catch { return false; }
     }
@@ -68,6 +80,7 @@ public static class StartupManager
     /// </summary>
     public static bool RepairLaunchAtLogin()
     {
+        if (Native.TestLock.BlocksSystem("RepairLaunchAtLogin")) return false;
         try
         {
             string? current = Environment.ProcessPath;
@@ -104,9 +117,9 @@ public static class StartupManager
     public static List<StartupApp> GetAll(ICollection<string>? servicesOff = null)
     {
         var list = new List<StartupApp>();
-        ReadRun(list, Registry.CurrentUser, RunKey, ApprovedRun, "HKCU\\Run", hklm: false);
-        ReadRun(list, Registry.LocalMachine, RunKey, ApprovedRun, "HKLM\\Run", hklm: true);
-        ReadRun(list, Registry.LocalMachine, RunKey32, ApprovedRun32, "HKLM\\Run (32 bits)", hklm: true);
+        ReadRun(list, Registry.CurrentUser, RunKey, ApprovedRun, "HKCU\\Run", Loc.T("startup.run"), hklm: false);
+        ReadRun(list, Registry.LocalMachine, RunKey, ApprovedRun, "HKLM\\Run", Loc.T("startup.run.all"), hklm: true);
+        ReadRun(list, Registry.LocalMachine, RunKey32, ApprovedRun32, "HKLM\\Run32", Loc.T("startup.run.all"), hklm: true);
         ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.Startup), Loc.T("startup.folder"), hklm: false);
         ReadFolder(list, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), Loc.T("startup.folder.all"), hklm: true);
         ReadTasks(list);
@@ -139,7 +152,7 @@ public static class StartupManager
                 foreach (var (id, state) in tasks)
                     list.Add(new StartupApp
                     {
-                        Name = PackageDisplayName(pfn, id, tasks.Count > 1), Command = pfn, Location = Loc.T("startup.package"),
+                        Name = PackageDisplayName(pfn, id, tasks.Count > 1), Command = pfn, Location = Loc.T("startup.package"), Kind = "package",
                         Enabled = state == 2 || state == 4, NeedsAdmin = false, PackageKey = pfn + "\\" + id,
                     });
             }
@@ -192,7 +205,7 @@ public static class StartupManager
                 }
                 list.Add(new StartupApp
                 {
-                    Name = display, Command = image, Location = Loc.T("startup.service"),
+                    Name = display, Command = image, Location = Loc.T("startup.service"), Kind = "service",
                     Enabled = start == StartAuto, NeedsAdmin = true, ServiceName = name,
                 });
             }
@@ -283,7 +296,7 @@ public static class StartupManager
         bool machine = user.Contains("SYSTEM", StringComparison.OrdinalIgnoreCase) || user.Contains("SERVICE", StringComparison.OrdinalIgnoreCase);
         list.Add(new StartupApp
         {
-            Name = CleanTaskName((string)task.Name), Command = command, Location = Loc.T("startup.task"),
+            Name = CleanTaskName((string)task.Name), Command = command, Location = Loc.T("startup.task"), Kind = "task",
             Enabled = (bool)task.Enabled, NeedsAdmin = machine || (int)def.Principal.RunLevel == RunLevelHighest,
             TaskPath = (string)task.Path,
         });
@@ -292,7 +305,7 @@ public static class StartupManager
     /// <summary>« OneDrive Startup Task-S-1-5-21-… » devient « OneDrive Startup Task » (le SID de l'utilisateur ne sert à rien à l'écran).</summary>
     internal static string CleanTaskName(string name) => Regex.Replace(name, @"[-_ ]S-1-5-21(-\d+)+$", "").Trim();
 
-    private static void ReadRun(List<StartupApp> list, RegistryKey hive, string path, string approved, string label, bool hklm)
+    private static void ReadRun(List<StartupApp> list, RegistryKey hive, string path, string approved, string kind, string label, bool hklm)
     {
         try
         {
@@ -301,7 +314,7 @@ public static class StartupManager
             foreach (string name in key.GetValueNames())
                 list.Add(new StartupApp
                 {
-                    Name = name, Command = key.GetValue(name)?.ToString() ?? "", Location = label,
+                    Name = name, Command = key.GetValue(name)?.ToString() ?? "", Location = label, Kind = kind,
                     Enabled = IsApproved(hive, approved, name), NeedsAdmin = hklm, ApprovedKeyPath = approved, UsesHklm = hklm,
                 });
         }
@@ -319,7 +332,7 @@ public static class StartupManager
                 string name = Path.GetFileName(file);
                 list.Add(new StartupApp
                 {
-                    Name = name, Command = file, Location = label,
+                    Name = name, Command = file, Location = label, Kind = hklm ? "folder.all" : "folder",
                     Enabled = IsApproved(hklm ? Registry.LocalMachine : Registry.CurrentUser, ApprovedFolder, name),
                     NeedsAdmin = hklm, ApprovedKeyPath = ApprovedFolder, UsesHklm = hklm,
                 });
@@ -343,6 +356,7 @@ public static class StartupManager
     /// <summary>Active ou désactive une appli au démarrage. Retourne null si OK, "ACCESS_DENIED" ou un message d'erreur.</summary>
     public static string? SetEnabled(StartupApp app, bool enabled)
     {
+        if (Native.TestLock.BlocksSystem("Startup " + app.Name)) return "ACCESS_DENIED";
         if (app.TaskPath.Length > 0) return SetTaskEnabled(app, enabled);
         if (app.PackageKey.Length > 0) return SetPackageEnabled(app, enabled);
         if (app.ServiceName.Length > 0)
@@ -421,7 +435,7 @@ internal static class StartupCli
             Loc.Load("en");
             var lines = new List<string>();
             foreach (var a in StartupManager.GetAll())
-                lines.Add($"{a.Location} | {a.Name} | {(a.Enabled ? "on" : "off")} | admin={a.NeedsAdmin} | {a.Command}");
+                lines.Add($"{a.Location} | {a.Kind} | {a.Name} | {(a.Enabled ? "on" : "off")} | admin={a.NeedsAdmin} | {a.Command}");
             File.WriteAllLines(outFile, lines);
             return 0;
         }

@@ -151,9 +151,32 @@ internal static class NativeMethods
     public static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int index);
     [DllImport("user32.dll")]
     public static extern IntPtr GetWindow(IntPtr hWnd, uint cmd);
+    private static uint PidOf(IntPtr hWnd) { GetWindowThreadProcessId(hWnd, out uint pid); return pid; }
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+    public static extern bool IsWindow(IntPtr hWnd);
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool IsWindowEnabled(IntPtr hWnd);
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool IsHungAppWindow(IntPtr hWnd);
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool IsIconic(IntPtr hWnd);
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool ShowWindowAsync(IntPtr hWnd, int cmd);
+    [DllImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool SetProcessWorkingSetSize(IntPtr h, IntPtr min, IntPtr max);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool GetNamedPipeClientProcessId(IntPtr pipe, out uint pid);
+    [DllImport("user32.dll", EntryPoint = "PostMessageW", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool PostMessageRaw(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+    public static bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam) => !TestLock.Blocks(PidOf(hWnd), "PostMessage " + msg) && PostMessageRaw(hWnd, msg, wParam, lParam);
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -209,9 +232,10 @@ internal static class NativeMethods
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool CloseHandle(IntPtr h);
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "TerminateProcess")]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool TerminateProcess(IntPtr h, uint exitCode);
+    private static extern bool TerminateProcessRaw(IntPtr h, uint exitCode);
+    public static bool TerminateProcess(IntPtr h, uint exitCode) => !TestLock.BlocksHandle(h, "TerminateProcess") && TerminateProcessRaw(h, exitCode);
     [DllImport("kernel32.dll")]
     public static extern uint WaitForSingleObject(IntPtr h, uint ms);
     [DllImport("kernel32.dll")]
@@ -237,14 +261,16 @@ internal static class NativeMethods
     [DllImport("kernel32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool IsProcessCritical(IntPtr h, [MarshalAs(UnmanagedType.Bool)] out bool critical);
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "SetPriorityClass")]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool SetPriorityClass(IntPtr h, uint priorityClass);
+    private static extern bool SetPriorityClassRaw(IntPtr h, uint priorityClass);
+    public static bool SetPriorityClass(IntPtr h, uint priorityClass) => !TestLock.BlocksHandle(h, "SetPriorityClass") && SetPriorityClassRaw(h, priorityClass);
     [DllImport("kernel32.dll")]
     public static extern uint GetPriorityClass(IntPtr h);
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [DllImport("kernel32.dll", SetLastError = true, EntryPoint = "SetProcessInformation")]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool SetProcessInformation(IntPtr h, int infoClass, ref PROCESS_POWER_THROTTLING_STATE info, uint size);
+    private static extern bool SetProcessInformationRaw(IntPtr h, int infoClass, ref PROCESS_POWER_THROTTLING_STATE info, uint size);
+    public static bool SetProcessInformation(IntPtr h, int infoClass, ref PROCESS_POWER_THROTTLING_STATE info, uint size) => !TestLock.BlocksHandle(h, "SetProcessInformation") && SetProcessInformationRaw(h, infoClass, ref info, size);
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool GetProcessInformation(IntPtr h, int infoClass, ref PROCESS_POWER_THROTTLING_STATE info, uint size);
@@ -320,6 +346,7 @@ internal static class NativeMethods
     public static extern uint GetExtendedTcpTable(IntPtr table, ref int size, bool sort, int family, int tableClass, uint reserved);
     [DllImport("iphlpapi.dll", SetLastError = true)]
     public static extern uint GetExtendedUdpTable(IntPtr table, ref int size, bool sort, int family, int tableClass, uint reserved);
-    [DllImport("iphlpapi.dll")]
-    public static extern uint SetTcpEntry(IntPtr tcpRow);
+    [DllImport("iphlpapi.dll", EntryPoint = "SetTcpEntry")]
+    private static extern uint SetTcpEntryRaw(IntPtr tcpRow);
+    public static uint SetTcpEntry(IntPtr tcpRow) => TestLock.BlocksSystem("SetTcpEntry") ? 5 : SetTcpEntryRaw(tcpRow);
 }

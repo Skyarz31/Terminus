@@ -28,7 +28,7 @@ col.name|Nom|Name
 col.status|Statut|Status
 col.cpu|Processeur|Processor
 col.ram|Mémoire|Memory
-col.disk|Disque|Disk
+col.disk|Lect./écrit.|Read/write
 col.net|Réseau|Network
 col.pid|PID|PID
 col.publisher|Éditeur|Publisher
@@ -75,8 +75,7 @@ prio.below|Inférieure à la normale|Below normal
 prio.idle|Basse|Low
 confirm.title|Confirmer l'arrêt|Confirm stop
 confirm.heading1|Arrêter {0} ?|Stop {0}?
-confirm.headingN|Arrêter {0} processus ?|Stop {0} processes?
-confirm.more|… et {0} autre(s)|… and {0} more
+confirm.headingN|Arrêter {0} programmes ?|Stop {0} programs?
 confirm.warning|Les données non enregistrées seront perdues.|Unsaved data will be lost.
 confirm.explorer|Attention : explorer.exe gère la barre des tâches, le menu Démarrer, le bureau et les fenêtres de l'Explorateur. Il va s'arrêter, puis Windows le relance normalement tout seul en quelques secondes. Les fenêtres de l'Explorateur ouvertes seront fermées.|Warning: explorer.exe runs the taskbar, Start menu, desktop and File Explorer windows. It will stop, then Windows normally restarts it on its own within a few seconds. Open File Explorer windows will be closed.
 confirm.ok|Arrêter|Stop
@@ -124,7 +123,6 @@ conn.remote|Adresse distante|Remote address
 conn.state|État|State
 conn.count|{0} connexions|{0} connections
 conn.needadmin|Windows exige les droits administrateur pour fermer une connexion. Relancer Terminus en administrateur ?|Windows requires administrator rights to close a connection. Relaunch Terminus as administrator?
-conn.listening|Écoute|Listening
 net.cannotclose|Seules les connexions TCP IPv4 peuvent être fermées.|Only IPv4 TCP connections can be closed.
 net.closefailed|Windows a refusé de fermer la connexion (code {0}).|Windows refused to close the connection (code {0}).
 locks.drop|Glissez ici un fichier ou un dossier (ou n'importe où dans la fenêtre) pour voir quelles applis l'utilisent.|Drop a file or folder here (or anywhere in the window) to see which apps are using it.
@@ -174,17 +172,16 @@ startup.enabled|Activé|Enabled
 startup.disabled|Désactivé|Disabled
 startup.needadmin|Cet élément est commun à tous les utilisateurs : il faut les droits administrateur. Relancer Terminus en administrateur ?|This item is shared by all users: administrator rights are required. Relaunch Terminus as administrator?
 welcome.1.title|Fermez n'importe quelle appli en un clic droit|Close any app with a right-click
-welcome.1.body|Faites {0} sur n'importe quelle fenêtre. Terminus affiche un menu : fermer proprement, forcer l'arrêt, fermer avec ses sous-processus, infos, priorité. Le clic droit normal n'est jamais modifié.|Do {0} on any window. Terminus shows a menu: close cleanly, force stop, close with children, info, priority. A normal right-click is never changed.
+welcome.1.body|Faites {0} sur n'importe quelle fenêtre. Terminus affiche un menu : fermer le programme, fermer seulement cette fenêtre, forcer l'arrêt, voir ses infos. Le clic droit normal n'est jamais modifié.|Do {0} on any window. Terminus shows a menu: close the program, close only this window, force it to stop, see its details. A normal right-click is never changed.
 welcome.rightclick| + clic droit| + right-click
-welcome.2.title|Trois vues, deux modes|Three views, two modes
-welcome.2.body|Par application (Chrome et Edge regroupés), arborescence ou liste. Le mode Simple n'affiche que vos applis ouvertes avec un bouton Fermer. F5 actualise, Ctrl+F cherche. Glissez un fichier dans la fenêtre pour savoir qui l'utilise.|By application (Chrome and Edge grouped), tree or list. Simple mode shows only your open apps with a Close button. F5 refreshes, Ctrl+F searches. Drop a file in the window to see who is using it.
+welcome.2.title|Une liste claire, une réponse simple|A clear list, a simple answer
+welcome.2.body|Chaque programme tient sur une ligne, avec un bouton Fermer. Si le PC rame, cliquez sur « Pourquoi mon PC est lent ? ». Glissez un fichier dans la fenêtre pour savoir qui l'utilise. Les détails techniques sont dans le mode expert, en bas à gauche.|Each program is one line, with a Close button. If the PC feels slow, click "Why is my PC slow?". Drop a file in the window to see who is using it. Technical details are in expert mode, at the bottom left.
 welcome.3.title|Toujours à portée de main|Always within reach
 welcome.3.body|Terminus reste dans la zone de notification, presque sans consommation. Appuyez sur {1} pour afficher ou masquer la fenêtre. Tout reste sur votre PC : aucune donnée n'est envoyée.|Terminus stays in the notification area with almost no resource use. Press {1} to show or hide the window. Everything stays on your PC: no data is sent.
 welcome.back|Précédent|Back
 welcome.next|Suivant|Next
 welcome.start|Commencer|Get started
 alert.title|{0} utilise beaucoup de CPU|{0} is using a lot of CPU
-alert.body|{0} depuis plus de {1} secondes.|{0} for more than {1} seconds.
 alert.close|Fermer|Close
 alert.ignore|Ignorer|Ignore
 taskbar.unknown|Terminus n'a pas pu identifier cette application dans la barre des tâches (Windows ne fournit pas toujours cette information). Utilisez le raccourci directement sur la fenêtre de l'application.|Terminus could not identify this application in the taskbar (Windows does not always provide this information). Use the shortcut directly on the application window.
@@ -216,7 +213,7 @@ set.startup|Démarrage|Startup
 set.launch|Lancer Terminus au démarrage de Windows|Launch Terminus when Windows starts
 set.starthidden|Démarrer réduit dans la zone de notification|Start minimized to the notification area
 set.alerts|Alertes|Alerts
-set.alerts.enable|Prévenir quand une appli consomme trop de CPU|Warn when an app uses too much CPU
+set.alerts.enable|Prévenir quand un programme en arrière-plan fait trop travailler le processeur|Warn when a background program keeps the processor too busy
 set.alerts.cpu|Seuil CPU|CPU threshold
 set.alerts.seconds|Pendant au moins|For at least
 set.history|Historique|History
@@ -241,7 +238,7 @@ set.admin|Droits administrateur|Administrator rights
 set.admin.on|Terminus tourne en administrateur.|Terminus is running as administrator.
 set.admin.off|Terminus tourne en utilisateur normal (recommandé). L'administrateur n'est utile que pour les applis élevées, les services et la fermeture de connexions.|Terminus is running as a normal user (recommended). Administrator is only useful for elevated apps, services and closing connections.
 set.privacy|Confidentialité|Privacy
-set.privacy.text|Aucune télémétrie, aucun envoi de données, aucune vérification de mise à jour. Le navigateur ne s'ouvre que si vous cliquez sur « Rechercher en ligne ».|No telemetry, no data sent, no update check. The browser only opens if you click "Search online".
+set.privacy.text|Aucune télémétrie, aucune donnée envoyée. Terminus demande seulement à GitHub, au plus toutes les 12 h et sans vous identifier, s'il existe une nouvelle version (désactivable ci-dessus). Le navigateur ne s'ouvre que si vous cliquez sur « Rechercher en ligne ».|No telemetry, no data sent. Terminus only asks GitHub, at most every 12 hours and without identifying you, whether a new version exists (you can turn this off above). The browser only opens if you click "Search online".
 set.about|À propos|About
 set.about.text|Terminus {0} — gratuit, local, sans publicité. Créé par {1}. Interface WPF-UI (licence MIT).|Terminus {0} — free, local, ad-free. Created by {1}. WPF-UI interface (MIT license).
 set.about.discord|Rejoindre le Discord|Join the Discord
@@ -475,3 +472,56 @@ upd.err.big|La réponse est trop volumineuse.|The response is too large.
 upd.err.404|Aucune version publique trouvée (GitHub a répondu 404). Le dépôt est peut-être privé.|No public releases found (GitHub answered 404). The repository may be private.
 upd.err.limit|GitHub limite les requêtes pour le moment. Réessayez dans quelques minutes.|GitHub is limiting requests right now. Try again in a few minutes.
 upd.err.http|GitHub a répondu par une erreur ({0}).|GitHub answered with an error ({0}).
+units.bytes|o,Ko,Mo,Go,To|B,KB,MB,GB,TB
+units.time|j,h,min,s|d,h,min,s
+col.disk.tip|Tout ce que le programme lit et écrit : disque, mais aussi réseau et échanges entre programmes.|Everything the program reads and writes: the disk, but also the network and exchanges between programs.
+confirm.close.title|Aperçu avant fermeture|Before closing
+confirm.close.heading1|Fermer {0} ?|Close {0}?
+confirm.close.headingN|Fermer {0} programmes ?|Close {0} programs?
+confirm.close.note|Ces programmes tournent ensemble : l'un a lancé les autres. Chacun se ferme normalement et peut encore vous proposer d'enregistrer.|These programs run together: one of them started the others. Each one closes normally and can still offer to save your work.
+confirm.folders|Fermer seulement les dossiers|Close only the folders
+asking.heading|{0} est encore ouvert|{0} is still open
+asking.body|Il attend sans doute votre réponse, par exemple pour enregistrer votre travail. Forcer l'arrêt ferait perdre ce qui n'est pas enregistré.|It is probably waiting for your answer, for example to save your work. A forced stop would lose anything unsaved.
+asking.show|Afficher le programme|Show the program
+locks.missing|Ce fichier ou ce dossier n'existe pas (ou plus).|This file or folder does not exist (any more).
+locks.failed|Windows n'a pas pu répondre : {0}|Windows could not answer: {0}
+locks.gone.body|Analysez à nouveau le fichier : il est peut-être libre maintenant.|Check the file again: it may be free now.
+menu.closewindow|Fermer seulement cette fenêtre|Close this window only
+menu.windows|Fermer une seule fenêtre|Close a single window
+detail.multi|{0} lignes sélectionnées. Processeur : {1}. Mémoire : {2}.|{0} rows selected. Processor: {1}. Memory: {2}.
+history.unavailable|L'historique n'est pas disponible pour le moment. Redémarrez Terminus pour réessayer.|The history is not available right now. Restart Terminus to try again.
+history.clear.heading|Effacer tout l'historique ?|Clear all the history?
+history.clear.body|Toutes les mesures enregistrées seront supprimées. C'est définitif.|All recorded measurements will be deleted. This cannot be undone.
+svc.stop.heading|Arrêter « {0} » ?|Stop "{0}"?
+svc.stop.body|Les programmes qui ont besoin de ce service peuvent cesser de fonctionner. Vous pourrez le redémarrer ici.|Programs that need this service may stop working. You can start it again from here.
+alert.body.cores|En arrière-plan, cœurs occupés : {0}, depuis plus de {1} secondes.|In the background, cores kept busy: {0}, for more than {1} seconds.
+alert.mem.title|La mémoire est presque pleine ({0})|Memory is almost full ({0})
+alert.mem.body|{0} en utilise le plus : {1}.|{0} uses the most: {1}.
+alert.show|Voir|Show
+alert.startup.title|{0} se lance maintenant avec Windows|{0} now starts with Windows
+alert.startup.body|Ce programme vient de s'ajouter au démarrage. Le désactiver ne le désinstalle pas.|This program just added itself to the startup. Switching it off does not uninstall it.
+startup.run|Votre session|Your account
+startup.run.all|Tous les comptes|All accounts
+set.alerts.core1|1 cœur plein|1 full core
+set.alerts.cores|{0} cœurs|{0} cores
+set.alerts.allcores|Tout le processeur|Whole processor
+set.alerts.hint|Le programme au premier plan (un jeu, par exemple) n'est jamais signalé.|The program in front (a game, for example) is never reported.
+set.alerts.memory|Prévenir quand la mémoire du PC est presque pleine|Warn when the PC's memory is almost full
+set.alerts.startup|Prévenir quand un programme s'ajoute au démarrage de Windows|Tell me when a program adds itself to the Windows startup
+slow.button|Pourquoi mon PC est lent ?|Why is my PC slow?
+slow.measuring|Mesure en cours, quelques secondes…|Measuring for a few seconds…
+slow.again|Mesurer à nouveau|Measure again
+slow.close|Fermer {0}|Close {0}
+slow.free|Libérer de la place|Free up space
+slow.cores|{0} cœurs sur {1}|{0} of {1} cores
+slow.top|{0} en utilise le plus ({1}).|{0} uses the most ({1}).
+slow.notop|Aucun programme ne se détache.|No single program stands out.
+slow.memory|La mémoire est presque pleine ({0}).|Memory is almost full ({0}).
+slow.cpu|Le processeur est presque saturé ({0}).|The processor is almost at its limit ({0}).
+slow.onecore|{0} travaille à fond ({1}). S'il rame, c'est normal : attendez qu'il finisse, ou fermez-le. Le reste du PC va bien.|{0} is working flat out ({1}). If it feels slow, that is why: let it finish, or close it. The rest of the PC is fine.
+slow.disk|Le disque est presque saturé ({0}).|The disk is almost at its limit ({0}).
+slow.gpu|La carte graphique est presque saturée ({0}).|The graphics card is almost at its limit ({0}).
+slow.space|Le disque de Windows est presque plein : il reste {0}. Windows a besoin de place pour bien fonctionner.|The Windows drive is almost full: {0} left. Windows needs free space to work well.
+slow.nothing|Rien d'anormal en ce moment : processeur {0}, mémoire {1}. Refaites la mesure quand le PC rame ; si seul Internet est lent, c'est la connexion.|Nothing unusual right now: processor {0}, memory {1}. Measure again while the PC feels slow; if only the Internet is slow, it is the connection.
+damaged.settings|Vos réglages étaient illisibles : Terminus est reparti des valeurs par défaut. L'ancien fichier est gardé sous le nom {0}.|Your settings could not be read: Terminus started again with the default ones. The old file was kept as {0}.
+damaged.history|Le fichier d'historique était endommagé : un nouvel historique commence maintenant.|The history file was damaged: a new history starts now.

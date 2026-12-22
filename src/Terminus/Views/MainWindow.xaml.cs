@@ -12,6 +12,9 @@ using SymbolRegular = Wpf.Ui.Controls.SymbolRegular;
 
 namespace Terminus.Views;
 
+/// <summary>A page that F5 refreshes.</summary>
+public interface IRefreshable { void Refresh(); }
+
 /// <summary>Fenêtre principale : menu de navigation à gauche, page courante à droite.</summary>
 public partial class MainWindow
 {
@@ -47,6 +50,7 @@ public partial class MainWindow
         Closed += (_, _) => UpdateChecker.AvailabilityChanged -= OnAvailabilityChanged;
         _s.RestartPendingChanged += OnRestartPendingChanged;
         Closed += (_, _) => _s.RestartPendingChanged -= OnRestartPendingChanged;
+        Closed += (_, _) => (_pages.GetValueOrDefault("processes") as ProcessesPage)?.Detach();
         // Fenêtre recréée (changement de langue) : le bandeau revient s'il était affiché.
         if (_s.RestartPending) SetRestartBar(true, animate: false);
     }
@@ -139,8 +143,10 @@ public partial class MainWindow
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
         panel.Children.Add(new SymbolIcon(icon) { FontSize = 18, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center });
         panel.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 14, FontWeight = FontWeights.Medium,
-            TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 150, VerticalAlignment = VerticalAlignment.Center });
-        return new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) };
+            TextWrapping = TextWrapping.Wrap, MaxWidth = 152, VerticalAlignment = VerticalAlignment.Center });
+        var item = new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) };
+        System.Windows.Automation.AutomationProperties.SetName(item, Loc.T(key));
+        return item;
     }
 
     public string CurrentPageId =>
@@ -222,6 +228,7 @@ public partial class MainWindow
         if (e.Key == Key.F5)
         {
             _s.Procs.RequestRefresh();
+            (PageHost.Content as IRefreshable)?.Refresh();
             e.Handled = true;
         }
         else if (ctrl && e.Key == Key.F)

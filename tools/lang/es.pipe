@@ -27,7 +27,7 @@ col.name|Nombre
 col.status|Estado
 col.cpu|Procesador
 col.ram|Memoria
-col.disk|Disco
+col.disk|Lect./escr.
 col.net|Red
 col.pid|PID
 col.publisher|Editor
@@ -74,8 +74,7 @@ prio.below|Inferior a la normal
 prio.idle|Baja
 confirm.title|Confirmar el cierre
 confirm.heading1|¿Detener {0}?
-confirm.headingN|¿Detener {0} procesos?
-confirm.more|… y {0} más
+confirm.headingN|¿Detener {0} programas?
 confirm.warning|Se perderán los datos sin guardar.
 confirm.explorer|Atención: explorer.exe gestiona la barra de tareas, el menú Inicio, el escritorio y las ventanas del Explorador. Se detendrá y Windows lo reiniciará normalmente por sí solo en unos segundos. Las ventanas del Explorador abiertas se cerrarán.
 confirm.ok|Detener
@@ -123,7 +122,6 @@ conn.remote|Dirección remota
 conn.state|Estado
 conn.count|{0} conexiones
 conn.needadmin|Windows exige permisos de administrador para cerrar una conexión. ¿Reiniciar Terminus como administrador?
-conn.listening|Escucha
 net.cannotclose|Solo se pueden cerrar las conexiones TCP IPv4.
 net.closefailed|Windows se negó a cerrar la conexión (código {0}).
 locks.drop|Arrastra aquí un archivo o una carpeta (o a cualquier parte de la ventana) para ver qué aplicaciones lo usan.
@@ -173,17 +171,16 @@ startup.enabled|Activado
 startup.disabled|Desactivado
 startup.needadmin|Este elemento es común a todos los usuarios: se necesitan permisos de administrador. ¿Reiniciar Terminus como administrador?
 welcome.1.title|Cierra cualquier aplicación con un clic derecho
-welcome.1.body|Haz {0} en cualquier ventana. Terminus muestra un menú: cerrar con calma, forzar el cierre, cerrar con sus subprocesos, información, prioridad. El clic derecho normal nunca se modifica.
+welcome.1.body|Haga {0} en cualquier ventana. Terminus muestra un menú: cerrar el programa, cerrar solo esa ventana, forzar la detención, ver su información. El clic derecho normal nunca cambia.
 welcome.rightclick| + clic derecho
-welcome.2.title|Tres vistas, dos modos
-welcome.2.body|Por aplicación (Chrome y Edge agrupados), árbol o lista. El modo Simple solo muestra tus aplicaciones abiertas con un botón Cerrar. F5 actualiza, Ctrl+F busca. Arrastra un archivo a la ventana para saber quién lo usa.
+welcome.2.title|Una lista clara, una respuesta sencilla
+welcome.2.body|Cada programa ocupa una línea, con un botón Cerrar. Si el PC va lento, haga clic en «¿Por qué va lento mi PC?». Arrastre un archivo a la ventana para saber quién lo usa. Los detalles técnicos están en el modo experto, abajo a la izquierda.
 welcome.3.title|Siempre a mano
 welcome.3.body|Terminus permanece en el área de notificación con un consumo casi nulo. Pulsa {1} para mostrar u ocultar la ventana. Todo se queda en tu PC: no se envía ningún dato.
 welcome.back|Atrás
 welcome.next|Siguiente
 welcome.start|Empezar
 alert.title|{0} está usando mucha CPU
-alert.body|{0} durante más de {1} segundos.
 alert.close|Cerrar
 alert.ignore|Ignorar
 taskbar.unknown|Terminus no pudo identificar esta aplicación en la barra de tareas (Windows no siempre proporciona esa información). Usa el atajo directamente en la ventana de la aplicación.
@@ -215,7 +212,7 @@ set.startup|Inicio
 set.launch|Iniciar Terminus al arrancar Windows
 set.starthidden|Iniciar minimizado en el área de notificación
 set.alerts|Alertas
-set.alerts.enable|Avisar cuando una aplicación use demasiada CPU
+set.alerts.enable|Avisar cuando un programa en segundo plano ocupa demasiado el procesador
 set.alerts.cpu|Umbral de CPU
 set.alerts.seconds|Durante al menos
 set.history|Historial
@@ -240,7 +237,7 @@ set.admin|Permisos de administrador
 set.admin.on|Terminus se ejecuta como administrador.
 set.admin.off|Terminus se ejecuta como usuario normal (recomendado). El administrador solo sirve para aplicaciones elevadas, servicios y cerrar conexiones.
 set.privacy|Privacidad
-set.privacy.text|Sin telemetría, sin envío de datos, sin búsqueda de actualizaciones. El navegador solo se abre si haces clic en «Buscar en línea».
+set.privacy.text|Sin telemetría, sin envío de datos. Terminus solo pregunta a GitHub, como máximo cada 12 horas y sin identificarle, si hay una nueva versión (puede desactivarlo arriba). El navegador solo se abre si hace clic en «Buscar en línea».
 set.about|Acerca de
 set.about.text|Terminus {0}: gratuito, local y sin publicidad. Creado por {1}. Interfaz WPF-UI (licencia MIT).
 set.about.discord|Unirse al Discord
@@ -474,3 +471,56 @@ upd.err.big|La respuesta es demasiado grande.
 upd.err.404|No se encontraron versiones públicas (GitHub respondió 404). Puede que el repositorio sea privado.
 upd.err.limit|GitHub está limitando las solicitudes ahora mismo. Inténtalo de nuevo en unos minutos.
 upd.err.http|GitHub respondió con un error ({0}).
+units.bytes|B,KB,MB,GB,TB
+units.time|d,h,min,s
+col.disk.tip|Todo lo que el programa lee y escribe: el disco, pero también la red y los intercambios entre programas.
+confirm.close.title|Antes de cerrar
+confirm.close.heading1|¿Cerrar {0}?
+confirm.close.headingN|¿Cerrar {0} programas?
+confirm.close.note|Estos programas funcionan juntos: uno inició los demás. Cada uno se cierra normalmente y aún puede ofrecerle guardar.
+confirm.folders|Cerrar solo las carpetas
+asking.heading|{0} sigue abierto
+asking.body|Probablemente espera su respuesta, por ejemplo para guardar su trabajo. Forzar la detención perdería lo no guardado.
+asking.show|Mostrar el programa
+locks.missing|Este archivo o carpeta no existe (o ya no).
+locks.failed|Windows no pudo responder: {0}
+locks.gone.body|Analice el archivo de nuevo: quizá ya esté libre.
+menu.closewindow|Cerrar solo esta ventana
+menu.windows|Cerrar una sola ventana
+detail.multi|{0} filas seleccionadas. Procesador: {1}. Memoria: {2}.
+history.unavailable|El historial no está disponible ahora. Reinicie Terminus para volver a intentarlo.
+history.clear.heading|¿Borrar todo el historial?
+history.clear.body|Se eliminarán todas las mediciones guardadas. No se puede deshacer.
+svc.stop.heading|¿Detener «{0}»?
+svc.stop.body|Los programas que necesitan este servicio pueden dejar de funcionar. Podrá iniciarlo de nuevo aquí.
+alert.body.cores|En segundo plano, núcleos ocupados: {0}, desde hace más de {1} segundos.
+alert.mem.title|La memoria está casi llena ({0})
+alert.mem.body|{0} es el que más usa: {1}.
+alert.show|Ver
+alert.startup.title|{0} ahora se inicia con Windows
+alert.startup.body|Este programa acaba de añadirse al inicio. Desactivarlo no lo desinstala.
+startup.run|Su cuenta
+startup.run.all|Todas las cuentas
+set.alerts.core1|1 núcleo completo
+set.alerts.cores|{0} núcleos
+set.alerts.allcores|Todo el procesador
+set.alerts.hint|El programa en primer plano (un juego, por ejemplo) nunca se señala.
+set.alerts.memory|Avisar cuando la memoria del PC esté casi llena
+set.alerts.startup|Avisar cuando un programa se añada al inicio de Windows
+slow.button|¿Por qué va lento mi PC?
+slow.measuring|Midiendo durante unos segundos…
+slow.again|Medir de nuevo
+slow.close|Cerrar {0}
+slow.free|Liberar espacio
+slow.cores|{0} de {1} núcleos
+slow.top|{0} es el que más usa ({1}).
+slow.notop|Ningún programa destaca.
+slow.memory|La memoria está casi llena ({0}).
+slow.cpu|El procesador está casi al límite ({0}).
+slow.onecore|{0} trabaja al máximo ({1}). Si va lento, es por eso: espere a que termine o ciérrelo. El resto del PC va bien.
+slow.disk|El disco está casi al límite ({0}).
+slow.gpu|La tarjeta gráfica está casi al límite ({0}).
+slow.space|El disco de Windows está casi lleno: quedan {0}. Windows necesita espacio para funcionar bien.
+slow.nothing|Nada anormal ahora mismo: procesador {0}, memoria {1}. Mida de nuevo cuando el PC vaya lento; si solo Internet va lento, es la conexión.
+damaged.settings|No se pudieron leer sus ajustes: Terminus volvió a los valores predeterminados. El archivo anterior se guardó como {0}.
+damaged.history|El archivo del historial estaba dañado: empieza un historial nuevo.

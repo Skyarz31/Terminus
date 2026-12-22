@@ -61,8 +61,10 @@ public partial class FileLocksPage : UserControl
 
     private void OnBrowseFile(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFileDialog { CheckFileExists = true };
-        if (dlg.ShowDialog() == true) Check(dlg.FileName);
+        // Share-aware dialog: the standard one refuses a file that another program holds exclusively.
+        var owner = Window.GetWindow(this) is { } w ? new System.Windows.Interop.WindowInteropHelper(w).Handle : IntPtr.Zero;
+        try { if (Native.FilePicker.Pick(owner) is { } path) Check(path); }
+        catch (Exception ex) { ActionLog.Write("Verrous fichier", "Terminus", Environment.ProcessId, "Dialog: " + ex.Message); }
     }
 
     private void OnBrowseFolder(object sender, RoutedEventArgs e)
@@ -102,7 +104,11 @@ public partial class FileLocksPage : UserControl
         _scanTimer.Start();
 
         var clock = Stopwatch.StartNew();
-        var found = await Task.Run(() => FileLockFinder.Find(path));
+        System.Collections.Generic.List<LockingProcess>? found = null;
+        string? error = null;
+        try { found = await Task.Run(() => FileLockFinder.Find(path)); }
+        catch (System.IO.FileNotFoundException) { error = Loc.T("locks.missing"); }
+        catch (Exception ex) { error = Loc.T("locks.failed", ex.Message); }
         // Une analyse quasi instantanée garde au moins une animation visible.
         if (clock.ElapsedMilliseconds < 1100) await Task.Delay(1100 - (int)clock.ElapsedMilliseconds);
         if (run != _scanRun) return;
@@ -117,8 +123,20 @@ public partial class FileLocksPage : UserControl
         await Task.Delay(320);
         if (run != _scanRun) return;
 
-        ActionLog.Write("Verrous fichier", name, 0, $"{found.Count} processus");
-        ShowResult(path, name, found);
+        ActionLog.Write("Verrous fichier", name, 0, error ?? $"{found!.Count} processus");
+        if (error != null) ShowError(path, error); else ShowResult(path, name, found!);
+    }
+
+    /// <summary>The check could not be done: say so, never "nobody uses this file".</summary>
+    private void ShowError(string path, string error)
+    {
+        ResultBadge.Background = (Brush)FindResource("TDangerSoftBrush");
+        ResultIcon.Symbol = Wpf.Ui.Controls.SymbolRegular.ErrorCircle24;
+        ResultIcon.Foreground = (Brush)FindResource("TWarnBrush");
+        ResultTitle.Text = error;
+        ResultPath.Text = path;
+        ResultList.ItemsSource = null;
+        Show(ResultPanel);
     }
 
     private void ShowResult(string path, string name, System.Collections.Generic.IReadOnlyList<LockingProcess> found)
@@ -137,7 +155,7 @@ public partial class FileLocksPage : UserControl
     {
         if ((sender as FrameworkElement)?.DataContext is not LockRow row) return;
         var sample = _s.Procs.Probe(row.Pid);
-        if (sample == null) { MessageWindow.Show(Loc.T("app.name"), Loc.T("failed.heading"), Loc.T("locks.gone")); return; }
+        if (sample == null) { MessageWindow.Show(Loc.T("app.name"), Loc.T("locks.gone"), Loc.T("locks.gone.body")); return; }
         await _s.Actions.CloseAsync(new[] { sample });
     }
 }

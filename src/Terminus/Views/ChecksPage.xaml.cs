@@ -19,7 +19,7 @@ namespace Terminus.Views;
 /// « Vérifications » : l'état de ce dont Terminus a besoin pour bien fonctionner, avec un bouton pour corriger.
 /// Rien n'est modifié tant que l'utilisateur n'appuie pas sur un bouton.
 /// </summary>
-public partial class ChecksPage : UserControl
+public partial class ChecksPage : UserControl, IRefreshable
 {
     private enum Level { Ok, Recommended, Bad }
 
@@ -107,7 +107,7 @@ public partial class ChecksPage : UserControl
         return string.Join(" + ", parts);
     }
 
-    private void Refresh()
+    public void Refresh()
     {
         _checks = Evaluate();
         Rows.Children.Clear();

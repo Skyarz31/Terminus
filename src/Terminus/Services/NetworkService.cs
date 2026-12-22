@@ -11,6 +11,11 @@ namespace Terminus.Services;
 public sealed record ConnectionInfo(
     string Protocol, string LocalAddress, int LocalPort, string RemoteAddress, int RemotePort, string State, int Pid)
 {
+    /// <summary>Windows TCP state (2 = listening, 5 = established, 11 = just closed); 0 for UDP. Never compare the translated text.</summary>
+    public int StateCode { get; init; }
+    /// <summary>A port waiting for others: a TCP listener, or any UDP socket (UDP has no state).</summary>
+    public bool IsListening => StateCode == 2 || Protocol.StartsWith("UDP");
+
     public bool IsTcpIpv4 { get; init; }
     public uint RawLocalAddr { get; init; }
     public uint RawLocalPortNet { get; init; }
@@ -75,14 +80,14 @@ public static class NetworkService
                     int pid = Marshal.ReadInt32(row, 20);
                     list.Add(new ConnectionInfo("TCP", new IPAddress(la).ToString(), Port((int)lp),
                         new IPAddress(ra).ToString(), Port((int)rp), StateName(state), pid)
-                    { IsTcpIpv4 = true, RawLocalAddr = la, RawLocalPortNet = lp, RawRemoteAddr = ra, RawRemotePortNet = rp });
+                    { StateCode = state, IsTcpIpv4 = true, RawLocalAddr = la, RawLocalPortNet = lp, RawRemoteAddr = ra, RawRemotePortNet = rp });
                 }
                 else
                 {
                     int state = Marshal.ReadInt32(row, 48);
                     int pid = Marshal.ReadInt32(row, 52);
                     list.Add(new ConnectionInfo("TCP6", Ip6(row, 0), Port(Marshal.ReadInt32(row, 20)),
-                        Ip6(row, 24), Port(Marshal.ReadInt32(row, 44)), StateName(state), pid));
+                        Ip6(row, 24), Port(Marshal.ReadInt32(row, 44)), StateName(state), pid) { StateCode = state });
                 }
             }
         }

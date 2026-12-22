@@ -27,7 +27,7 @@ col.name|Ad
 col.status|Durum
 col.cpu|İşlemci
 col.ram|Bellek
-col.disk|Disk
+col.disk|Okuma/yazma
 col.net|Ağ
 col.pid|PID
 col.publisher|Yayımcı
@@ -74,8 +74,7 @@ prio.below|Normalin altı
 prio.idle|Düşük
 confirm.title|Sonlandırmayı onayla
 confirm.heading1|{0} sonlandırılsın mı?
-confirm.headingN|{0} işlem sonlandırılsın mı?
-confirm.more|… ve {0} tane daha
+confirm.headingN|{0} program durdurulsun mu?
 confirm.warning|Kaydedilmemiş veriler kaybolacak.
 confirm.explorer|Dikkat: explorer.exe görev çubuğunu, Başlat menüsünü, masaüstünü ve Dosya Gezgini pencerelerini yönetir. Sonlandırılacak ve Windows onu genellikle birkaç saniye içinde kendiliğinden yeniden başlatır. Açık Dosya Gezgini pencereleri kapanır.
 confirm.ok|Sonlandır
@@ -123,7 +122,6 @@ conn.remote|Uzak adres
 conn.state|Durum
 conn.count|{0} bağlantı
 conn.needadmin|Windows, bir bağlantıyı kapatmak için yönetici hakları gerektirir. Terminus yönetici olarak yeniden başlatılsın mı?
-conn.listening|Dinleme
 net.cannotclose|Yalnızca IPv4 TCP bağlantıları kapatılabilir.
 net.closefailed|Windows bağlantıyı kapatmayı reddetti (kod {0}).
 locks.drop|Hangi uygulamaların kullandığını görmek için bir dosyayı veya klasörü buraya (ya da pencerenin herhangi bir yerine) sürükleyin.
@@ -173,17 +171,16 @@ startup.enabled|Etkin
 startup.disabled|Devre dışı
 startup.needadmin|Bu öğe tüm kullanıcılar için ortaktır: yönetici hakları gerekir. Terminus yönetici olarak yeniden başlatılsın mı?
 welcome.1.title|Herhangi bir uygulamayı sağ tıklamayla kapatın
-welcome.1.body|Herhangi bir pencerede {0} yapın. Terminus bir menü gösterir: sakince kapat, sonlandırmaya zorla, alt işlemlerle birlikte kapat, bilgi, öncelik. Normal sağ tık asla değiştirilmez.
+welcome.1.body|Herhangi bir pencerede {0} yapın. Terminus bir menü gösterir: programı kapat, yalnızca bu pencereyi kapat, zorla durdur, bilgilerini gör. Normal sağ tıklama hiç değişmez.
 welcome.rightclick| + sağ tık
-welcome.2.title|Üç görünüm, iki mod
-welcome.2.body|Uygulamaya göre (Chrome ve Edge gruplanmış), ağaç veya liste. Basit mod yalnızca açık uygulamalarınızı Kapat düğmesiyle gösterir. F5 yeniler, Ctrl+F arar. Kimin kullandığını öğrenmek için bir dosyayı pencereye sürükleyin.
+welcome.2.title|Net bir liste, basit bir yanıt
+welcome.2.body|Her program tek satırdadır ve bir Kapat düğmesi vardır. Bilgisayar yavaşsa "Bilgisayarım neden yavaş?" düğmesine tıklayın. Bir dosyayı kimin kullandığını görmek için pencereye bırakın. Teknik ayrıntılar sol alttaki uzman modundadır.
 welcome.3.title|Her zaman elinizin altında
 welcome.3.body|Terminus, neredeyse hiç kaynak harcamadan bildirim alanında kalır. Pencereyi göstermek veya gizlemek için {1} tuşlarına basın. Her şey bilgisayarınızda kalır: hiçbir veri gönderilmez.
 welcome.back|Geri
 welcome.next|İleri
 welcome.start|Başla
 alert.title|{0} çok fazla CPU kullanıyor
-alert.body|{1} saniyeden uzun süredir {0}.
 alert.close|Kapat
 alert.ignore|Yoksay
 taskbar.unknown|Terminus, görev çubuğundaki bu uygulamayı tanımlayamadı (Windows bu bilgiyi her zaman vermez). Kısayolu doğrudan uygulamanın penceresinde kullanın.
@@ -215,7 +212,7 @@ set.startup|Başlangıç
 set.launch|Terminus'u Windows ile başlat
 set.starthidden|Bildirim alanında simge durumunda başlat
 set.alerts|Uyarılar
-set.alerts.enable|Bir uygulama çok fazla CPU kullandığında uyar
+set.alerts.enable|Arka plandaki bir program işlemciyi çok meşgul ettiğinde uyar
 set.alerts.cpu|CPU eşiği
 set.alerts.seconds|En az
 set.history|Geçmiş
@@ -240,7 +237,7 @@ set.admin|Yönetici hakları
 set.admin.on|Terminus yönetici olarak çalışıyor.
 set.admin.off|Terminus normal kullanıcı olarak çalışıyor (önerilir). Yönetici yalnızca yükseltilmiş uygulamalar, hizmetler ve bağlantıları kapatmak için gereklidir.
 set.privacy|Gizlilik
-set.privacy.text|Telemetri yok, veri gönderimi yok, güncelleme denetimi yok. Tarayıcı yalnızca «Çevrimiçi ara»ya tıklarsanız açılır.
+set.privacy.text|Telemetri yok, veri gönderilmez. Terminus yalnızca GitHub'a, en fazla 12 saatte bir ve sizi tanımlamadan, yeni bir sürüm olup olmadığını sorar (yukarıdan kapatılabilir). Tarayıcı yalnızca "Çevrimiçi ara"ya tıklarsanız açılır.
 set.about|Hakkında
 set.about.text|Terminus {0}: ücretsiz, yerel, reklamsız. Geliştiren: {1}. WPF-UI arayüzü (MIT lisansı).
 set.about.discord|Discord'a katıl
@@ -474,3 +471,56 @@ upd.err.big|Yanıt çok büyük.
 upd.err.404|Herkese açık sürüm bulunamadı (GitHub 404 yanıtı verdi). Depo özel olabilir.
 upd.err.limit|GitHub şu anda istekleri sınırlıyor. Birkaç dakika sonra tekrar deneyin.
 upd.err.http|GitHub bir hatayla yanıt verdi ({0}).
+units.bytes|B,KB,MB,GB,TB
+units.time|g,sa,dk,sn
+col.disk.tip|Programın okuduğu ve yazdığı her şey: disk, ayrıca ağ ve programlar arası alışveriş.
+confirm.close.title|Kapatmadan önce
+confirm.close.heading1|{0} kapatılsın mı?
+confirm.close.headingN|{0} program kapatılsın mı?
+confirm.close.note|Bu programlar birlikte çalışıyor: biri diğerlerini başlattı. Her biri normal şekilde kapanır ve yine de kaydetmeyi önerebilir.
+confirm.folders|Yalnızca klasörleri kapat
+asking.heading|{0} hâlâ açık
+asking.body|Muhtemelen yanıtınızı bekliyor, örneğin çalışmanızı kaydetmek için. Zorla durdurmak kaydedilmemiş her şeyi kaybettirir.
+asking.show|Programı göster
+locks.missing|Bu dosya veya klasör yok (ya da artık yok).
+locks.failed|Windows yanıt veremedi: {0}
+locks.gone.body|Dosyayı yeniden denetleyin: artık serbest olabilir.
+menu.closewindow|Yalnızca bu pencereyi kapat
+menu.windows|Tek bir pencereyi kapat
+detail.multi|{0} satır seçildi. İşlemci: {1}. Bellek: {2}.
+history.unavailable|Geçmiş şu anda kullanılamıyor. Yeniden denemek için Terminus'u yeniden başlatın.
+history.clear.heading|Tüm geçmiş silinsin mi?
+history.clear.body|Kaydedilen tüm ölçümler silinecek. Bu geri alınamaz.
+svc.stop.heading|"{0}" durdurulsun mu?
+svc.stop.body|Bu hizmete ihtiyaç duyan programlar çalışmayabilir. Buradan yeniden başlatabilirsiniz.
+alert.body.cores|Arka planda meşgul çekirdek: {0}, {1} saniyeden uzun süredir.
+alert.mem.title|Bellek neredeyse dolu ({0})
+alert.mem.body|En çok kullanan: {0}, {1}.
+alert.show|Göster
+alert.startup.title|{0} artık Windows ile başlıyor
+alert.startup.body|Bu program kendini başlangıca ekledi. Kapatmak programı kaldırmaz.
+startup.run|Hesabınız
+startup.run.all|Tüm hesaplar
+set.alerts.core1|1 tam çekirdek
+set.alerts.cores|{0} çekirdek
+set.alerts.allcores|Tüm işlemci
+set.alerts.hint|Öndeki program (örneğin bir oyun) hiçbir zaman bildirilmez.
+set.alerts.memory|Bilgisayarın belleği neredeyse dolduğunda uyar
+set.alerts.startup|Bir program kendini Windows başlangıcına eklediğinde bildir
+slow.button|Bilgisayarım neden yavaş?
+slow.measuring|Ölçülüyor, birkaç saniye…
+slow.again|Yeniden ölç
+slow.close|{0} kapat
+slow.free|Yer aç
+slow.cores|{1} çekirdekten {0}
+slow.top|En çok kullanan: {0} ({1}).
+slow.notop|Öne çıkan tek bir program yok.
+slow.memory|Bellek neredeyse dolu ({0}).
+slow.cpu|İşlemci neredeyse sınırında ({0}).
+slow.onecore|{0} tam güçte çalışıyor ({1}). Yavaşsa nedeni bu: bitmesini bekleyin ya da kapatın. Bilgisayarın geri kalanı iyi durumda.
+slow.disk|Disk neredeyse sınırında ({0}).
+slow.gpu|Ekran kartı neredeyse sınırında ({0}).
+slow.space|Windows sürücüsü neredeyse dolu: {0} kaldı. Windows'un iyi çalışması için boş alana ihtiyacı var.
+slow.nothing|Şu anda olağan dışı bir şey yok: işlemci {0}, bellek {1}. Bilgisayar yavaşken yeniden ölçün; yalnızca internet yavaşsa sorun bağlantıdadır.
+damaged.settings|Ayarlarınız okunamadı: Terminus varsayılan ayarlara döndü. Eski dosya {0} adıyla saklandı.
+damaged.history|Geçmiş dosyası hasarlıydı: şimdi yeni bir geçmiş başlıyor.

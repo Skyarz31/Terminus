@@ -9,7 +9,12 @@ using Terminus.Native;
 
 namespace Terminus.Services;
 
-public enum ActionResult { Success, AccessDenied, NotFound, IdentityChanged, Protected, StillRunning, Failed }
+public enum ActionResult
+{
+    Success, AccessDenied, NotFound, IdentityChanged, Protected, StillRunning, Failed,
+    /// <summary>Still open and answering after a polite close: it is most likely asking something ("Save?").</summary>
+    Asking,
+}
 
 public sealed record ActionOutcome(ProcessIdentity Target, ActionResult Result, string Detail = "")
 {
@@ -40,7 +45,15 @@ public static class ProcessActions
         uint size = (uint)sb.Capacity;
         string currentName = NativeMethods.QueryFullProcessImageName(h, 0, sb, ref size)
             ? System.IO.Path.GetFileName(sb.ToString()) : id.Name;
-        DateTime currentStart = NativeMethods.GetProcessTimes(h, out var c, out _, out _, out _) ? c.ToUtc() : default;
+        DateTime currentStart = NativeMethods.GetProcessTimes(h, out var c, out var exit, out _, out _) ? c.ToUtc() : default;
+
+        // Already over (Windows keeps the PID while somebody holds a handle): nothing to do, and nothing to do with the rights.
+        if (exit.ToLong() != 0)
+        {
+            NativeMethods.CloseHandle(h);
+            error = ActionResult.NotFound;
+            return IntPtr.Zero;
+        }
 
         // Un PID réutilisé par un autre programme : on refuse d'y toucher.
         if (!id.Matches(currentName, currentStart))
@@ -76,15 +89,20 @@ public static class ProcessActions
         {
             if (IsProtectedLive(id, h)) return Log("Arrêt forcé", new ActionOutcome(id, ActionResult.Protected));
             bool ok = NativeMethods.TerminateProcess(h, 1);
+            int error = Marshal.GetLastWin32Error();
+            // Windows answers "access denied" for a process that ended by itself in the meantime.
+            if (!ok && NativeMethods.GetProcessTimes(h, out _, out var exit, out _, out _) && exit.ToLong() != 0) ok = true;
             return Log("Arrêt forcé", ok ? new ActionOutcome(id, ActionResult.Success)
-                : new ActionOutcome(id, Marshal.GetLastWin32Error() == ERROR_ACCESS_DENIED ? ActionResult.AccessDenied : ActionResult.Failed));
+                : new ActionOutcome(id, error == ERROR_ACCESS_DENIED ? ActionResult.AccessDenied : ActionResult.Failed));
         }
         finally { NativeMethods.CloseHandle(h); }
     }
 
     /// <summary>
-    /// Fermeture propre : WM_CLOSE sur les fenêtres du processus puis attente.
-    /// Retourne StillRunning si le processus n'a pas quitté dans le délai (l'appelant propose alors l'arrêt forcé).
+    /// Fermeture propre : WM_CLOSE sur les fenêtres visibles du processus puis attente. Les fenêtres cachées (outils internes)
+    /// ne sont sollicitées que s'il n'y a rien de visible, ou s'il ne reste plus rien de visible.
+    /// Retourne StillRunning si le processus n'a pas quitté dans le délai (l'appelant propose alors l'arrêt forcé),
+    /// ou Asking s'il est resté ouvert en répondant normalement (« Enregistrer ? »).
     /// </summary>
     public static ActionOutcome CloseGracefully(ProcessIdentity id, int waitMs = 3000)
     {
@@ -93,12 +111,61 @@ public static class ProcessActions
         try
         {
             if (IsProtectedLive(id, h)) return Log("Fermeture propre", new ActionOutcome(id, ActionResult.Protected));
-            foreach (var w in WindowService.GetWindowsOfProcess(id.Pid))
-                NativeMethods.PostMessage(w, NativeMethods.WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
-            bool exited = NativeMethods.WaitForSingleObject(h, (uint)waitMs) == NativeMethods.WAIT_OBJECT_0;
-            return Log("Fermeture propre", new ActionOutcome(id, exited ? ActionResult.Success : ActionResult.StillRunning));
+            var main = WindowService.GetMainWindows(id.Pid);
+            var before = WindowService.GetVisibleWindows(id.Pid);
+            PostClose(main.Count > 0 ? main : WindowService.GetWindowsOfProcess(id.Pid));
+
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            bool exited = false, hiddenDone = main.Count == 0;
+            while (!exited && clock.ElapsedMilliseconds < waitMs)
+            {
+                exited = NativeMethods.WaitForSingleObject(h, 150) == NativeMethods.WAIT_OBJECT_0;
+                // Its windows are gone but it stays in the background: now its hidden windows may be asked.
+                if (!exited && !hiddenDone && clock.ElapsedMilliseconds > waitMs / 3 && WindowService.GetMainWindows(id.Pid).Count == 0)
+                {
+                    hiddenDone = true;
+                    PostClose(WindowService.GetWindowsOfProcess(id.Pid));
+                }
+            }
+            var result = exited ? ActionResult.Success : IsAsking(id.Pid, main, before) ? ActionResult.Asking : ActionResult.StillRunning;
+            return Log("Fermeture propre", new ActionOutcome(id, result));
         }
         finally { NativeMethods.CloseHandle(h); }
+    }
+
+    private static void PostClose(IEnumerable<IntPtr> windows)
+    {
+        foreach (var w in windows) NativeMethods.PostMessage(w, NativeMethods.WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+    }
+
+    /// <summary>A new dialog, a main window disabled behind a dialog, or a main window still there and answering.</summary>
+    private static bool IsAsking(int pid, List<IntPtr> main, HashSet<IntPtr> before)
+    {
+        if (main.Count == 0) return false;
+        var now = WindowService.GetVisibleWindows(pid);
+        if (now.Any(w => !before.Contains(w) && !NativeMethods.IsHungAppWindow(w))) return true;
+        return main.Any(w => NativeMethods.IsWindow(w) && NativeMethods.IsWindowVisible(w) && !NativeMethods.IsHungAppWindow(w));
+    }
+
+    /// <summary>The window to show when a program is asking something: its dialog if there is one.</summary>
+    internal static IntPtr QuestionWindow(int pid)
+    {
+        var main = WindowService.GetMainWindows(pid);
+        var dialog = WindowService.GetVisibleWindows(pid).FirstOrDefault(w => !main.Contains(w) && NativeMethods.GetWindow(w, NativeMethods.GW_OWNER) != IntPtr.Zero);
+        return dialog != IntPtr.Zero ? dialog : main.FirstOrDefault();
+    }
+
+    /// <summary>Closes one window only, after checking that it still belongs to the program shown to the user.</summary>
+    public static ActionOutcome CloseWindow(ProcessIdentity id, IntPtr window)
+    {
+        IntPtr h = OpenVerified(id, 0, out var err);
+        if (h == IntPtr.Zero) return Log("Fermeture d'une fenêtre", new ActionOutcome(id, err));
+        NativeMethods.CloseHandle(h);
+        if (!NativeMethods.IsWindow(window) || !WindowService.GetMainWindows(id.Pid).Contains(window))
+            return Log("Fermeture d'une fenêtre", new ActionOutcome(id, ActionResult.NotFound));
+        bool ok = NativeMethods.PostMessage(window, NativeMethods.WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+        return Log("Fermeture d'une fenêtre", new ActionOutcome(id, ok ? ActionResult.Success
+            : Marshal.GetLastWin32Error() == ERROR_ACCESS_DENIED ? ActionResult.AccessDenied : ActionResult.Failed));
     }
 
     /// <summary>Tous les descendants d'un processus (enfants, petits-enfants...), parent exclu.</summary>
@@ -230,6 +297,7 @@ public static class ElevationHelper
     /// <summary>Relance Terminus via l'invite UAC de Windows. Retourne faux si l'utilisateur refuse.</summary>
     public static bool RelaunchAsAdmin()
     {
+        if (TestLock.BlocksSystem("RelaunchAsAdmin")) return false;
         try
         {
             string exe = Environment.ProcessPath ?? "";

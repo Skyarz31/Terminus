@@ -89,6 +89,7 @@ public static class ServiceCatalog
     /// <summary>Change le type de démarrage (2 auto, 3 manuel, 4 désactivé). Droits administrateur requis.</summary>
     public static string? SetStartType(string serviceName, int start)
     {
+        if (TestLock.BlocksSystem("SetStartType " + serviceName)) return "ACCESS_DENIED";
         IntPtr scm = NativeMethods.OpenSCManager(null, null, NativeMethods.SC_MANAGER_CONNECT);
         if (scm == IntPtr.Zero) return "ACCESS_DENIED";
         try

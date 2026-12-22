@@ -15,7 +15,7 @@ using Terminus.ViewModels;
 namespace Terminus.Views;
 
 /// <summary>Page « Processus » : liste, recherche, vues, tri, détails du processus sélectionné.</summary>
-public partial class ProcessesPage : UserControl
+public partial class ProcessesPage : UserControl, IRefreshable
 {
     private readonly MainViewModel _vm;
     private readonly AppSettings _settings;
@@ -45,22 +45,65 @@ public partial class ProcessesPage : UserControl
         RowList.ItemsSource = _vm.Rows;
         RowView.ToggleRequested += OnToggleRequested;
         RowView.CloseRequested += OnCloseRequested;
-        _vm.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(MainViewModel.SortColumn)) BuildHeader(); };
+        _vm.PropertyChanged += OnVmChanged;
         _vm.Rebuilt += OnRebuilt;
         RowList.Loaded += (_, _) => HookScroll();
+        ListArea.SizeChanged += (_, _) => FitToWidth();
 
         _loading = false;
         ApplyModeButtons();
         ApplyColumns();
     }
 
+    /// <summary>
+    /// The window is being replaced (language change): this page must stop listening. The rows and the view model outlive it,
+    /// so a forgotten page would close every program once more per language change, and never leave memory.
+    /// </summary>
+    public void Detach()
+    {
+        RowView.ToggleRequested -= OnToggleRequested;
+        RowView.CloseRequested -= OnCloseRequested;
+        _vm.PropertyChanged -= OnVmChanged;
+        _vm.Rebuilt -= OnRebuilt;
+        RowList.ItemsSource = null;
+        StickyHost.Child = null;
+    }
+
+    private void OnVmChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MainViewModel.SortColumn)) BuildHeader();
+    }
+
     // ===================== Colonnes et en-tête =====================
+
+    private List<ColumnDef> _columns = new();
+    private const double DetailWidth = 294;      // panel + its margin
+    private const double DetailFrom = 900;       // narrower than this, the list needs the whole width
+
+    private bool DetailFits => !_settings.EffectiveSimple && (ListArea.ActualWidth == 0 || ListArea.ActualWidth >= DetailFrom);
+
+    private List<ColumnDef> ColumnsThatFit()
+    {
+        double width = ListArea.ActualWidth;
+        return ColumnCatalog.Active(_settings, width == 0 ? double.PositiveInfinity : width - (DetailFits ? DetailWidth : 0) - 10);
+    }
+
+    /// <summary>The window was resized: rebuild the rows only when the set of columns that fit really changes.</summary>
+    private void FitToWidth()
+    {
+        bool panel = DetailPanel.Visibility == Visibility.Visible;
+        if (panel == DetailFits && ColumnsThatFit().SequenceEqual(_columns)) return;
+        var selected = RowList.SelectedItems.OfType<RowItem>().ToList();
+        ApplyColumns();
+        foreach (var r in selected) if (_vm.Rows.Contains(r)) RowList.SelectedItems.Add(r);
+    }
 
     public void ApplyColumns()
     {
-        RowView.Columns = ColumnCatalog.Active(_settings);
+        _columns = ColumnsThatFit();
+        RowView.Columns = _columns;
         RowView.SimpleMode = _settings.EffectiveSimple;
-        DetailPanel.Visibility = _settings.EffectiveSimple ? Visibility.Collapsed : Visibility.Visible;
+        DetailPanel.Visibility = DetailFits ? Visibility.Visible : Visibility.Collapsed;
         ApplyModeButtons();
         BuildHeader();
         // Réassigner la source recrée les lignes avec les nouvelles colonnes.
@@ -77,10 +120,10 @@ public partial class ProcessesPage : UserControl
         // La barre de défilement fine du thème se superpose à la liste : aucune largeur à réserver.
         _usageLabels.Clear();
         var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 240 });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = ColumnCatalog.NameMinWidth });
         grid.Children.Add(HeaderCell("name", Loc.T("col.name"), false, 0, new Thickness(32, 0, 0, 0)));
         int i = 1;
-        foreach (var c in ColumnCatalog.Active(_settings))
+        foreach (var c in _columns)
         {
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(c.Width) });
             grid.Children.Add(HeaderCell(c.Id, Loc.T(c.HeaderKey), c.RightAlign, i++, new Thickness(8, 0, 8, 0)));
@@ -103,6 +146,7 @@ public partial class ProcessesPage : UserControl
         // Processeur, GPU et mémoire : une seconde ligne indique « utilisé / total ».
         var cell = new StackPanel { Margin = margin, Cursor = Cursors.Hand, Background = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Center };
         cell.Children.Add(tb);
+        if (id == "disk") cell.ToolTip = Loc.T("col.disk.tip");   // Windows counts every read and write of a process, not only the disk's
         if (id is "cpu" or "gpu" or "ram")
         {
             var free = new TextBlock { FontSize = 10.5, TextAlignment = tb.TextAlignment, TextTrimming = TextTrimming.CharacterEllipsis };
@@ -212,7 +256,10 @@ public partial class ProcessesPage : UserControl
 
     private void ToggleKeepingSelection(RowItem row) => _vm.ToggleExpand(row);
 
-    private void OnCloseRequested(RowItem row) => _ = _actions.CloseAsync(row.Members);
+    private void OnCloseRequested(RowItem row) => _ = _actions.CloseAsync(row.Members, preview: row.IsPartial);
+
+    /// <summary>A search hides a part of a selected group: always show what is about to close.</summary>
+    private bool SelectionIsPartial() => RowList.SelectedItems.OfType<RowItem>().Any(r => r.IsPartial);
 
     private List<ProcessSample> SelectedTargets() =>
         RowList.SelectedItems.OfType<RowItem>().Where(r => r.Kind == RowKind.Process)
@@ -240,7 +287,7 @@ public partial class ProcessesPage : UserControl
     {
         var targets = SelectedTargets();
         if (targets.Count == 0) return;
-        var menu = _menus.Build(targets);
+        var menu = _menus.Build(targets, preview: SelectionIsPartial());
         menu.PlacementTarget = RowList;
         menu.Placement = PlacementMode.MousePoint;
         menu.IsOpen = true;
@@ -254,7 +301,7 @@ public partial class ProcessesPage : UserControl
         if (e.Key == Key.Delete)
         {
             if ((Keyboard.Modifiers & ModifierKeys.Shift) != 0) _ = _actions.ForceKillAsync(targets);
-            else _ = _actions.CloseAsync(targets);
+            else _ = _actions.CloseAsync(targets, SelectionIsPartial());
             e.Handled = true;
         }
         else if (e.Key == Key.Enter && targets.Count == 1) { _actions.ShowInfo(targets[0]); e.Handled = true; }
@@ -311,6 +358,66 @@ public partial class ProcessesPage : UserControl
         return null;
     }
 
+    // ===================== « Pourquoi mon PC est lent ? » =====================
+
+    private SlowReport? _slow;
+    private int _slowRun;
+
+    private async void OnSlow(object sender, RoutedEventArgs e)
+    {
+        int run = ++_slowRun;
+        var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+        if (SlowCard.Visibility != Visibility.Visible)
+        {
+            SlowCard.Visibility = Visibility.Visible;
+            SlowCard.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)));
+            SlowShift.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(-8, 0, TimeSpan.FromMilliseconds(260)) { EasingFunction = ease });
+        }
+        _slow = null;
+        SlowButton.IsEnabled = false;
+        SlowText.Text = Loc.T("slow.measuring");
+        SlowAction.Visibility = Visibility.Collapsed;
+        SlowBar.Visibility = Visibility.Visible;
+        SlowBar.BeginAnimation(ProgressBar.ValueProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 100, TimeSpan.FromMilliseconds(3900)));
+        SetSlowBadge("TSelectBrush", "TAccentBrush", Wpf.Ui.Controls.SymbolRegular.Stethoscope24);
+        SlowReport report;
+        try { report = await SlowPcProbe.RunAsync(_procs); }
+        catch (Exception ex) { report = new SlowReport(Core.SlowCause.Nothing, Loc.T("failed.heading") + " : " + ex.Message, "", Array.Empty<ProcessSample>()); }
+        finally { SlowButton.IsEnabled = true; }
+        if (run != _slowRun) return;   // the card was closed meanwhile
+
+        _slow = report;
+        SlowBar.Visibility = Visibility.Collapsed;
+        SlowText.Text = report.Text;
+        SlowText.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)));
+        bool fine = report.Cause == Core.SlowCause.Nothing;
+        SetSlowBadge(fine ? "TOkSoftBrush" : "TWarnSoftBrush", fine ? "TOkBrush" : "TWarnBrush",
+            fine ? Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24 : Wpf.Ui.Controls.SymbolRegular.Warning24);
+        SlowAction.Content = report.Cause == Core.SlowCause.DiskSpace ? Loc.T("slow.free")
+            : report.CloseTargets.Count > 0 ? Loc.T("slow.close", report.CulpritName) : Loc.T("slow.again");
+        SlowAction.Visibility = Visibility.Visible;
+    }
+
+    private void SetSlowBadge(string back, string fore, Wpf.Ui.Controls.SymbolRegular icon)
+    {
+        SlowBadge.SetResourceReference(Border.BackgroundProperty, back);
+        SlowIcon.SetResourceReference(Control.ForegroundProperty, fore);
+        SlowIcon.Symbol = icon;
+    }
+
+    private void OnSlowAction(object sender, RoutedEventArgs e)
+    {
+        if (_slow is not { } r) return;
+        if (r.Cause == Core.SlowCause.DiskSpace)
+        {
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:storagesense") { UseShellExecute = true }); } catch { }
+        }
+        else if (r.CloseTargets.Count > 0) { OnSlowClose(sender, e); _ = _actions.CloseAsync(r.CloseTargets); }
+        else OnSlow(sender, e);
+    }
+
+    private void OnSlowClose(object sender, RoutedEventArgs e) { _slowRun++; SlowCard.Visibility = Visibility.Collapsed; }
+
     // ===================== Panneau de détails =====================
 
     private static readonly string[] FieldKeys = { "path", "publisher", "signature", "started", "user", "integrity", "handles", "cmdline" };
@@ -337,8 +444,12 @@ public partial class ProcessesPage : UserControl
 
     private void UpdateDetails(bool selectionChanged)
     {
-        if (_settings.EffectiveSimple) return;
+        if (DetailPanel.Visibility != Visibility.Visible) return;
         var row = SingleSelected();
+        var many = row == null ? RowList.SelectedItems.OfType<RowItem>().Where(r => r.Kind == RowKind.Process).ToList() : null;
+        DetailEmpty.Text = many is { Count: > 1 }
+            ? Loc.T("detail.multi", many.Count, Format.Percent(many.Sum(r => r.Cpu)), Format.Bytes(many.Sum(r => r.Ram)))
+            : Loc.T("detail.empty");
         if (row?.Sample == null)
         {
             DetailEmpty.Visibility = Visibility.Visible;
@@ -358,8 +469,7 @@ public partial class ProcessesPage : UserControl
         DetIcon.Source = row.Icon;
         DetBadgeBox.Background = row.BadgeBackground;
         DetBadgeText.Foreground = row.BadgeForeground;
-        var (_, key) = ProcessAdvice.Evaluate(p.Name, p.Pid, p.IsCritical, p.HasWindow, p.InWindowsFolder, p.Path);
-        DetBadgeText.Text = row.BadgeText + " — " + Loc.T(key);
+        DetBadgeText.Text = row.IsSuspect ? row.Advice : row.BadgeText + " — " + row.Advice;
 
         var series = _vm.GetSeries(p);
         CpuSpark.Stroke = RamSpark.Stroke = Skin.Accent;
@@ -393,7 +503,7 @@ public partial class ProcessesPage : UserControl
     private void OnDetailClose(object sender, RoutedEventArgs e)
     {
         var t = SelectedTargets();
-        if (t.Count > 0) _ = _actions.CloseAsync(t);
+        if (t.Count > 0) _ = _actions.CloseAsync(t, SelectionIsPartial());
     }
 
     private void OnDetailForce(object sender, RoutedEventArgs e)

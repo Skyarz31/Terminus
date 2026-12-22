@@ -13,7 +13,7 @@ using System.Windows;
 namespace Terminus.Services;
 
 /// <summary>
-/// The private channel used by Quai (the file explorer) to recognize Terminus and ask it to close a program.
+/// The private channel used by Wander (the file explorer, formerly Quai; the words of the protocol keep the old name) (the file explorer) to recognize Terminus and ask it to close a program.
 ///
 /// Nothing is sent over the network: it is a named pipe, open only to the current Windows account
 /// (\\.\pipe\Terminus.Bridge.&lt;account SID&gt;). The two programs share a random 256-bit key that Terminus creates on this PC
@@ -26,6 +26,10 @@ namespace Terminus.Services;
 ///    Terminus checks the HMAC (only Quai, holding the key, can ask; nonce T prevents a replay), then closes the program
 ///    exactly as its own "Close process" does: protected programs are refused, a forced stop is confirmed by the user.
 ///    Terminus → "RESULT closed|running|notfound|refused"
+///
+/// What this protects against: another account, the network, a fake Terminus. What it cannot: a program already running under the
+/// same account could read the key as Wander does. Two extra checks limit that: the caller must be Wander's (or Quai's) exe,
+/// and a Terminus running as administrator refuses every request, so the channel never gives more rights than the caller has.
 /// </summary>
 public static class QuaiBridge
 {
@@ -89,10 +93,49 @@ public static class QuaiBridge
             catch (Exception ex)
             {
                 pipe?.Dispose();
-                ActionLog.Write("Quai bridge", "Terminus", Environment.ProcessId, ex.Message);
+                LogOnce(ex.Message);
                 await Task.Delay(2000);
             }
         }
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTime> _logged = new();
+
+    /// <summary>The same problem is written once per hour: a caller in a loop must not fill the log.</summary>
+    private static void LogOnce(string message)
+    {
+        var now = DateTime.UtcNow;
+        if (_logged.TryGetValue(message, out var last) && now - last < TimeSpan.FromHours(1)) return;
+        if (_logged.Count > 100) _logged.Clear();
+        _logged[message] = now;
+        ActionLog.Write("Quai bridge", "Terminus", Environment.ProcessId, message);
+    }
+
+    /// <summary>Only the file explorer this channel was made for: Wander.exe, or Quai.exe for the versions before the new name.</summary>
+    internal static bool IsKnownCallerName(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        return name.StartsWith("Wander", StringComparison.OrdinalIgnoreCase) || name.StartsWith("Quai", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsKnownCaller(NamedPipeServerStream pipe)
+    {
+        if (!Native.NativeMethods.GetNamedPipeClientProcessId(pipe.SafePipeHandle.DangerousGetHandle(), out uint pid)) return false;
+        string path = "";
+        IntPtr h = Native.NativeMethods.OpenProcess(Native.NativeMethods.PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
+        if (h != IntPtr.Zero)
+        {
+            try
+            {
+                var sb = new StringBuilder(1024);
+                uint size = (uint)sb.Capacity;
+                if (Native.NativeMethods.QueryFullProcessImageName(h, 0, sb, ref size)) path = sb.ToString();
+            }
+            finally { Native.NativeMethods.CloseHandle(h); }
+        }
+        if (IsKnownCallerName(path)) return true;
+        LogOnce("Refused: unknown caller " + Path.GetFileName(path));
+        return false;
     }
 
     private static async Task Serve(NamedPipeServerStream pipe)
@@ -102,6 +145,7 @@ public static class QuaiBridge
             try
             {
                 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                if (!IsKnownCaller(pipe)) return;
                 var reader = new StreamReader(pipe, new UTF8Encoding(false), false, 1024, leaveOpen: true);
                 var writer = new StreamWriter(pipe, new UTF8Encoding(false), 1024, leaveOpen: true) { AutoFlush = true, NewLine = "\n" };
 
@@ -115,6 +159,7 @@ public static class QuaiBridge
                 if (cmd is not { Length: 4 } || cmd[0] != "CLOSE") return;
                 if (!int.TryParse(cmd[1], out int pid) || !long.TryParse(cmd[2], out long start)) return;
                 if (!Equal(cmd[3], Mac(_key!, $"quai-close|{t}|{pid}|{start}"))) { ActionLog.Write("Quai bridge", "?", pid, "Refused: bad key"); return; }
+                if (ElevationHelper.IsElevated) { LogOnce("Refused: Terminus runs as administrator"); await writer.WriteLineAsync("RESULT refused"); return; }
                 string result = await CloseAsync(pid, start);
                 await writer.WriteLineAsync("RESULT " + result);
             }

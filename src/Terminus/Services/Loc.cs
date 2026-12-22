@@ -69,6 +69,7 @@ public static class Loc
         _current = current;
         _fallback = fallback;
         _english = english;
+        Core.Format.SetUnits(T("units.bytes"), T("units.time"));
     }
 
     private static string Unescape(string s) => s.Replace("\\n", "\n");

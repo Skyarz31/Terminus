@@ -12,7 +12,7 @@
         </Grid.RowDefinitions>
         <TextBlock Text="{t:Loc nav.services}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
         <WrapPanel Grid.Row="1" Margin="0,0,0,10">
-            <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,10,6" PlaceholderText="{t:Loc toolbar.search}" ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
+            <ui:TextBox x:Name="SearchBox" AutomationProperties.Name="{t:Loc toolbar.search}" Width="260" Margin="0,0,10,6" PlaceholderText="{t:Loc toolbar.search}" ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
             <ui:Button Content="{t:Loc svc.start}" Icon="{ui:SymbolIcon Play24}" Margin="0,0,6,6" Click="OnStart" />
             <ui:Button Content="{t:Loc svc.stop}" Icon="{ui:SymbolIcon Stop24}" Margin="0,0,6,6" Click="OnStop" />
             <ui:Button Content="{t:Loc svc.restart}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,16,6" Click="OnRestart" />
@@ -20,7 +20,7 @@
             <ui:Button Content="{t:Loc svc.applytype}" Margin="0,0,16,6" Click="OnApplyType" />
             <ui:Button Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,6,6" Click="OnRefresh" />
         </WrapPanel>
-        <DataGrid x:Name="Grid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+        <DataGrid x:Name="Grid" AutomationProperties.Name="{t:Loc nav.services}" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                   HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False" Background="Transparent">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{t:Loc svc.display}" Binding="{Binding DisplayName}" Width="2*" />

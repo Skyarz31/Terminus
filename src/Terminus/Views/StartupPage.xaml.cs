@@ -1,25 +1,33 @@
+using System;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using Terminus.Services;
 
 namespace Terminus.Views;
 
 /// <summary>Applications au démarrage (mêmes emplacements que le Gestionnaire des tâches de Windows).</summary>
-public partial class StartupPage : UserControl
+public partial class StartupPage : UserControl, IRefreshable
 {
+    public void Refresh() => _ = LoadAsync();
+
     private readonly AppServices _s;
 
     public StartupPage(AppServices services) { InitializeComponent(); _s = services; }
 
-    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) { if (IsVisible) Load(); }
-    private void OnRefresh(object sender, RoutedEventArgs e) => Load();
+    private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) { if (IsVisible) _ = LoadAsync(); }
+    private void OnRefresh(object sender, RoutedEventArgs e) => _ = LoadAsync();
 
-    private void Load()
+    private async Task LoadAsync()
     {
-        List.ItemsSource = StartupManager.GetAll(_s.Settings.StartupServicesOff)
-            .Select(a => new StartupRow(a, a.Enabled ? Loc.T("startup.enabled") : Loc.T("startup.disabled")))
-            .OrderBy(r => r.App.Name).ToList();
+        var off = _s.Settings.StartupServicesOff.ToList();
+        bool expert = UiMode.Expert;
+        // The list, the publishers and the icons are read off the interface thread: the page opens at once.
+        List.ItemsSource = await Task.Run(() => StartupManager.GetAll(off).Select(a => StartupRow.Create(a, expert))
+            .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase).ToList());
     }
 
     private void OnRowEnable(object sender, RoutedEventArgs e) => Set(sender, true);
@@ -45,12 +53,23 @@ public partial class StartupPage : UserControl
                 _s.Actions.RelaunchAsAdmin();
         }
         else if (error != null) MessageWindow.Show(Loc.T("app.name"), Loc.T("failed.heading"), error);
-        Load();
+        _ = LoadAsync();
     }
 }
 
-public sealed record StartupRow(StartupApp App, string StatusText)
+public sealed record StartupRow(StartupApp App, string StatusText, string Detail, ImageSource? Icon)
 {
+    public static StartupRow Create(StartupApp a, bool expert)
+    {
+        string? exe = a.PackageKey.Length > 0 ? null : StartupManager.CommandTarget(a.Command);
+        exe = exe != null && File.Exists(exe) ? exe : null;
+        var info = exe != null ? FileMetadata.GetNow(exe) : null;
+        string publisher = info == null ? "" : info.Publisher.Length > 0 ? info.Publisher : info.Company;
+        // A command line means nothing to most people: the publisher does. The command stays in the tooltip, and in expert mode.
+        string detail = expert ? a.Command : publisher.Length > 0 ? publisher : exe != null ? Path.GetFileName(exe) : a.Location;
+        return new StartupRow(a, Loc.T(a.Enabled ? "startup.enabled" : "startup.disabled"), detail, exe != null ? IconCache.GetNow(exe) : null);
+    }
+
     public bool Enabled => App.Enabled;
     public string Name => App.Name;
     public string Location => App.Location;

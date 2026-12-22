@@ -26,21 +26,78 @@ public sealed class ActionCoordinator
         _settings = settings;
     }
 
+    /// <summary>Quits Terminus cleanly (notification icon removed, instance lock released). Provided by App.</summary>
+    public Action Quit { get; set; } = () => { };
+
+    // Programs being closed right now: a second click must not start a second close (and a second question) on the same ones.
+    private readonly HashSet<ProcessIdentity> _closing = new();
+
     private static KillTarget ToTarget(ProcessSample s) => new(s.Identity, s.IsCritical, s.Path);
 
     // ===================== Fermeture propre, puis forcée =====================
 
     /// <summary>« Fermer le processus » : fermeture propre, attente 3 s, puis arrêt forcé avec confirmation.</summary>
-    public async Task CloseAsync(IReadOnlyList<ProcessSample> targets)
+    /// <param name="preview">Always show what will be closed first (the row shows only a part of its group, e.g. during a search).</param>
+    public async Task CloseAsync(IReadOnlyList<ProcessSample> targets, bool preview = false)
+    {
+        targets = targets.Where(t => !_closing.Contains(t.Identity)).ToList();
+        if (targets.Count == 0) return;
+        var mine = targets.Select(t => t.Identity).ToList();
+        foreach (var id in mine) _closing.Add(id);
+        try { await CloseCoreAsync(targets, preview); }
+        finally { foreach (var id in mine) _closing.Remove(id); }
+    }
+
+    private async Task CloseCoreAsync(IReadOnlyList<ProcessSample> targets, bool preview)
     {
         var plan = KillPlan.Build(targets.Select(ToTarget), forced: false);
         if (!ReportDenied(plan)) return;
+        var allowed = Select(targets, plan);
 
-        if (plan.ContainsExplorer && !Confirm(Select(targets, plan), plan, forced: false)) return;
+        if (plan.ContainsExplorer)
+        {
+            // The Explorer is also the taskbar and the desktop: closing it politely means nothing. Either its folder windows, or a real stop.
+            var explorers = allowed.Where(s => ProtectedProcesses.IsExplorer(s.Name)).ToList();
+            var folders = explorers.SelectMany(s => WindowService.GetMainWindows(s.Pid).Select(w => (s, w))).ToList();
+            var ask = new ConfirmKillWindow(allowed, containsExplorer: true, offerFolders: folders.Count > 0);
+            ask.ShowDialog();
+            if (ask.FoldersOnly)
+            {
+                await Task.Run(() => { foreach (var (s, w) in folders) ProcessActions.CloseWindow(s.Identity, w); });
+                return;
+            }
+            if (!ask.Confirmed) return;
+            var stopped = await Task.Run(() => explorers.Select(s => ProcessActions.Terminate(s.Identity)).ToList());
+            ReportFailures(stopped);
+            plan = KillPlan.Build(allowed.Except(explorers).Select(ToTarget), forced: false);
+            if (plan.IsEmpty) return;
+        }
+        else if (preview || ProgramGroups.HasOtherPrograms(allowed.Select(ToMember).ToList()))
+        {
+            // The row holds more than the program it is named after: say what is about to close, before closing it.
+            var ask = new ConfirmKillWindow(allowed, containsExplorer: false, polite: true);
+            ask.ShowDialog();
+            if (!ask.Confirmed) return;
+        }
 
         // En parallèle : fermer un groupe (ex. 20 processus Chrome) attend 3 s au total, pas 3 s par processus.
         var results = await Task.WhenAll(plan.Allowed.Select(t => Task.Run(() => ProcessActions.CloseGracefully(t.Identity))));
         var outcomes = results.ToList();
+
+        // A program that is asking something ("Save?") gets no forced stop: that would throw away exactly what it wants to save.
+        // Its own helpers are still running for the same reason, so they are left alone too.
+        var asking = outcomes.FirstOrDefault(o => o.Result == ActionResult.Asking);
+        if (asking != null)
+        {
+            var sample = targets.First(s => s.Identity == asking.Target);
+            string name = DisplayName(sample);
+            var w = new MessageWindow(Loc.T("app.name"), Loc.T("asking.heading", name), Loc.T("asking.body"), Loc.T("menu.force"), Loc.T("asking.show"));
+            w.ShowDialog();
+            if (w.OkClicked) WindowService.BringForward(ProcessActions.QuestionWindow(sample.Pid));
+            else if (w.ExtraClicked)
+                await ForceKillAsync(targets.Where(s => outcomes.Any(o => o.Target == s.Identity && o.Result is ActionResult.Asking or ActionResult.StillRunning)).ToList());
+            return;
+        }
 
         // Ceux qui ne se sont pas fermés : proposer l'arrêt forcé (une seule confirmation pour tous).
         var stuck = outcomes.Where(o => o.Result == ActionResult.StillRunning).Select(o => o.Target).ToHashSet();
@@ -57,6 +114,22 @@ public sealed class ActionCoordinator
             else outcomes = outcomes.Where(o => o.Result != ActionResult.StillRunning).ToList();
         }
         ReportFailures(outcomes);
+    }
+
+    /// <summary>"Close this window only": the program keeps running with its other windows.</summary>
+    public async Task CloseWindowAsync(ProcessSample target, IntPtr window)
+    {
+        var outcome = await Task.Run(() => ProcessActions.CloseWindow(target.Identity, window));
+        ReportFailures(new[] { outcome });
+    }
+
+    private static GroupMember ToMember(ProcessSample s) => new(s.Pid, s.ParentPid, s.Name, s.Path, s.HasWindow, s.StartTimeUtc);
+
+    /// <summary>Readable name: the file's description, or the program name without ".exe".</summary>
+    public static string DisplayName(ProcessSample s)
+    {
+        string d = FileMetadata.Get(s.Path).Description;
+        return d.Length > 0 && !d.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? d : ProcessIdentity.NormalizeName(s.Name);
     }
 
     /// <summary>« Forcer l'arrêt immédiat ».</summary>
@@ -160,7 +233,7 @@ public sealed class ActionCoordinator
 
     public void RelaunchAsAdmin()
     {
-        if (ElevationHelper.RelaunchAsAdmin()) Application.Current.Shutdown();
+        if (ElevationHelper.RelaunchAsAdmin()) Quit();   // a clean quit: a plain Shutdown left a dead icon in the notification area
     }
 
     // ===================== Autres actions du menu =====================

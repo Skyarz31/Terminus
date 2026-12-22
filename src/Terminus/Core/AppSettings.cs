@@ -72,8 +72,15 @@ public sealed class AppSettings
 
     // ---- Alertes ----
     public bool AlertsEnabled { get; set; } = true;
-    public double AlertCpuPercent { get; set; } = 90;
-    public int AlertSeconds { get; set; } = 30;
+    /// <summary>Cores kept busy by one background program (1 = one full core, 0 = the whole processor).</summary>
+    public double AlertCores { get; set; } = 1;
+    public int AlertSeconds { get; set; } = 120;
+    /// <summary>True once the old threshold (a share of the whole processor, never reached on a modern PC) was replaced by cores.</summary>
+    public bool AlertCoresDone { get; set; } = false;
+    public bool MemoryAlertsEnabled { get; set; } = true;
+    public double AlertMemoryPercent { get; set; } = 90;
+    /// <summary>Say when a program adds itself to the Windows startup.</summary>
+    public bool StartupWatch { get; set; } = true;
 
     // ---- Règles par programme ----
     public bool RulesEnabled { get; set; } = true;
@@ -95,13 +102,36 @@ public sealed class AppSettings
 
     public static string FilePath => Path.Combine(DataFolder, "settings.json");
 
+    /// <summary>Set when the settings file was unreadable: where the damaged copy was kept (the user is told once).</summary>
+    public static string? DamagedCopy { get; private set; }
+
+    /// <summary>Lists emptied by hand ("Rules": null) and impossible values must not break a page later on.</summary>
+    private void Repair()
+    {
+        Columns ??= new(); CollapsedSections ??= new(); StartupServicesOff ??= new(); Rules ??= new();
+        Rules.RemoveAll(r => r == null);
+        Theme ??= "auto"; Palette ??= "vice"; Language ??= Loc.Detect();
+        KnownLatest ??= ""; AnnouncedUpdate ??= ""; LastRunVersion ??= "";
+        if (RefreshMs != 0) RefreshMs = Math.Clamp(RefreshMs, 250, 60000);
+        AlertSeconds = Math.Clamp(AlertSeconds, 5, 3600);
+        AlertMemoryPercent = Math.Clamp(AlertMemoryPercent, 50, 99);
+        HistoryRetentionDays = Math.Clamp(HistoryRetentionDays, 1, 365);
+    }
+
     public static AppSettings Load()
     {
+        DamagedCopy = null;
         try
         {
             if (File.Exists(FilePath))
             {
                 var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Json) ?? new AppSettings();
+                loaded.Repair();
+                if (!loaded.AlertCoresDone)
+                {
+                    if (loaded.AlertSeconds < 60) loaded.AlertSeconds = 120;
+                    loaded.AlertCoresDone = true;
+                }
                 // Ancienne valeur par défaut (7 jours) : on passe à 30 jours une seule fois ; un autre choix est respecté.
                 if (!loaded.HistoryDefault30Done)
                 {
@@ -124,11 +154,22 @@ public sealed class AppSettings
                 return loaded;
             }
         }
-        catch { /* fichier corrompu : on repart des valeurs par défaut */ }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException)
+        {
+            // Unreadable file: keep a copy (it may be repaired by hand), start again from the defaults, and tell the user.
+            try
+            {
+                string copy = Path.Combine(DataFolder, $"settings.damaged-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+                File.Move(FilePath, copy);
+                DamagedCopy = copy;
+            }
+            catch { }
+        }
+        catch { /* fichier inaccessible : valeurs par défaut */ }
         // Première utilisation : les nouveautés sont déjà dans les valeurs par défaut, aucune migration à faire plus tard.
         return new AppSettings
         {
-            HistoryDefault30Done = true, GpuColumnDone = true, SystemSectionDone = true,
+            HistoryDefault30Done = true, GpuColumnDone = true, SystemSectionDone = true, AlertCoresDone = true,
             CollapsedSections = new() { "win" },
         };
     }

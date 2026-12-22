@@ -25,6 +25,8 @@ public partial class App : Application
     private RulesEngine _rules = null!;
     private volatile bool _windowVisible;
     private int _uiPending;
+    private StartupWatcher? _startupWatch;
+    private DispatcherTimer? _trim;
     private DateTime _lastTray = DateTime.MinValue;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -101,7 +103,7 @@ public partial class App : Application
         Loc.Load(settings.Language);
 
         var procs = new ProcessService { IntervalMs = settings.RefreshMs };
-        var alerts = new AlertService(settings);
+        var alerts = new AlertService(settings) { Muted = suffix.Length > 0 };
         _rules = new RulesEngine(settings);
         var actions = new ActionCoordinator(procs, settings);
         var menus = new ContextMenuBuilder(actions);
@@ -114,6 +116,8 @@ public partial class App : Application
             Settings = settings, Procs = procs, Actions = actions, Menus = menus, Vm = vm, Alerts = alerts, Hook = hook, Hotkey = hotkey,
             ApplyTheme = ApplyTheme, ApplyHotkey = ApplyHotkey, ApplyPower = ApplyPower, ExpertChanged = ApplyExpert, ShowPage = p => ShowMain(p), ChangeLanguage = ChangeLanguage, Quit = Quit, Restart = Restart,
         };
+
+        actions.Quit = Quit;
 
         UiMode.Expert = settings.ExpertMode;
         ApplyTheme();
@@ -154,7 +158,7 @@ public partial class App : Application
         UpdateChecker.CheckInBackground(settings);
         // Le lancement avec Windows ne doit pas rester cassé si le dossier de Terminus a été déplacé ou supprimé.
         if (!UpdateChecker.Disabled) StartupManager.RepairLaunchAtLogin();
-        try { _s.History = new HistoryStore(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
+        try { _s.History = HistoryStore.Open(settings); } catch (Exception ex) { ActionLog.Write("Historique indisponible", "Terminus", Environment.ProcessId, ex.Message); }
 
         // Private channel for Quai (the file explorer): it recognizes Terminus with a shared key and can ask it to close a program.
         QuaiBridge.Start(_s, _suffix);
@@ -165,6 +169,16 @@ public partial class App : Application
         _tray.QuitRequested += () => Dispatcher.Invoke(Quit);
         alerts.FallbackNotice += (t, b) => Dispatcher.BeginInvoke(() => _tray?.Notify(t, b));
         alerts.CloseRequested += OnToastClose;
+        alerts.PageRequested += page => Dispatcher.BeginInvoke(() => ShowMain(page));
+        alerts.StartupOffRequested += OnToastStartupOff;
+        _startupWatch = new StartupWatcher(settings);
+        _startupWatch.Added += alerts.RaiseStartup;
+
+        // Something was damaged and replaced: say it, once, instead of silently losing the user's choices.
+        string? lost = AppSettings.DamagedCopy != null ? Loc.T("damaged.settings", System.IO.Path.GetFileName(AppSettings.DamagedCopy))
+            : _s.History?.Restarted == true ? Loc.T("damaged.history") : null;
+        if (AppSettings.DamagedCopy != null) ActionLog.Write("Réglages illisibles", "Terminus", Environment.ProcessId, "Copie gardée");
+        if (lost != null && !alerts.Muted) _tray.NotifyInfo(Loc.T("app.name"), lost, () => ShowMain("settings"));
 
         // A newer version: a notification once per version (click: the Versions window), and a fresh look every hour,
         // since Terminus often runs for days in the notification area (GitHub is still asked at most every 12 hours).
@@ -222,20 +236,9 @@ public partial class App : Application
     private MainWindow CreateMain()
     {
         var w = new MainWindow(_s);
-        w.IsVisibleChanged += (_, _) => { _windowVisible = w.IsVisible; };
-#if DEBUG
-        // Tests uniquement : ouvrir la fenêtre sur le second écran, sans voler le focus de l'écran principal.
-        if (Environment.GetEnvironmentVariable("TERMINUS_TEST_SECONDARY") == "1")
-        {
-            var other = System.Windows.Forms.Screen.AllScreens.FirstOrDefault(sc => !sc.Primary);
-            if (other != null)
-            {
-                w.ShowActivated = false;
-                w.SourceInitialized += (_, _) => Terminus.Native.NativeMethods.SetWindowPos(new System.Windows.Interop.WindowInteropHelper(w).Handle,
-                    IntPtr.Zero, other.Bounds.X + 60, other.Bounds.Y + 60, 1320, 800, 0x0010 | 0x0004);
-            }
-        }
-#endif
+        // After a language change the old window hides last: only the current one says whether the list must be refreshed.
+        w.IsVisibleChanged += (_, _) => { _windowVisible = _main?.IsVisible == true; };
+        Native.TestScreen.Place(w, 1320, 800);
         if (ElevationHelper.IsElevated) w.Title = "Terminus — " + Loc.T("admin.title");
         return w;
     }
@@ -302,11 +305,28 @@ public partial class App : Application
         var s = _s.Settings;
         bool visible = _main?.IsVisible == true;
         _windowVisible = visible;
-        bool needsBackground = s.HistoryEnabled || s.AlertsEnabled || (s.RulesEnabled && s.Rules.Count > 0);
+        bool needsBackground = s.HistoryEnabled || s.AlertsEnabled || s.MemoryAlertsEnabled || (s.RulesEnabled && s.Rules.Count > 0);
         int ms = s.RefreshMs;
         if (!visible) ms = needsBackground ? Math.Max(ms == 0 ? 3000 : ms, 3000) : 0;
         _s.Procs.IntervalMs = ms;
         _s.Procs.Poke();
+
+        // Hidden for a while: give back the memory the window needed. Shown again before that: nothing happens.
+        _trim?.Stop();
+        if (visible) return;
+        _trim = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        _trim.Tick += (_, _) =>
+        {
+            _trim.Stop();
+            if (_s.Exiting || _main?.IsVisible == true) return;
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                GC.Collect(2, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+                using var me = System.Diagnostics.Process.GetCurrentProcess();
+                Native.NativeMethods.SetProcessWorkingSetSize(me.Handle, new IntPtr(-1), new IntPtr(-1));
+            });
+        };
+        _trim.Start();
     }
 
     // ===================== Fenêtre =====================
@@ -375,6 +395,7 @@ public partial class App : Application
     {
         if (_s.Exiting) return;
         _s.Exiting = true;
+        try { _startupWatch?.Dispose(); } catch { }
         try { _s.Hook.Dispose(); } catch { }
         try { _s.Hotkey.Dispose(); } catch { }
         try { _tray?.Dispose(); } catch { }
@@ -422,6 +443,7 @@ public partial class App : Application
             var hit = WindowService.HitTest(x, y);
             where = $"{hit.Kind} pid {hit.Pid} {WindowService.GetClass(hit.Window)}";
             System.Collections.Generic.List<ProcessSample> targets = new();
+            IntPtr window = hit.Kind == WindowService.HitKind.Application ? hit.Window : IntPtr.Zero;
 
             switch (hit.Kind)
             {
@@ -463,7 +485,7 @@ public partial class App : Application
             {
                 try
                 {
-                    var menu = _s.Menus.Build(targets);
+                    var menu = _s.Menus.Build(targets, window);
                     MenuHost.ShowAt(menu, x, y);
                 }
                 catch (Exception ex) { HookTrace.Write("menu : " + ex.GetType().Name + " " + ex.Message); }
@@ -478,6 +500,18 @@ public partial class App : Application
         {
             HookTrace.Write($"clic ({x},{y}) | {where} | {outcome} | {clock.ElapsedMilliseconds} ms");
         }
+    }
+
+    /// <summary>"Switch off" in the notification about a new startup program.</summary>
+    private void OnToastStartupOff(string key)
+    {
+        var app = StartupManager.GetAll(_s.Settings.StartupServicesOff).FirstOrDefault(a => a.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
+        string? error = app == null ? "?" : StartupManager.SetEnabled(app, false);
+        ActionLog.Write("Démarrage désactivé", app?.Name ?? key, 0, error ?? "OK");
+        // Needs administrator rights, or gone: the page explains and offers what is possible.
+        if (error != null) Dispatcher.BeginInvoke(() => ShowMain("startup"));
+        else if (app!.ServiceName.Length > 0)
+            Dispatcher.BeginInvoke(() => { if (!_s.Settings.StartupServicesOff.Contains(app.ServiceName)) _s.Settings.StartupServicesOff.Add(app.ServiceName); _s.Settings.Save(); });
     }
 
     private void OnToastClose(int pid, string name, long startTicks)

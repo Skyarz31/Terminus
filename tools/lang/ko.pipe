@@ -27,7 +27,7 @@ col.name|이름
 col.status|상태
 col.cpu|프로세서
 col.ram|메모리
-col.disk|디스크
+col.disk|읽기/쓰기
 col.net|네트워크
 col.pid|PID
 col.publisher|게시자
@@ -74,8 +74,7 @@ prio.below|보통 이하
 prio.idle|낮음
 confirm.title|종료 확인
 confirm.heading1|{0}을(를) 종료할까요?
-confirm.headingN|프로세스 {0}개를 종료할까요?
-confirm.more|… 외 {0}개
+confirm.headingN|프로그램 {0}개를 중지할까요?
 confirm.warning|저장하지 않은 데이터는 사라집니다.
 confirm.explorer|주의: explorer.exe는 작업 표시줄, 시작 메뉴, 바탕 화면, 파일 탐색기 창을 담당합니다. 종료되면 Windows가 보통 몇 초 안에 자동으로 다시 시작합니다. 열려 있는 파일 탐색기 창은 닫힙니다.
 confirm.ok|종료
@@ -123,7 +122,6 @@ conn.remote|원격 주소
 conn.state|상태
 conn.count|연결 {0}개
 conn.needadmin|Windows에서 연결을 닫으려면 관리자 권한이 필요합니다. Terminus를 관리자 권한으로 다시 시작할까요?
-conn.listening|수신 대기
 net.cannotclose|IPv4 TCP 연결만 닫을 수 있습니다.
 net.closefailed|Windows가 연결 닫기를 거부했습니다(코드 {0}).
 locks.drop|파일이나 폴더를 여기에 끌어다 놓으세요(창의 아무 곳이나 가능). 어떤 앱이 사용 중인지 보여 드립니다.
@@ -173,17 +171,16 @@ startup.enabled|사용 중
 startup.disabled|사용 안 함
 startup.needadmin|이 항목은 모든 사용자에게 적용됩니다. 관리자 권한이 필요합니다. Terminus를 관리자 권한으로 다시 시작할까요?
 welcome.1.title|오른쪽 클릭 한 번으로 어떤 앱이든 닫기
-welcome.1.body|아무 창에서나 {0}을(를) 하세요. Terminus가 메뉴를 보여 줍니다: 정상 닫기, 강제 종료, 하위 프로세스와 함께 닫기, 정보, 우선순위. 일반 오른쪽 클릭은 절대 바뀌지 않습니다.
+welcome.1.body|아무 창에서나 {0}을(를) 하세요. Terminus가 메뉴를 표시합니다: 프로그램 닫기, 이 창만 닫기, 강제 중지, 정보 보기. 일반 오른쪽 클릭은 바뀌지 않습니다.
 welcome.rightclick| + 오른쪽 클릭
-welcome.2.title|세 가지 보기, 두 가지 모드
-welcome.2.body|앱별(Chrome과 Edge는 묶음), 트리 또는 목록. 간단 모드는 열려 있는 앱만 «닫기» 버튼과 함께 보여 줍니다. F5는 새로 고침, Ctrl+F는 검색입니다. 파일을 창에 끌어다 놓으면 누가 사용하는지 알 수 있습니다.
+welcome.2.title|깔끔한 목록, 간단한 답
+welcome.2.body|프로그램마다 한 줄이며 닫기 버튼이 있습니다. PC가 느리면 "PC가 왜 느릴까요?"를 클릭하세요. 파일을 창에 놓으면 누가 사용 중인지 볼 수 있습니다. 기술 정보는 왼쪽 아래 전문가 모드에 있습니다.
 welcome.3.title|언제나 가까이에
 welcome.3.body|Terminus는 자원을 거의 쓰지 않고 알림 영역에 머뭅니다. {1}을(를) 눌러 창을 표시하거나 숨기세요. 모든 것이 내 PC 안에 남으며 어떤 데이터도 전송되지 않습니다.
 welcome.back|뒤로
 welcome.next|다음
 welcome.start|시작하기
 alert.title|{0}이(가) CPU를 많이 사용 중입니다
-alert.body|{0}, {1}초 이상 지속.
 alert.close|닫기
 alert.ignore|무시
 taskbar.unknown|Terminus가 작업 표시줄에서 이 앱을 식별하지 못했습니다(Windows가 항상 이 정보를 제공하지는 않습니다). 앱 창에서 직접 단축키를 사용하세요.
@@ -215,7 +212,7 @@ set.startup|시작
 set.launch|Windows 시작 시 Terminus 실행
 set.starthidden|알림 영역에 최소화된 상태로 시작
 set.alerts|알림
-set.alerts.enable|앱이 CPU를 너무 많이 쓰면 알림
+set.alerts.enable|백그라운드 프로그램이 프로세서를 너무 많이 사용하면 알림
 set.alerts.cpu|CPU 기준값
 set.alerts.seconds|최소 지속 시간
 set.history|기록
@@ -240,7 +237,7 @@ set.admin|관리자 권한
 set.admin.on|Terminus가 관리자 권한으로 실행 중입니다.
 set.admin.off|Terminus가 일반 사용자 권한으로 실행 중입니다(권장). 관리자 권한은 상승된 앱, 서비스, 연결 닫기에만 필요합니다.
 set.privacy|개인 정보 보호
-set.privacy.text|원격 측정 없음, 데이터 전송 없음, 업데이트 확인 없음. «온라인 검색»을 클릭할 때만 브라우저가 열립니다.
+set.privacy.text|원격 분석도, 전송되는 데이터도 없습니다. Terminus는 최대 12시간마다 사용자를 식별하지 않고 GitHub에 새 버전이 있는지만 확인합니다(위에서 끌 수 있음). 브라우저는 "온라인 검색"을 클릭할 때만 열립니다.
 set.about|정보
 set.about.text|Terminus {0}: 무료, 로컬, 광고 없음. 제작: {1}. WPF-UI 인터페이스(MIT 라이선스).
 set.about.discord|Discord 참여하기
@@ -474,3 +471,56 @@ upd.err.big|응답이 너무 큽니다.
 upd.err.404|공개 릴리스를 찾을 수 없습니다(GitHub가 404로 응답). 저장소가 비공개일 수 있습니다.
 upd.err.limit|GitHub가 현재 요청을 제한하고 있습니다. 몇 분 후 다시 시도하세요.
 upd.err.http|GitHub가 오류({0})로 응답했습니다.
+units.bytes|B,KB,MB,GB,TB
+units.time|일,시간,분,초
+col.disk.tip|프로그램이 읽고 쓰는 모든 것: 디스크뿐 아니라 네트워크와 프로그램 간 통신도 포함됩니다.
+confirm.close.title|닫기 전 확인
+confirm.close.heading1|{0}을(를) 닫을까요?
+confirm.close.headingN|프로그램 {0}개를 닫을까요?
+confirm.close.note|이 프로그램들은 함께 실행 중이며, 하나가 나머지를 시작했습니다. 각각 정상적으로 닫히며 저장 여부를 물을 수 있습니다.
+confirm.folders|폴더 창만 닫기
+asking.heading|{0}이(가) 아직 열려 있습니다
+asking.body|작업 저장 여부 등 사용자의 응답을 기다리고 있는 것 같습니다. 강제로 중지하면 저장하지 않은 내용이 사라집니다.
+asking.show|프로그램 표시
+locks.missing|이 파일 또는 폴더가 없습니다.
+locks.failed|Windows가 응답하지 못했습니다: {0}
+locks.gone.body|파일을 다시 확인해 보세요. 이제 사용할 수 있을지도 모릅니다.
+menu.closewindow|이 창만 닫기
+menu.windows|창 하나만 닫기
+detail.multi|{0}개 행 선택됨. 프로세서: {1}. 메모리: {2}.
+history.unavailable|지금은 기록을 사용할 수 없습니다. Terminus를 다시 시작해 보세요.
+history.clear.heading|모든 기록을 지울까요?
+history.clear.body|기록된 모든 측정값이 삭제됩니다. 되돌릴 수 없습니다.
+svc.stop.heading|"{0}"을(를) 중지할까요?
+svc.stop.body|이 서비스가 필요한 프로그램이 작동하지 않을 수 있습니다. 여기에서 다시 시작할 수 있습니다.
+alert.body.cores|백그라운드에서 코어 {0}개를 {1}초 넘게 사용 중입니다.
+alert.mem.title|메모리가 거의 가득 찼습니다 ({0})
+alert.mem.body|가장 많이 사용하는 프로그램: {0}, {1}.
+alert.show|보기
+alert.startup.title|{0}이(가) 이제 Windows와 함께 시작됩니다
+alert.startup.body|이 프로그램이 방금 시작 프로그램에 추가되었습니다. 꺼도 제거되지는 않습니다.
+startup.run|내 계정
+startup.run.all|모든 계정
+set.alerts.core1|코어 1개 전체
+set.alerts.cores|코어 {0}개
+set.alerts.allcores|프로세서 전체
+set.alerts.hint|앞에 있는 프로그램(예: 게임)은 알리지 않습니다.
+set.alerts.memory|PC 메모리가 거의 가득 차면 알림
+set.alerts.startup|프로그램이 Windows 시작 프로그램에 추가되면 알림
+slow.button|PC가 왜 느릴까요?
+slow.measuring|몇 초 동안 측정 중…
+slow.again|다시 측정
+slow.close|{0} 닫기
+slow.free|공간 확보
+slow.cores|코어 {1}개 중 {0}개
+slow.top|가장 많이 사용하는 프로그램은 {0}입니다({1}).
+slow.notop|특별히 눈에 띄는 프로그램은 없습니다.
+slow.memory|메모리가 거의 가득 찼습니다({0}).
+slow.cpu|프로세서가 거의 한계입니다({0}).
+slow.onecore|{0}이(가) 최대로 작동 중입니다({1}). 느리다면 이것이 원인입니다. 끝날 때까지 기다리거나 닫으세요. PC의 나머지는 정상입니다.
+slow.disk|디스크가 거의 한계입니다({0}).
+slow.gpu|그래픽 카드가 거의 한계입니다({0}).
+slow.space|Windows 드라이브가 거의 가득 찼습니다. 남은 공간: {0}. Windows가 잘 작동하려면 여유 공간이 필요합니다.
+slow.nothing|지금은 이상이 없습니다. 프로세서 {0}, 메모리 {1}. PC가 느릴 때 다시 측정하세요. 인터넷만 느리다면 연결 문제입니다.
+damaged.settings|설정을 읽을 수 없어 기본값으로 다시 시작했습니다. 이전 파일은 {0}(으)로 보관했습니다.
+damaged.history|기록 파일이 손상되어 새 기록을 시작합니다.

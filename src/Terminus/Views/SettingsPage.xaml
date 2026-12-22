@@ -121,6 +121,9 @@
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.alerts.cpu}" Margin="0,0,0,4" /><ComboBox x:Name="AlertCpuCombo" Width="140" SelectionChanged="OnAlertsChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.alerts.seconds}" Margin="0,0,0,4" /><ComboBox x:Name="AlertSecCombo" Width="140" SelectionChanged="OnAlertsChanged" /></StackPanel>
             </WrapPanel>
+            <TextBlock Text="{t:Loc set.alerts.hint}" Style="{StaticResource Hint}" />
+            <ui:ToggleSwitch x:Name="MemoryAlertsToggle" Content="{t:Loc set.alerts.memory}" Click="OnAlertsChanged" />
+            <ui:ToggleSwitch x:Name="StartupWatchToggle" Content="{t:Loc set.alerts.startup}" Click="OnAlertsChanged" Margin="0,6,0,0" />
 
             <!-- Administrateur -->
             <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.admin}" />

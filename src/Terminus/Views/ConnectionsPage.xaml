@@ -12,22 +12,22 @@
         </Grid.RowDefinitions>
         <TextBlock Text="{t:Loc nav.connections}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,10" />
         <WrapPanel Grid.Row="1" Margin="0,0,0,10">
-            <ui:TextBox x:Name="SearchBox" Width="300" Margin="0,0,10,6" PlaceholderText="{t:Loc conn.search}" ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
+            <ui:TextBox x:Name="SearchBox" AutomationProperties.Name="{t:Loc conn.search}" Width="300" Margin="0,0,10,6" PlaceholderText="{t:Loc conn.search}" ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
             <CheckBox x:Name="ListenOnly" Content="{t:Loc conn.listenonly}" Margin="0,0,16,6" Click="OnFilterChanged" />
             <ui:Button Content="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,10,6" Click="OnRefresh" />
             <ui:Button x:Name="CloseButton" Content="{t:Loc conn.close}" Icon="{ui:SymbolIcon PlugDisconnected24}" Appearance="Danger" Margin="0,0,10,6" Click="OnCloseConnection" />
             <TextBlock x:Name="CountText" VerticalAlignment="Center" Opacity="0.65" />
         </WrapPanel>
-        <DataGrid x:Name="Grid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+        <DataGrid x:Name="Grid" AutomationProperties.Name="{t:Loc nav.connections}" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                   HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False"
                   EnableRowVirtualization="True" Background="Transparent">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{t:Loc conn.proto}" Binding="{Binding Protocol}" Width="80" />
-                <DataGridTextColumn Header="{t:Loc conn.process}" Binding="{Binding ProcessName}" Width="200" />
-                <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="70" />
-                <DataGridTextColumn Header="{t:Loc conn.local}" Binding="{Binding Local}" Width="*" />
-                <DataGridTextColumn Header="{t:Loc conn.remote}" Binding="{Binding Remote}" Width="*" />
-                <DataGridTextColumn Header="{t:Loc conn.state}" Binding="{Binding State}" Width="160" />
+                <DataGridTextColumn Header="{t:Loc conn.proto}" Binding="{Binding Protocol}" Width="64" />
+                <DataGridTextColumn Header="{t:Loc conn.process}" Binding="{Binding ProcessName}" Width="1.1*" MinWidth="110" />
+                <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="62" />
+                <DataGridTextColumn Header="{t:Loc conn.local}" Binding="{Binding Local}" Width="1.2*" MinWidth="120" />
+                <DataGridTextColumn Header="{t:Loc conn.remote}" Binding="{Binding Remote}" Width="1.2*" MinWidth="120" />
+                <DataGridTextColumn Header="{t:Loc conn.state}" Binding="{Binding State}" Width="118" />
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

@@ -28,6 +28,10 @@ public sealed class RowItem : INotifyPropertyChanged
     /// <summary>Tous les processus concernés par une action sur cette ligne (le groupe entier).</summary>
     public List<ProcessSample> Members { get; set; } = new();
     public ServiceEntry? Service { get; set; }
+    /// <summary>A search hides a part of this group: <see cref="Members"/> holds only the matches.</summary>
+    public bool IsPartial { get; set; }
+    /// <summary>What the details panel says about this program (reasons included when it is flagged).</summary>
+    public string Advice { get; set; } = "";
 
     public bool CanExpand { get; set; }
     public bool IsExpanded { get; set; }
@@ -92,5 +96,6 @@ public sealed class RowItem : INotifyPropertyChanged
         if (Sample != null) Icon = IconCache.Get(Sample.Path) ?? Icon;
     }
 
-    public override string ToString() => Name;
+    /// <summary>Read aloud by screen readers for the whole row.</summary>
+    public override string ToString() => Kind == RowKind.Service ? Name : $"{Name}, {Loc.T("col.cpu")} {CpuText}, {Loc.T("col.ram")} {RamText}";
 }

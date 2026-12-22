@@ -54,7 +54,7 @@ public sealed class RowView : Grid
     public RowView()
     {
         MinHeight = 30;
-        ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 240 });
+        ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = ColumnCatalog.NameMinWidth });
 
         // ----- Colonne du nom : retrait, chevron, icône, nom, texte secondaire -----
         var nameGrid = new Grid { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 6, 0) };
@@ -171,6 +171,8 @@ public sealed class RowView : Grid
             _closeButton = new Button { Content = Loc.T("simple.close"), Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(6, 0, 6, 0),
                 VerticalAlignment = VerticalAlignment.Center, Opacity = 0, FontWeight = FontWeights.Medium };
             _closeButton.SetResourceReference(StyleProperty, "QuietButton");
+            // Screen readers (and tests) must know which program this button closes: never "Close" alone.
+            _closeButton.SetBinding(System.Windows.Automation.AutomationProperties.NameProperty, new Binding(nameof(RowItem.Name)) { StringFormat = Loc.T("simple.close") + " – {0}" });
             MouseEnter += (_, _) => _closeButton.Opacity = 1;
             MouseLeave += (_, _) => { if (!_closeButton.IsKeyboardFocusWithin) _closeButton.Opacity = 0; };
             _closeButton.GotKeyboardFocus += (_, _) => _closeButton.Opacity = 1;

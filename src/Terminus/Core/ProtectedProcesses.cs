@@ -58,9 +58,10 @@ public static class ProtectedProcesses
     /// <param name="selfPid">PID de Terminus (injectable pour les tests).</param>
     /// <param name="path">Chemin de l'exécutable s'il est connu. Chemin inconnu = on protège par prudence.</param>
     /// <param name="windowsDir">Dossier Windows (injectable pour les tests).</param>
+    /// <param name="selfPath">Exe de Terminus (injectable pour les tests).</param>
     /// <param name="trustOf">Évaluation de la signature d'un chemin (injectable pour les tests).</param>
     public static bool IsProtected(string name, int pid, bool isCriticalFlag = false, int? selfPid = null,
-        string? path = null, string? windowsDir = null, Platform? platform = null, Func<string, Trust>? trustOf = null)
+        string? path = null, string? windowsDir = null, Platform? platform = null, Func<string, Trust>? trustOf = null, string? selfPath = null)
     {
         var os = platform ?? CurrentPlatform;
         if (os == Platform.Windows ? pid <= 4 : pid <= 2) return true; // Idle/System ; init/kthreadd
@@ -71,7 +72,9 @@ public static class ProtectedProcesses
         var list = os switch { Platform.Linux => LinuxNever, Platform.MacOS => MacNever, _ => Never };
         if (os == Platform.MacOS) n = n.ToLowerInvariant();
         if (!list.Contains(n)) return false;
-        if (os == Platform.Windows && n.Equals("terminus", StringComparison.OrdinalIgnoreCase)) return true;
+        // Another program that only calls itself Terminus.exe is not protected: the name alone is no proof.
+        if (os == Platform.Windows && n.Equals("terminus", StringComparison.OrdinalIgnoreCase))
+            return string.IsNullOrEmpty(path) || string.Equals(path, selfPath ?? Environment.ProcessPath, StringComparison.OrdinalIgnoreCase);
 
         // Sans chemin connu, on protège par prudence. Avec un chemin, il doit être le bon.
         if (string.IsNullOrEmpty(path)) return true;

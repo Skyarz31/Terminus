@@ -19,8 +19,10 @@ public sealed record ConnRow(ConnectionInfo Info, string ProcessName)
 }
 
 /// <summary>Connexions TCP/UDP avec leur processus, recherche par port exact, fermeture d'une connexion.</summary>
-public partial class ConnectionsPage : UserControl
+public partial class ConnectionsPage : UserControl, IRefreshable
 {
+    public void Refresh() => _ = LoadAsync();
+
     private readonly AppServices _s;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(3) };
     private List<ConnRow> _all = new();
@@ -58,18 +60,21 @@ public partial class ConnectionsPage : UserControl
     {
         string q = SearchBox.Text.Trim();
         IEnumerable<ConnRow> rows = _all;
-        if (ListenOnly.IsChecked == true) rows = rows.Where(r => r.State == Loc.T("conn.listening") || r.Info.Protocol.StartsWith("UDP") || r.State == "Écoute");
+        if (ListenOnly.IsChecked == true) rows = rows.Where(r => r.Info.IsListening);
         if (q.Length > 0)
         {
             if (int.TryParse(q, out int port))
-                rows = rows.Where(r => r.Info.LocalPort == port || r.Info.RemotePort == port || r.Pid == port && false);
+                rows = rows.Where(r => r.Info.LocalPort == port || r.Info.RemotePort == port);
             else
                 rows = rows.Where(r => r.ProcessName.Contains(q, StringComparison.OrdinalIgnoreCase)
                     || r.Local.Contains(q, StringComparison.OrdinalIgnoreCase) || r.Remote.Contains(q, StringComparison.OrdinalIgnoreCase));
         }
-        var list = rows.OrderBy(r => r.ProcessName, StringComparer.CurrentCultureIgnoreCase).ThenBy(r => r.Info.LocalPort).ToList();
-        object? selected = Grid.SelectedItem;
+        // Connections that belong to nobody any more (just closed) go last: they are the least interesting ones.
+        var list = rows.OrderBy(r => r.Pid == 0).ThenBy(r => r.ProcessName, StringComparer.CurrentCultureIgnoreCase).ThenBy(r => r.Info.LocalPort).ToList();
+        var selected = (Grid.SelectedItem as ConnRow)?.Info;
         Grid.ItemsSource = list;
+        // The list is rebuilt every 3 s: keep the selected connection selected.
+        if (selected != null) Grid.SelectedItem = list.FirstOrDefault(r => r.Info == selected);
         CountText.Text = Loc.T("conn.count", list.Count);
     }
 

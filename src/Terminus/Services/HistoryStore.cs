@@ -32,20 +32,43 @@ public sealed class HistoryStore : IDisposable
     private DateTime _lastProcSample = DateTime.MinValue;
     private DateTime _lastPurge = DateTime.MinValue;
 
+    /// <summary>True when the previous file was damaged and a new history was started.</summary>
+    public bool Restarted { get; private init; }
+
+    /// <summary>Opens the history. A damaged file is set aside (".damaged") and a new history starts, instead of having none for ever.</summary>
+    public static HistoryStore Open(AppSettings settings, string? path = null)
+    {
+        try { return new HistoryStore(settings, path); }
+        catch (SqliteException ex) when (ex.SqliteErrorCode is 11 or 26)   // SQLITE_CORRUPT, SQLITE_NOTADB
+        {
+            string file = path ?? Path.Combine(AppSettings.DataFolder, "terminus-history.db");
+            File.Move(file, file + ".damaged", overwrite: true);
+            foreach (string side in new[] { "-wal", "-shm" }) if (File.Exists(file + side)) File.Delete(file + side);
+            ActionLog.Write("Historique endommagé", "Terminus", Environment.ProcessId, "Nouveau fichier créé");
+            return new HistoryStore(settings, path) { Restarted = true };
+        }
+    }
+
     public HistoryStore(AppSettings settings, string? path = null)
     {
         _settings = settings;
         _path = path ?? Path.Combine(AppSettings.DataFolder, "terminus-history.db");
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
         _db = new SqliteConnection($"Data Source={_path};Pooling=False");
+        try { CreateTables(); }
+        catch { _db.Dispose(); throw; }   // the file must not stay locked: Open() renames it
+        _writer = new Thread(WriterLoop) { IsBackground = true, Name = "Terminus.History", Priority = ThreadPriority.BelowNormal };
+        _writer.Start();
+    }
+
+    private void CreateTables()
+    {
         _db.Open();
         Exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;");
         Exec(@"CREATE TABLE IF NOT EXISTS sys(ts INTEGER PRIMARY KEY, cpu REAL, ram REAL, disk REAL, net REAL);
                CREATE TABLE IF NOT EXISTS proc(ts INTEGER, name TEXT, pid INTEGER, cpu REAL, ram INTEGER, disk REAL);
                CREATE INDEX IF NOT EXISTS ix_proc_ts ON proc(ts);
                CREATE INDEX IF NOT EXISTS ix_proc_name ON proc(name, ts);");
-        _writer = new Thread(WriterLoop) { IsBackground = true, Name = "Terminus.History", Priority = ThreadPriority.BelowNormal };
-        _writer.Start();
     }
 
     private void Exec(string sql)

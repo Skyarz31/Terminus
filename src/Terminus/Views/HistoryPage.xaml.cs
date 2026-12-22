@@ -13,8 +13,10 @@ namespace Terminus.Views;
 public sealed record TopRow(string Name, int Pid, string CpuText, string RamText, string DiskText);
 
 /// <summary>Historique local : courbes système ou d'un programme ; un clic sur la courbe liste les processus les plus actifs à cet instant.</summary>
-public partial class HistoryPage : UserControl
+public partial class HistoryPage : UserControl, IRefreshable
 {
+    public void Refresh() => _ = LoadAsync();
+
     private readonly AppServices _s;
     private bool _loading = true;
 
@@ -40,7 +42,18 @@ public partial class HistoryPage : UserControl
     private async Task LoadAsync()
     {
         var store = _s.History;
-        if (store == null || RangeCombo.SelectedItem is not ComboBoxItem range || MetricCombo.SelectedItem is not ComboBoxItem metric) return;
+        if (store == null) { TopTitle.Text = Loc.T("history.unavailable"); return; }
+        try { await LoadCoreAsync(store); }
+        catch (Exception ex)
+        {
+            ActionLog.Write("Historique illisible", "Terminus", Environment.ProcessId, ex.Message);
+            TopTitle.Text = Loc.T("history.unavailable");
+        }
+    }
+
+    private async Task LoadCoreAsync(HistoryStore store)
+    {
+        if (RangeCombo.SelectedItem is not ComboBoxItem range || MetricCombo.SelectedItem is not ComboBoxItem metric) return;
         int hours = (int)range.Tag;
         string m = (string)metric.Tag;
         string proc = ProcessBox.Text.Trim();
@@ -86,7 +99,8 @@ public partial class HistoryPage : UserControl
 
     private async void OnClear(object sender, RoutedEventArgs e)
     {
-        _s.History?.Clear();
+        if (_s.History is not { } store || !MessageWindow.Ask(Loc.T("history.clear.heading"), Loc.T("history.clear.body"), Loc.T("history.clear"))) return;
+        await Task.Run(store.Clear);
         await LoadAsync();
     }
 }

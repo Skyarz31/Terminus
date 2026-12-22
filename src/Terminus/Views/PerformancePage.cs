@@ -18,8 +18,10 @@ namespace Terminus.Views;
 /// « Performances », comme dans le Gestionnaire des tâches : processeur, mémoire, chaque disque, chaque carte réseau, GPU.
 /// Mode simple = l'essentiel ; mode expert = les détails en plus. Les mesures ne tournent que quand la page est visible.
 /// </summary>
-public sealed class PerformancePage : UserControl
+public sealed class PerformancePage : UserControl, IRefreshable
 {
+    public void Refresh() => Tick();
+
     private const int Points = 60;
 
     private sealed class Item
@@ -165,7 +167,7 @@ public sealed class PerformancePage : UserControl
         int gi = 0;
         foreach (var g in s.Gpus)
         {
-            Push("gpu:" + g.Luid, g.Usage, Pct(g.Usage));
+            Push("gpu:" + g.Luid, g.Usage, g.Name.Length > 0 ? $"{Pct(g.Usage)} · {g.Name}" : Pct(g.Usage));
             Rename("gpu:" + g.Luid, Loc.T("perf.gpu", gi++));
         }
 

@@ -27,7 +27,7 @@ col.name|名稱
 col.status|狀態
 col.cpu|處理器
 col.ram|記憶體
-col.disk|磁碟
+col.disk|讀/寫
 col.net|網路
 col.pid|PID
 col.publisher|發行者
@@ -74,8 +74,7 @@ prio.below|低於標準
 prio.idle|低
 confirm.title|確認結束
 confirm.heading1|要結束 {0} 嗎？
-confirm.headingN|要結束 {0} 個處理序嗎？
-confirm.more|……以及其他 {0} 個
+confirm.headingN|停止 {0} 個程式？
 confirm.warning|未儲存的資料將會遺失。
 confirm.explorer|注意：explorer.exe 負責工作列、開始功能表、桌面與檔案總管視窗。它會被結束，之後 Windows 通常會在幾秒內自動重新啟動。已開啟的檔案總管視窗將被關閉。
 confirm.ok|結束
@@ -123,7 +122,6 @@ conn.remote|遠端位址
 conn.state|狀態
 conn.count|{0} 個連線
 conn.needadmin|Windows 需要系統管理員權限才能關閉連線。要以系統管理員身分重新啟動 Terminus 嗎？
-conn.listening|接聽
 net.cannotclose|只能關閉 IPv4 TCP 連線。
 net.closefailed|Windows 拒絕關閉該連線（代碼 {0}）。
 locks.drop|將檔案或資料夾拖曳到這裡（或視窗的任何位置），即可查看哪些應用程式正在使用它。
@@ -173,17 +171,16 @@ startup.enabled|已啟用
 startup.disabled|已停用
 startup.needadmin|此項目適用於所有使用者：需要系統管理員權限。要以系統管理員身分重新啟動 Terminus 嗎？
 welcome.1.title|按一下右鍵，關閉任何應用程式
-welcome.1.body|在任何視窗上執行 {0}。Terminus 會顯示選單：正常關閉、強制結束、連同子處理序一併關閉、資訊、優先順序。一般的右鍵絕不會被改動。
+welcome.1.body|在任意視窗上執行 {0}。Terminus 會顯示選單：關閉程式、僅關閉此視窗、強制停止、檢視資訊。一般的按右鍵不受影響。
 welcome.rightclick| + 右鍵
-welcome.2.title|三種檢視，兩種模式
-welcome.2.body|依應用程式（Chrome 與 Edge 會歸為一組）、樹狀或清單。簡易模式只顯示您開啟的應用程式，並附有「關閉」按鈕。F5 重新整理，Ctrl+F 搜尋。將檔案拖曳到視窗即可得知誰在使用它。
+welcome.2.title|清楚的清單，簡單的答案
+welcome.2.body|每個程式佔一列，並附有關閉按鈕。電腦變慢時，按一下「電腦為什麼慢？」。將檔案拖入視窗即可查看誰在使用它。技術細節位於左下角的專家模式中。
 welcome.3.title|隨時待命
 welcome.3.body|Terminus 常駐於通知區域，幾乎不佔用資源。按 {1} 即可顯示或隱藏視窗。一切都留在您的電腦上：不會傳送任何資料。
 welcome.back|上一步
 welcome.next|下一步
 welcome.start|開始使用
 alert.title|{0} 佔用大量 CPU
-alert.body|{0}，已超過 {1} 秒。
 alert.close|關閉
 alert.ignore|忽略
 taskbar.unknown|Terminus 無法辨識工作列中的這個應用程式（Windows 不一定會提供該資訊）。請直接在應用程式視窗中使用快速鍵。
@@ -215,7 +212,7 @@ set.startup|啟動
 set.launch|隨 Windows 啟動 Terminus
 set.starthidden|啟動時最小化到通知區域
 set.alerts|警示
-set.alerts.enable|應用程式佔用過多 CPU 時提醒
+set.alerts.enable|背景程式佔用處理器過多時提醒
 set.alerts.cpu|CPU 門檻
 set.alerts.seconds|至少持續
 set.history|歷程記錄
@@ -240,7 +237,7 @@ set.admin|系統管理員權限
 set.admin.on|Terminus 正以系統管理員身分執行。
 set.admin.off|Terminus 正以一般使用者身分執行（建議）。只有處理提升權限的應用程式、服務與關閉連線時才需要系統管理員權限。
 set.privacy|隱私權
-set.privacy.text|無遙測、不傳送資料、不檢查更新。只有按一下「線上搜尋」時才會開啟瀏覽器。
+set.privacy.text|無遙測，不傳送資料。Terminus 僅向 GitHub 查詢是否有新版本，最多每 12 小時一次，且不會識別您的身分（可在上方關閉）。只有按一下「線上搜尋」時才會開啟瀏覽器。
 set.about|關於
 set.about.text|Terminus {0}：免費、本機執行、無廣告。作者：{1}。WPF-UI 介面（MIT 授權）。
 set.about.discord|加入 Discord
@@ -474,3 +471,56 @@ upd.err.big|回應過大。
 upd.err.404|找不到公開版本（GitHub 回應 404）。存放庫可能是私人的。
 upd.err.limit|GitHub 目前正在限制要求，請幾分鐘後再試。
 upd.err.http|GitHub 回應了錯誤（{0}）。
+units.bytes|B,KB,MB,GB,TB
+units.time|天,小時,分,秒
+col.disk.tip|程式讀取和寫入的全部內容：磁碟，以及網路和程式之間的交換。
+confirm.close.title|關閉前確認
+confirm.close.heading1|關閉 {0}？
+confirm.close.headingN|關閉 {0} 個程式？
+confirm.close.note|這些程式一起執行：其中一個啟動了其他程式。每個程式都會正常關閉，仍可提示您儲存。
+confirm.folders|僅關閉資料夾
+asking.heading|{0} 仍處於開啟狀態
+asking.body|它可能正在等待您的回覆，例如是否儲存工作。強制停止會遺失未儲存的內容。
+asking.show|顯示該程式
+locks.missing|此檔案或資料夾不存在（或已被刪除）。
+locks.failed|Windows 無法提供答覆：{0}
+locks.gone.body|請重新檢查該檔案：它現在可能已可用。
+menu.closewindow|僅關閉此視窗
+menu.windows|關閉單一視窗
+detail.multi|已選取 {0} 列。處理器：{1}。記憶體：{2}。
+history.unavailable|歷程記錄目前無法使用。請重新啟動 Terminus 再試。
+history.clear.heading|清除所有歷程記錄？
+history.clear.body|所有已記錄的測量資料都將被刪除，且無法復原。
+svc.stop.heading|停止「{0}」？
+svc.stop.body|依賴此服務的程式可能會停止運作。您可以在此重新啟動它。
+alert.body.cores|背景佔用核心數：{0}，已超過 {1} 秒。
+alert.mem.title|記憶體即將用盡（{0}）
+alert.mem.body|佔用最多的是 {0}：{1}。
+alert.show|檢視
+alert.startup.title|{0} 現在會隨 Windows 啟動
+alert.startup.body|該程式剛剛將自己加入啟動項目。停用不會解除安裝它。
+startup.run|您的帳戶
+startup.run.all|所有帳戶
+set.alerts.core1|1 個滿載核心
+set.alerts.cores|{0} 個核心
+set.alerts.allcores|整個處理器
+set.alerts.hint|前景程式（例如遊戲）不會觸發提醒。
+set.alerts.memory|電腦記憶體即將用盡時提醒
+set.alerts.startup|程式將自己加入 Windows 啟動項目時提醒
+slow.button|電腦為什麼慢？
+slow.measuring|正在測量，請稍候幾秒…
+slow.again|重新測量
+slow.close|關閉 {0}
+slow.free|釋放空間
+slow.cores|{1} 個核心中的 {0} 個
+slow.top|佔用最多的是 {0}（{1}）。
+slow.notop|沒有特別突出的程式。
+slow.memory|記憶體即將用盡（{0}）。
+slow.cpu|處理器幾乎滿載（{0}）。
+slow.onecore|{0} 正在全力執行（{1}）。如果它變慢，原因就在這裡：請等它完成或將其關閉。電腦其餘部分正常。
+slow.disk|磁碟幾乎滿載（{0}）。
+slow.gpu|顯示卡幾乎滿載（{0}）。
+slow.space|Windows 磁碟機即將用盡：剩餘 {0}。Windows 需要可用空間才能正常運作。
+slow.nothing|目前一切正常：處理器 {0}，記憶體 {1}。請在電腦變慢時重新測量；如果只有網路慢，則是連線問題。
+damaged.settings|無法讀取您的設定：Terminus 已恢復預設值。舊檔案已保留為 {0}。
+damaged.history|歷程記錄檔案已損毀：現在開始新的記錄。

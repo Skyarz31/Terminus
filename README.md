@@ -49,7 +49,7 @@ Terminus updates itself **only when you click**: see [Updates](#updates). To upd
 3. Delete `Terminus.exe`.
 4. Optional: delete `%LocalAppData%\Terminus` to remove the settings, log and history.
 
-Nothing else is installed: no service, no driver, no registry key besides the optional *Start with Windows* entry.
+Nothing else is installed: no service, no driver. In the registry there is only the optional *Start with Windows* entry and, once a notification has been shown, the small entry Windows itself needs to display it (under `HKCU\Software\Classes\AppUserModelId` and `CLSID`).
 
 ## Shortcuts
 
@@ -64,8 +64,11 @@ Nothing else is installed: no service, no driver, no registry key besides the op
 
 ## Features
 
+- **"Why is my PC slow?"**: one button measures the PC for a few seconds and answers in one sentence (memory, processor, a program using a full core, disk, graphics card, full Windows drive), with one button to act.
+- **Preview before closing a group**: when a row also contains other programs (a terminal started by an editor, a game started by a launcher), Terminus lists them first. During a search, only the matching programs are ever closed.
+- **Close a single window** of a program that has several, from the global right-click or the list.
 - **Process list** grouped by application, as a tree or flat. *Simple* mode (applications, background programs, a **Close** button, no PIDs or paths) and *Detailed* mode (choose your columns). The three sections are Applications, Background processes and Windows processes, with a heat map.
-- **Load colors**: CPU, memory, disk, network and GPU cells go from yellow to orange to red as a process uses more (a fully busy core is already orange). The GPU tooltip shows which engine (3D, video encode…) the percentage comes from.
+- **Load colors**: CPU, memory, read/write, network and GPU cells go from yellow to orange to red as a process uses more (a fully busy core is already orange). The GPU tooltip shows which engine (3D, video encode…) the percentage comes from.
 - **Details**: publisher, signature, path, command line, user, integrity level, mini graphs.
 - **Safety badges**: *Critical system*, *Careful*, *Safe to close*, each with an explanation. Processes Windows needs get a padlock and a blue bar; Terminus refuses to close them.
 - **"Check this" flag** (purple banner and tooltip) for suspicious processes: a fake Windows process name, an invalid signature, an unsigned program started from Temp or Downloads, a fake `.pdf.exe` document, unusual behaviour… These are hints, not proof.
@@ -85,8 +88,8 @@ Nothing else is installed: no service, no driver, no registry key besides the op
 - **Look**: inspired by Apple's design, with GTA VI colors by default (blue `#395FCE`, pink `#FF8395`, the "Vice" theme, light or dark). **Settings → Appearance**: Theme (System, Light or Dark) and Colors ("Vice" or "Classic", blue only). All colors are in `Views/Skin.cs`.
 - **12 languages**: Français, English, Español, Português (Brasil), Deutsch, Italiano, Русский, Polski, Türkçe, 한국어, 简体中文, 繁體中文. Change it in **Settings → Appearance → Language**; the whole interface switches at once, with no restart. Only the action log (`log.txt`) stays in French.
 - **Checks page**: the state of what Terminus needs (Windows version, global right-click, shortcut, start with Windows, administrator rights, data folder), with **Fix**, **Apply all** and **Check again**. Nothing changes without a click.
-- Notification-area icon and CPU alerts.
-- **Works with Quai** (the file explorer): right-click a running program in Quai → **Close the program**, and Quai hands it to Terminus, which closes it exactly like its own *Close process* (protected programs refused, a forced stop always confirmed). Quai first makes sure it is talking to the real Terminus: see *Safety*.
+- Notification-area icon and **alerts**: a background program that keeps a full core busy (never the program in front), memory almost full, and a program that adds itself to the Windows startup (with a button to switch it off). Each can be turned off in **Settings**.
+- **Works with Wander** (the file explorer, formerly Quai): right-click a running program in Wander → **Close the program**, and Wander hands it to Terminus, which closes it exactly like its own *Close process* (protected programs refused, a forced stop always confirmed). Wander first makes sure it is talking to the real Terminus: see *Safety*.
 
 ## Updates
 
@@ -106,7 +109,7 @@ Nothing else is installed: no service, no driver, no registry key besides the op
 - The PID, name and start time are re-checked on the same handle before acting, so a reused PID is never mistaken for another process.
 - Terminus runs as a normal user (`asInvoker`). Administrator mode is optional, goes through UAC and is never silent. No kernel driver.
 - Local log: `%LocalAppData%\Terminus\log.txt`.
-- **Quai channel**: a named pipe open to your Windows account only (`\\.\pipe\Terminus.Bridge.<your SID>`), nothing on the network. Terminus creates a random 256-bit key once, in `%LocalAppData%\Terminus\bridge.key` (readable by your account only). Quai asks a fresh random question, and Terminus must answer with an HMAC-SHA256 of it made with that key; a program that merely calls itself `Terminus.exe` cannot. Quai's request to close a program is signed the same way, so no other program can make Terminus close anything through this channel. The key never travels on the pipe.
+- **Wander channel**: a named pipe open to your Windows account only (`\\.\pipe\Terminus.Bridge.<your SID>`), nothing on the network. Terminus creates a random 256-bit key once, in `%LocalAppData%\Terminus\bridge.key` (readable by your account only). Wander asks a fresh random question, and Terminus must answer with an HMAC-SHA256 of it made with that key; a program that merely calls itself `Terminus.exe` cannot. Wander's request to close a program is signed the same way, and the caller's exe must be Wander's (or Quai's). The key never travels on the pipe. **Limit:** a malicious program already running under your account could read that key; it could also close your programs without Terminus, so the channel gives it nothing more. For the same reason, a Terminus running as administrator refuses every request from this channel.
 
 ## Known limits (honestly)
 
@@ -134,6 +137,8 @@ dotnet run --project src/Terminus
 ```
 
 The debug build is in `src/Terminus/bin/Debug/net8.0-windows10.0.17763.0/Terminus.exe`.
+
+**Debug builds are locked**: they can never close, slow down or reconfigure a program, a service or a startup entry of your PC (see `src/Terminus/Native/TestLock.cs`). To try the closing features, put sacrificial programs in a folder and name it in the `TERMINUS_TEST_VICTIMS` environment variable. Refused actions are written to `test-lock.log` in the data folder.
 
 To produce the same single compressed file as the releases:
 

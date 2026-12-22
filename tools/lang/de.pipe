@@ -27,7 +27,7 @@ col.name|Name
 col.status|Status
 col.cpu|Prozessor
 col.ram|Arbeitsspeicher
-col.disk|Datenträger
+col.disk|Lesen/Schr.
 col.net|Netzwerk
 col.pid|PID
 col.publisher|Herausgeber
@@ -74,8 +74,7 @@ prio.below|Unter normal
 prio.idle|Niedrig
 confirm.title|Beenden bestätigen
 confirm.heading1|{0} beenden?
-confirm.headingN|{0} Prozesse beenden?
-confirm.more|… und {0} weitere
+confirm.headingN|{0} Programme beenden?
 confirm.warning|Nicht gespeicherte Daten gehen verloren.
 confirm.explorer|Achtung: explorer.exe steuert Taskleiste, Startmenü, Desktop und Explorer-Fenster. Er wird beendet, danach startet Windows ihn normalerweise innerhalb weniger Sekunden von selbst neu. Geöffnete Explorer-Fenster werden geschlossen.
 confirm.ok|Beenden
@@ -123,7 +122,6 @@ conn.remote|Remoteadresse
 conn.state|Status
 conn.count|{0} Verbindungen
 conn.needadmin|Windows verlangt Administratorrechte, um eine Verbindung zu schließen. Terminus als Administrator neu starten?
-conn.listening|Empfang
 net.cannotclose|Nur IPv4-TCP-Verbindungen können geschlossen werden.
 net.closefailed|Windows hat das Schließen der Verbindung verweigert (Code {0}).
 locks.drop|Ziehe eine Datei oder einen Ordner hierher (oder an eine beliebige Stelle im Fenster), um zu sehen, welche Apps sie nutzen.
@@ -173,17 +171,16 @@ startup.enabled|Aktiviert
 startup.disabled|Deaktiviert
 startup.needadmin|Dieser Eintrag gilt für alle Benutzer: Administratorrechte sind erforderlich. Terminus als Administrator neu starten?
 welcome.1.title|Schließe jede App mit einem Rechtsklick
-welcome.1.body|Führe {0} auf einem beliebigen Fenster aus. Terminus zeigt ein Menü: sauber schließen, Beenden erzwingen, mit Unterprozessen schließen, Info, Priorität. Der normale Rechtsklick wird nie verändert.
+welcome.1.body|Führen Sie {0} auf einem beliebigen Fenster aus. Terminus zeigt ein Menü: Programm schließen, nur dieses Fenster schließen, Beenden erzwingen, Infos ansehen. Der normale Rechtsklick bleibt unverändert.
 welcome.rightclick| + Rechtsklick
-welcome.2.title|Drei Ansichten, zwei Modi
-welcome.2.body|Nach Anwendung (Chrome und Edge gruppiert), als Baum oder als Liste. Der einfache Modus zeigt nur deine geöffneten Apps mit einer Schaltfläche „Schließen“. F5 aktualisiert, Strg+F sucht. Ziehe eine Datei ins Fenster, um zu sehen, wer sie nutzt.
+welcome.2.title|Eine klare Liste, eine einfache Antwort
+welcome.2.body|Jedes Programm steht in einer Zeile, mit einer Schaltfläche zum Schließen. Ist der PC langsam, klicken Sie auf „Warum ist mein PC langsam?“. Ziehen Sie eine Datei ins Fenster, um zu sehen, wer sie nutzt. Technische Details finden Sie im Expertenmodus unten links.
 welcome.3.title|Immer griffbereit
 welcome.3.body|Terminus bleibt fast ohne Ressourcenverbrauch im Infobereich. Drücke {1}, um das Fenster ein- oder auszublenden. Alles bleibt auf deinem PC: Es werden keine Daten gesendet.
 welcome.back|Zurück
 welcome.next|Weiter
 welcome.start|Los geht's
 alert.title|{0} beansprucht viel CPU
-alert.body|{0} seit mehr als {1} Sekunden.
 alert.close|Schließen
 alert.ignore|Ignorieren
 taskbar.unknown|Terminus konnte diese Anwendung in der Taskleiste nicht erkennen (Windows liefert diese Information nicht immer). Verwende die Tastenkombination direkt im Anwendungsfenster.
@@ -215,7 +212,7 @@ set.startup|Autostart
 set.launch|Terminus beim Start von Windows starten
 set.starthidden|Minimiert im Infobereich starten
 set.alerts|Warnungen
-set.alerts.enable|Warnen, wenn eine App zu viel CPU beansprucht
+set.alerts.enable|Warnen, wenn ein Hintergrundprogramm den Prozessor zu stark auslastet
 set.alerts.cpu|CPU-Schwelle
 set.alerts.seconds|Mindestens für
 set.history|Verlauf
@@ -240,7 +237,7 @@ set.admin|Administratorrechte
 set.admin.on|Terminus läuft als Administrator.
 set.admin.off|Terminus läuft als normaler Benutzer (empfohlen). Administratorrechte sind nur für erhöhte Apps, Dienste und das Schließen von Verbindungen nützlich.
 set.privacy|Datenschutz
-set.privacy.text|Keine Telemetrie, kein Datenversand, keine Update-Prüfung. Der Browser öffnet sich nur, wenn du auf „Online suchen“ klickst.
+set.privacy.text|Keine Telemetrie, keine Datenübertragung. Terminus fragt nur GitHub, höchstens alle 12 Stunden und ohne Sie zu identifizieren, ob es eine neue Version gibt (oben abschaltbar). Der Browser öffnet sich nur, wenn Sie auf „Online suchen“ klicken.
 set.about|Info
 set.about.text|Terminus {0}: kostenlos, lokal, werbefrei. Erstellt von {1}. WPF-UI-Oberfläche (MIT-Lizenz).
 set.about.discord|Dem Discord beitreten
@@ -474,3 +471,56 @@ upd.err.big|Die Antwort ist zu groß.
 upd.err.404|Keine öffentlichen Versionen gefunden (GitHub antwortete 404). Das Repository ist möglicherweise privat.
 upd.err.limit|GitHub begrenzt gerade die Anfragen. Versuchen Sie es in ein paar Minuten erneut.
 upd.err.http|GitHub antwortete mit einem Fehler ({0}).
+units.bytes|B,KB,MB,GB,TB
+units.time|T,h,min,s
+col.disk.tip|Alles, was das Programm liest und schreibt: Datenträger, aber auch Netzwerk und Austausch zwischen Programmen.
+confirm.close.title|Vor dem Schließen
+confirm.close.heading1|{0} schließen?
+confirm.close.headingN|{0} Programme schließen?
+confirm.close.note|Diese Programme laufen zusammen: Eines hat die anderen gestartet. Jedes wird normal geschlossen und kann noch das Speichern anbieten.
+confirm.folders|Nur Ordner schließen
+asking.heading|{0} ist noch geöffnet
+asking.body|Es wartet vermutlich auf Ihre Antwort, etwa um Ihre Arbeit zu speichern. Ein erzwungenes Beenden würde Ungespeichertes verlieren.
+asking.show|Programm anzeigen
+locks.missing|Diese Datei oder dieser Ordner existiert nicht (mehr).
+locks.failed|Windows konnte nicht antworten: {0}
+locks.gone.body|Prüfen Sie die Datei erneut: Vielleicht ist sie jetzt frei.
+menu.closewindow|Nur dieses Fenster schließen
+menu.windows|Einzelnes Fenster schließen
+detail.multi|{0} Zeilen ausgewählt. Prozessor: {1}. Arbeitsspeicher: {2}.
+history.unavailable|Der Verlauf ist gerade nicht verfügbar. Starten Sie Terminus neu, um es erneut zu versuchen.
+history.clear.heading|Gesamten Verlauf löschen?
+history.clear.body|Alle aufgezeichneten Messwerte werden gelöscht. Das lässt sich nicht rückgängig machen.
+svc.stop.heading|„{0}“ anhalten?
+svc.stop.body|Programme, die diesen Dienst brauchen, funktionieren eventuell nicht mehr. Sie können ihn hier wieder starten.
+alert.body.cores|Im Hintergrund, ausgelastete Kerne: {0}, seit mehr als {1} Sekunden.
+alert.mem.title|Der Arbeitsspeicher ist fast voll ({0})
+alert.mem.body|{0} belegt am meisten: {1}.
+alert.show|Anzeigen
+alert.startup.title|{0} startet jetzt mit Windows
+alert.startup.body|Dieses Programm hat sich gerade zum Autostart hinzugefügt. Deaktivieren deinstalliert es nicht.
+startup.run|Ihr Konto
+startup.run.all|Alle Konten
+set.alerts.core1|1 voller Kern
+set.alerts.cores|{0} Kerne
+set.alerts.allcores|Ganzer Prozessor
+set.alerts.hint|Das Programm im Vordergrund (etwa ein Spiel) wird nie gemeldet.
+set.alerts.memory|Warnen, wenn der Arbeitsspeicher fast voll ist
+set.alerts.startup|Melden, wenn sich ein Programm zum Windows-Autostart hinzufügt
+slow.button|Warum ist mein PC langsam?
+slow.measuring|Messung läuft, einige Sekunden…
+slow.again|Erneut messen
+slow.close|{0} schließen
+slow.free|Speicherplatz freigeben
+slow.cores|{0} von {1} Kernen
+slow.top|{0} nutzt am meisten ({1}).
+slow.notop|Kein einzelnes Programm fällt auf.
+slow.memory|Der Arbeitsspeicher ist fast voll ({0}).
+slow.cpu|Der Prozessor ist fast ausgelastet ({0}).
+slow.onecore|{0} arbeitet auf Hochtouren ({1}). Ist es langsam, liegt es daran: abwarten oder schließen. Der Rest des PCs ist in Ordnung.
+slow.disk|Der Datenträger ist fast ausgelastet ({0}).
+slow.gpu|Die Grafikkarte ist fast ausgelastet ({0}).
+slow.space|Das Windows-Laufwerk ist fast voll: noch {0} frei. Windows braucht Platz, um gut zu laufen.
+slow.nothing|Gerade nichts Ungewöhnliches: Prozessor {0}, Arbeitsspeicher {1}. Messen Sie erneut, wenn der PC langsam ist; ist nur das Internet langsam, liegt es an der Verbindung.
+damaged.settings|Ihre Einstellungen waren nicht lesbar: Terminus nutzt wieder die Standardwerte. Die alte Datei wurde als {0} aufbewahrt.
+damaged.history|Die Verlaufsdatei war beschädigt: Ein neuer Verlauf beginnt jetzt.

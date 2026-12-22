@@ -8,6 +8,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -15,7 +16,7 @@
 
         <!-- Barre d'outils -->
         <WrapPanel Grid.Row="1" Margin="0,0,0,10">
-            <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,14,6" PlaceholderText="{t:Loc toolbar.search}"
+            <ui:TextBox x:Name="SearchBox" AutomationProperties.Name="{t:Loc toolbar.search}" Width="260" Margin="0,0,14,6" PlaceholderText="{t:Loc toolbar.search}"
                         ClearButtonEnabled="True" TextChanged="OnSearchChanged" />
             <Border x:Name="ViewGroup" Style="{StaticResource SegTrack}">
                 <StackPanel Orientation="Horizontal">
@@ -30,16 +31,40 @@
                     <ToggleButton x:Name="ModeDetail" Style="{StaticResource Segment}" Content="{t:Loc mode.detailed}" Click="OnModeClick" Tag="detailed" />
                 </StackPanel>
             </Border>
-            <ComboBox x:Name="RefreshCombo" Width="110" Margin="0,0,6,6" SelectionChanged="OnRefreshChanged" />
-            <ui:Button x:Name="RefreshButton" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,14,6" Click="OnRefreshClick"
+            <ComboBox x:Name="RefreshCombo" AutomationProperties.Name="{t:Loc toolbar.refresh}" Width="110" Margin="0,0,6,6" SelectionChanged="OnRefreshChanged" />
+            <ui:Button x:Name="RefreshButton" AutomationProperties.Name="{t:Loc toolbar.refresh}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,14,6" Click="OnRefreshClick"
                        ToolTip="{t:Loc toolbar.refresh}" />
             <ui:Button x:Name="ColumnsButton" Content="{t:Loc toolbar.columns}" Icon="{ui:SymbolIcon TableSettings24}" Margin="0,0,6,6" Click="OnColumnsClick" />
-            <ui:Button x:Name="ExpandButton" Icon="{ui:SymbolIcon ArrowMaximize24}" Margin="0,0,6,6" Click="OnExpandAll" ToolTip="{t:Loc toolbar.expand}" />
-            <ui:Button x:Name="CollapseButton" Icon="{ui:SymbolIcon ArrowMinimize24}" Margin="0,0,6,6" Click="OnCollapseAll" ToolTip="{t:Loc toolbar.collapse}" />
+            <ui:Button x:Name="ExpandButton" AutomationProperties.Name="{t:Loc toolbar.expand}" Icon="{ui:SymbolIcon ArrowMaximize24}" Margin="0,0,6,6" Click="OnExpandAll" ToolTip="{t:Loc toolbar.expand}" />
+            <ui:Button x:Name="CollapseButton" AutomationProperties.Name="{t:Loc toolbar.collapse}" Icon="{ui:SymbolIcon ArrowMinimize24}" Margin="0,0,6,6" Click="OnCollapseAll" ToolTip="{t:Loc toolbar.collapse}" />
+            <ui:Button x:Name="SlowButton" Content="{t:Loc slow.button}" Icon="{ui:SymbolIcon Stethoscope24}" Margin="8,0,6,6" Click="OnSlow" />
         </WrapPanel>
 
+        <!-- « Pourquoi mon PC est lent ? » : une réponse et un bouton -->
+        <Border x:Name="SlowCard" Grid.Row="2" Visibility="Collapsed" Style="{StaticResource Tile}" Padding="16,12,10,12" Margin="0,0,0,12">
+            <Border.RenderTransform><TranslateTransform x:Name="SlowShift" Y="-8" /></Border.RenderTransform>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="SlowBadge" Width="36" Height="36" CornerRadius="18" Margin="0,0,14,0" VerticalAlignment="Center">
+                    <ui:SymbolIcon x:Name="SlowIcon" Symbol="Stethoscope24" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <TextBlock x:Name="SlowText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <ProgressBar x:Name="SlowBar" Style="{StaticResource Gauge}" Maximum="100" Height="4" Margin="0,8,0,0" />
+                </StackPanel>
+                <ui:Button x:Name="SlowAction" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,6,0" Click="OnSlowAction" />
+                <ui:Button Grid.Column="3" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss24}" VerticalAlignment="Center" Click="OnSlowClose"
+                           AutomationProperties.Name="{t:Loc common.close}" />
+            </Grid>
+        </Border>
+
         <!-- Liste (carte arrondie, avec son en-tête de colonnes) + panneau de détails -->
-        <Grid Grid.Row="2">
+        <Grid x:Name="ListArea" Grid.Row="3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -56,7 +81,7 @@
                             CornerRadius="13,13,0,0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource TLineBrush}" />
 
                     <Grid Grid.Row="1">
-                        <ListBox x:Name="RowList" SelectionMode="Extended" BorderThickness="0" Background="Transparent"
+                        <ListBox x:Name="RowList" AutomationProperties.Name="{t:Loc nav.processes}" SelectionMode="Extended" BorderThickness="0" Background="Transparent"
                                  ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                  VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
                                  HorizontalContentAlignment="Stretch"
@@ -76,7 +101,7 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" x:Name="DetailPanel" Width="340" Margin="14,0,0,0" Style="{StaticResource Tile}" Padding="18,16">
+            <Border Grid.Column="1" x:Name="DetailPanel" Width="280" Margin="14,0,0,0" Style="{StaticResource Tile}" Padding="16,14">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <TextBlock x:Name="DetailEmpty" Text="{t:Loc detail.empty}" Foreground="{DynamicResource TMutedBrush}" TextWrapping="Wrap" />
@@ -84,7 +109,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <Image x:Name="DetIcon" Width="36" Height="36" Margin="0,0,12,0" />
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="DetName" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="240" />
+                                    <TextBlock x:Name="DetName" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="190" />
                                     <TextBlock x:Name="DetSub" Foreground="{DynamicResource TMutedBrush}" />
                                 </StackPanel>
                             </StackPanel>
@@ -99,7 +124,7 @@
                             <TextBlock x:Name="DetRamNow" FontSize="12" Margin="0,3,0,0" />
                             <Grid x:Name="DetFields" Margin="0,16,0,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="96" />
+                                    <ColumnDefinition Width="86" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                             </Grid>

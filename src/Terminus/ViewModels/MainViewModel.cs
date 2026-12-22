@@ -46,6 +46,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         "explorer", "services", "svchost", "wininit", "winlogon", "system", "smss", "csrss", "userinit", "sihost",
         "runtimebroker", "taskhostw", "dllhost", "conhost", "terminus",
+        // They start programs on behalf of others: what they start does not belong to them.
+        "wmiprvse", "applicationframehost", "shellexperiencehost", "startmenuexperiencehost", "searchhost", "openwith",
     };
 
     private readonly AppSettings _settings;
@@ -152,6 +154,19 @@ public sealed class MainViewModel : INotifyPropertyChanged
         public ProcessSample Root = null!;
         public List<ProcessSample> Members = new();
         public Category Category;
+        /// <summary>What the row shows and acts on: the whole group, or only the matches during a search.</summary>
+        public List<ProcessSample> Shown = new();
+    }
+
+    /// <summary>The programs as the list groups them (a program and everything it started), whatever the current view.</summary>
+    public static List<(ProcessSample Root, List<ProcessSample> Members)> AppGroups(SystemSnapshot snap)
+    {
+        var byPid = new Dictionary<int, ProcessSample>(snap.Processes.Count);
+        foreach (var p in snap.Processes) byPid[p.Pid] = p;
+        var memo = new Dictionary<int, bool>();
+        bool isSystem(ProcessSample p) => memo.TryGetValue(p.Pid, out bool v) ? v : memo[p.Pid] = IsSystem(p);
+        return snap.Processes.GroupBy(p => RootOf(p, byPid, isSystem).Pid)
+            .Select(g => (byPid[g.Key], g.ToList())).ToList();
     }
 
     public void Rebuild()
@@ -255,7 +270,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         foreach (var (cat, id) in sections)
         {
-            var inSection = groups.Where(g => g.Category == cat && (q.Length == 0 || g.Members.Any(m => Matches(m, q)))).ToList();
+            // During a search a row stands for the matches only: "Close" must never reach a program the search left out.
+            var inSection = new List<Group>();
+            foreach (var g in groups.Where(g => g.Category == cat))
+            {
+                g.Shown = q.Length == 0 ? g.Members : g.Members.Where(m => Matches(m, q)).ToList();
+                if (g.Shown.Count > 0) inSection.Add(g);
+            }
             if (inSection.Count == 0 && q.Length > 0) continue;
 
             RowItem? sectionRow = null;
@@ -279,7 +300,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             {
                 rows.Add(row);
                 bool searching = q.Length > 0;
-                var children = g.Members.Where(m => m.Pid != g.Root.Pid && (!searching || Matches(m, q))).ToList();
+                var children = g.Shown.Where(m => m.Pid != g.Root.Pid).ToList();
                 bool expanded = _expanded.Contains(row.Key) || (searching && children.Count > 0);
                 row.IsExpanded = expanded && row.CanExpand;
                 row.Chevron = row.CanExpand ? (row.IsExpanded ? "" : "") : "";
@@ -391,13 +412,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void FillSection(RowItem row, string title, List<Group> groups, Ctx ctx, bool collapsed)
     {
-        row.Name = $"{title}  ({groups.Sum(g => g.Members.Count)})";
-        row.Cpu = groups.Sum(g => g.Members.Sum(m => m.Cpu));
-        var gpuEngines = GpuEngines.Combine(groups.SelectMany(g => g.Members).Select(m => m.GpuEngines));
+        row.Name = $"{title}  ({groups.Count})";   // programs, as the user counts them, not processes
+        row.Cpu = groups.Sum(g => g.Shown.Sum(m => m.Cpu));
+        var gpuEngines = GpuEngines.Combine(groups.SelectMany(g => g.Shown).Select(m => m.GpuEngines));
         row.Gpu = GpuEngines.Peak(gpuEngines);
-        row.Ram = groups.Sum(g => g.Members.Sum(m => m.WorkingSet));
-        row.DiskBps = groups.Sum(g => g.Members.Sum(m => m.DiskBps));
-        row.NetConnections = groups.Sum(g => g.Members.Sum(m => m.NetConnections));
+        row.Ram = groups.Sum(g => g.Shown.Sum(m => m.WorkingSet));
+        row.DiskBps = groups.Sum(g => g.Shown.Sum(m => m.DiskBps));
+        row.NetConnections = groups.Sum(g => g.Shown.Sum(m => m.NetConnections));
         row.CpuText = Format.Percent(row.Cpu);
         row.GpuText = GpuText(row.Gpu, ctx);
         row.GpuTip = GpuTip(gpuEngines);
@@ -414,7 +435,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.Chevron = collapsed ? "" : "";
         row.Depth = 0;
         row.Sample = null;
-        row.Members = groups.SelectMany(g => g.Members).ToList();
+        row.Members = groups.SelectMany(g => g.Shown).ToList();
     }
 
     /// <summary>« — » quand Windows ne mesure pas le GPU sur ce PC (au lieu d'un faux 0 %).</summary>
@@ -427,7 +448,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void FillGroup(RowItem row, Group g, Ctx ctx)
     {
-        FillProcess(row, g.Root, ctx, isGroup: g.Members.Count > 1, members: g.Members);
+        FillProcess(row, g.Root, ctx, isGroup: g.Members.Count > 1, members: g.Shown);
+        row.IsPartial = g.Shown.Count < g.Members.Count;
         row.Depth = 0;
         bool hasSvc = ctx.Services.ContainsKey(g.Root.Pid);
         row.CanExpand = g.Members.Count > 1 || hasSvc;
@@ -438,6 +460,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private void FillProcess(RowItem row, ProcessSample rep, Ctx ctx, bool isGroup, List<ProcessSample>? members = null)
     {
         members ??= new List<ProcessSample> { rep };
+        row.IsPartial = false;
         row.Sample = rep;
         row.Members = members;
 
@@ -457,8 +480,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.CpuText = Format.Percent(row.Cpu);
         row.GpuText = GpuText(row.Gpu, ctx);
         row.GpuTip = GpuTip(gpuEngines);
-        row.RamText = Format.Bytes(row.Ram);
-        row.DiskText = row.DiskBps >= 1024 ? Format.Rate(row.DiskBps) : "0";
+        // Windows gives nothing about these processes: "—" is true, "0 MB" is not.
+        bool unreadable = members.All(m => m.AccessDenied);
+        if (unreadable) row.CpuText = "—";
+        row.RamText = unreadable ? "—" : Format.Bytes(row.Ram);
+        row.DiskText = unreadable ? "—" : row.DiskBps >= 1024 ? Format.Rate(row.DiskBps) : "0";
         row.NetText = row.NetConnections > 0 ? Loc.T("net.count", row.NetConnections) : "";
         row.CpuHeat = HeatBrushes.For(row.Cpu / CpuHot);
         row.GpuHeat = HeatBrushes.For(row.Gpu / 50.0);
@@ -489,11 +515,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
         row.IsProtected = ProtectedProcesses.IsProtected(rep.Name, rep.Pid, rep.IsCritical, path: rep.Path);
         var suspicion = Judge(members, ctx);
         row.IsSuspect = suspicion.IsSuspect;
+        row.Advice = Loc.T(key);
+        if (suspicion.IsSuspect)
+        {
+            // One opinion only: "Check this" next to "Safe to close" would contradict itself.
+            row.Level = Safety.Caution;
+            row.BadgeText = Loc.T("sus.label");
+            row.BadgeBackground = Badges.SuspectBg;
+            row.BadgeForeground = Badges.SuspectFg;
+            row.Advice = Describe(suspicion);
+        }
 
-        string tip = Loc.T(key) + (rep.Path.Length > 0 ? "\n" + rep.Path : "");
+        string tip = (suspicion.IsSuspect ? "" : Loc.T(key)) + (rep.Path.Length > 0 ? "\n" + rep.Path : "");
         if (row.IsProtected && rep.Pid != Environment.ProcessId) tip += "\n\n" + Loc.T("row.protected");
         if (suspicion.IsSuspect) tip += "\n\n" + Describe(suspicion);
-        row.Tooltip = tip;
+        row.Tooltip = tip.Trim();
     }
 
     /// <summary>

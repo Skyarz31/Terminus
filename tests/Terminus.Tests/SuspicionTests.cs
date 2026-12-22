@@ -127,8 +127,13 @@ public class ProtectionByPathTests
         => Assert.IsTrue(ProtectedProcesses.IsProtected("svchost.exe", 900, isCriticalFlag: true, selfPid: 1, path: @"D:\evil\svchost.exe", windowsDir: Win));
 
     [TestMethod]
-    public void Terminus_itself_is_protected_whatever_its_path()
-        => Assert.IsTrue(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: @"C:\Users\bob\Desktop\Terminus.exe", windowsDir: Win));
+    public void Only_the_real_Terminus_is_protected_not_a_namesake()
+    {
+        const string self = @"C:\Users\bob\Desktop\Terminus.exe";
+        Assert.IsTrue(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: self, windowsDir: Win, selfPath: self));
+        Assert.IsTrue(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: "", windowsDir: Win, selfPath: self), "unknown path: prudence");
+        Assert.IsFalse(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: @"D:\evil\Terminus.exe", windowsDir: Win, selfPath: self));
+    }
 
     [TestMethod]
     public void Kill_policy_lets_a_fake_svchost_through_with_confirmation()

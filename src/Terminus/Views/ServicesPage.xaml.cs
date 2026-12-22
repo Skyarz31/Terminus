@@ -13,8 +13,10 @@ namespace Terminus.Views;
 public sealed record ServiceRow(string Name, string DisplayName, string StatusText, int StartValue, string StartText, string PidText, string Description);
 
 /// <summary>Services Windows : démarrer, arrêter, redémarrer, changer le type de démarrage.</summary>
-public partial class ServicesPage : UserControl
+public partial class ServicesPage : UserControl, IRefreshable
 {
+    public void Refresh() => _ = LoadAsync();
+
     private readonly AppServices _s;
     private List<ServiceRow> _all = new();
 
@@ -61,6 +63,7 @@ public partial class ServicesPage : UserControl
     {
         if (Grid.SelectedItem is not ServiceRow row) return;
         string? error = null;
+        if (Native.TestLock.BlocksSystem("Service " + label + " " + row.Name)) { Report("ACCESS_DENIED"); return; }
         await Task.Run(() =>
         {
             try
@@ -101,8 +104,11 @@ public partial class ServicesPage : UserControl
     private async void OnStart(object sender, RoutedEventArgs e) =>
         await Control(async sc => { sc.Start(); await Wait(sc, ServiceControllerStatus.Running); }, "démarrer");
 
-    private async void OnStop(object sender, RoutedEventArgs e) =>
+    private async void OnStop(object sender, RoutedEventArgs e)
+    {
+        if (Grid.SelectedItem is not ServiceRow row || !MessageWindow.Ask(Loc.T("svc.stop.heading", row.DisplayName), Loc.T("svc.stop.body"), Loc.T("svc.stop"))) return;
         await Control(async sc => { sc.Stop(); await Wait(sc, ServiceControllerStatus.Stopped); }, "arrêter");
+    }
 
     private async void OnRestart(object sender, RoutedEventArgs e) =>
         await Control(async sc =>

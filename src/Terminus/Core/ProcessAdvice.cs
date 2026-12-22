@@ -59,7 +59,8 @@ public static class ProcessAdvice
         if (ProtectedProcesses.IsProtected(name, pid, isCriticalFlag, path: path))
             return (Safety.Critical, Known.TryGetValue(ProcessIdentity.NormalizeName(name), out var k) ? k.Key : "adv.critical");
 
-        if (Known.TryGetValue(ProcessIdentity.NormalizeName(name), out var known)) return known;
+        // "Critical" but not protected: a namesake in the wrong place. The text about the real Windows process would vouch for a fake.
+        if (Known.TryGetValue(ProcessIdentity.NormalizeName(name), out var known) && known.Level != Safety.Critical) return known;
         if (hasWindow) return (Safety.Safe, "adv.userapp");
         if (inWindowsFolder) return (Safety.Caution, "adv.windowsunknown");
         return (Safety.Caution, "adv.background");

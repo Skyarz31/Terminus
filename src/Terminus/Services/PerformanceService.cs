@@ -83,7 +83,7 @@ public sealed class PerformanceService : IDisposable
             foreach (ManagementObject o in s.Get())
             {
                 CpuCores += Convert.ToInt32(o["NumberOfCores"] ?? 0);
-                if (Convert.ToInt64(o["L3CacheSize"] ?? 0) is > 0 and var l3) CpuCache = (l3 / 1024.0).ToString("0.#", CultureInfo.CurrentCulture) + " Mo";
+                if (Convert.ToInt64(o["L3CacheSize"] ?? 0) is > 0 and var l3) CpuCache = Core.Format.Bytes(l3 * 1024.0);
                 if (o["MaxClockSpeed"] != null) CpuBaseGHz = Math.Max(CpuBaseGHz, Convert.ToInt32(o["MaxClockSpeed"]) / 1000.0);
             }
         });
@@ -182,7 +182,7 @@ public sealed class PerformanceService : IDisposable
                 _prevDisk[k] = cur;
                 return v;
             }
-            var d = new DiskStats { Id = inst, Index = index, Letters = letters.Replace(" ", ", ") };
+            var d = new DiskStats { Id = inst, Index = index, Letters = letters.ToUpperInvariant().Replace(" ", ", ") };
             d.Active = Math.Clamp(Rate("% Disk Time"), 0, 100);
             d.ReadBps = Rate("Disk Read Bytes/sec"); d.WriteBps = Rate("Disk Write Bytes/sec");
             d.ResponseMs = Rate("Avg. Disk sec/Transfer") * 1000.0;

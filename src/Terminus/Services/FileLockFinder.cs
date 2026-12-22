@@ -31,13 +31,13 @@ public static class FileLockFinder
         [MarshalAs(UnmanagedType.Bool)] public bool bRestartable;
     }
 
-    [DllImport("rstrmgr.dll", CharSet = CharSet.Unicode)]
+    [DllImport("rstrtmgr.dll", CharSet = CharSet.Unicode)]
     private static extern int RmStartSession(out uint session, int flags, StringBuilder key);
-    [DllImport("rstrmgr.dll")]
+    [DllImport("rstrtmgr.dll")]
     private static extern int RmEndSession(uint session);
-    [DllImport("rstrmgr.dll", CharSet = CharSet.Unicode)]
+    [DllImport("rstrtmgr.dll", CharSet = CharSet.Unicode)]
     private static extern int RmRegisterResources(uint session, uint nFiles, string[] files, uint nApps, RM_UNIQUE_PROCESS[]? apps, uint nServices, string[]? services);
-    [DllImport("rstrmgr.dll")]
+    [DllImport("rstrtmgr.dll")]
     private static extern int RmGetList(uint session, out uint needed, ref uint count, [In, Out] RM_PROCESS_INFO[]? info, ref uint reboot);
 
     private const int ERROR_MORE_DATA = 234;
@@ -61,10 +61,12 @@ public static class FileLockFinder
             catch { }
         }
         else if (File.Exists(path)) files.Add(path);
+        else throw new FileNotFoundException(null, path);
         if (files.Count == 0) return new List<LockingProcess>();
 
         var key = new StringBuilder(33);
-        if (RmStartSession(out uint session, 0, key) != 0) return new List<LockingProcess>();
+        int started = RmStartSession(out uint session, 0, key);
+        if (started != 0) throw new System.ComponentModel.Win32Exception(started); // never "nobody uses it" when Windows did not answer
         var result = new Dictionary<int, LockingProcess>();
         try
         {

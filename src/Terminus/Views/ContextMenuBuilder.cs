@@ -28,7 +28,9 @@ public sealed class ContextMenuBuilder
         return mi;
     }
 
-    public ContextMenu Build(IReadOnlyList<ProcessSample> targets)
+    /// <param name="window">The window under the mouse (global right-click), to offer closing only that one.</param>
+    /// <param name="preview">The targets are only a part of a group (search): "Close" shows the list first.</param>
+    public ContextMenu Build(IReadOnlyList<ProcessSample> targets, IntPtr window = default, bool preview = false)
     {
         var menu = new ContextMenu();
         if (targets.Count == 0) return menu;
@@ -41,7 +43,8 @@ public sealed class ContextMenuBuilder
         menu.Items.Add(BuildHeader(targets));
         menu.Items.Add(new Separator());
 
-        menu.Items.Add(Item(Loc.T("menu.close"), SymbolRegular.Dismiss24, () => _ = _actions.CloseAsync(targets), !allProtected));
+        menu.Items.Add(Item(Loc.T("menu.close"), SymbolRegular.Dismiss24, () => _ = _actions.CloseAsync(targets, preview), !allProtected));
+        AddWindowItems(menu, targets, window);
         menu.Items.Add(Item(Loc.T("menu.force"), SymbolRegular.DismissCircle24, () => _ = _actions.ForceKillAsync(targets), !allProtected));
         if (UiMode.Expert)
             menu.Items.Add(Item(Loc.T("menu.tree"), SymbolRegular.TextBulletListTree24, () => _ = _actions.CloseTreeAsync(targets), !allProtected));
@@ -79,6 +82,38 @@ public sealed class ContextMenuBuilder
             menu.Items.Add(Item(Loc.T("menu.relaunchadmin"), SymbolRegular.ShieldKeyhole24, () => _actions.RelaunchAsAdmin()));
         }
         return menu;
+    }
+
+    /// <summary>
+    /// "Close this window only", when the program has several windows (or is the File Explorer, which is never really closed).
+    /// From the list, where no window is pointed at, a submenu names each window.
+    /// </summary>
+    private void AddWindowItems(ContextMenu menu, IReadOnlyList<ProcessSample> targets, IntPtr window)
+    {
+        var all = new List<(ProcessSample Owner, IntPtr Window)>();
+        foreach (var t in targets.Where(t => t.HasWindow || ProtectedProcesses.IsExplorer(t.Name)))
+            foreach (var w in WindowService.GetMainWindows(t.Pid)) all.Add((t, w));
+        if (all.Count == 0) return;
+        bool explorer = targets.Any(t => ProtectedProcesses.IsExplorer(t.Name));
+
+        if (window != IntPtr.Zero)
+        {
+            var hit = all.FirstOrDefault(x => x.Window == window);
+            if (hit.Owner != null && (all.Count > 1 || explorer))
+                menu.Items.Add(Item(Loc.T("menu.closewindow"), SymbolRegular.WindowDevTools24, () => _ = _actions.CloseWindowAsync(hit.Owner, hit.Window)));
+            return;
+        }
+        if (all.Count < 2 && !explorer) return;
+        var sub = new System.Windows.Controls.MenuItem { Header = Loc.T("menu.windows"), Icon = new SymbolIcon(SymbolRegular.WindowMultiple20) };
+        foreach (var (owner, w) in all.Take(20))
+        {
+            string title = WindowService.GetTitle(w);
+            var mi = new System.Windows.Controls.MenuItem { Header = new TextBlock { Text = title, MaxWidth = 360, TextTrimming = TextTrimming.CharacterEllipsis } };
+            System.Windows.Automation.AutomationProperties.SetName(mi, title);
+            mi.Click += (_, _) => _ = _actions.CloseWindowAsync(owner, w);
+            sub.Items.Add(mi);
+        }
+        menu.Items.Add(sub);
     }
 
     /// <summary>En-tête : icône + nom lisible + PID (ou « N processus » en sélection multiple).</summary>

@@ -207,7 +207,7 @@ public class AlertTrackerTests
     [TestMethod]
     public void Fires_only_after_the_delay()
     {
-        var t = new AlertTracker { ThresholdPercent = 90, Seconds = 30 };
+        var t = new AlertTracker { Threshold = 90, Seconds = 30 };
         Assert.IsFalse(t.Update("p", 95, T0));
         Assert.IsFalse(t.Update("p", 96, T0.AddSeconds(29)));
         Assert.IsTrue(t.Update("p", 97, T0.AddSeconds(30)));
@@ -216,7 +216,7 @@ public class AlertTrackerTests
     [TestMethod]
     public void Dropping_below_threshold_resets_the_timer()
     {
-        var t = new AlertTracker { ThresholdPercent = 90, Seconds = 30 };
+        var t = new AlertTracker { Threshold = 90, Seconds = 30 };
         t.Update("p", 95, T0);
         t.Update("p", 10, T0.AddSeconds(20));
         Assert.IsFalse(t.Update("p", 95, T0.AddSeconds(40)));
@@ -226,7 +226,7 @@ public class AlertTrackerTests
     [TestMethod]
     public void Cooldown_prevents_repeated_alerts()
     {
-        var t = new AlertTracker { ThresholdPercent = 90, Seconds = 1, Cooldown = TimeSpan.FromMinutes(5) };
+        var t = new AlertTracker { Threshold = 90, Seconds = 1, Cooldown = TimeSpan.FromMinutes(5) };
         t.Update("p", 99, T0);
         Assert.IsTrue(t.Update("p", 99, T0.AddSeconds(2)));
         Assert.IsFalse(t.Update("p", 99, T0.AddSeconds(60)));
