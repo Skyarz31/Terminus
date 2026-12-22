@@ -14,7 +14,7 @@
         <Grid Grid.Row="1">
             <!-- 1. Dépôt : une zone sobre en pointillés -->
             <Grid x:Name="IdlePanel" Width="560" Height="300" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Border x:Name="DropZone" CornerRadius="16" Background="{DynamicResource TPanelBrush}" />
+                <Border x:Name="DropZone" CornerRadius="16" Background="{DynamicResource TRaisedBrush}" />
                 <Rectangle x:Name="DropDash" RadiusX="16" RadiusY="16" Margin="1" StrokeThickness="1.5" StrokeDashArray="5 4"
                            Stroke="{DynamicResource TLineStrongBrush}" />
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -29,7 +29,7 @@
             </Grid>
 
             <!-- 2. Chargement -->
-            <Border x:Name="LoadPanel" Visibility="Collapsed" Width="480" CornerRadius="16" Background="{DynamicResource TPanelBrush}" Padding="32"
+            <Border x:Name="LoadPanel" Visibility="Collapsed" Width="480" CornerRadius="16" Background="{DynamicResource TRaisedBrush}" Padding="32"
                     BorderThickness="1" BorderBrush="{DynamicResource TLineBrush}" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource TSelectBrush}" HorizontalAlignment="Center">
@@ -66,7 +66,7 @@
                     <ItemsControl x:Name="ResultList">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Margin="0,0,0,8" Padding="18,12,14,12" CornerRadius="12" Background="{DynamicResource TPanelBrush}"
+                                <Border Margin="0,0,0,8" Padding="18,12,14,12" CornerRadius="12" Background="{DynamicResource TRaisedBrush}"
                                         BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
                                     <Grid>
                                         <Grid.ColumnDefinitions>

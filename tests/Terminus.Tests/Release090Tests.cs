@@ -190,6 +190,38 @@ public class BridgeAndImpostorTests
         => Assert.AreEqual(Safety.Caution, ProcessAdvice.Evaluate("lsass.exe", 4242, false, false, false, @"D:\evil\lsass.exe").Level);
 }
 
+[TestClass]
+public class NumberingAndThemeTests
+{
+    private static ReleaseInfo R(string v, DateTime day) => new(Version.Parse(v), "v" + v, v, day, "", "", null, 0, null, null, null);
+
+    [TestMethod]
+    public void Releases_of_the_old_numbering_are_never_offered()
+    {
+        var before = new DateTime(2026, 12, 21, 2, 0, 0, DateTimeKind.Utc);
+        var after = new DateTime(2027, 2, 1, 0, 0, 0, DateTimeKind.Utc);
+        Assert.IsTrue(UpdateChecker.IsOldNumbering(R("1.8.1", before)));
+        Assert.IsTrue(UpdateChecker.IsOldNumbering(R("1.0.0", before)));
+        Assert.IsFalse(UpdateChecker.IsOldNumbering(R("1.0.0", after)), "the real 1.0.0");
+        Assert.IsFalse(UpdateChecker.IsOldNumbering(R("0.9.0", after)));
+    }
+
+    [TestMethod]
+    public void Old_colours_become_themes_and_old_versions_are_forgotten()
+    {
+        var s = new AppSettings { Theme = "auto", Palette = "vice", KnownLatest = "1.8.1", LastUpdateCheck = 5 };
+        s.Repair();
+        Assert.AreEqual("vice", s.Theme); Assert.IsNull(s.Palette);
+        Assert.AreEqual("", s.KnownLatest); Assert.AreEqual(0, s.LastUpdateCheck);
+        s = new AppSettings { Theme = "auto", Palette = "classic", KnownLatest = "0.9.1" };
+        s.Repair();
+        Assert.AreEqual("system", s.Theme); Assert.AreEqual("0.9.1", s.KnownLatest);
+        s = new AppSettings { Theme = "dark", Palette = "classic" };
+        s.Repair();
+        Assert.AreEqual("dark", s.Theme);
+    }
+}
+
 #if DEBUG
 [TestClass]
 public class TestLockTests

@@ -190,14 +190,12 @@ tray.settings|Ayarlar
 tray.quit|Çıkış
 key.shift|Shift
 key.escape|Esc
-theme.auto|Sistem (Windows'u izler)
+theme.system|Sistem
+theme.vice|Vice City
 theme.light|Açık
 theme.dark|Koyu
 set.appearance|Görünüm
 set.theme|Tema
-set.palette|Renkler
-palette.vice|Vice: mavi ve pembe
-palette.classic|Klasik: mavi
 set.language|Dil
 set.rightclick|Genel sağ tık
 set.rightclick.enable|Genel sağ tıkı etkinleştir
@@ -413,8 +411,8 @@ diag.done|Rapor kaydedildi: {0}
 diag.failed|Rapor oluşturulamadı: {0}
 diag.filter|Terminus raporu
 col.gpu|GPU
-head.used.cores|{0} / {1} çekirdek kullanımda
-head.used.mem|{0} / {1} GB kullanımda
+head.used.cores|{0} / {1} çekirdek
+head.used.mem|{0} / {1} GB
 gpu.eng.3d|3D
 gpu.eng.copy|Kopyalama
 gpu.eng.videodecode|Video kod çözme

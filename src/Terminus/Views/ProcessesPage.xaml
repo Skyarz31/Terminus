@@ -101,15 +101,15 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" x:Name="DetailPanel" Width="280" Margin="14,0,0,0" Style="{StaticResource Tile}" Padding="16,14">
+            <Border Grid.Column="1" x:Name="DetailPanel" Width="280" Margin="14,0,0,0" Style="{StaticResource Tile}" Padding="16,14,6,14">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Grid>
+                    <Grid Margin="0,0,12,0">
                         <TextBlock x:Name="DetailEmpty" Text="{t:Loc detail.empty}" Foreground="{DynamicResource TMutedBrush}" TextWrapping="Wrap" />
                         <StackPanel x:Name="DetailContent" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <Image x:Name="DetIcon" Width="36" Height="36" Margin="0,0,12,0" />
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="DetName" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="190" />
+                                    <TextBlock x:Name="DetName" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="180" />
                                     <TextBlock x:Name="DetSub" Foreground="{DynamicResource TMutedBrush}" />
                                 </StackPanel>
                             </StackPanel>

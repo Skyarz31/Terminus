@@ -33,7 +33,6 @@ public partial class MainWindow
         ("connections", "nav.connections", SymbolRegular.Globe24, true),
         ("history", "nav.history", SymbolRegular.History24, true),
         ("services", "nav.services", SymbolRegular.Settings24, true),
-        ("settings", "nav.settings", SymbolRegular.Options24, false),
     };
 
     public MainWindow(AppServices services)
@@ -44,6 +43,9 @@ public partial class MainWindow
         ExpertBtn.Content = Loc.T("set.expert");
         ExpertBtn.ToolTip = Loc.T("set.expert.hint");
         ExpertBtn.IsChecked = _s.Settings.ExpertMode;
+        SkinRail();
+        Skin.Applied += SkinRail;
+        Closed += (_, _) => Skin.Applied -= SkinRail;
         BuildNav("processes");
         UpdateVersionBadge();
         UpdateChecker.AvailabilityChanged += OnAvailabilityChanged;
@@ -103,8 +105,9 @@ public partial class MainWindow
         VersionBadgeText.Text = newer ? "↑ " + available : "v" + Updater.Current;
         // a newer version: a filled accent pill with white text, hard to miss; otherwise a faint label
         if (newer) VersionBadgeText.Foreground = System.Windows.Media.Brushes.White;
-        else VersionBadgeText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TFaintBrush");
-        VersionBadge.SetResourceReference(System.Windows.Controls.Control.BorderBrushProperty, newer ? "TAccentBrush" : "TLineBrush");
+        else VersionBadgeText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, CurrentPageId == "settings" ? "TAccentBrush" : "TFaintBrush");   // readable on the selected row too
+        if (newer) VersionBadge.SetResourceReference(System.Windows.Controls.Control.BorderBrushProperty, "TAccentBrush");
+        else VersionBadge.BorderBrush = System.Windows.Media.Brushes.Transparent;
         if (newer) VersionBadge.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "TAccentBrush");
         else VersionBadge.Background = System.Windows.Media.Brushes.Transparent;
         VersionBadge.ToolTip = newer ? Loc.T("upd.badge.new", available!) : Loc.T("upd.badge.tip");
@@ -122,6 +125,7 @@ public partial class MainWindow
             Nav.Items.Add(MakeNavItem(id, key, icon));
         }
         NavFoot.Items.Add(MakeNavItem("about", "set.tab.about", SymbolRegular.Info24));
+        NavFoot.Items.Add(MakeNavItem("settings", "nav.settings", SymbolRegular.Options24));
         _building = false;
         // Pied du rail : seulement ce qui compte (administrateur, mode expert).
         RailMode.Text = string.Join("  ·  ", new[]
@@ -131,11 +135,25 @@ public partial class MainWindow
         RailMode.Visibility = RailMode.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         Nav.SelectedIndex = -1;
         NavFoot.SelectedIndex = -1;
-        if (select == "about") { NavFoot.SelectedIndex = 0; return; }
+        if (FootIndex(select) is var foot and >= 0) { NavFoot.SelectedIndex = foot; return; }
         int index = 0;
         for (int i = 0; i < Nav.Items.Count; i++)
             if (Nav.Items[i] is ListBoxItem { Tag: string t } && t == select) index = i;
         Nav.SelectedIndex = index;
+    }
+
+    private static int FootIndex(string id) => id == "about" ? 0 : id == "settings" ? 1 : -1;
+
+    /// <summary>The rail is a floating card; Vice City paints it blue, with its own text and selection colours.</summary>
+    private void SkinRail()
+    {
+        Rail.Resources = Skin.RailResources();
+        bool vice = Skin.Current == Skin.Vice;
+        Rail.SetResourceReference(Border.BackgroundProperty, "TRaisedBrush");
+        Rail.SetResourceReference(Border.BorderBrushProperty, "TLineBrush");
+        if (!vice) return;
+        Rail.Background = Skin.Accent;
+        Rail.BorderBrush = System.Windows.Media.Brushes.Transparent;
     }
 
     private static ListBoxItem MakeNavItem(string id, string key, SymbolRegular icon)
@@ -144,7 +162,7 @@ public partial class MainWindow
         panel.Children.Add(new SymbolIcon(icon) { FontSize = 18, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center });
         panel.Children.Add(new TextBlock { Text = Loc.T(key), FontSize = 14, FontWeight = FontWeights.Medium,
             TextWrapping = TextWrapping.Wrap, MaxWidth = 152, VerticalAlignment = VerticalAlignment.Center });
-        var item = new ListBoxItem { Content = panel, Tag = id, ToolTip = Loc.T(key) };
+        var item = new ListBoxItem { Content = panel, Tag = id };
         System.Windows.Automation.AutomationProperties.SetName(item, Loc.T(key));
         return item;
     }
@@ -180,13 +198,14 @@ public partial class MainWindow
         _building = true;
         (list == Nav ? NavFoot : Nav).SelectedIndex = -1;
         _building = false;
+        UpdateVersionBadge();
         PageHost.Content = GetPage(id);
     }
 
     /// <summary>Affiche une page par son identifiant (utilisé aussi par l'icône de notification).</summary>
     public void ShowPage(string id)
     {
-        if (id == "about") { NavFoot.SelectedIndex = -1; NavFoot.SelectedIndex = 0; return; }
+        if (FootIndex(id) is var foot and >= 0) { NavFoot.SelectedIndex = -1; NavFoot.SelectedIndex = foot; return; }
         for (int i = 0; i < Nav.Items.Count; i++)
             if (Nav.Items[i] is ListBoxItem { Tag: string t } && t == id) { Nav.SelectedIndex = i; break; }
     }

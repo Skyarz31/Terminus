@@ -191,14 +191,12 @@ tray.settings	Réglages	Settings	Ajustes	Configurações	Einstellungen	Impostazi
 tray.quit	Quitter	Quit	Salir	Sair	Beenden	Esci	Выход	Zakończ	Çıkış	끝내기	退出	結束
 key.shift	Maj	Shift	Mayús	Shift	Umschalt	Maiusc	Shift	Shift	Shift	Shift	Shift	Shift
 key.escape	Échap	Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc
-theme.auto	Système (suit Windows)	System (follows Windows)	Sistema (sigue a Windows)	Sistema (segue o Windows)	System (folgt Windows)	Sistema (segue Windows)	Системная (как в Windows)	Systemowy (jak Windows)	Sistem (Windows'u izler)	시스템(Windows 설정 따라가기)	系统（跟随 Windows）	系統（跟隨 Windows）
+theme.system	Système	System	Sistema	Sistema	System	Sistema	Системная	Systemowy	Sistem	시스템	跟随系统	跟隨系統
+theme.vice	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City	Vice City
 theme.light	Clair	Light	Claro	Claro	Hell	Chiaro	Светлая	Jasny	Açık	밝게	浅色	淺色
 theme.dark	Sombre	Dark	Oscuro	Escuro	Dunkel	Scuro	Тёмная	Ciemny	Koyu	어둡게	深色	深色
 set.appearance	Apparence	Appearance	Apariencia	Aparência	Darstellung	Aspetto	Оформление	Wygląd	Görünüm	모양	外观	外觀
 set.theme	Thème	Theme	Tema	Tema	Design	Tema	Тема	Motyw	Tema	테마	主题	主題
-set.palette	Couleurs	Colors	Colores	Cores	Farben	Colori	Цвета	Kolory	Renkler	색상	颜色	色彩
-palette.vice	Vice — bleu et rose	Vice — blue and pink	Vice: azul y rosa	Vice: azul e rosa	Vice: Blau und Rosa	Vice: blu e rosa	Vice: синий и розовый	Vice: niebieski i różowy	Vice: mavi ve pembe	Vice: 파랑과 분홍	Vice：蓝色与粉色	Vice：藍色與粉紅色
-palette.classic	Classique — bleu	Classic — blue	Clásico: azul	Clássico: azul	Klassisch: Blau	Classico: blu	Классика: синий	Klasyczny: niebieski	Klasik: mavi	클래식: 파랑	经典：蓝色	經典：藍色
 set.language	Langue	Language	Idioma	Idioma	Sprache	Lingua	Язык	Język	Dil	언어	语言	語言
 set.rightclick	Clic droit global	Global right-click	Clic derecho global	Clique direito global	Globaler Rechtsklick	Clic destro globale	Глобальный правый щелчок	Globalne prawe kliknięcie	Genel sağ tık	전역 오른쪽 클릭	全局右键	全域右鍵
 set.rightclick.enable	Activer le clic droit global	Enable global right-click	Activar el clic derecho global	Ativar o clique direito global	Globalen Rechtsklick aktivieren	Attiva il clic destro globale	Включить глобальный правый щелчок	Włącz globalne prawe kliknięcie	Genel sağ tıkı etkinleştir	전역 오른쪽 클릭 사용	启用全局右键	啟用全域右鍵
@@ -414,8 +412,8 @@ diag.done	Rapport enregistré : {0}	Report saved: {0}	Informe guardado: {0}	Rela
 diag.failed	Impossible de créer le rapport : {0}	Could not create the report: {0}	No se pudo crear el informe: {0}	Não foi possível criar o relatório: {0}	Bericht konnte nicht erstellt werden: {0}	Impossibile creare il rapporto: {0}	Не удалось создать отчёт: {0}	Nie udało się utworzyć raportu: {0}	Rapor oluşturulamadı: {0}	보고서를 만들 수 없습니다: {0}	无法创建报告：{0}	無法建立報告：{0}
 diag.filter	Rapport Terminus	Terminus report	Informe de Terminus	Relatório do Terminus	Terminus-Bericht	Rapporto Terminus	Отчёт Terminus	Raport Terminus	Terminus raporu	Terminus 보고서	Terminus 报告	Terminus 報告
 col.gpu	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU	GPU
-head.used.cores	{0} / {1} cœurs utilisés	{0} / {1} cores used	{0} / {1} núcleos en uso	{0} / {1} núcleos em uso	{0} / {1} Kerne belegt	{0} / {1} core in uso	занято {0} / {1} ядер	zajęte {0} / {1} rdzeni	{0} / {1} çekirdek kullanımda	코어 {0} / {1} 사용 중	已用核心 {0} / {1}	已用核心 {0} / {1}
-head.used.mem	{0} / {1} Go utilisés	{0} / {1} GB used	{0} / {1} GB en uso	{0} / {1} GB em uso	{0} / {1} GB belegt	{0} / {1} GB in uso	занято {0} / {1} ГБ	zajęte {0} / {1} GB	{0} / {1} GB kullanımda	{0} / {1} GB 사용 중	已用 {0} / {1} GB	已用 {0} / {1} GB
+head.used.cores	{0} / {1} cœurs	{0} / {1} cores	{0} / {1} núcleos	{0} / {1} núcleos	{0} / {1} Kerne	{0} / {1} core	{0} / {1} ядер	{0} / {1} rdzeni	{0} / {1} çekirdek	{0} / {1} 코어	{0} / {1} 核心	{0} / {1} 核心
+head.used.mem	{0} / {1} Go	{0} / {1} GB	{0} / {1} GB	{0} / {1} GB	{0} / {1} GB	{0} / {1} GB	{0} / {1} ГБ	{0} / {1} GB	{0} / {1} GB	{0} / {1} GB	{0} / {1} GB	{0} / {1} GB
 gpu.eng.3d	3D	3D	3D	3D	3D	3D	3D	3D	3D	3D	3D	3D
 gpu.eng.copy	Copie	Copy	Copia	Cópia	Kopieren	Copia	Копирование	Kopiowanie	Kopyalama	복사	复制	複製
 gpu.eng.videodecode	Décodage vidéo	Video decode	Decodificación de vídeo	Decodificação de vídeo	Videodecodierung	Decodifica video	Декодирование видео	Dekodowanie wideo	Video kod çözme	비디오 디코딩	视频解码	視訊解碼
@@ -513,7 +511,7 @@ slow.measuring	Mesure en cours, quelques secondes…	Measuring for a few seconds
 slow.again	Mesurer à nouveau	Measure again	Medir de nuevo	Medir de novo	Erneut messen	Misura di nuovo	Измерить снова	Zmierz ponownie	Yeniden ölç	다시 측정	重新测量	重新測量
 slow.close	Fermer {0}	Close {0}	Cerrar {0}	Fechar {0}	{0} schließen	Chiudi {0}	Закрыть {0}	Zamknij {0}	{0} kapat	{0} 닫기	关闭 {0}	關閉 {0}
 slow.free	Libérer de la place	Free up space	Liberar espacio	Liberar espaço	Speicherplatz freigeben	Libera spazio	Освободить место	Zwolnij miejsce	Yer aç	공간 확보	释放空间	釋放空間
-slow.cores	{0} cœurs sur {1}	{0} of {1} cores	{0} de {1} núcleos	{0} de {1} núcleos	{0} von {1} Kernen	{0} core su {1}	ядер: {0} из {1}	rdzenie: {0} z {1}	{1} çekirdekten {0}	코어 {1}개 중 {0}개	{1} 个核心中的 {0} 个	{1} 個核心中的 {0} 個
+slow.cores	cœurs occupés : {0} sur {1}	cores in use: {0} of {1}	núcleos ocupados: {0} de {1}	núcleos ocupados: {0} de {1}	ausgelastete Kerne: {0} von {1}	core occupati: {0} su {1}	ядер: {0} из {1}	rdzenie: {0} z {1}	{1} çekirdekten {0}	코어 {1}개 중 {0}개	{1} 个核心中的 {0} 个	{1} 個核心中的 {0} 個
 slow.top	{0} en utilise le plus ({1}).	{0} uses the most ({1}).	{0} es el que más usa ({1}).	{0} é o que mais usa ({1}).	{0} nutzt am meisten ({1}).	{0} ne usa di più ({1}).	Больше всего использует {0} ({1}).	Najwięcej używa {0} ({1}).	En çok kullanan: {0} ({1}).	가장 많이 사용하는 프로그램은 {0}입니다({1}).	占用最多的是 {0}（{1}）。	佔用最多的是 {0}（{1}）。
 slow.notop	Aucun programme ne se détache.	No single program stands out.	Ningún programa destaca.	Nenhum programa se destaca.	Kein einzelnes Programm fällt auf.	Nessun programma spicca.	Ни одна программа не выделяется.	Żaden program się nie wyróżnia.	Öne çıkan tek bir program yok.	특별히 눈에 띄는 프로그램은 없습니다.	没有特别突出的程序。	沒有特別突出的程式。
 slow.memory	La mémoire est presque pleine ({0}).	Memory is almost full ({0}).	La memoria está casi llena ({0}).	A memória está quase cheia ({0}).	Der Arbeitsspeicher ist fast voll ({0}).	La memoria è quasi piena ({0}).	Память почти заполнена ({0}).	Pamięć jest prawie pełna ({0}).	Bellek neredeyse dolu ({0}).	메모리가 거의 가득 찼습니다({0}).	内存即将用尽（{0}）。	記憶體即將用盡（{0}）。

@@ -332,7 +332,7 @@
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TThumbBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource TTextBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TThumbFgBrush}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                     </ControlTemplate.Triggers>

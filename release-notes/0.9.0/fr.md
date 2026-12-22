@@ -1,3 +1,9 @@
+### Nouveaux numéros de version
+- **Cette version vient après la 1.8.1.** Les numéros montaient trop vite : ils repartent à 0.9.0, en route vers la vraie 1.0. Vos réglages sont conservés.
+### Nouveau look
+- **Un vrai logo**, dans la fenêtre, la barre des tâches et la zone de notification.
+- **Quatre thèmes avec aperçu** : Système, Clair, Sombre et Vice City, les mêmes que Wander et SZ Uninstaller.
+- **Réglages est en bas à gauche**, avec le numéro de version juste à côté.
 ### Fermer est plus sûr
 - **Voyez d'abord ce qui va se fermer.** Quand une ligne contient aussi d'autres programmes (un terminal lancé par un éditeur, un jeu lancé par un lanceur), Terminus les affiche avant de fermer quoi que ce soit.
 - **Pendant une recherche, seuls les programmes trouvés se ferment.** Avant, « Fermer » agissait sur tout le groupe, y compris les programmes masqués par la recherche.

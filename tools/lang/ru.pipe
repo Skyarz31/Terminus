@@ -190,14 +190,12 @@ tray.settings|Настройки
 tray.quit|Выход
 key.shift|Shift
 key.escape|Esc
-theme.auto|Системная (как в Windows)
+theme.system|Системная
+theme.vice|Vice City
 theme.light|Светлая
 theme.dark|Тёмная
 set.appearance|Оформление
 set.theme|Тема
-set.palette|Цвета
-palette.vice|Vice: синий и розовый
-palette.classic|Классика: синий
 set.language|Язык
 set.rightclick|Глобальный правый щелчок
 set.rightclick.enable|Включить глобальный правый щелчок
@@ -413,8 +411,8 @@ diag.done|Отчёт сохранён: {0}
 diag.failed|Не удалось создать отчёт: {0}
 diag.filter|Отчёт Terminus
 col.gpu|GPU
-head.used.cores|занято {0} / {1} ядер
-head.used.mem|занято {0} / {1} ГБ
+head.used.cores|{0} / {1} ядер
+head.used.mem|{0} / {1} ГБ
 gpu.eng.3d|3D
 gpu.eng.copy|Копирование
 gpu.eng.videodecode|Декодирование видео

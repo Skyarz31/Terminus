@@ -71,7 +71,9 @@ public sealed class Updater
         sample = Environment.GetEnvironmentVariable("TERMINUS_SAMPLE_RELEASES");
 #endif
         string json = sample != null && File.Exists(sample) ? await File.ReadAllTextAsync(sample, ct) : await GetStringAsync(_apiUrl, MaxApiResponse, ct);
-        return ParseReleases(json, AssetName);
+        var list = ParseReleases(json, AssetName);
+        list.RemoveAll(UpdateChecker.IsOldNumbering);
+        return list;
     }
 
     /// <summary>Versions stables à étiquette de version, la plus récente d'abord. Une version sans le fichier attendu est gardée (affichée comme indisponible).</summary>

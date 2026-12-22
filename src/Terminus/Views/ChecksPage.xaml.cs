@@ -128,7 +128,7 @@ public partial class ChecksPage : UserControl, IRefreshable
         var card = new Border
         {
             Margin = new Thickness(0, 0, 0, 8), Padding = new Thickness(18, 14, 14, 14), CornerRadius = new CornerRadius(12),
-            Background = Res("TPanelBrush"), BorderBrush = Res("TLineBrush"), BorderThickness = new Thickness(1),
+            Background = Res("TRaisedBrush"), BorderBrush = Res("TLineBrush"), BorderThickness = new Thickness(1),
             Opacity = 0, RenderTransform = new TranslateTransform(0, 6),
         };
         var grid = new Grid();

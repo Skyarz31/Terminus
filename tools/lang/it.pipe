@@ -190,14 +190,12 @@ tray.settings|Impostazioni
 tray.quit|Esci
 key.shift|Maiusc
 key.escape|Esc
-theme.auto|Sistema (segue Windows)
+theme.system|Sistema
+theme.vice|Vice City
 theme.light|Chiaro
 theme.dark|Scuro
 set.appearance|Aspetto
 set.theme|Tema
-set.palette|Colori
-palette.vice|Vice: blu e rosa
-palette.classic|Classico: blu
 set.language|Lingua
 set.rightclick|Clic destro globale
 set.rightclick.enable|Attiva il clic destro globale
@@ -413,8 +411,8 @@ diag.done|Rapporto salvato: {0}
 diag.failed|Impossibile creare il rapporto: {0}
 diag.filter|Rapporto Terminus
 col.gpu|GPU
-head.used.cores|{0} / {1} core in uso
-head.used.mem|{0} / {1} GB in uso
+head.used.cores|{0} / {1} core
+head.used.mem|{0} / {1} GB
 gpu.eng.3d|3D
 gpu.eng.copy|Copia
 gpu.eng.videodecode|Decodifica video
@@ -512,7 +510,7 @@ slow.measuring|Misurazione in corso, qualche secondo…
 slow.again|Misura di nuovo
 slow.close|Chiudi {0}
 slow.free|Libera spazio
-slow.cores|{0} core su {1}
+slow.cores|core occupati: {0} su {1}
 slow.top|{0} ne usa di più ({1}).
 slow.notop|Nessun programma spicca.
 slow.memory|La memoria è quasi piena ({0}).

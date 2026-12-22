@@ -191,14 +191,12 @@ tray.settings|Réglages|Settings
 tray.quit|Quitter|Quit
 key.shift|Maj|Shift
 key.escape|Échap|Esc
-theme.auto|Système (suit Windows)|System (follows Windows)
+theme.system|Système|System
+theme.vice|Vice City|Vice City
 theme.light|Clair|Light
 theme.dark|Sombre|Dark
 set.appearance|Apparence|Appearance
 set.theme|Thème|Theme
-set.palette|Couleurs|Colors
-palette.vice|Vice — bleu et rose|Vice — blue and pink
-palette.classic|Classique — bleu|Classic — blue
 set.language|Langue|Language
 set.rightclick|Clic droit global|Global right-click
 set.rightclick.enable|Activer le clic droit global|Enable global right-click
@@ -414,8 +412,8 @@ diag.done|Rapport enregistré : {0}|Report saved: {0}
 diag.failed|Impossible de créer le rapport : {0}|Could not create the report: {0}
 diag.filter|Rapport Terminus|Terminus report
 col.gpu|GPU|GPU
-head.used.cores|{0} / {1} cœurs utilisés|{0} / {1} cores used
-head.used.mem|{0} / {1} Go utilisés|{0} / {1} GB used
+head.used.cores|{0} / {1} cœurs|{0} / {1} cores
+head.used.mem|{0} / {1} Go|{0} / {1} GB
 gpu.eng.3d|3D|3D
 gpu.eng.copy|Copie|Copy
 gpu.eng.videodecode|Décodage vidéo|Video decode
@@ -513,7 +511,7 @@ slow.measuring|Mesure en cours, quelques secondes…|Measuring for a few seconds
 slow.again|Mesurer à nouveau|Measure again
 slow.close|Fermer {0}|Close {0}
 slow.free|Libérer de la place|Free up space
-slow.cores|{0} cœurs sur {1}|{0} of {1} cores
+slow.cores|cœurs occupés : {0} sur {1}|cores in use: {0} of {1}
 slow.top|{0} en utilise le plus ({1}).|{0} uses the most ({1}).
 slow.notop|Aucun programme ne se détache.|No single program stands out.
 slow.memory|La mémoire est presque pleine ({0}).|Memory is almost full ({0}).

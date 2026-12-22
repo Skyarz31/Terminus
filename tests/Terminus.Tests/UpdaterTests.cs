@@ -37,7 +37,7 @@ public class UpdaterTests
     }
 
     private static string Release(string tag, bool draft = false, bool pre = false, string assets = "", string body = "Notes") =>
-        $"{{\"tag_name\":\"{tag}\",\"name\":\"{tag}\",\"draft\":{draft.ToString().ToLower()},\"prerelease\":{pre.ToString().ToLower()},\"published_at\":\"2026-12-01T10:00:00Z\",\"html_url\":\"https://github.com/Skyarz31/Terminus/releases/tag/{tag}\",\"body\":\"{body}\",\"assets\":[{assets}]}}";
+        $"{{\"tag_name\":\"{tag}\",\"name\":\"{tag}\",\"draft\":{draft.ToString().ToLower()},\"prerelease\":{pre.ToString().ToLower()},\"published_at\":\"2027-03-01T10:00:00Z\",\"html_url\":\"https://github.com/Skyarz31/Terminus/releases/tag/{tag}\",\"body\":\"{body}\",\"assets\":[{assets}]}}";
 
     private static string Asset(string name, long size, string url, string? digest = null) =>
         $"{{\"name\":\"{name}\",\"size\":{size},\"browser_download_url\":\"{url}\"" + (digest != null ? $",\"digest\":\"sha256:{digest}\"" : "") + "}";
@@ -78,7 +78,7 @@ public class UpdaterTests
     public void Host_allow_list(string url, bool ok) => Assert.AreEqual(ok, Updater.IsAllowedUrl(new Uri(url)));
 
     [TestMethod]
-    public void Current_version_is_a_real_version() => Assert.IsTrue(Updater.Current > new Version(1, 0, 0));
+    public void Current_version_is_a_real_version() => Assert.IsTrue(Updater.Current >= new Version(0, 9, 0));
 
     private static (Updater Updater, ReleaseInfo Release) Setup(Func<byte[], byte[]>? tamper = null, long? sizeOverride = null, bool withDigest = true)
     {

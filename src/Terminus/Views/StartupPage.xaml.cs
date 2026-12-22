@@ -28,6 +28,7 @@ public partial class StartupPage : UserControl, IRefreshable
         // The list, the publishers and the icons are read off the interface thread: the page opens at once.
         List.ItemsSource = await Task.Run(() => StartupManager.GetAll(off).Select(a => StartupRow.Create(a, expert))
             .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase).ToList());
+        LoadingText.Visibility = Visibility.Collapsed;
     }
 
     private void OnRowEnable(object sender, RoutedEventArgs e) => Set(sender, true);
@@ -66,12 +67,13 @@ public sealed record StartupRow(StartupApp App, string StatusText, string Detail
         var info = exe != null ? FileMetadata.GetNow(exe) : null;
         string publisher = info == null ? "" : info.Publisher.Length > 0 ? info.Publisher : info.Company;
         // A command line means nothing to most people: the publisher does. The command stays in the tooltip, and in expert mode.
-        string detail = expert ? a.Command : publisher.Length > 0 ? publisher : exe != null ? Path.GetFileName(exe) : a.Location;
+        string detail = expert ? a.Command : publisher.Length > 0 ? publisher : exe != null ? Path.GetFileName(exe) : "";
         return new StartupRow(a, Loc.T(a.Enabled ? "startup.enabled" : "startup.disabled"), detail, exe != null ? IconCache.GetNow(exe) : null);
     }
 
     public bool Enabled => App.Enabled;
-    public string Name => App.Name;
+    public string Name => App.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? App.Name[..^4] : App.Name;
+    public Visibility DetailVisibility => Detail.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     public string Location => App.Location;
     public string Command => App.Command;
 }

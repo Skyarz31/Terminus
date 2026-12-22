@@ -190,14 +190,12 @@ tray.settings|설정
 tray.quit|끝내기
 key.shift|Shift
 key.escape|Esc
-theme.auto|시스템(Windows 설정 따라가기)
+theme.system|시스템
+theme.vice|Vice City
 theme.light|밝게
 theme.dark|어둡게
 set.appearance|모양
 set.theme|테마
-set.palette|색상
-palette.vice|Vice: 파랑과 분홍
-palette.classic|클래식: 파랑
 set.language|언어
 set.rightclick|전역 오른쪽 클릭
 set.rightclick.enable|전역 오른쪽 클릭 사용
@@ -413,8 +411,8 @@ diag.done|보고서 저장됨: {0}
 diag.failed|보고서를 만들 수 없습니다: {0}
 diag.filter|Terminus 보고서
 col.gpu|GPU
-head.used.cores|코어 {0} / {1} 사용 중
-head.used.mem|{0} / {1} GB 사용 중
+head.used.cores|{0} / {1} 코어
+head.used.mem|{0} / {1} GB
 gpu.eng.3d|3D
 gpu.eng.copy|복사
 gpu.eng.videodecode|비디오 디코딩

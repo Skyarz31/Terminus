@@ -17,6 +17,15 @@ public static class UpdateChecker
     /// <summary>Instance de test (build Debug avec suffixe) : aucune requête réseau automatique.</summary>
     public static bool Disabled { get; set; }
 
+    // The first releases were numbered 1.0.0 to 1.8.1, too high for a program that is not finished: the numbering restarted at 0.9.0.
+    private static readonly Version OldFirst = new(1, 0, 0), OldLast = new(1, 8, 1);
+    private static readonly DateTime Restart = new(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc);
+
+    public static bool IsOldNumber(Version v) => v >= OldFirst && v <= OldLast;
+
+    /// <summary>A release of the old numbering: never offered as an update. The real 1.0.0, published later, is not one of them.</summary>
+    public static bool IsOldNumbering(ReleaseInfo r) => IsOldNumber(r.Version) && r.Published != default && r.Published.ToUniversalTime() < Restart;
+
     public static async void CheckInBackground(AppSettings s)
     {
 #if DEBUG

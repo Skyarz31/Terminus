@@ -25,8 +25,9 @@ public sealed class AppSettings
     public int HotkeyVirtualKey { get; set; } = 0x1B;
 
     // ---- Affichage ----
-    public string Theme { get; set; } = "auto";      // auto (système) | light | dark
-    public string Palette { get; set; } = "vice";    // vice (bleu et rose, défaut) | classic (bleu)
+    public string Theme { get; set; } = "vice";      // vice | light | dark | system
+    /// <summary>Only read from the settings of older versions (vice | classic): the colours are part of the theme now.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Palette { get; set; }
     public string Language { get; set; } = Loc.Detect();  // code de langue (voir Loc.Languages) ; au premier lancement : celle de Windows
     public ViewMode View { get; set; } = ViewMode.ByApp;
     public bool SimpleMode { get; set; } = false;
@@ -106,11 +107,15 @@ public sealed class AppSettings
     public static string? DamagedCopy { get; private set; }
 
     /// <summary>Lists emptied by hand ("Rules": null) and impossible values must not break a page later on.</summary>
-    private void Repair()
+    internal void Repair()
     {
         Columns ??= new(); CollapsedSections ??= new(); StartupServicesOff ??= new(); Rules ??= new();
         Rules.RemoveAll(r => r == null);
-        Theme ??= "auto"; Palette ??= "vice"; Language ??= Loc.Detect();
+        if (Palette != null) { Theme = Palette == "classic" ? Theme ?? "system" : "vice"; Palette = null; }
+        if (Theme is not ("vice" or "light" or "dark")) Theme = "system";
+        // The numbering restarted at 0.9.0: forget the "1.8.1 is available" of the old one.
+        if (Version.TryParse(KnownLatest, out var k) && Services.UpdateChecker.IsOldNumber(k)) { KnownLatest = ""; AnnouncedUpdate = ""; LastUpdateCheck = 0; }
+        Language ??= Loc.Detect();
         KnownLatest ??= ""; AnnouncedUpdate ??= ""; LastRunVersion ??= "";
         if (RefreshMs != 0) RefreshMs = Math.Clamp(RefreshMs, 250, 60000);
         AlertSeconds = Math.Clamp(AlertSeconds, 5, 3600);

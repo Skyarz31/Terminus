@@ -37,7 +37,12 @@ public partial class ConfirmKillWindow
             ? Loc.T(polite ? "confirm.close.heading1" : "confirm.heading1", first)
             : Loc.T(polite ? "confirm.close.headingN" : "confirm.headingN", programs.Count);
         Warning.Text = Loc.T(polite ? "confirm.close.note" : "confirm.warning");
-        if (polite) WarningBox.SetResourceReference(Border.BackgroundProperty, "TSelectBrush");
+        if (polite)
+        {
+            WarningBox.SetResourceReference(Border.BackgroundProperty, "TSelectBrush");
+            WarningBox.Visibility = programs.Count > 1 ? Visibility.Visible : Visibility.Collapsed;   // it explains why there are several
+            OkButton.Appearance = Wpf.Ui.Controls.ControlAppearance.Primary;                          // nothing is lost: no red
+        }
         OkButton.Content = Loc.T(polite ? "common.close" : "confirm.ok");
         CancelButton.Content = Loc.T("common.cancel");
 

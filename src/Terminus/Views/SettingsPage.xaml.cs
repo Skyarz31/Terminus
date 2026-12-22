@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Input;
 using Terminus.Core;
 using Terminus.Services;
@@ -25,12 +26,11 @@ public partial class SettingsPage : UserControl
         _s = services;
         _set = services.Settings;
 
-        Fill(ThemeCombo, new[] { ("auto", Loc.T("theme.auto")), ("light", Loc.T("theme.light")), ("dark", Loc.T("theme.dark")) }, _set.Theme);
-        Fill(PaletteCombo, new[] { ("vice", Loc.T("palette.vice")), ("classic", Loc.T("palette.classic")) }, _set.Palette);
+        FillThemes();
         Fill(LanguageCombo, Loc.Languages.Select(l => (l.Code, l.Name)), _set.Language);
         Fill(AlertCpuCombo, new[] { 1, 2, 4, 8, 0 }.Where(v => v < Environment.ProcessorCount).Select(v => ((object)(double)v,
             v == 0 ? Loc.T("set.alerts.allcores") : v == 1 ? Loc.T("set.alerts.core1") : Loc.T("set.alerts.cores", v))), _set.AlertCores);
-        Fill(AlertSecCombo, new[] { 30, 60, 120, 300, 600 }.Select(v => ((object)v, Format.Duration(TimeSpan.FromSeconds(v)))), _set.AlertSeconds);
+        Fill(AlertSecCombo, new[] { 30, 60, 120, 300, 600 }.Select(v => ((object)v, Format.Delay(v))), _set.AlertSeconds);
         Fill(RetentionCombo, new[] { 1, 3, 7, 14, 30 }.Select(v => ((object)v, Loc.T("set.days", v))), _set.HistoryRetentionDays);
         Fill(MaxMbCombo, new[] { 50, 100, 200, 500, 1000 }.Select(v => ((object)v, Format.Bytes(v * 1048576.0))), _set.HistoryMaxMegabytes);
 
@@ -146,8 +146,8 @@ public partial class SettingsPage : UserControl
         switch (_tab)
         {
             case "appearance":
-                _set.Theme = d.Theme; _set.Palette = d.Palette;
-                Pick(ThemeCombo, d.Theme); Pick(PaletteCombo, d.Palette);
+                _set.Theme = d.Theme;
+                FillThemes();
                 break;
             case "control":
                 _set.GlobalRightClickEnabled = d.GlobalRightClickEnabled; _set.RightClickModifiers = d.RightClickModifiers;
@@ -183,20 +183,76 @@ public partial class SettingsPage : UserControl
     }
 
     // ----- Apparence -----
-    private void OnThemeChanged(object sender, SelectionChangedEventArgs e)
+    /// <summary>One picture per theme: a small window drawn with its real colours. A click applies it at once.</summary>
+    private void FillThemes()
     {
-        if (_loading) return;
-        _set.Theme = Selected(ThemeCombo, "auto");
-        _set.Save();
-        _s.ApplyTheme();
+        Themes.Children.Clear();
+        foreach (string id in new[] { "system", "light", "dark", "vice" })
+        {
+            var art = new Grid { Height = 74 };
+            if (id == "system")
+            {
+                // Half light, half dark: it follows Windows.
+                art.Children.Add(Preview(Skin.Light));
+                var dark = Preview(Skin.Dark);
+                art.Children.Add(dark);
+                art.SizeChanged += (_, _) =>
+                {
+                    double w = art.ActualWidth, h = art.ActualHeight;
+                    var half = new StreamGeometry();
+                    using (var c = half.Open())
+                    {
+                        c.BeginFigure(new Point(w * 0.62, 0), true, true);
+                        c.LineTo(new Point(w, 0), false, false); c.LineTo(new Point(w, h), false, false); c.LineTo(new Point(w * 0.38, h), false, false);
+                    }
+                    dark.Clip = half;
+                };
+            }
+            else art.Children.Add(Preview(Skin.For(id, false)));
+            art.SizeChanged += (_, _) => art.Clip = new RectangleGeometry(new Rect(0, 0, art.ActualWidth, art.ActualHeight), 8, 8);
+
+            string name = Loc.T("theme." + id);
+            bool on = _set.Theme == id;
+            var stack = new StackPanel();
+            stack.Children.Add(art);
+            var label = new TextBlock { Text = name, FontSize = 13, FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal, TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 9, 0, 0) };
+            label.SetResourceReference(TextBlock.ForegroundProperty, "TTextBrush");
+            stack.Children.Add(label);
+            var card = new RadioButton { Style = (Style)FindResource("ThemeCard"), Content = stack, GroupName = "Themes", IsChecked = on, Margin = new Thickness(0, 0, 10, 0) };
+            System.Windows.Automation.AutomationProperties.SetName(card, name);
+            card.Checked += (_, _) =>
+            {
+                if (_loading || _set.Theme == id) return;
+                _set.Theme = id;
+                _set.Save();
+                Dispatcher.BeginInvoke(() => { _s.ApplyTheme(); FillThemes(); });
+            };
+            Themes.Children.Add(card);
+        }
     }
 
-    private void OnPaletteChanged(object sender, SelectionChangedEventArgs e)
+    private static FrameworkElement Preview(Palette p)
     {
-        if (_loading) return;
-        _set.Palette = Selected(PaletteCombo, "vice");
-        _set.Save();
-        _s.ApplyTheme();
+        static SolidColorBrush B(Color c) => new(c);
+        bool vice = p == Skin.Vice;
+        var g = new Grid { Background = B(p.Bg) };
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });
+        g.ColumnDefinitions.Add(new ColumnDefinition());
+        var bars = new StackPanel { Margin = new Thickness(3, 6, 3, 0) };
+        for (int i = 0; i < 3; i++)
+            bars.Children.Add(new Border { Height = 4, CornerRadius = new CornerRadius(2), Margin = new Thickness(0, 0, 0, 3),
+                Background = B(i == 0 ? p.Accent2 : vice ? Color.FromArgb(110, 255, 255, 255) : p.LineStrong) });
+        g.Children.Add(new Border { CornerRadius = new CornerRadius(5), Margin = new Thickness(5, 5, 0, 5), Background = B(vice ? p.Accent : p.Raised), Child = bars });
+        var lines = new StackPanel { Margin = new Thickness(7, 8, 7, 0) };
+        foreach (int w in new[] { 34, 60, 48 })
+            lines.Children.Add(new Border { Height = 4, Width = w, CornerRadius = new CornerRadius(2), HorizontalAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(0, 0, 0, 6), Background = B(w == 34 ? p.Text : p.Muted) });
+        lines.Children.Add(new Border { Height = 8, Width = 30, CornerRadius = new CornerRadius(3), HorizontalAlignment = HorizontalAlignment.Left, Background = B(p.Accent) });
+        var page = new Border { CornerRadius = new CornerRadius(5), Margin = new Thickness(5), Background = B(p.Raised), Child = lines };
+        Grid.SetColumn(page, 1);
+        g.Children.Add(page);
+        return g;
     }
 
     private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)

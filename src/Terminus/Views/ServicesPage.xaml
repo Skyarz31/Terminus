@@ -23,11 +23,11 @@
         <DataGrid x:Name="Grid" AutomationProperties.Name="{t:Loc nav.services}" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                   HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False" Background="Transparent">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{t:Loc svc.display}" Binding="{Binding DisplayName}" Width="2*" />
-                <DataGridTextColumn Header="{t:Loc svc.name}" Binding="{Binding Name}" Width="*" />
-                <DataGridTextColumn Header="{t:Loc svc.status}" Binding="{Binding StatusText}" Width="110" />
-                <DataGridTextColumn Header="{t:Loc svc.starttype}" Binding="{Binding StartText}" Width="150" />
-                <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="70" />
+                <DataGridTextColumn Header="{t:Loc svc.display}" Binding="{Binding DisplayName}" Width="2*" MinWidth="170" />
+                <DataGridTextColumn Header="{t:Loc svc.name}" Binding="{Binding Name}" Width="*" MinWidth="80" />
+                <DataGridTextColumn Header="{t:Loc svc.status}" Binding="{Binding StatusText}" Width="90" />
+                <DataGridTextColumn Header="{t:Loc svc.starttype}" Binding="{Binding StartText}" Width="120" />
+                <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="62" />
                 <DataGridTextColumn Header="{t:Loc svc.description}" Binding="{Binding Description}" Width="3*" />
             </DataGrid.Columns>
         </DataGrid>

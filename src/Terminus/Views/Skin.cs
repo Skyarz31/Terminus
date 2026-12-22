@@ -24,45 +24,56 @@ public static class Skin
 {
     public static readonly FontFamily Font = new("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI, Malgun Gothic");
 
-    /// <summary>Clair : « Neige ».</summary>
-    public static readonly Palette Snow = new("snow", false,
+    // The four themes are the ones of Wander and SZ Uninstaller (same author): the three programs look like one family.
+    /// <summary>Light: neutral, one blue accent.</summary>
+    public static readonly Palette Light = new("light", false,
         Bg: C("F6F6F9"), Panel: C("ECECF1"), Raised: C("FFFFFF"), Hover: C("E5E5EB"),
         Line: C("E0E0E7"), LineStrong: C("C6C6CE"),
-        Text: C("1D1D1F"), Muted: C("6C6C72"), Faint: C("9B9BA3"),
+        Text: C("1D1D1F"), Muted: C("66666C"), Faint: C("8E8E96"),
         Accent: C("0071E3"), OnAccent: C("FFFFFF"),
-        Danger: C("E5372E"), Warn: C("B38600"), Ok: C("248A3D"),
+        Danger: C("E5372E"), Warn: C("946F00"), Ok: C("248A3D"),
         Thumb: C("FFFFFF"), Accent2: C("0071E3"));
 
-    /// <summary>Sombre : « Minuit ».</summary>
-    public static readonly Palette Midnight = new("midnight", true,
+    /// <summary>Dark: true neutral greys, not a darkened Vice City.</summary>
+    public static readonly Palette Dark = new("dark", true,
         Bg: C("1C1C1E"), Panel: C("252527"), Raised: C("2C2C2E"), Hover: C("3A3A3C"),
         Line: C("38383B"), LineStrong: C("545458"),
-        Text: C("F5F5F7"), Muted: C("9A9AA1"), Faint: C("68686E"),
+        Text: C("F5F5F7"), Muted: C("A2A2A9"), Faint: C("77777E"),
         Accent: C("0A84FF"), OnAccent: C("FFFFFF"),
         Danger: C("FF453A"), Warn: C("FFD60A"), Ok: C("30D158"),
         Thumb: C("636366"), Accent2: C("0A84FF"));
 
-    // Palette « Vice » (par défaut) : le bleu #395FCE et le rose #FF8395 de GTA VI, sur des fonds bleu nuit (sombre) ou bleu glacé (clair).
-    // Clair : l'accent est le bleu (le rose clair serait illisible sur blanc) et le rose sert de second ton ; sombre : l'inverse.
-    /// <summary>Clair : « Vice jour ».</summary>
-    public static readonly Palette ViceDay = new("vice-day", false,
-        Bg: C("F6F8FF"), Panel: C("ECF0FC"), Raised: C("FFFFFF"), Hover: C("E3E9FA"),
-        Line: C("DDE3F5"), LineStrong: C("C3CCE8"),
-        Text: C("14193A"), Muted: C("566090"), Faint: C("8791BA"),
+    /// <summary>Vice City: the blue and the pink of the GTA VI logo. Pale blue window, white cards, blue rail, pink selection.</summary>
+    public static readonly Palette Vice = new("vice", false,
+        Bg: C("E4EBFF"), Panel: C("D3DEFC"), Raised: C("FFFFFF"), Hover: C("D9E3FF"),
+        Line: C("C3D1F5"), LineStrong: C("97ACE6"),
+        Text: C("101B45"), Muted: C("45558F"), Faint: C("7A89BA"),
         Accent: C("395FCE"), OnAccent: C("FFFFFF"),
-        Danger: C("D92D20"), Warn: C("A66F00"), Ok: C("1F8A4C"),
-        Thumb: C("FFFFFF"), Accent2: C("FF8395"));
+        Danger: C("C23A2E"), Warn: C("A86200"), Ok: C("1E8A6E"),
+        Thumb: C("395FCE"), Accent2: C("FF8395"));
 
-    /// <summary>Sombre : « Vice nuit ».</summary>
-    public static readonly Palette ViceNight = new("vice-night", true,
-        Bg: C("0D1128"), Panel: C("141A3D"), Raised: C("1B2350"), Hover: C("28336B"),
-        Line: C("2A3466"), LineStrong: C("44509A"),
-        Text: C("F6F7FF"), Muted: C("A9B2DC"), Faint: C("7882B5"),
-        Accent: C("FF8395"), OnAccent: C("2A0A14"),
-        Danger: C("FF5A4F"), Warn: C("FFD60A"), Ok: C("34D399"),
-        Thumb: C("5B67B0"), Accent2: C("5B84F0"));
+    /// <summary>The theme of a setting: vice | light | dark | system.</summary>
+    public static Palette For(string theme, bool systemIsDark) => theme switch
+    {
+        "vice" => Vice, "light" => Light, "dark" => Dark, _ => systemIsDark ? Dark : Light,
+    };
 
-    public static Palette Current { get; private set; } = Midnight;
+    /// <summary>Raised after a theme was applied (the rail and the pictures of the themes redraw themselves).</summary>
+    public static event Action? Applied;
+
+    /// <summary>Vice City puts the blue on the rail itself: white text and a pink selection, inside the rail only.</summary>
+    public static ResourceDictionary RailResources()
+    {
+        var d = new ResourceDictionary();
+        if (Current != Vice) return d;
+        void Set(string key, Color c) { d[key + "Brush"] = Freeze(c); d[key + "Color"] = c; }
+        var w = Colors.White;
+        Set("TText", w); Set("TMuted", A(w, 230)); Set("TFaint", A(w, 200)); Set("TSelect", Vice.Accent2); Set("TOverlay", A(w, 40));
+        Set("THover", A(w, 60)); Set("TLine", A(w, 70)); Set("TLineStrong", A(w, 90)); Set("TAccent", Vice.Text); Set("TOnAccent", w); Set("TThumb", w);
+        return d;
+    }
+
+    public static Palette Current { get; private set; } = Dark;
 
     // Pinceaux utilisés directement par le code (lignes de la liste, bandeaux…). Mis à jour par Apply.
     public static Brush Accent { get; private set; } = Brushes.Transparent;
@@ -83,10 +94,9 @@ public static class Skin
     }
 
     /// <summary>Applique l'ambiance à toute l'application (peut être rappelée à chaud pour changer de thème).</summary>
-    public static void Apply(bool dark, string palette = "vice")
+    public static void Apply(Palette p)
     {
-        bool classic = palette == "classic";
-        var p = classic ? (dark ? Midnight : Snow) : (dark ? ViceNight : ViceDay);
+        bool dark = p.Dark, vice = p == Vice;
         Current = p;
         var theme = dark ? ApplicationTheme.Dark : ApplicationTheme.Light;
 
@@ -108,11 +118,14 @@ public static class Skin
         Set("TAccent", p.Accent); Set("TOnAccent", p.OnAccent);
         Set("TDanger", p.Danger); Set("TWarn", p.Warn); Set("TOk", p.Ok);
         Set("TThumb", p.Thumb);
+        Set("TThumbFg", vice ? Colors.White : p.Text);
+        // White text on a filled button needs a contrast of 4.5: the bright blue of the dark theme is too light for that.
+        Color fill = dark ? C("0868D2") : p.Accent;
         Set("TAccent2", p.Accent2);
         var grad = new LinearGradientBrush(p.Accent, p.Accent2, 0);
         grad.Freeze();
         res["TAccentGradBrush"] = grad;
-        Set("TSelect", A(p.Accent, dark ? (byte)46 : (byte)26));
+        Set("TSelect", vice ? A(p.Accent2, 66) : A(p.Accent, dark ? (byte)46 : (byte)26));
         Set("TSection", A(p.Accent, dark ? (byte)26 : (byte)16));
         Set("TOverlay", A(p.Text, dark ? (byte)14 : (byte)9));   // survol : un voile de la couleur du texte
         Set("TWarnSoft", A(p.Warn, 46)); Set("TOkSoft", A(p.Ok, 40));
@@ -161,9 +174,9 @@ public static class Skin
         foreach (var k in new[] { "AccentTextFillColorPrimary", "AccentTextFillColorSecondary", "AccentTextFillColorTertiary" }) Set(k, p.Accent);
 
         // --- Accent et états ---
-        Set("AccentFillColorDefault", p.Accent);
-        Set("AccentFillColorSecondary", A(p.Accent, 230));
-        Set("AccentFillColorTertiary", A(p.Accent, 190));
+        Set("AccentFillColorDefault", fill);
+        Set("AccentFillColorSecondary", A(fill, 230));
+        Set("AccentFillColorTertiary", A(fill, 190));
         Set("AccentFillColorDisabled", p.LineStrong);
         foreach (var k in new[] { "SystemAccentColor", "SystemAccentColorPrimary", "SystemAccentColorSecondary", "SystemAccentColorTertiary" }) Set(k, p.Accent);
         foreach (var k in new[] { "ListViewItemPillFill", "ComboBoxItemPillFill", "FocusStrokeColorOuter", "KeyboardFocusBorderColor" }) Set(k, p.Accent);
@@ -189,7 +202,11 @@ public static class Skin
         Text = Freeze(p.Text);
         Line = Freeze(p.Line);
         SectionTint = Freeze(A(p.Accent, dark ? (byte)26 : (byte)16));
-        SelectedTint = Freeze(A(p.Accent, dark ? (byte)46 : (byte)26));
+        SelectedTint = Freeze(vice ? A(p.Accent2, 66) : A(p.Accent, dark ? (byte)46 : (byte)26));
+
+        // WPF-UI paints the windows that are already open with its own grey: give them our background back.
+        foreach (Window w in Application.Current.Windows) w.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "TBgBrush");
+        Applied?.Invoke();
     }
 
     /// <summary>

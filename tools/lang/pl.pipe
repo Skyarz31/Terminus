@@ -190,14 +190,12 @@ tray.settings|Ustawienia
 tray.quit|Zakończ
 key.shift|Shift
 key.escape|Esc
-theme.auto|Systemowy (jak Windows)
+theme.system|Systemowy
+theme.vice|Vice City
 theme.light|Jasny
 theme.dark|Ciemny
 set.appearance|Wygląd
 set.theme|Motyw
-set.palette|Kolory
-palette.vice|Vice: niebieski i różowy
-palette.classic|Klasyczny: niebieski
 set.language|Język
 set.rightclick|Globalne prawe kliknięcie
 set.rightclick.enable|Włącz globalne prawe kliknięcie
@@ -413,8 +411,8 @@ diag.done|Zapisano raport: {0}
 diag.failed|Nie udało się utworzyć raportu: {0}
 diag.filter|Raport Terminus
 col.gpu|GPU
-head.used.cores|zajęte {0} / {1} rdzeni
-head.used.mem|zajęte {0} / {1} GB
+head.used.cores|{0} / {1} rdzeni
+head.used.mem|{0} / {1} GB
 gpu.eng.3d|3D
 gpu.eng.copy|Kopiowanie
 gpu.eng.videodecode|Dekodowanie wideo

@@ -48,7 +48,7 @@ public partial class FileLocksPage : UserControl
     {
         DropTitle.Text = Loc.T("locks.drop.title");
         DropDash.Stroke = (Brush)FindResource("TLineStrongBrush");
-        DropZone.Background = (Brush)FindResource("TPanelBrush");
+        DropZone.Background = (Brush)FindResource("TRaisedBrush");
     }
 
     private void OnDropHere(object sender, DragEventArgs e)

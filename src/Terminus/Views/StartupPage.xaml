@@ -40,8 +40,8 @@
         <Border Grid.Row="3" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,6" Padding="18,0,14,8">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="2*" MaxWidth="230" />
                     <ColumnDefinition Width="120" />
                     <ColumnDefinition Width="164" />
                 </Grid.ColumnDefinitions>
@@ -51,6 +51,7 @@
                 <TextBlock Grid.Column="3" Text="{t:Loc startup.action}" Style="{StaticResource ColHead}" HorizontalAlignment="Right" />
             </Grid>
         </Border>
+        <TextBlock x:Name="LoadingText" Grid.Row="4" Text="{t:Loc upd.loading}" Foreground="{DynamicResource TMutedBrush}" Margin="18,14,0,0" />
         <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
             <ItemsControl x:Name="List" Margin="0,0,0,8">
                 <ItemsControl.ItemTemplate>
@@ -64,8 +65,8 @@
                                 </Border>
                                 <Grid Margin="18,8,14,8">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="3*" />
+                                        <ColumnDefinition Width="2*" MaxWidth="230" />
                                         <ColumnDefinition Width="120" />
                                         <ColumnDefinition Width="164" />
                                     </Grid.ColumnDefinitions>
@@ -73,7 +74,7 @@
                                     <Image DockPanel.Dock="Left" Source="{Binding Icon}" Width="24" Height="24" Margin="0,0,14,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{DynamicResource TMutedBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}" />
+                                        <TextBlock Text="{Binding Detail}" FontSize="12" Visibility="{Binding DetailVisibility}" Foreground="{DynamicResource TMutedBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}" />
                                     </StackPanel>
                                     </DockPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding Location}" VerticalAlignment="Center" Foreground="{DynamicResource TMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />

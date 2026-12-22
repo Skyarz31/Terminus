@@ -1,3 +1,9 @@
+### New version numbers
+- **This version comes after 1.8.1.** The numbers went up too fast, so they restart at 0.9.0, on the way to the real 1.0. Your settings are kept.
+### A new look
+- **A real logo**, in the window, the taskbar and the notification area.
+- **Four themes with a preview**: System, Light, Dark and Vice City, the same as Wander and SZ Uninstaller.
+- **Settings is at the bottom left**, with the version number right next to it.
 ### Closing is safer
 - **See what will close first.** When a row also contains other programs (a terminal started by an editor, a game started by a launcher), Terminus now lists them before closing anything.
 - **During a search, only the matching programs close.** Before, "Close" acted on the whole group, including programs the search had hidden.

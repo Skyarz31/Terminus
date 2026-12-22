@@ -9,12 +9,12 @@
         Drop="OnDrop" Closing="OnClosing" IsVisibleChanged="OnVisibleChanged" PreviewKeyDown="OnPreviewKeyDown">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="228" />
+            <ColumnDefinition Width="240" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- Rail de navigation, sur toute la hauteur -->
-        <Border Background="{DynamicResource TPanelBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="0,0,1,0">
+        <Border x:Name="Rail" Margin="12" CornerRadius="22" BorderThickness="1">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -22,11 +22,8 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <StackPanel Orientation="Horizontal" Margin="22,26,0,22">
-                    <Border Width="30" Height="30" CornerRadius="8" Background="{DynamicResource TAccentGradBrush}">
-                        <TextBlock Text="T" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TOnAccentBrush}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                <StackPanel Orientation="Horizontal" Margin="18,18,0,18">
+                    <Image Source="/Resources/terminus.png" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" />
                     <TextBlock Text="Terminus" FontSize="18" FontWeight="SemiBold" Margin="11,0,0,0" VerticalAlignment="Center"
                                Foreground="{DynamicResource TTextBrush}" />
                 </StackPanel>
@@ -35,7 +32,7 @@
                          ItemContainerStyle="{StaticResource NavItem}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
 
-                <StackPanel Grid.Row="2" Margin="0,0,0,16">
+                <StackPanel Grid.Row="2" Margin="0,0,0,12">
                     <ToggleButton x:Name="ExpertBtn" Click="OnExpertClick" Cursor="Hand" Margin="10,0,10,2" Focusable="False">
                         <ToggleButton.Template>
                             <ControlTemplate TargetType="ToggleButton">
@@ -53,7 +50,7 @@
                                         <!-- Petit interrupteur : l'état se lit au premier coup d'œil -->
                                         <Border x:Name="Track" Grid.Column="2" Margin="10,0,0,0" Width="32" Height="18" CornerRadius="9" VerticalAlignment="Center"
                                                 Background="{DynamicResource TLineStrongBrush}">
-                                            <Ellipse x:Name="Knob" Width="12" Height="12" Fill="{DynamicResource TThumbBrush}" HorizontalAlignment="Left" Margin="3,0,0,0" />
+                                            <Ellipse x:Name="Knob" Width="12" Height="12" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0" />
                                         </Border>
                                     </Grid>
                                 </Border>
@@ -63,26 +60,26 @@
                                         <Setter TargetName="Lb" Property="Foreground" Value="{DynamicResource TTextBrush}" />
                                     </Trigger>
                                     <Trigger Property="IsChecked" Value="True">
-                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TSelectBrush}" />
-                                        <Setter TargetName="Ic" Property="Foreground" Value="{DynamicResource TAccentBrush}" />
-                                        <Setter TargetName="Lb" Property="Foreground" Value="{DynamicResource TAccentBrush}" />
+                                        <!-- The switch says it is on: no filled row, which would look like a second open page -->
+                                        <Setter TargetName="Ic" Property="Foreground" Value="{DynamicResource TTextBrush}" />
+                                        <Setter TargetName="Lb" Property="Foreground" Value="{DynamicResource TTextBrush}" />
                                         <Setter TargetName="Track" Property="Background" Value="{DynamicResource TAccentBrush}" />
                                         <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
                                         <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0" />
-                                        <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource TOnAccentBrush}" />
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
                         </ToggleButton.Template>
                     </ToggleButton>
-                    <!-- « À propos » tout en bas à gauche, juste sous le mode expert -->
+                    <!-- « À propos » puis « Réglages » tout en bas à gauche ; le numéro de version est à droite de Réglages, comme dans Wander -->
+                    <Grid>
                     <ListBox x:Name="NavFoot" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource NavItem}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnNavChanged" />
                     <!-- Numéro de version, discret ; devient « ↑ x.y.z » quand une version plus récente existe -->
-                    <Button x:Name="VersionBadge" Click="OnVersionClick" Cursor="Hand" Focusable="False" Margin="20,6,16,0" HorizontalAlignment="Left">
+                    <Button x:Name="VersionBadge" Click="OnVersionClick" Cursor="Hand" Focusable="False" Margin="0,0,18,7" HorizontalAlignment="Right" VerticalAlignment="Bottom">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
-                                <Border x:Name="Bd" CornerRadius="10" Padding="10,3,10,4" Background="{TemplateBinding Background}"
+                                <Border x:Name="Bd" CornerRadius="10" Padding="8,2,8,3" Background="{TemplateBinding Background}"
                                         BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}">
                                     <ContentPresenter />
                                 </Border>
@@ -95,12 +92,13 @@
                         </Button.Template>
                         <TextBlock x:Name="VersionBadgeText" FontSize="12" FontWeight="Medium" />
                     </Button>
+                    </Grid>
                     <TextBlock x:Name="RailMode" Style="{StaticResource Caption}" Margin="22,6,16,0" />
                 </StackPanel>
             </Grid>
         </Border>
 
-        <ContentControl x:Name="PageHost" Grid.Column="1" Margin="30,50,30,22" IsTabStop="False" />
+        <ContentControl x:Name="PageHost" Grid.Column="1" Margin="18,50,30,22" IsTabStop="False" />
 
         <!-- Après un changement de réglage : proposition de redémarrer, discrète, en bas de la fenêtre -->
         <Border x:Name="RestartBar" Grid.Column="1" Visibility="Collapsed" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Bottom"

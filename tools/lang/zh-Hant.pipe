@@ -190,14 +190,12 @@ tray.settings|設定
 tray.quit|結束
 key.shift|Shift
 key.escape|Esc
-theme.auto|系統（跟隨 Windows）
+theme.system|跟隨系統
+theme.vice|Vice City
 theme.light|淺色
 theme.dark|深色
 set.appearance|外觀
 set.theme|主題
-set.palette|色彩
-palette.vice|Vice：藍色與粉紅色
-palette.classic|經典：藍色
 set.language|語言
 set.rightclick|全域右鍵
 set.rightclick.enable|啟用全域右鍵
@@ -413,8 +411,8 @@ diag.done|報告已儲存：{0}
 diag.failed|無法建立報告：{0}
 diag.filter|Terminus 報告
 col.gpu|GPU
-head.used.cores|已用核心 {0} / {1}
-head.used.mem|已用 {0} / {1} GB
+head.used.cores|{0} / {1} 核心
+head.used.mem|{0} / {1} GB
 gpu.eng.3d|3D
 gpu.eng.copy|複製
 gpu.eng.videodecode|視訊解碼

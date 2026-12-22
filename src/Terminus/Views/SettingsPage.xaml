@@ -41,6 +41,25 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="ThemeCard" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" CornerRadius="12" Padding="8,8,8,9" BorderThickness="2" BorderBrush="{DynamicResource TLineBrush}" Background="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource TOverlayBrush}" /></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource TAccentBrush}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TSelectBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
     <Grid>
     <Grid.RowDefinitions>
@@ -73,15 +92,14 @@
     </StackPanel>
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,14,0,0">
         <Border MaxWidth="860" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,16,24" Padding="26,0,26,26" CornerRadius="14"
-                Background="{DynamicResource TPanelBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
+                Background="{DynamicResource TRaisedBrush}" BorderBrush="{DynamicResource TLineBrush}" BorderThickness="1">
         <StackPanel>
             <StackPanel x:Name="PanelAppearance">
 
             <!-- Apparence -->
-            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.appearance}" />
+            <TextBlock Style="{StaticResource Heading}" Text="{t:Loc set.theme}" />
+            <UniformGrid x:Name="Themes" Rows="1" MaxWidth="760" HorizontalAlignment="Stretch" Margin="0,2,-10,18" />
             <WrapPanel>
-                <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.theme}" Margin="0,0,0,4" /><ComboBox x:Name="ThemeCombo" Width="230" SelectionChanged="OnThemeChanged" /></StackPanel>
-                <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.palette}" Margin="0,0,0,4" /><ComboBox x:Name="PaletteCombo" Width="220" SelectionChanged="OnPaletteChanged" /></StackPanel>
                 <StackPanel Margin="0,0,24,8"><TextBlock Text="{t:Loc set.language}" Margin="0,0,0,4" /><ComboBox x:Name="LanguageCombo" Width="180" SelectionChanged="OnLanguageChanged" /></StackPanel>
             </WrapPanel>
 

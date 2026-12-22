@@ -190,14 +190,12 @@ tray.settings|Einstellungen
 tray.quit|Beenden
 key.shift|Umschalt
 key.escape|Esc
-theme.auto|System (folgt Windows)
+theme.system|System
+theme.vice|Vice City
 theme.light|Hell
 theme.dark|Dunkel
 set.appearance|Darstellung
 set.theme|Design
-set.palette|Farben
-palette.vice|Vice: Blau und Rosa
-palette.classic|Klassisch: Blau
 set.language|Sprache
 set.rightclick|Globaler Rechtsklick
 set.rightclick.enable|Globalen Rechtsklick aktivieren
@@ -413,8 +411,8 @@ diag.done|Bericht gespeichert: {0}
 diag.failed|Bericht konnte nicht erstellt werden: {0}
 diag.filter|Terminus-Bericht
 col.gpu|GPU
-head.used.cores|{0} / {1} Kerne belegt
-head.used.mem|{0} / {1} GB belegt
+head.used.cores|{0} / {1} Kerne
+head.used.mem|{0} / {1} GB
 gpu.eng.3d|3D
 gpu.eng.copy|Kopieren
 gpu.eng.videodecode|Videodecodierung
@@ -512,7 +510,7 @@ slow.measuring|Messung läuft, einige Sekunden…
 slow.again|Erneut messen
 slow.close|{0} schließen
 slow.free|Speicherplatz freigeben
-slow.cores|{0} von {1} Kernen
+slow.cores|ausgelastete Kerne: {0} von {1}
 slow.top|{0} nutzt am meisten ({1}).
 slow.notop|Kein einzelnes Programm fällt auf.
 slow.memory|Der Arbeitsspeicher ist fast voll ({0}).

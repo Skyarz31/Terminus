@@ -85,7 +85,7 @@ Nothing else is installed: no service, no driver. In the registry there is only 
 - **Local history** (SQLite, **30 days** by default: one system sample every 10 s, the 5 busiest processes every minute), per-program rules, anomaly detection.
 - **Diagnostic report**: a .zip (summary, log, errors, settings, history as CSV) exported on demand from **Settings → About**, or created automatically on an error and once a day. It stays on your PC; Terminus never sends it anywhere.
 - **Expert mode** (**Settings → Expert mode**): PID, disk and network details, connections, history, services, priorities and rules. Off by default to keep the app simple.
-- **Look**: inspired by Apple's design, with GTA VI colors by default (blue `#395FCE`, pink `#FF8395`, the "Vice" theme, light or dark). **Settings → Appearance**: Theme (System, Light or Dark) and Colors ("Vice" or "Classic", blue only). All colors are in `Views/Skin.cs`.
+- **Look**: inspired by Apple's design, with four themes in **Settings → Appearance**: System, Light, Dark and **Vice City** (the default: blue `#395FCE`, pink `#FF8395`), the same ones as Wander and SZ Uninstaller. All colors are in `Views/Skin.cs`; the logo is drawn by `tools/logo/make_logo.py`.
 - **12 languages**: Français, English, Español, Português (Brasil), Deutsch, Italiano, Русский, Polski, Türkçe, 한국어, 简体中文, 繁體中文. Change it in **Settings → Appearance → Language**; the whole interface switches at once, with no restart. Only the action log (`log.txt`) stays in French.
 - **Checks page**: the state of what Terminus needs (Windows version, global right-click, shortcut, start with Windows, administrator rights, data folder), with **Fix**, **Apply all** and **Check again**. Nothing changes without a click.
 - Notification-area icon and **alerts**: a background program that keeps a full core busy (never the program in front), memory almost full, and a program that adds itself to the Windows startup (with a button to switch it off). Each can be turned off in **Settings**.
@@ -94,11 +94,12 @@ Nothing else is installed: no service, no driver. In the registry there is only 
 ## Updates
 
 - When a newer release exists, **a notification appears once** for that version (click it to open the Versions window), the version number at the bottom left becomes a **filled colored "↑ x.y.z" pill**, and the notification-area tooltip says so. Terminus looks again every hour while it runs. Click it to open the **Versions** window: one card per published release (date, size, notes) with **Update**, **Reinstall** or **Go back to this version**. Going back is as easy as updating, and your settings are kept.
+- **Version numbers restarted at 0.9.0** in December 2026: the first releases had been numbered 1.0.0 to 1.8.1, too high for a program that had not reached its real 1.0 yet. Terminus never offers those old releases as updates. If you have one of them, install 0.9.0 once, by hand or from its **Versions** window.
 - After an update, a **What's new** window appears once (the notes are embedded in the program, no network needed).
 - **Nothing is installed without your click, and Terminus never asks for administrator rights.** If its folder is not writable it says so. No telemetry.
 - The automatic check makes **at most one anonymous request to `api.github.com` every 12 hours** (User-Agent `Terminus/<version>`, nothing that identifies your machine). Turn it off in **Settings → About**; the **Check for updates** button stays available.
 - Before replacing anything, Terminus checks that the file comes from a **stable release of this repository**, over https from a GitHub host, that it has exactly the **published size and SHA-256**, and that it is a Windows executable reporting **the right version**. If any check fails, nothing is replaced and the temporary file is deleted. The previous exe is kept as `Terminus.exe.old` until the next start.
-- Headless install, for scripts and tests: `Terminus.exe --install-version 1.7.2 [--no-restart] [--out result.txt]`.
+- Headless install, for scripts and tests: `Terminus.exe --install-version 0.9.0 [--no-restart] [--out result.txt]`.
 - Diagnostic: `Terminus.exe --list-startup --out list.txt` writes everything the Startup page would show, without opening a window.
 
 ## Safety

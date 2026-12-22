@@ -124,7 +124,7 @@ public partial class App : Application
         // Thème « automatique » : suivre Windows quand l'utilisateur change de mode clair/sombre.
         SystemEvents.UserPreferenceChanged += (_, ev) =>
         {
-            if (ev.Category == UserPreferenceCategory.General && _s.Settings.Theme == "auto")
+            if (ev.Category == UserPreferenceCategory.General && _s.Settings.Theme == "system")
                 Dispatcher.BeginInvoke(ApplyTheme);
         };
         _main = CreateMain();
@@ -282,8 +282,7 @@ public partial class App : Application
     private void ApplyTheme()
     {
         var s = _s.Settings;
-        bool dark = s.Theme == "dark" || (s.Theme == "auto" && SystemIsDark());
-        Skin.Apply(dark, s.Palette);
+        Skin.Apply(Skin.For(s.Theme, SystemIsDark()));
         (_main?.GetPage("processes") as ProcessesPage)?.ApplyColumns();
     }
 
