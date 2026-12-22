@@ -1,90 +1,47 @@
-"""Draws the Terminus logo: a white program window with its activity line and a close button, on a blue-to-pink tile.
+"""Draws the Terminus logo: an activity graph on its grid, like the Performance tab of the Windows Task Manager. Flat, blue and white.
 Writes terminus.ico and terminus.png (256 px). Needs Pillow: python tools/logo/make_logo.py src/Terminus/Resources"""
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
-S, SS = 1024, 2             # drawing size, supersampling
-W = S * SS
-BLUE, INK = (57, 95, 206, 255), (16, 27, 69, 255)
-TILE = (66, 104, 232, 255), (255, 122, 146, 255)     # blue to pink, the two colours of Vice City
-
-
-def box(*v):
-    return [x * SS for x in v]
+S, K = 1024, 2              # drawing size, supersampling
+N = S * K
+BLUE, WHITE = (57, 95, 206, 255), (255, 255, 255, 255)
+GRID, AREA = (226, 233, 252, 255), (57, 95, 206, 70)
+GRAPH = [(-60, 700), (230, 700), (390, 430), (560, 600), (760, 290), (1084, 470)]
 
 
-def gradient(c0, c1, diagonal=True):
-    g = Image.new("RGBA", (256, 256))
-    px = g.load()
-    for y in range(256):
-        for x in range(256):
-            t = (x + y) / 510 if diagonal else y / 255
-            px[x, y] = tuple(int(a + (b - a) * t) for a, b in zip(c0, c1))
-    return g.resize((W, W), Image.BILINEAR)
-
-
-def line(d, points, width, fill):
-    pts = [(x * SS, y * SS) for x, y in points]
-    d.line(pts, fill=fill, width=width * SS, joint="curve")
-    r = width * SS / 2
-    for x, y in pts:
-        d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
-
-
-def mask_of(draw):
-    m = Image.new("L", (W, W), 0)
-    draw(ImageDraw.Draw(m))
-    return m
+def layer(color=(0, 0, 0, 0)):
+    return Image.new("RGBA", (N, N), color)
 
 
 def build(small=False):
-    """small: the 16 to 24 px icons, with fewer and thicker shapes."""
-    img = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    tile = mask_of(lambda d: d.rounded_rectangle(box(40, 40, 984, 984), 232 * SS, fill=255))
-    img.paste(gradient(*TILE), (0, 0), tile)
-    # soft light from the top, without a visible edge
-    ramp = Image.new("L", (1, 256))
-    for y in range(256):
-        ramp.putpixel((0, y), int(52 * max(0.0, 1 - y / 150)))
-    light = Image.new("RGBA", (W, W), (255, 255, 255, 0))
-    light.putalpha(ImageChops.multiply(ramp.resize((W, W), Image.BILINEAR), tile))
-    img = Image.alpha_composite(img, light)
-
-    left, top, right, bottom, radius = (150, 200, 874, 824, 100) if small else (206, 252, 818, 756, 84)
-    shadow = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle(box(left + 8, top + 50, right - 8, bottom + 44), radius * SS, fill=(24, 20, 80, 105))
-    img = Image.alpha_composite(img, shadow.filter(ImageFilter.GaussianBlur(28 * SS)))
-
-    # the window: a translucent title bar, then a white page
-    window = mask_of(lambda d: d.rounded_rectangle(box(left, top, right, bottom), radius * SS, fill=255))
-    img.paste(Image.alpha_composite(img, Image.new("RGBA", (W, W), (255, 255, 255, 205))), (0, 0), window)
-    page = mask_of(lambda d: d.rectangle(box(left, top + 132, right, bottom), fill=255))
-    img.paste(gradient((255, 255, 255, 255), (240, 243, 255, 255), diagonal=False), (0, 0), ImageChops.multiply(window, page))
-
-    d = ImageDraw.Draw(img)
+    """small: the 16 to 24 px icons, without the grid and with thicker lines."""
+    stroke, border = (84, 60) if small else (58, 44)
+    card = layer(WHITE)
     if not small:
-        for i in range(2):
-            x = left + 74 + i * 66
-            d.ellipse(box(x - 20, top + 46, x + 20, top + 86), fill=(140, 162, 226, 255))
-    # activity of the program
-    mid = (top + 132 + bottom) / 2
-    if small:
-        line(d, [(236, mid), (366, mid), (454, mid - 118), (560, mid + 118), (636, mid)], 74, BLUE)
-    else:
-        line(d, [(282, mid), (384, mid), (446, mid - 108), (532, mid + 108), (592, mid), (640, mid)], 46, BLUE)
+        d = ImageDraw.Draw(card)
+        for v in (276, 512, 748):
+            d.rectangle([(v - 9) * K, 0, (v + 9) * K, N], fill=GRID)
+            d.rectangle([0, (v - 9) * K, N, (v + 9) * K], fill=GRID)
 
-    # the close button, over the corner, with a ring cut into the window
-    cx, cy, r = (806, 262, 176) if small else (790, 280, 132)
-    ring = r + (34 if small else 26)
-    img.paste(gradient(*TILE), (0, 0),
-              ImageChops.multiply(tile, mask_of(lambda m: m.ellipse(box(cx - ring, cy - ring, cx + ring, cy + ring), fill=255))))
-    d = ImageDraw.Draw(img)
-    d.ellipse(box(cx - r, cy - r, cx + r, cy + r), fill=INK)
-    k, w = (66, 52) if small else (48, 34)
-    line(d, [(cx - k, cy - k), (cx + k, cy + k)], w, (255, 255, 255, 255))
-    line(d, [(cx + k, cy - k), (cx - k, cy + k)], w, (255, 255, 255, 255))
+    points = [(x * K, y * K) for x, y in GRAPH]
+    area = layer()
+    ImageDraw.Draw(area).polygon([(points[0][0], N), *points, (points[-1][0], N)], fill=AREA)
+    card = Image.alpha_composite(card, area)
+    d = ImageDraw.Draw(card)
+    d.line(points, fill=BLUE, width=stroke * K)
+    r = stroke * K / 2
+    for x, y in points:
+        d.ellipse([x - r, y - r, x + r, y + r], fill=BLUE)
+
+    shape = [40 * K, 40 * K, 984 * K, 984 * K]
+    mask = Image.new("L", (N, N), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(shape, 225 * K, fill=255)
+    img = layer()
+    img.paste(card, (0, 0), mask)
+    ImageDraw.Draw(img).rounded_rectangle(shape, 225 * K, outline=BLUE, width=border * K)
     return img.resize((S, S), Image.LANCZOS)
 
 

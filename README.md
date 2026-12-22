@@ -1,3 +1,5 @@
+<img src="src/Terminus/Resources/terminus.png" width="96" alt="Terminus logo">
+
 # Terminus
 
 A **free, light and local** process manager for Windows, with a global right-click:
@@ -94,7 +96,7 @@ Nothing else is installed: no service, no driver. In the registry there is only 
 ## Updates
 
 - When a newer release exists, **a notification appears once** for that version (click it to open the Versions window), the version number at the bottom left becomes a **filled colored "↑ x.y.z" pill**, and the notification-area tooltip says so. Terminus looks again every hour while it runs. Click it to open the **Versions** window: one card per published release (date, size, notes) with **Update**, **Reinstall** or **Go back to this version**. Going back is as easy as updating, and your settings are kept.
-- **Version numbers restarted at 0.9.0** in December 2026: the first releases had been numbered 1.0.0 to 1.8.1, too high for a program that had not reached its real 1.0 yet. Terminus never offers those old releases as updates. If you have one of them, install 0.9.0 once, by hand or from its **Versions** window.
+- **Version numbers restarted at 0.9.0** in December 2026: the first releases had been numbered 1.0.0 to 1.8.1, too high for a program that had not reached its real 1.0 yet. Terminus never offers those old releases as updates. If you have one of them, install the latest release once, by hand or from its **Versions** window.
 - After an update, a **What's new** window appears once (the notes are embedded in the program, no network needed).
 - **Nothing is installed without your click, and Terminus never asks for administrator rights.** If its folder is not writable it says so. No telemetry.
 - The automatic check makes **at most one anonymous request to `api.github.com` every 12 hours** (User-Agent `Terminus/<version>`, nothing that identifies your machine). Turn it off in **Settings → About**; the **Check for updates** button stays available.
