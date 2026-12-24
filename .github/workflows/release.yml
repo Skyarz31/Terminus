@@ -1,16 +1,54 @@
-# Publie Terminus.exe (un seul fichier autonome, sans .NET à installer) quand on pousse une étiquette « v… ».
+# Publie Terminus.exe (un seul fichier autonome, sans .NET à installer) quand le numéro de version
+# (<Version> dans Terminus.csproj) change sur main : l'étiquette « v… » est créée avec la release. Pousser une étiquette « v… » marche aussi.
 name: Release
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 
 permissions:
   contents: write
 
+# Une publication à la fois : pousser main et l'étiquette ensemble ne publie pas deux fois.
+concurrency:
+  group: release
+
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      publish: ${{ steps.v.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cette version est-elle déjà publiée ?
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            ver="${GITHUB_REF_NAME#v}"
+          else
+            ver="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Terminus/Terminus.csproj)"
+          fi
+          [ -n "$ver" ] || { echo "Numéro de version introuvable"; exit 1; }
+          publish=true
+          if [ "$(gh release view "v$ver" --json isDraft --jq .isDraft 2>/dev/null)" = false ]; then
+            publish=false   # déjà en ligne
+          elif [ "$GITHUB_REF_TYPE" = branch ] && [ -n "$(git ls-remote --tags origin "refs/tags/v$ver")" ]; then
+            publish=false   # l'étiquette existe : c'est elle qui publie
+          fi
+          echo "Version $ver, à publier : $publish"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
     runs-on: windows-latest
+    env:
+      RELEASE_VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -25,21 +63,21 @@ jobs:
           -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
       - name: Fichiers de la release (somme SHA-256, notes par langue)
         shell: bash
-        run: python tools/make-release-assets.py dist "${GITHUB_REF_NAME#v}"
+        run: python tools/make-release-assets.py dist "$RELEASE_VERSION"
       # Brouillon d'abord, publication une fois tous les fichiers envoyés : personne ne voit une release sans son exe.
       - name: Release GitHub
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="$GITHUB_REF_NAME"; ver="${tag#v}"
+          ver="$RELEASE_VERSION"; tag="v$ver"
           notes="release-notes/$ver/en.md"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             if [ -f "$notes" ]; then
-              gh release create "$tag" --draft --verify-tag --title "Terminus $ver" --notes-file "$notes"
+              gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Terminus $ver" --notes-file "$notes"
             else
-              gh release create "$tag" --draft --verify-tag --title "Terminus $ver" --generate-notes
+              gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Terminus $ver" --generate-notes
             fi
           fi
           gh release upload "$tag" dist/Terminus.exe dist/SHA256SUMS.txt dist/release-notes.json --clobber
-          gh release edit "$tag" --draft=false --latest
+          gh release edit "$tag" --target "$GITHUB_SHA" --draft=false --latest
