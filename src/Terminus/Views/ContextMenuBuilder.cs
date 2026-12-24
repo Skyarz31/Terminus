@@ -151,12 +151,50 @@ public sealed class ContextMenuBuilder
 /// <summary>Affiche un menu contextuel à une position de l'écran, quelle que soit l'appli au premier plan.</summary>
 public static class MenuHost
 {
-    private const uint SWP_SHOWWINDOW = 0x0040;
+    private const uint SWP_SHOWWINDOW = 0x0040, SWP_NOACTIVATE = 0x0010;
     private static readonly IntPtr HWND_TOPMOST = new(-1);
 
-    /// <summary>x, y en pixels physiques. À appeler sur le thread de l'interface.</summary>
-    public static void ShowAt(ContextMenu menu, int x, int y, int attempt = 0)
+    /// <summary>Hides the preview of a taskbar button (Windows 11). The taskbar shows it again by itself the next time the mouse comes on a button.</summary>
+    private static void HidePreview(IntPtr bar)
     {
+        NativeMethods.GetWindowThreadProcessId(bar, out var explorer);
+        for (IntPtr w = IntPtr.Zero; (w = NativeMethods.FindWindowEx(IntPtr.Zero, w, "XamlExplorerHostIslandWindow", null)) != IntPtr.Zero;)
+        {
+            NativeMethods.GetWindowThreadProcessId(w, out var owner);
+            if (owner == explorer && NativeMethods.IsWindowVisible(w)) NativeMethods.ShowWindowAsync(w, 0);
+        }
+    }
+
+    /// <summary>
+    /// An almost invisible pane over the taskbar while the menu is open. Windows 11 shows the preview of a button above every other window, the menu
+    /// included, and nothing can be put in front of it. With this pane the taskbar no longer feels the mouse, so it opens no other preview.
+    /// A click on it closes the menu, as a click anywhere else does.
+    /// </summary>
+    private static Window? CoverTaskbar(IntPtr bar)
+    {
+        if (bar == IntPtr.Zero || !NativeMethods.GetWindowRect(bar, out var r) || r.Right <= r.Left || r.Bottom <= r.Top) return null;
+        var pane = new Window
+        {
+            Width = 1, Height = 1, WindowStyle = WindowStyle.None, AllowsTransparency = true, ShowActivated = false,
+            Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)), ShowInTaskbar = false, ResizeMode = ResizeMode.NoResize, Topmost = true,
+        };
+        pane.Show();
+        NativeMethods.SetWindowPos(new WindowInteropHelper(pane).Handle, HWND_TOPMOST, r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top, SWP_SHOWWINDOW | SWP_NOACTIVATE);
+        // The preview already there, or about to come: the taskbar leaves it open under a mouse that does not leave the button, so it is hidden.
+        // Only during the first second: after that the pane is enough, and Alt+Tab uses a window of the same class.
+        int left = 25;
+        var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
+        t.Tick += (_, _) => { if (!pane.IsVisible || --left < 0) t.Stop(); else HidePreview(bar); };
+        HidePreview(bar);
+        t.Start();
+        return pane;
+    }
+
+    /// <summary>x, y en pixels physiques. À appeler sur le thread de l'interface.</summary>
+    /// <param name="bar">The taskbar the click was on, or zero.</param>
+    public static void ShowAt(ContextMenu menu, int x, int y, IntPtr bar = default, int attempt = 0)
+    {
+        var pane = CoverTaskbar(bar);
         // Mini-fenêtre invisible posée sous le curseur : le menu s'y accroche et se ferme au clic ailleurs.
         var host = new Window
         {
@@ -177,18 +215,19 @@ public static class MenuHost
         void OnClosed(object? s, RoutedEventArgs e)
         {
             menu.Closed -= OnClosed;
-            host.Dispatcher.BeginInvoke(new Action(host.Close));
+            host.Dispatcher.BeginInvoke(new Action(() => { host.Close(); pane?.Close(); }));
             // Refermé aussitôt sans que l'utilisateur ait rien fait : l'Explorateur a repris le focus (fréquent sur la barre des tâches).
             // On le rouvre, deux fois au plus.
             if (Environment.TickCount64 - opened < 400 && attempt < 2)
             {
                 Terminus.Services.HookTrace.Write($"menu refermé après {Environment.TickCount64 - opened} ms : réouverture {attempt + 1}");
                 var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
-                t.Tick += (_, _) => { t.Stop(); ShowAt(menu, x, y, attempt + 1); };
+                t.Tick += (_, _) => { t.Stop(); ShowAt(menu, x, y, bar, attempt + 1); };
                 t.Start();
             }
         }
         menu.IsOpen = true;
+        if (!menu.IsOpen) { host.Close(); pane?.Close(); }      // it did not open: nothing may stay over the taskbar
     }
 
     /// <summary>Windows limite SetForegroundWindow : on se rattache brièvement au thread de la fenêtre active.</summary>

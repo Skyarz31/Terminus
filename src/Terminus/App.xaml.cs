@@ -485,7 +485,7 @@ public partial class App : Application
                 try
                 {
                     var menu = _s.Menus.Build(targets, window);
-                    MenuHost.ShowAt(menu, x, y);
+                    MenuHost.ShowAt(menu, x, y, hit.Kind == WindowService.HitKind.Taskbar ? hit.Window : IntPtr.Zero);
                 }
                 catch (Exception ex) { HookTrace.Write("menu : " + ex.GetType().Name + " " + ex.Message); }
             });
