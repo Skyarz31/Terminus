@@ -162,7 +162,7 @@ powershell -NoProfile -File tools/make-strings.ps1
 ### Publishing a release (maintainers)
 
 1. Change `<Version>` in `src/Terminus/Terminus.csproj` and create `release-notes/<version>/en.md` (+ `fr.md`) **before** building: these notes are embedded in the program.
-2. Commit, then push a `vX.Y.Z` tag. The `release.yml` workflow runs the tests, publishes the exe, generates `SHA256SUMS.txt` and `release-notes.json` (`tools/make-release-assets.py`), creates the release as a **draft**, uploads the three files, then publishes it.
+2. Commit and push to `main`: a new version number is published without any other step, and its `vX.Y.Z` tag is created with the release (pushing the tag yourself works too). The `release.yml` workflow runs the tests, publishes the exe, generates `SHA256SUMS.txt` and `release-notes.json` (`tools/make-release-assets.py`), creates the release as a **draft**, uploads the three files, then publishes it.
 3. Every release must therefore contain `Terminus.exe`, `SHA256SUMS.txt` and `release-notes.json`. A version without `Terminus.exe` is listed as unavailable in the Versions window.
 
 ## License
