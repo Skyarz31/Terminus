@@ -102,6 +102,10 @@ public partial class App : Application
         };
         Loc.Load(settings.Language);
 
+        // Launched by the user from a download: offer a lasting folder first. Never at sign-in, after an update or in a test instance.
+        if (suffix.Length == 0 && !background && !elevatedRelaunch && !e.Args.Contains("--updated") && ShowArgument(e.Args) == null
+            && Installer.ShouldOffer(settings) && OfferInstall(settings)) return;
+
         var procs = new ProcessService { IntervalMs = settings.RefreshMs };
         var alerts = new AlertService(settings) { Muted = suffix.Length > 0 };
         _rules = new RulesEngine(settings);
@@ -147,6 +151,34 @@ public partial class App : Application
             settings.Save();
             new WelcomeWindow(settings).Show();
         }
+    }
+
+    /// <summary>Shows the installation window. True when the installed copy was started: this one then stops.</summary>
+    private bool OfferInstall(AppSettings settings)
+    {
+        Skin.Apply(Skin.For(settings.Theme, SystemIsDark()));
+        var window = new InstallWindow(settings.InstalledExe.Length > 0
+            ? System.IO.Path.GetDirectoryName(settings.InstalledExe) ?? Installer.DefaultFolder : Installer.DefaultFolder);
+        window.ShowDialog();
+        if (window.InstalledExe is not { } exe)
+        {
+            if (window.Declined) { settings.InstallDeclinedFor = Environment.ProcessPath ?? ""; settings.Save(); }
+            return false;
+        }
+        settings.InstalledExe = exe;
+        settings.Save();
+        // The very same file was chosen: nothing to start again.
+        if (exe.Equals(Environment.ProcessPath, StringComparison.OrdinalIgnoreCase)) return false;
+        try { Installer.Start(exe); }
+        catch (Exception ex)
+        {
+            ActionLog.Write("Installation", "Terminus", Environment.ProcessId, ex.Message);
+            MessageWindow.Show(Loc.T("app.name"), Loc.T("failed.heading"), ex.Message);
+            return false;
+        }
+        try { _mutex?.ReleaseMutex(); } catch { }
+        Shutdown();
+        return true;
     }
 
     /// <summary>Services de fond, lancés une fois la fenêtre affichée.</summary>

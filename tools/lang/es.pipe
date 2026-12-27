@@ -522,3 +522,11 @@ slow.space|El disco de Windows está casi lleno: quedan {0}. Windows necesita es
 slow.nothing|Nada anormal ahora mismo: procesador {0}, memoria {1}. Mida de nuevo cuando el PC vaya lento; si solo Internet va lento, es la conexión.
 damaged.settings|No se pudieron leer sus ajustes: Terminus volvió a los valores predeterminados. El archivo anterior se guardó como {0}.
 damaged.history|El archivo del historial estaba dañado: empieza un historial nuevo.
+startup.error|No se pudo leer la lista: {0}
+install.title|Instalar Terminus
+install.body|Terminus se copiará en la carpeta de abajo, con un acceso directo en el menú Inicio. Después podrá eliminar el archivo descargado.
+install.folder|Carpeta de instalación
+install.browse|Examinar…
+install.go|Instalar
+install.keep|No instalar
+install.error|No se puede instalar en esta carpeta: {0} Elija otra.

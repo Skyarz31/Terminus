@@ -522,3 +522,11 @@ slow.space|Windows sürücüsü neredeyse dolu: {0} kaldı. Windows'un iyi çal�
 slow.nothing|Şu anda olağan dışı bir şey yok: işlemci {0}, bellek {1}. Bilgisayar yavaşken yeniden ölçün; yalnızca internet yavaşsa sorun bağlantıdadır.
 damaged.settings|Ayarlarınız okunamadı: Terminus varsayılan ayarlara döndü. Eski dosya {0} adıyla saklandı.
 damaged.history|Geçmiş dosyası hasarlıydı: şimdi yeni bir geçmiş başlıyor.
+startup.error|Liste okunamadı: {0}
+install.title|Terminus'u yükle
+install.body|Terminus aşağıdaki klasöre kopyalanacak ve Başlat menüsüne bir kısayol eklenecek. Ardından indirilen dosyayı silebilirsiniz.
+install.folder|Yükleme klasörü
+install.browse|Gözat…
+install.go|Yükle
+install.keep|Yüklemeden devam et
+install.error|Bu klasöre yüklenemiyor: {0} Başka bir klasör seçin.

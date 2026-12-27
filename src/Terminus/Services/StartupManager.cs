@@ -96,6 +96,19 @@ public static class StartupManager
         catch { return false; }
     }
 
+    /// <summary>After an installation: the "Terminus" startup entry follows, if it started the copy that was just installed elsewhere.</summary>
+    public static void MoveLaunchAtLogin(string from, string to)
+    {
+        if (Native.TestLock.BlocksSystem("MoveLaunchAtLogin")) return;
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
+            if (key?.GetValue("Terminus") is string command && from.Equals(CommandTarget(command), StringComparison.OrdinalIgnoreCase))
+                key.SetValue("Terminus", $"\"{to}\" --background");
+        }
+        catch { }
+    }
+
     /// <summary>Chemin du programme dans une ligne de commande de démarrage (avec ou sans guillemets).</summary>
     internal static string? CommandTarget(string command)
     {
@@ -141,20 +154,24 @@ public static class StartupManager
             if (root == null) return;
             foreach (string pfn in root.GetSubKeyNames())
             {
-                using var pkg = root.OpenSubKey(pfn);
-                if (pkg == null) continue;
-                var tasks = new List<(string Id, int State)>();
-                foreach (string id in pkg.GetSubKeyNames())
+                try
                 {
-                    using var task = pkg.OpenSubKey(id);
-                    if (task?.GetValue("State") is int state) tasks.Add((id, state));
-                }
-                foreach (var (id, state) in tasks)
-                    list.Add(new StartupApp
+                    using var pkg = root.OpenSubKey(pfn);
+                    if (pkg == null) continue;
+                    var tasks = new List<(string Id, int State)>();
+                    foreach (string id in pkg.GetSubKeyNames())
                     {
-                        Name = PackageDisplayName(pfn, id, tasks.Count > 1), Command = pfn, Location = Loc.T("startup.package"), Kind = "package",
-                        Enabled = state == 2 || state == 4, NeedsAdmin = false, PackageKey = pfn + "\\" + id,
-                    });
+                        using var task = pkg.OpenSubKey(id);
+                        if (task?.GetValue("State") is int state) tasks.Add((id, state));
+                    }
+                    foreach (var (id, state) in tasks)
+                        list.Add(new StartupApp
+                        {
+                            Name = PackageDisplayName(pfn, id, tasks.Count > 1), Command = pfn, Location = Loc.T("startup.package"), Kind = "package",
+                            Enabled = state == 2 || state == 4, NeedsAdmin = false, PackageKey = pfn + "\\" + id,
+                        });
+                }
+                catch { /* unreadable entry: the others are still listed */ }
             }
         }
         catch { }
@@ -189,25 +206,29 @@ public static class StartupManager
             string win = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
             foreach (string name in root.GetSubKeyNames())
             {
-                using var k = root.OpenSubKey(name);
-                if (k == null) continue;
-                if (k.GetValue("Type") is not int type || (type & ServiceWin32) == 0 || (type & ServiceUser) != 0) continue;
-                if (k.GetValue("Start") is not int start) continue;
-                bool remembered = servicesOff?.Contains(name, StringComparer.OrdinalIgnoreCase) == true;
-                if (start != StartAuto && !remembered) continue;
-                string image = k.GetValue("ImagePath")?.ToString() ?? "";
-                if (IsWindowsOwned(image, win)) continue;
-                string display = k.GetValue("DisplayName")?.ToString() ?? name;
-                if (display.StartsWith('@'))
+                try
                 {
-                    var sb = new System.Text.StringBuilder(512);
-                    display = Native.NativeMethods.SHLoadIndirectString(display, sb, (uint)sb.Capacity, IntPtr.Zero) == 0 ? sb.ToString() : name;
+                    using var k = root.OpenSubKey(name);
+                    if (k == null) continue;
+                    if (k.GetValue("Type") is not int type || (type & ServiceWin32) == 0 || (type & ServiceUser) != 0) continue;
+                    if (k.GetValue("Start") is not int start) continue;
+                    bool remembered = servicesOff?.Contains(name, StringComparer.OrdinalIgnoreCase) == true;
+                    if (start != StartAuto && !remembered) continue;
+                    string image = k.GetValue("ImagePath")?.ToString() ?? "";
+                    if (IsWindowsOwned(image, win)) continue;
+                    string display = k.GetValue("DisplayName")?.ToString() ?? name;
+                    if (display.StartsWith('@'))
+                    {
+                        var sb = new System.Text.StringBuilder(512);
+                        display = Native.NativeMethods.SHLoadIndirectString(display, sb, (uint)sb.Capacity, IntPtr.Zero) == 0 ? sb.ToString() : name;
+                    }
+                    list.Add(new StartupApp
+                    {
+                        Name = display, Command = image, Location = Loc.T("startup.service"), Kind = "service",
+                        Enabled = start == StartAuto, NeedsAdmin = true, ServiceName = name,
+                    });
                 }
-                list.Add(new StartupApp
-                {
-                    Name = display, Command = image, Location = Loc.T("startup.service"), Kind = "service",
-                    Enabled = start == StartAuto, NeedsAdmin = true, ServiceName = name,
-                });
+                catch { /* unreadable entry: the others are still listed */ }
             }
         }
         catch { }

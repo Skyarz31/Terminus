@@ -523,3 +523,11 @@ slow.space|Le disque de Windows est presque plein : il reste {0}. Windows a beso
 slow.nothing|Rien d'anormal en ce moment : processeur {0}, mémoire {1}. Refaites la mesure quand le PC rame ; si seul Internet est lent, c'est la connexion.|Nothing unusual right now: processor {0}, memory {1}. Measure again while the PC feels slow; if only the Internet is slow, it is the connection.
 damaged.settings|Vos réglages étaient illisibles : Terminus est reparti des valeurs par défaut. L'ancien fichier est gardé sous le nom {0}.|Your settings could not be read: Terminus started again with the default ones. The old file was kept as {0}.
 damaged.history|Le fichier d'historique était endommagé : un nouvel historique commence maintenant.|The history file was damaged: a new history starts now.
+startup.error|La liste n'a pas pu être lue : {0}|The list could not be read: {0}
+install.title|Installer Terminus|Install Terminus
+install.body|Terminus va être copié dans le dossier ci-dessous, avec un raccourci dans le menu Démarrer. Vous pourrez ensuite supprimer le fichier téléchargé.|Terminus will be copied to the folder below, with a shortcut in the Start menu. You can then delete the downloaded file.
+install.folder|Dossier d'installation|Installation folder
+install.browse|Parcourir…|Browse…
+install.go|Installer|Install
+install.keep|Ne pas installer|Do not install
+install.error|Installation impossible dans ce dossier : {0} Choisissez-en un autre.|Cannot install in this folder: {0} Choose another one.

@@ -522,3 +522,11 @@ slow.space|Windows 磁碟機即將用盡：剩餘 {0}。Windows 需要可用空�
 slow.nothing|目前一切正常：處理器 {0}，記憶體 {1}。請在電腦變慢時重新測量；如果只有網路慢，則是連線問題。
 damaged.settings|無法讀取您的設定：Terminus 已恢復預設值。舊檔案已保留為 {0}。
 damaged.history|歷程記錄檔案已損毀：現在開始新的記錄。
+startup.error|無法讀取清單：{0}
+install.title|安裝 Terminus
+install.body|Terminus 將複製到下方的資料夾，並在「開始」功能表中加入捷徑。之後即可刪除下載的檔案。
+install.folder|安裝資料夾
+install.browse|瀏覽…
+install.go|安裝
+install.keep|不安裝
+install.error|無法安裝到此資料夾：{0} 請選擇其他資料夾。

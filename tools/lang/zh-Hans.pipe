@@ -522,3 +522,11 @@ slow.space|Windows 驱动器即将用尽：剩余 {0}。Windows 需要可用空�
 slow.nothing|目前一切正常：处理器 {0}，内存 {1}。请在电脑变慢时重新测量；如果只有网络慢，则是连接问题。
 damaged.settings|无法读取您的设置：Terminus 已恢复默认值。旧文件已保留为 {0}。
 damaged.history|历史记录文件已损坏：现在开始新的记录。
+startup.error|无法读取列表：{0}
+install.title|安装 Terminus
+install.body|Terminus 将复制到下面的文件夹，并在“开始”菜单中添加快捷方式。之后即可删除下载的文件。
+install.folder|安装文件夹
+install.browse|浏览…
+install.go|安装
+install.keep|不安装
+install.error|无法安装到此文件夹：{0} 请选择其他文件夹。

@@ -522,3 +522,11 @@ slow.space|Windows 드라이브가 거의 가득 찼습니다. 남은 공간: {0
 slow.nothing|지금은 이상이 없습니다. 프로세서 {0}, 메모리 {1}. PC가 느릴 때 다시 측정하세요. 인터넷만 느리다면 연결 문제입니다.
 damaged.settings|설정을 읽을 수 없어 기본값으로 다시 시작했습니다. 이전 파일은 {0}(으)로 보관했습니다.
 damaged.history|기록 파일이 손상되어 새 기록을 시작합니다.
+startup.error|목록을 읽을 수 없습니다: {0}
+install.title|Terminus 설치
+install.body|Terminus가 아래 폴더에 복사되고 시작 메뉴에 바로 가기가 추가됩니다. 그런 다음 다운로드한 파일을 삭제해도 됩니다.
+install.folder|설치 폴더
+install.browse|찾아보기…
+install.go|설치
+install.keep|설치 안 함
+install.error|이 폴더에 설치할 수 없습니다: {0} 다른 폴더를 선택하세요.

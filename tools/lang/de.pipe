@@ -522,3 +522,11 @@ slow.space|Das Windows-Laufwerk ist fast voll: noch {0} frei. Windows braucht Pl
 slow.nothing|Gerade nichts Ungewöhnliches: Prozessor {0}, Arbeitsspeicher {1}. Messen Sie erneut, wenn der PC langsam ist; ist nur das Internet langsam, liegt es an der Verbindung.
 damaged.settings|Ihre Einstellungen waren nicht lesbar: Terminus nutzt wieder die Standardwerte. Die alte Datei wurde als {0} aufbewahrt.
 damaged.history|Die Verlaufsdatei war beschädigt: Ein neuer Verlauf beginnt jetzt.
+startup.error|Die Liste konnte nicht gelesen werden: {0}
+install.title|Terminus installieren
+install.body|Terminus wird in den Ordner unten kopiert, mit einer Verknüpfung im Startmenü. Danach können Sie die heruntergeladene Datei löschen.
+install.folder|Installationsordner
+install.browse|Durchsuchen…
+install.go|Installieren
+install.keep|Nicht installieren
+install.error|Installation in diesem Ordner nicht möglich: {0} Wählen Sie einen anderen.

@@ -522,3 +522,11 @@ slow.space|Dysk systemu Windows jest prawie pełny: zostało {0}. Windows potrze
 slow.nothing|Teraz nic niezwykłego: procesor {0}, pamięć {1}. Zmierz ponownie, gdy komputer działa wolno; jeśli wolny jest tylko internet, to wina połączenia.
 damaged.settings|Nie udało się odczytać ustawień: Terminus wrócił do wartości domyślnych. Stary plik zachowano jako {0}.
 damaged.history|Plik historii był uszkodzony: rozpoczęto nową historię.
+startup.error|Nie udało się odczytać listy: {0}
+install.title|Zainstaluj Terminus
+install.body|Terminus zostanie skopiowany do poniższego folderu, ze skrótem w menu Start. Potem możesz usunąć pobrany plik.
+install.folder|Folder instalacji
+install.browse|Przeglądaj…
+install.go|Zainstaluj
+install.keep|Nie instaluj
+install.error|Nie można zainstalować w tym folderze: {0} Wybierz inny.

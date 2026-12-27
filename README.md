@@ -5,21 +5,21 @@
 A **free, light and local** process manager for Windows, with a global right-click:
 hold **Ctrl + Shift** and **right-click any application** → **Close process**.
 
-- No installer, no .NET to install: one self-contained `Terminus.exe`.
+- One self-contained `Terminus.exe` that installs itself in the folder you choose. No .NET to install, no administrator rights.
 - No ads, no account, **no telemetry**. The only network access is an optional, anonymous check for new versions (see [Updates](#updates)).
 - Uses Windows APIs only (`TerminateProcess`, `WM_CLOSE`, Restart Manager, the Service Control Manager…). It never calls `taskmgr.exe`, `taskkill.exe` or the Windows 11 developer option "End task".
 - Safe by design: it refuses to close what Windows needs, and always asks before forcing anything to stop.
 
 ## Install
 
-You do not need to install anything. Terminus is a single portable file.
+Terminus is a single file that installs itself on its first launch.
 
 1. Open the [**latest release**](https://github.com/Skyarz31/Terminus/releases/latest).
 2. Under **Assets**, download **`Terminus.exe`** (about 76 MB: it contains .NET).
-3. Put it in a folder you own and want to keep it in, for example `C:\Users\<you>\Apps\Terminus\`.
-   Do not run it from a temporary folder, and do not move it later without reading the note on *Start with Windows* below.
-4. Double-click `Terminus.exe`.
-5. **If Windows SmartScreen shows "Windows protected your PC":** the file is not code-signed yet. Click **More info**, then **Run anyway**.
+3. Double-click `Terminus.exe`.
+4. **If Windows SmartScreen shows "Windows protected your PC":** the file is not code-signed yet. Click **More info**, then **Run anyway**.
+5. Terminus shows where it will be installed (`C:\Users\<you>\AppData\Local\Programs\Terminus` by default, another folder with **Browse**). Click **Install**: it copies itself there, adds a Start menu shortcut and starts. You can then delete the downloaded file.
+   Prefer to keep it portable? Choose **Do not install**: it runs from where it is.
 6. On the first launch Terminus picks your Windows language (12 languages are available) and opens its main window. A Terminus icon appears in the notification area.
 7. Try it: hold **Ctrl + Shift**, **right-click** any window, and choose **Close process**.
 
@@ -48,7 +48,7 @@ Terminus updates itself **only when you click**: see [Updates](#updates). To upd
 
 1. Right-click the Terminus icon in the notification area → **Quit**.
 2. In **Settings → System**, turn off **Launch Terminus when Windows starts** first.
-3. Delete `Terminus.exe`.
+3. Delete `Terminus.exe` (by default in `%LocalAppData%\Programs\Terminus`) and its Start menu shortcut.
 4. Optional: delete `%LocalAppData%\Terminus` to remove the settings, log and history.
 
 Nothing else is installed: no service, no driver. In the registry there is only the optional *Start with Windows* entry and, once a notification has been shown, the small entry Windows itself needs to display it (under `HKCU\Software\Classes\AppUserModelId` and `CLSID`).

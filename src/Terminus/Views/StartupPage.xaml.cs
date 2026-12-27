@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -23,13 +24,33 @@ public partial class StartupPage : UserControl, IRefreshable
 
     private async Task LoadAsync()
     {
-        var off = _s.Settings.StartupServicesOff.ToList();
-        bool expert = UiMode.Expert;
-        // The list, the publishers and the icons are read off the interface thread: the page opens at once.
-        List.ItemsSource = await Task.Run(() => StartupManager.GetAll(off).Select(a => StartupRow.Create(a, expert))
-            .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase).ToList());
-        LoadingText.Visibility = Visibility.Collapsed;
+        int turn = ++_turn;
+        try
+        {
+            var off = _s.Settings.StartupServicesOff.ToList();
+            bool expert = UiMode.Expert;
+            // Everything is read off the interface thread. The names show at once; the publishers and the icons follow,
+            // since checking a signature can be slow (big file, sleeping disk) and must never leave the page empty.
+            var apps = await Task.Run(() => StartupManager.GetAll(off));
+            if (turn != _turn) return;
+            List.ItemsSource = Sorted(apps.Select(a => StartupRow.Basic(a, expert)));
+            LoadingText.Visibility = Visibility.Collapsed;
+            var full = await Task.Run(() => Sorted(apps.Select(a => StartupRow.Create(a, expert))));
+            if (turn == _turn) List.ItemsSource = full;
+        }
+        catch (Exception ex)
+        {
+            ActionLog.Write("Startup page", "Terminus", Environment.ProcessId, ex.ToString());
+            if (turn != _turn) return;
+            LoadingText.Text = Loc.T("startup.error", ex.Message);
+            LoadingText.Visibility = Visibility.Visible;
+        }
     }
+
+    /// <summary>Only the latest reading is shown when several overlap.</summary>
+    private int _turn;
+
+    private static List<StartupRow> Sorted(IEnumerable<StartupRow> rows) => rows.OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
     private void OnRowEnable(object sender, RoutedEventArgs e) => Set(sender, true);
     private void OnRowDisable(object sender, RoutedEventArgs e) => Set(sender, false);
@@ -60,7 +81,18 @@ public partial class StartupPage : UserControl, IRefreshable
 
 public sealed record StartupRow(StartupApp App, string StatusText, string Detail, ImageSource? Icon)
 {
+    /// <summary>The row without what has to be read in the program's file.</summary>
+    public static StartupRow Basic(StartupApp a, bool expert) =>
+        new(a, Loc.T(a.Enabled ? "startup.enabled" : "startup.disabled"), expert ? a.Command : "", null);
+
+    /// <summary>The complete row; a program whose file cannot be read keeps its basic one.</summary>
     public static StartupRow Create(StartupApp a, bool expert)
+    {
+        try { return Read(a, expert); }
+        catch { return Basic(a, expert); }
+    }
+
+    private static StartupRow Read(StartupApp a, bool expert)
     {
         string? exe = a.PackageKey.Length > 0 ? null : StartupManager.CommandTarget(a.Command);
         exe = exe != null && File.Exists(exe) ? exe : null;
