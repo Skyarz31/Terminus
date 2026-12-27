@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -12,6 +13,10 @@ namespace Terminus.Services;
 /// </summary>
 public static class Installer
 {
+    /// <summary>Name of the installed exe. Not "Terminus.exe": in a folder named Terminus, Discord takes it for the game "Terminus: Zombie Survivors" (terminus/terminus.exe in its list).
+    /// The published file keeps <see cref="Updater.AssetName"/>, the name every older version looks for.</summary>
+    public const string InstalledName = "TerminusTaskManager.exe";
+
     /// <summary>C:\Users\(you)\AppData\Local\Programs\Terminus: where Windows expects the programs of one user.</summary>
     public static string DefaultFolder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Terminus");
@@ -30,7 +35,7 @@ public static class Installer
     /// <summary>On the first run, and whenever the exe sits in a folder that gets emptied; never again for a place the user chose to keep.</summary>
     internal static bool ShouldOffer(string exe, string installed, string declined, bool firstRun, string[] volatileFolders)
     {
-        if (Same(exe, installed) || Same(exe, declined) || Same(exe, Path.Combine(DefaultFolder, Updater.AssetName))) return false;
+        if (Same(exe, installed) || Same(exe, declined) || Same(exe, Path.Combine(DefaultFolder, InstalledName))) return false;
         if (firstRun) return true;
         foreach (string folder in volatileFolders)
             if (exe.StartsWith(Path.TrimEndingDirectorySeparator(folder) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return true;
@@ -45,11 +50,11 @@ public static class Installer
         folder = Environment.ExpandEnvironmentVariables(folder.Trim().Trim('"'));
         if (!Path.IsPathFullyQualified(folder)) throw new DirectoryNotFoundException(folder);
         folder = Path.GetFullPath(folder);
-        string target = Path.Combine(folder, Updater.AssetName);
+        string target = Path.Combine(folder, InstalledName);
         if (Same(Path.GetFullPath(sourceExe), target)) return target;
 
         Directory.CreateDirectory(folder);
-        // Complete copy first, then the final name: an interrupted copy never leaves a broken Terminus.exe.
+        // Complete copy first, then the final name: an interrupted copy never leaves a broken exe.
         string tmp = target + ".download";
         try
         {
@@ -73,9 +78,75 @@ public static class Installer
         return target;
     }
 
+    /// <summary>True for a copy installed by 0.9.4 under the old name. A portable exe keeps the name its user gave it.</summary>
+    internal static bool HasOldName(string exe, string installed) =>
+        Path.GetFileName(exe).Equals(Updater.AssetName, StringComparison.OrdinalIgnoreCase)
+        && (Same(exe, installed) || Same(exe, Path.Combine(DefaultFolder, Updater.AssetName)));
+
+    /// <summary>
+    /// Gives an installed copy its new name: copy, shortcut and startup entry, then the new exe starts with the same arguments.
+    /// True when it was started: this process must then stop. On failure nothing is lost, the old name keeps working.
+    /// </summary>
+    public static bool Rename(AppSettings s, string[] args)
+    {
+        string? exe = Environment.ProcessPath;
+        if (string.IsNullOrEmpty(exe) || File.Exists(Path.ChangeExtension(exe, ".dll")) || !HasOldName(exe, s.InstalledExe)) return false;
+        string before = s.InstalledExe;
+        string? target = null;
+        try
+        {
+            target = Install(Path.GetDirectoryName(exe)!);
+            s.InstalledExe = target;
+            s.ReplacedExe = exe;
+            s.Save();
+            Start(target, args);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            ActionLog.Write("Installation", "Terminus", Environment.ProcessId, ex.Message);
+            if (target != null)
+            {
+                s.InstalledExe = before;
+                s.ReplacedExe = "";
+                s.Save();
+                CreateShortcut(exe);
+                StartupManager.MoveLaunchAtLogin(target, exe);
+            }
+            return false;
+        }
+    }
+
+    /// <summary>Deletes the exe left under the old name, once the new one runs. Tried again at the next start if it is still in use.</summary>
+    public static void CleanupReplaced(AppSettings s)
+    {
+        if (s.ReplacedExe.Length == 0 || Same(s.ReplacedExe, Environment.ProcessPath ?? "")) return;
+        Updater.CleanupOld(s.ReplacedExe);
+        try { File.Delete(s.ReplacedExe); }
+        catch (DirectoryNotFoundException) { }
+        catch { return; }
+        s.ReplacedExe = "";
+        s.Save();
+    }
+
     /// <summary>Starts the installed copy, which waits for this process to end before taking the single-instance lock.</summary>
-    public static void Start(string exe) =>
-        Process.Start(new ProcessStartInfo(exe, $"--wait-pid {Environment.ProcessId} --show") { UseShellExecute = false });
+    public static void Start(string exe, params string[] args)
+    {
+        var info = new ProcessStartInfo(exe) { UseShellExecute = false };
+        info.ArgumentList.Add("--wait-pid");
+        info.ArgumentList.Add(Environment.ProcessId.ToString());
+        foreach (string a in ForwardedArguments(args)) info.ArgumentList.Add(a);
+        Process.Start(info);
+    }
+
+    /// <summary>The arguments without the "--wait-pid" of this process.</summary>
+    internal static List<string> ForwardedArguments(string[] args)
+    {
+        var list = new List<string>();
+        for (int i = 0; i < args.Length; i++)
+            if (args[i] == "--wait-pid") i++; else list.Add(args[i]);
+        return list;
+    }
 
     /// <summary>Start menu shortcut. Without it Terminus still works: a failure is only logged.</summary>
     private static void CreateShortcut(string exe)

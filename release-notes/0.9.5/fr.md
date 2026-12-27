@@ -1,0 +1,2 @@
+### Corrigé
+- **Discord ne devrait plus afficher Terminus comme un jeu.** Un jeu utilise les mêmes noms de dossier et de fichier : le programme installé s'appelle donc maintenant `TerminusTaskManager.exe`. Un Terminus déjà installé se renomme à son prochain démarrage, et son raccourci du menu Démarrer et son lancement avec Windows suivent. Si vous l'aviez épinglé à la barre des tâches, épinglez-le à nouveau.

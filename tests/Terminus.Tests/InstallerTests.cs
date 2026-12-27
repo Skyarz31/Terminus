@@ -24,6 +24,19 @@ public class InstallerTests
     }
 
     [TestMethod]
+    public void Only_an_installed_copy_gets_the_new_name()
+    {
+        string old = Path.Combine(Root, "Apps", "Terminus.exe"), renamed = Path.Combine(Root, "Apps", Installer.InstalledName);
+        Assert.IsTrue(Installer.HasOldName(old, installed: old));
+        Assert.IsTrue(Installer.HasOldName(Path.Combine(Installer.DefaultFolder, "Terminus.exe"), installed: ""));
+        Assert.IsFalse(Installer.HasOldName(old, installed: ""), "portable: left alone");
+        Assert.IsFalse(Installer.HasOldName(renamed, installed: renamed), "already renamed: no loop");
+        CollectionAssert.AreEqual(new[] { "--background" }, Installer.ForwardedArguments(new[] { "--wait-pid", "42", "--background" }));
+        // The published file keeps its name: older versions look for it to update themselves.
+        Assert.AreEqual("Terminus.exe", Updater.AssetName);
+    }
+
+    [TestMethod]
     public void The_copy_survives_the_deletion_of_the_download()
     {
         Directory.CreateDirectory(Downloads);
@@ -34,7 +47,7 @@ public class InstallerTests
             string target = Installer.CopyTo(source, folder);
             Installer.CopyTo(source, folder);   // over an older copy
             File.Delete(source);
-            Assert.AreEqual(Path.Combine(folder, "Terminus.exe"), target);
+            Assert.AreEqual(Path.Combine(folder, "TerminusTaskManager.exe"), target);
             Assert.AreEqual("new", File.ReadAllText(target));
             Assert.AreEqual(1, Directory.GetFiles(folder).Length);
             Assert.ThrowsException<DirectoryNotFoundException>(() => Installer.CopyTo(target, "relative"));

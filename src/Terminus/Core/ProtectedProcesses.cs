@@ -19,7 +19,7 @@ public static class ProtectedProcesses
         // Pour un service précis, on utilise la page « Services ».
         "svchost",
         // Terminus ne se ferme jamais lui-même via ses propres menus (utiliser « Quitter »).
-        "terminus",
+        "terminus", "terminustaskmanager",
     };
 
     /// <summary>Systèmes d'exploitation connus. Terminus tourne sur Windows ; les listes Linux et macOS sont là
@@ -73,7 +73,7 @@ public static class ProtectedProcesses
         if (os == Platform.MacOS) n = n.ToLowerInvariant();
         if (!list.Contains(n)) return false;
         // Another program that only calls itself Terminus.exe is not protected: the name alone is no proof.
-        if (os == Platform.Windows && n.Equals("terminus", StringComparison.OrdinalIgnoreCase))
+        if (os == Platform.Windows && n.StartsWith("terminus", StringComparison.OrdinalIgnoreCase))
             return string.IsNullOrEmpty(path) || string.Equals(path, selfPath ?? Environment.ProcessPath, StringComparison.OrdinalIgnoreCase);
 
         // Sans chemin connu, on protège par prudence. Avec un chemin, il doit être le bon.

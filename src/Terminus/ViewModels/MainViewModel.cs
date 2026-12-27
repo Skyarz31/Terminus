@@ -45,7 +45,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private static readonly HashSet<string> ShellHosts = new(StringComparer.OrdinalIgnoreCase)
     {
         "explorer", "services", "svchost", "wininit", "winlogon", "system", "smss", "csrss", "userinit", "sihost",
-        "runtimebroker", "taskhostw", "dllhost", "conhost", "terminus",
+        "runtimebroker", "taskhostw", "dllhost", "conhost", "terminus", "terminustaskmanager",
         // They start programs on behalf of others: what they start does not belong to them.
         "wmiprvse", "applicationframehost", "shellexperiencehost", "startmenuexperiencehost", "searchhost", "openwith",
     };

@@ -47,6 +47,8 @@ public sealed class AppSettings
     public bool StartHidden { get; set; } = false;
     /// <summary>Where Terminus installed itself (empty: never installed, the exe runs from where the user put it).</summary>
     public string InstalledExe { get; set; } = "";
+    /// <summary>The exe left under its old name by a renaming, to delete at the next start (empty: none).</summary>
+    public string ReplacedExe { get; set; } = "";
     /// <summary>The exe the user chose to keep where it is: the installation is not offered again for it.</summary>
     public string InstallDeclinedFor { get; set; } = "";
 
@@ -120,7 +122,7 @@ public sealed class AppSettings
         // The numbering restarted at 0.9.0: forget the "1.8.1 is available" of the old one.
         if (Version.TryParse(KnownLatest, out var k) && Services.UpdateChecker.IsOldNumber(k)) { KnownLatest = ""; AnnouncedUpdate = ""; LastUpdateCheck = 0; }
         Language ??= Loc.Detect();
-        KnownLatest ??= ""; AnnouncedUpdate ??= ""; LastRunVersion ??= ""; InstalledExe ??= ""; InstallDeclinedFor ??= "";
+        KnownLatest ??= ""; AnnouncedUpdate ??= ""; LastRunVersion ??= ""; InstalledExe ??= ""; ReplacedExe ??= ""; InstallDeclinedFor ??= "";
         if (RefreshMs != 0) RefreshMs = Math.Clamp(RefreshMs, 250, 60000);
         AlertSeconds = Math.Clamp(AlertSeconds, 5, 3600);
         AlertMemoryPercent = Math.Clamp(AlertMemoryPercent, 50, 99);

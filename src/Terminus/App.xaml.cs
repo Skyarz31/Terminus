@@ -102,6 +102,14 @@ public partial class App : Application
         };
         Loc.Load(settings.Language);
 
+        // Installed by 0.9.4 as Terminus\Terminus.exe, which Discord takes for a game: same folder, new name.
+        if (suffix.Length == 0 && Installer.Rename(settings, e.Args))
+        {
+            try { _mutex.ReleaseMutex(); } catch { }
+            Shutdown();
+            return;
+        }
+
         // Launched by the user from a download: offer a lasting folder first. Never at sign-in, after an update or in a test instance.
         if (suffix.Length == 0 && !background && !elevatedRelaunch && !e.Args.Contains("--updated") && ShowArgument(e.Args) == null
             && Installer.ShouldOffer(settings) && OfferInstall(settings)) return;
@@ -169,7 +177,7 @@ public partial class App : Application
         settings.Save();
         // The very same file was chosen: nothing to start again.
         if (exe.Equals(Environment.ProcessPath, StringComparison.OrdinalIgnoreCase)) return false;
-        try { Installer.Start(exe); }
+        try { Installer.Start(exe, "--show"); }
         catch (Exception ex)
         {
             ActionLog.Write("Installation", "Terminus", Environment.ProcessId, ex.Message);
@@ -187,6 +195,7 @@ public partial class App : Application
         alerts.RegisterToastActivation();
         // Ménage laissé par une mise à jour (ancien exe, téléchargement interrompu), puis vérification discrète des versions.
         if (Environment.ProcessPath is { } exePath) Updater.CleanupOld(exePath);
+        if (_suffix.Length == 0) Installer.CleanupReplaced(settings);
         UpdateChecker.CheckInBackground(settings);
         // Le lancement avec Windows ne doit pas rester cassé si le dossier de Terminus a été déplacé ou supprimé.
         if (!UpdateChecker.Disabled) StartupManager.RepairLaunchAtLogin();

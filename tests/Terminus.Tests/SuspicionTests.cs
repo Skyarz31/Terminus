@@ -133,6 +133,9 @@ public class ProtectionByPathTests
         Assert.IsTrue(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: self, windowsDir: Win, selfPath: self));
         Assert.IsTrue(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: "", windowsDir: Win, selfPath: self), "unknown path: prudence");
         Assert.IsFalse(ProtectedProcesses.IsProtected("Terminus.exe", 900, selfPid: 1, path: @"D:\evil\Terminus.exe", windowsDir: Win, selfPath: self));
+        const string installed = @"C:\Users\bob\AppData\Local\Programs\Terminus\TerminusTaskManager.exe";
+        Assert.IsTrue(ProtectedProcesses.IsProtected("TerminusTaskManager.exe", 900, selfPid: 1, path: installed, windowsDir: Win, selfPath: installed));
+        Assert.IsFalse(ProtectedProcesses.IsProtected("TerminusTaskManager.exe", 900, selfPid: 1, path: @"D:\evil\TerminusTaskManager.exe", windowsDir: Win, selfPath: installed));
     }
 
     [TestMethod]

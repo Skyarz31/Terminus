@@ -51,6 +51,7 @@ public static class ProcessAdvice
         ["dwm"] = (Safety.Critical, "adv.dwm"),
         ["fontdrvhost"] = (Safety.Critical, "adv.fontdrvhost"),
         ["terminus"] = (Safety.Critical, "adv.terminus"),
+        ["terminustaskmanager"] = (Safety.Critical, "adv.terminus"),
     };
 
     /// <summary>Évalue un processus. Retourne le niveau et la clé du texte explicatif.</summary>
